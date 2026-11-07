@@ -29,6 +29,8 @@ const MARKER = 'rgba(255, 205, 60, 0.85)';
 const CLAMP = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const weich = (frame: number, von: number, dauer = 12) => interpolate(frame, [von, von + dauer], [0, 1], {...CLAMP, easing: Easing.out(Easing.cubic)});
 const tonFarbe = {gruen: DATEN.gruen, rot: DATEN.rot} as const;
+/** Arman, 07.11.2026: nie eine leere Fläche. Der Grundinhalt steht schon im ersten Frame, nur Marker und weitere Teile folgen dem Wort. */
+const SOFORT = -10;
 
 /** 3D-Icon, das beim Wort kurz aufspringt. */
 const Icon: React.FC<{name: string; groesse: number; ab: number}> = ({name, groesse, ab}) => {
@@ -92,7 +94,7 @@ const MitMarker: React.FC<{text: string; betont?: string; ab: number}> = ({text,
 };
 
 const Titel: React.FC<{titel: string; mittig?: boolean}> = ({titel, mittig}) => (
-  <Ein ab={0} style={{textAlign: mittig ? 'center' : 'left'}}>
+  <Ein ab={SOFORT} style={{textAlign: mittig ? 'center' : 'left'}}>
     <div style={{fontSize: 76, fontWeight: 800, letterSpacing: -0.5}}>{titel}</div>
     <div style={{width: 96, height: 8, borderRadius: 4, backgroundColor: DATEN.gruen, marginTop: 16, marginLeft: mittig ? 'auto' : 0, marginRight: mittig ? 'auto' : 0}} />
   </Ein>
@@ -105,12 +107,12 @@ const Liste: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken})
   const aktuell = marken.reduce((a, m, k) => (frame >= m ? k : a), -1);
   return (
     <div style={{display: 'flex', alignItems: 'center', gap: 80}}>
-      {folie.icon ? <Icon name={folie.icon} groesse={260} ab={0} /> : null}
+      {folie.icon ? <Icon name={folie.icon} groesse={260} ab={SOFORT} /> : null}
       <div style={{display: 'flex', flexDirection: 'column', gap: 48}}>
         {folie.titel ? <Titel titel={folie.titel} /> : null}
         <div style={{display: 'flex', flexDirection: 'column', gap: 36}}>
           {zeilen.map((z, k) => {
-            const ab = marken[k] ?? 0;
+            const ab = k === 0 ? SOFORT : marken[k] ?? 0;
             return (
               <Ein key={k} ab={ab} style={{display: 'flex', alignItems: 'center', gap: 26, fontSize: 66, fontWeight: 700, lineHeight: 1.15, opacity: k < aktuell ? 0.45 : undefined}}>
                 <span style={{flex: 'none', width: 62, height: 62, borderRadius: 31, backgroundColor: DATEN.gruen, color: WEISS, fontSize: 36, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -133,12 +135,12 @@ const Zahl: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken}) 
   const zahl = folie.zahl!;
   return (
     <div style={{display: 'flex', alignItems: 'center', gap: 70}}>
-      {folie.icon ? <Icon name={folie.icon} groesse={320} ab={ab} /> : null}
+      {folie.icon ? <Icon name={folie.icon} groesse={320} ab={SOFORT} /> : null}
       <div style={{textAlign: folie.icon ? 'left' : 'center'}}>
-        <Ein ab={ab + 8} style={{fontSize: 210, fontWeight: 800, letterSpacing: -4, lineHeight: 1, color: zahl.ton ? tonFarbe[zahl.ton] : DATEN.text}}>
-          {zahl.ton ? zahl.wert : <MitMarker text={zahl.wert} betont={zahl.wert} ab={ab + 24} />}
+        <Ein ab={SOFORT} style={{fontSize: 210, fontWeight: 800, letterSpacing: -4, lineHeight: 1, color: zahl.ton ? tonFarbe[zahl.ton] : DATEN.text}}>
+          {zahl.ton ? zahl.wert : <MitMarker text={zahl.wert} betont={zahl.wert} ab={ab} />}
         </Ein>
-        <Ein ab={ab + 20} style={{fontSize: 60, fontWeight: 700, color: DATEN.leise, marginTop: 18}}>{zahl.label}</Ein>
+        <Ein ab={SOFORT} style={{fontSize: 60, fontWeight: 700, color: DATEN.leise, marginTop: 18}}>{zahl.label}</Ein>
       </div>
     </div>
   );
@@ -148,9 +150,9 @@ const Begriff: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken
   const ab = marken[0] ?? 0;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44}}>
-      <Icon name={folie.icon!} groesse={300} ab={ab} />
-      <Ein ab={ab + 12} style={{fontSize: 84, fontWeight: 800, textAlign: 'center', maxWidth: 1600}}>
-        <MitMarker text={folie.begriff!.text} betont={folie.begriff!.betont} ab={ab + 34} />
+      <Icon name={folie.icon!} groesse={300} ab={SOFORT} />
+      <Ein ab={SOFORT} style={{fontSize: 84, fontWeight: 800, textAlign: 'center', maxWidth: 1600}}>
+        <MitMarker text={folie.begriff!.text} betont={folie.begriff!.betont} ab={ab} />
       </Ein>
     </div>
   );
@@ -166,7 +168,8 @@ const Seite: React.FC<{teil: Teil & {icon: string}; ab: number; farbe: string}> 
 const Ablauf: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken}) => {
   const frame = useCurrentFrame();
   const {von, nach, punkte = []} = folie.ablauf!;
-  const [abVon = 0, abNach = 40] = marken;
+  const [, abNach = 40] = marken;
+  const abVon = SOFORT;
   // Der Pfeil zeichnet sich zwischen den beiden Wörtern.
   const pfeilAb = Math.max(abVon + 10, abNach - 16);
   return (
@@ -193,7 +196,7 @@ const Ablauf: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken}
 const Vergleich: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken}) => (
   <div style={{display: 'flex', flexDirection: 'column', gap: 56}}>
     {folie.vergleich!.map((z, k) => {
-      const ab = marken[k] ?? k * 30;
+      const ab = k === 0 ? SOFORT : marken[k] ?? k * 30;
       return (
         <div key={k} style={{display: 'flex', alignItems: 'center', gap: 40}}>
           <Icon name={z.icon} groesse={190} ab={ab} />
@@ -217,10 +220,10 @@ const Metapher: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marke
   const {sticker, text, betont} = folie.metapher!;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 30}}>
-      <Sticker name={sticker} breite={1100} hoehe={text ? 640 : 780} ab={ab} />
+      <Sticker name={sticker} breite={1100} hoehe={text ? 640 : 780} ab={SOFORT} />
       {text ? (
-        <Ein ab={ab + 12} style={{fontSize: 64, fontWeight: 700, textAlign: 'center', maxWidth: 1500}}>
-          <MitMarker text={text} betont={betont} ab={ab + 30} />
+        <Ein ab={SOFORT} style={{fontSize: 64, fontWeight: 700, textAlign: 'center', maxWidth: 1500}}>
+          <MitMarker text={text} betont={betont} ab={ab} />
         </Ein>
       ) : null}
     </div>
@@ -235,7 +238,7 @@ const Wolke: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken})
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-        <Sticker name={sticker} breite={520} hoehe={420} ab={0} />
+        <Sticker name={sticker} breite={520} hoehe={420} ab={SOFORT} />
       </AbsoluteFill>
       {woerter.map((w, k) => {
         const winkel = ((woerter.length === 6 ? WOLKE_PLAETZE[k] : -90 + k * schritt) * Math.PI) / 180;
@@ -258,10 +261,10 @@ const Zitat: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken})
   const {text, von, betont} = folie.zitat!;
   return (
     <div style={{maxWidth: 1460}}>
-      <Ein ab={ab} style={{borderLeft: `12px solid ${DATEN.gruen}`, paddingLeft: 56, fontSize: 64, fontWeight: 500, fontStyle: 'italic', lineHeight: 1.35}}>
-        „<MitMarker text={text} betont={betont} ab={ab + 40} />“
+      <Ein ab={SOFORT} style={{borderLeft: `12px solid ${DATEN.gruen}`, paddingLeft: 56, fontSize: 64, fontWeight: 500, fontStyle: 'italic', lineHeight: 1.35}}>
+        „<MitMarker text={text} betont={betont} ab={ab} />“
       </Ein>
-      <Ein ab={ab + 20} style={{fontSize: 48, fontWeight: 700, color: DATEN.leise, textAlign: 'right', marginTop: 36}}>– {von}</Ein>
+      <Ein ab={SOFORT} style={{fontSize: 48, fontWeight: 700, color: DATEN.leise, textAlign: 'right', marginTop: 36}}>– {von}</Ein>
     </div>
   );
 };

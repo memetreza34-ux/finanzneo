@@ -41,7 +41,8 @@ if (planFehler.length) {
   process.exit(1);
 }
 
-const BREITE = 1440;
+// Schmal aufnehmen: Kurze Zeilen lassen sich im 16:9-Bild ganz und groß zeigen.
+const BREITE = 1000;
 const HOEHE = 1000;
 const SKALA = 2;
 const MAX_SEITENHOEHE = 12000;

@@ -61,7 +61,8 @@ const einstellung = (zeilen: BelegRechteck[], breite: number, hoehe: number, ueb
   const x1 = Math.max(...zeilen.map((r) => r.x + r.w));
   const y1 = Math.max(...zeilen.map((r) => r.y + r.h));
   const zeile = Math.max(...zeilen.map((r) => r.h));
-  const z = Math.max(uebersicht.z, Math.min(MAX_ZOOM, ZEILE_PX / zeile, 1700 / (x1 - x0 + 40), 760 / (y1 - y0 + 40)));
+  // Nie breiter als das Bild zoomen: Der Text bleibt vollständig lesbar und wird nicht abgeschnitten.
+  const z = Math.max(uebersicht.z, Math.min(MAX_ZOOM, ZEILE_PX / zeile, 1760 / breite, 760 / (y1 - y0 + 40)));
   // Möglichst die ganze Textspalte zeigen; nur verschieben, wenn die Markierung sonst rausfällt.
   const halb = MITTE_X / z;
   const cx = Math.min(Math.max(breite / 2, x1 + 20 - halb), x0 - 20 + halb);
@@ -88,8 +89,9 @@ export const BelegVisual: React.FC<{beleg: BelegDaten; marken: number[]}> = ({be
     kamera = {cx: kamera.cx + (ziel.cx - kamera.cx) * p, cy: kamera.cy + (ziel.cy - kamera.cy) * p, z: kamera.z + (ziel.z - kamera.z) * p};
   });
 
-  const auftritt = weich(frame, 0, 14);
-  const quelle = weich(frame, 6, 20);
+  // Nie eine leere Fläche: Die Karte steht schon im ersten Frame.
+  const auftritt = weich(frame, -8, 4);
+  const quelle = weich(frame, -8, 4);
   const [jahr, monat, tag] = beleg.abgerufenAm.split('-');
 
   return (

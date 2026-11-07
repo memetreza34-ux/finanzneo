@@ -8,17 +8,17 @@
   "abgerufenAm": "2026-11-07",
   "bild": "beleg.png",
   "skala": 2,
-  "bildBreite": 1440,
-  "bildHoehe": 382,
-  "sha256": "fa66ba9b807bfe2771fb85f763c58303adaaf707085de71f66ee6b2777559fc7",
+  "bildBreite": 1000,
+  "bildHoehe": 423,
+  "sha256": "add931dd5eb107a668978ac32f2fa5c479164bb111c8522ec7e12fc6c9c62f7e",
   "auszugZeichen": 691,
   "teile": [
     {
       "art": "text",
       "x": 197,
       "y": 234,
-      "w": 1213,
-      "h": 140
+      "w": 773,
+      "h": 181
     }
   ],
   "markierungen": [

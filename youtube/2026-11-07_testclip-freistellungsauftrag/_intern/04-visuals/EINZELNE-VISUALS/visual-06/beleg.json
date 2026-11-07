@@ -8,24 +8,24 @@
   "abgerufenAm": "2026-11-07",
   "bild": "beleg.png",
   "skala": 2,
-  "bildBreite": 1440,
-  "bildHoehe": 2367,
-  "sha256": "da94e3fd1c80c481d64ee17b6003a0e3293cd151068aedc9f9c6d6c2dd186fdb",
+  "bildBreite": 1000,
+  "bildHoehe": 3311,
+  "sha256": "29a85c5bbe1a7f83bfcb83be07b0fc4e2e7e07e7f39f50dd40c8a8224042e82f",
   "auszugZeichen": 788,
   "teile": [
     {
       "art": "titel",
       "x": 197,
       "y": 185,
-      "w": 1213,
+      "w": 773,
       "h": 74
     },
     {
       "art": "text",
       "x": 197,
-      "y": 2261,
-      "w": 1213,
-      "h": 98
+      "y": 3164,
+      "w": 773,
+      "h": 139
     }
   ],
   "markierungen": [
@@ -35,8 +35,14 @@
       "rects": [
         {
           "x": 868,
-          "y": 2283,
-          "w": 112,
+          "y": 3186,
+          "w": 39,
+          "h": 13
+        },
+        {
+          "x": 229,
+          "y": 3201,
+          "w": 73,
           "h": 13
         }
       ]

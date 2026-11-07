@@ -48,7 +48,7 @@ Prüfungen in `youtube:validate` (Regel V3):
 Feste Vorlage `src/youtube-projekt/FolieVisual.tsx`:
 
 - weißer Grund, Text dunkel, Nummern und Hinweise grün, Ziel/Rente orange
-- jedes Teil erscheint bei seinem gesprochenen Wort; Icons springen kurz auf
+- **nie eine leere Fläche (Arman, 07.11.2026):** Der Grundinhalt steht schon im ersten Frame. Nur der Marker und weitere Teile (zweite Zeile, zweite Seite eines Ablaufs) folgen dem gesprochenen Wort
 - der betonte Teil bekommt den **gelben FinanzNeo-Marker**, denselben wie in Belegen und auf dem Cover
 
 Kein Flow-Bild, kein Motion-Seal. Genau **eine Form** pro Folie, dazu optional `titel` und `icon`:
@@ -94,6 +94,8 @@ folie: {zitat: {text: 'Die ersten 100.000 € sind hart.', von: 'Charlie Munger 
 Kurze Beschriftungen (ablauf, vergleich) höchstens 24 Zeichen.
 
 ### Metapher-Bilder: Freehand-Doodles zuerst (finanzneo-youtube-doodle-v1, Arman 31.10.2026)
+
+Ergänzung Arman, 07.11.2026: KI-Bilder sind erlaubt, wenn sie zur Bildwelt passen: kleine, klare Illustrationen auf Weiß, keine großen Szenen.
 
 Arman: „wie Finanzbär, aber ohne KI und kostenlos“. Reihenfolge für jedes Metapher-Bild (`metapher.sticker`, `wolke.sticker`):
 

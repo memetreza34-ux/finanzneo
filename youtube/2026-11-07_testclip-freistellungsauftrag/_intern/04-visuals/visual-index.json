@@ -160,7 +160,7 @@
       "scriptBeat": "Lena hat 20.000 € auf dem Tagesgeld.",
       "startCue": "Lena hat zwanzigtausend",
       "folie": {
-        "icon": "bank",
+        "icon": "euroschein",
         "zahl": {
           "wert": "20.000 €",
           "label": "auf dem Tagesgeld",
@@ -191,7 +191,7 @@
       "scriptBeat": "Rund 130 € fehlen auf dem Konto.",
       "startCue": "Trotzdem fehlen auf",
       "folie": {
-        "icon": "geld_fliegt",
+        "icon": "schock",
         "zahl": {
           "wert": "−130 €",
           "label": "fehlen auf dem Konto",
@@ -209,7 +209,7 @@
       "folie": {
         "ablauf": {
           "von": {
-            "icon": "bank",
+            "icon": "kreditkarte",
             "text": "Bank",
             "cue": "Bank"
           },

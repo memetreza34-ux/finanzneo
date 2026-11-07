@@ -20,13 +20,13 @@ const folie = (chapter, cue, beat, inhalt) => ({type: 'folie', chapter, cue, bea
 export const visuals = [
   // HOOK
   folie(K0, 'Lena hat zwanzigtausend', 'Lena hat 20.000 € auf dem Tagesgeld.',
-    {icon: 'bank', zahl: {wert: '20.000 €', label: 'auf dem Tagesgeld', cue: 'zwanzigtausend'}}),
+    {icon: 'euroschein', zahl: {wert: '20.000 €', label: 'auf dem Tagesgeld', cue: 'zwanzigtausend'}}),
   folie(K0, 'Zweieinhalb Prozent Zinsen', '2,5 % Zinsen: 500 € im Jahr (Beispiel).',
     {icon: 'muenze', zahl: {wert: '+500 €', label: 'Zinsen im Jahr (Beispiel)', cue: 'fünfhundert', ton: 'gruen'}}),
   folie(K0, 'Trotzdem fehlen auf', 'Rund 130 € fehlen auf dem Konto.',
-    {icon: 'geld_fliegt', zahl: {wert: '−130 €', label: 'fehlen auf dem Konto', cue: 'hundertdreißig', ton: 'rot'}}),
+    {icon: 'schock', zahl: {wert: '−130 €', label: 'fehlen auf dem Konto', cue: 'hundertdreißig', ton: 'rot'}}),
   folie(K0, 'Das Geld hat ihre', 'Die Bank führt das Geld ans Finanzamt ab.',
-    {ablauf: {von: {icon: 'bank', text: 'Bank', cue: 'Bank'}, nach: {icon: 'behoerde', text: 'Finanzamt', cue: 'Finanzamt'}}}),
+    {ablauf: {von: {icon: 'kreditkarte', text: 'Bank', cue: 'Bank'}, nach: {icon: 'behoerde', text: 'Finanzamt', cue: 'Finanzamt'}}}),
   folie(K0, 'Dabei hätte sie', 'Dabei hätte sie nichts zahlen müssen.',
     {icon: 'denken', begriff: {text: 'Gar nichts zahlen', cue: 'nichts', betont: 'nichts'}}),
 
