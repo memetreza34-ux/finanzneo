@@ -352,7 +352,7 @@ projekte.forEach((name, p) => {
   zeilen.push(`import zeitplan${p} from '../../youtube/${name}/${INTERN_DIR}/06-projektdateien/timeline.json';`);
   const anim = [];
   for (const v of idx.visuals.filter((x) => x.animationSourceFile)) {
-    const pfad = relative(resolve(repo, 'src/youtube-projekt'), resolve(repo, 'youtube', name, INTERN_DIR, v.animationSourceFile)).replace(/\.tsx$/, '');
+    const pfad = relative(resolve(repo, 'src/youtube-projekt'), resolve(repo, 'youtube', name, INTERN_DIR, v.animationSourceFile)).replace(/\.tsx$/, '').replaceAll('\\', '/');
     const alias = `P${p}_${v.id.replace(/-/g, '_')}`;
     zeilen.push(`import {${v.animationExport} as ${alias}} from '${pfad}';`);
     anim.push(`'${v.id}': ${alias}`);
