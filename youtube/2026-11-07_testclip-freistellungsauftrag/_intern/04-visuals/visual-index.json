@@ -46,7 +46,7 @@
   "qualityRules": "finanzneo-youtube-quality-v3",
   "story": {
     "protagonist": "Lena",
-    "reason": "Lena ist ein Rechenbeispiel (20.000 € Tagesgeld, angenommen 2,5 % Zinsen): 500 € Zinsen, ohne Auftrag 25 % plus Soli = 131,88 €."
+    "reason": "Lena ist ein Rechenbeispiel (20.000 € Tagesgeld, angenommen 2,5 % Zinsen): 500 € Zinsen, ohne Auftrag 25 % plus Soli = 131,87 €."
   },
   "imageWorld": {
     "styleMaster": "kanal",
@@ -331,10 +331,54 @@
       "planFile": "04-visuals/EINZELNE-VISUALS/visual-11/remotion.md",
       "animationSourceFile": "04-visuals/EINZELNE-VISUALS/visual-11/animation.tsx",
       "animationExport": "YouTubeVisual11Animation",
-      "contentBrief": "Zwei große Balken aus je 500 € Zinsen untereinander, Beschriftung „Ohne Auftrag“ und „Mit Auftrag“. Beim Wort „hundertdreißig“ schrumpft der obere Balken wertgenau auf 368,12 €, der abgeschnittene Teil mit der Beschriftung „Steuerabzug“ (131,88 €, gerundet „rund 130 €“) färbt sich rot und fällt ab. Beim Wort „vollen“ leuchtet der untere Balken grün und bleibt bei „500 €“. Bei „Formular“ erscheint daneben die Differenz „+130 €“. Ergebnis mindestens 15 Frames stehen lassen. Kleiner Hinweis: „Beispiel, ohne Kirchensteuer“.",
+      "contentBrief": "Zwei große Balken aus je 500 € Zinsen untereinander, Beschriftung „Ohne Auftrag“ und „Mit Auftrag“. Beim Wort „hundertdreißig“ schrumpft der obere Balken wertgenau auf 368,13 €, der abgeschnittene Teil mit der Beschriftung „Steuerabzug“ (131,87 €, gerundet „rund 130 €“) färbt sich rot und fällt ab. Beim Wort „vollen“ leuchtet der untere Balken grün und bleibt bei „500 €“. Bei „Formular“ erscheint daneben die Differenz „+130 €“. Ergebnis mindestens 15 Frames stehen lassen. Kleiner Hinweis: „Beispiel, ohne Kirchensteuer“.",
       "startCue": "Schau dir Lena an",
       "bridgeObject": "Freistellungsauftrag",
-      "dataNotesFile": "04-visuals/EINZELNE-VISUALS/visual-11/data-notes.md"
+      "dataNotesFile": "04-visuals/EINZELNE-VISUALS/visual-11/data-notes.md",
+      "viewerChange": "Zwei gleich lange Balken mit je 500 € Zinsen stehen untereinander, neben „Mit Auftrag“ steht „Freistellungsauftrag“ im gelben Marker aus dem Gesetzestext davor. Bei „hundertdreißig“ schneidet eine Linie den oberen Balken bei 368,13 €, das Stück von 131,87 € wird rot („Steuerabzug“, „rund 130 €“) und fällt aus dem Bild; zurück bleibt eine rot gestrichelte Lücke mit derselben Beschriftung. Bei „vollen“ läuft Grün über den unteren Balken, er bleibt bei 500 €. Beim zweiten „hundertdreißig“ zieht die Schnittlinie nach unten und markiert das gleich breite Stück dunkelgrün. Bei „Formular“ erscheinen darin „rund +130 €“, darunter „mehr im Jahr“, und ein Haken am Formular.",
+      "animationIntent": "Der Vergleich soll ohne Rechnen verständlich werden: Beide Balken starten gleich lang, und das Stück, das oben als Steuer abfällt, ist exakt das Stück, das unten bleibt. So sieht man, dass allein das Formular den Unterschied von rund 130 € macht.",
+      "mechanicId": "tax-slice-cut-falls-off-compare-kept-bar",
+      "visualTechniqueId": "two-equal-interest-bars-red-slice-drops-leaving-labelled-gap-green-bar-keeps-it",
+      "techniqueDescription": "Zwei Balken auf einer €-Skala (500 € = 1.600 px, 1 € = 3,2 px): Rest 368,13 € = 1.178 px, Stück 131,87 € = 422 px. Das Stück ist ein eigenes Objekt, wird rot, fällt mit Schwerkraft-Easing und leichter Drehung hinter dem unteren Balken durch und aus dem Bild; im Balken bleibt eine gestrichelte Lücke. Der Wert zählt exakt von 500,00 € auf 368,13 €. Grün wischt von links über den unteren Balken, die Schnittlinie verlängert sich nach unten und markiert dasselbe Stück dunkelgrün. Die aktive Zeile bleibt voll sichtbar, die andere tritt zurück. Ergebnis „+130 €“ (112 px) im markierten Stück.",
+      "compositionFamilyId": "cut-bar-comparison",
+      "toolStack": [
+        "Remotion (interpolate, interpolateColors, useVideoConfig)",
+        "React",
+        "SVG (Formular-Symbol mit Haken)",
+        "src/design-system/daten.tsx (DATEN, DatenBuehne, useFlaeche, skala, euroText)"
+      ],
+      "motionSignature": {
+        "camera": "still",
+        "layout": "zwei Balken über die volle Inhaltsbreite untereinander auf einer €-Skala, Ergebnis im markierten Stück des unteren Balkens",
+        "transformation": "rotes Stück fällt aus dem oberen Balken und hinterlässt eine Lücke, das gleich breite Stück wird unten markiert"
+      },
+      "repeatTechniqueReason": "",
+      "motionChannels": [
+        "Schnittlinie zeichnet sich bei 368,13 €",
+        "abgeschnittenes Stück wird rot und fällt aus dem Bild",
+        "Wert zählt von 500,00 € auf 368,13 €",
+        "Grün läuft über den unteren Balken",
+        "Schnittlinie verlängert sich, gleich breites Stück wird markiert",
+        "„rund +130 € mehr im Jahr“ und Haken am Formular erscheinen"
+      ],
+      "visualBeats": [
+        "Beide Balken: 500 € Zinsen",
+        "Blick auf „Ohne Auftrag“",
+        "Schnitt: 131,87 € werden rot und fallen ab, Rest 368,13 €",
+        "Blick auf „Mit Auftrag“",
+        "Unterer Balken wird grün und bleibt bei 500 €",
+        "Das gleich breite Stück wird unten markiert",
+        "Rund +130 € mehr im Jahr durch das Formular"
+      ],
+      "beatCues": [
+        "Schau dir Lena an",
+        "Ohne Auftrag",
+        "hundertdreißig",
+        "Mit Auftrag",
+        "vollen",
+        "hundertdreißig",
+        "Formular"
+      ]
     },
     {
       "id": "visual-12",

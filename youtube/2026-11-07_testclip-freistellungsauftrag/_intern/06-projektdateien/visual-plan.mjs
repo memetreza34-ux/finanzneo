@@ -6,7 +6,7 @@ export const title = 'Freistellungsauftrag: 1.000 € steuerfrei';
 
 export const story = {
   protagonist: 'Lena',
-  reason: 'Lena ist ein Rechenbeispiel (20.000 € Tagesgeld, angenommen 2,5 % Zinsen): 500 € Zinsen, ohne Auftrag 25 % plus Soli = 131,88 €.',
+  reason: 'Lena ist ein Rechenbeispiel (20.000 € Tagesgeld, angenommen 2,5 % Zinsen): 500 € Zinsen, ohne Auftrag 25 % plus Soli = 131,87 €.',
 };
 
 export const thumbnail = {
@@ -48,7 +48,7 @@ export const visuals = [
     markierungen: [{text: 'ein Freistellungsauftrag des Gläubigers der Kapitalerträge', cue: 'Auftrag'}]},
   {type: 'data', chapter: K2, cue: 'Schau dir Lena an', bridgeObject: 'Freistellungsauftrag',
     beat: 'Vergleich: ohne Auftrag 500 € → rund 370 €, mit Auftrag 500 € → 500 €.',
-    brief: 'Zwei große Balken aus je 500 € Zinsen untereinander, Beschriftung „Ohne Auftrag“ und „Mit Auftrag“. Beim Wort „hundertdreißig“ schrumpft der obere Balken wertgenau auf 368,12 €, der abgeschnittene Teil mit der Beschriftung „Steuerabzug“ (131,88 €, gerundet „rund 130 €“) färbt sich rot und fällt ab. Beim Wort „vollen“ leuchtet der untere Balken grün und bleibt bei „500 €“. Bei „Formular“ erscheint daneben die Differenz „+130 €“. Ergebnis mindestens 15 Frames stehen lassen. Kleiner Hinweis: „Beispiel, ohne Kirchensteuer“.'},
+    brief: 'Zwei große Balken aus je 500 € Zinsen untereinander, Beschriftung „Ohne Auftrag“ und „Mit Auftrag“. Beim Wort „hundertdreißig“ schrumpft der obere Balken wertgenau auf 368,13 €, der abgeschnittene Teil mit der Beschriftung „Steuerabzug“ (131,87 €, gerundet „rund 130 €“) färbt sich rot und fällt ab. Beim Wort „vollen“ leuchtet der untere Balken grün und bleibt bei „500 €“. Bei „Formular“ erscheint daneben die Differenz „+130 €“. Ergebnis mindestens 15 Frames stehen lassen. Kleiner Hinweis: „Beispiel, ohne Kirchensteuer“.'},
   folie(K2, 'So holst du dir', 'So geht es: anmelden, Auftrag suchen, Betrag eintragen.',
     {titel: 'In 3 Schritten', icon: 'handy', zeilen: [
       {text: 'Im Online-Banking anmelden', cue: 'Online-Banking'},
