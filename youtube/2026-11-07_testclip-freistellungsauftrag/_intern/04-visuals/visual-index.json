@@ -191,7 +191,7 @@
       "scriptBeat": "Rund 130 € fehlen auf dem Konto.",
       "startCue": "Trotzdem fehlen auf",
       "folie": {
-        "icon": "schock",
+        "icon": "quittung",
         "zahl": {
           "wert": "−130 €",
           "label": "fehlen auf dem Konto",
@@ -228,7 +228,7 @@
       "scriptBeat": "Dabei hätte sie nichts zahlen müssen.",
       "startCue": "Dabei hätte sie",
       "folie": {
-        "icon": "denken",
+        "icon": "kreuz",
         "begriff": {
           "text": "Gar nichts zahlen",
           "cue": "nichts",

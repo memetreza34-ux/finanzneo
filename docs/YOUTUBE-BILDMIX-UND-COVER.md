@@ -122,6 +122,7 @@ Arman: „wie Finanzbär, aber ohne KI und kostenlos“. Reihenfolge für jedes 
 ### Icons
 
 - Katalog mit Bedeutungen: `npm run youtube:icons -- --liste`
+- **Keine Emojis mit Gesichtsausdruck (Arman, 07.11.2026):** zu komisch für den Kanal; die Gesichter sind aus dem Katalog entfernt
 - Neues Icon: Eintrag in `scripts/lib/youtube-icons.mjs` (Name → Fluent-Ordner, Bedeutung), dann `npm run youtube:icons`
 - Achtung: `geldsack` trägt ein **$-Zeichen** — für Euro-Beträge `euroschein` oder `muenze` nehmen. Ein Sparschwein gibt es im Set nicht.
 - Lizenz: `public/icons/fluent-3d/LICENSE` (MIT, Microsoft)
