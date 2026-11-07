@@ -21,7 +21,6 @@ const ICONS = {
   kreditkarte: ['Credit card', 'Karte, Zahlung, Kredit, Schulden'],
   quittung: ['Receipt', 'Rechnung, Beleg, Kosten, Gebühren'],
   diamant: ['Gem stone', 'Wert, Premium, Schatz'],
-  geld_gesicht: ['Money-mouth face', 'Gier, Profit, reich werden'],
   // Institutionen und Orte
   bank: ['Bank', 'Bank, Sparkasse, Anbieter'],
   behoerde: ['Classical building', 'Staat, Behörde, Gesetz, Bundestag'],
@@ -81,11 +80,7 @@ const ICONS = {
   verboten: ['No entry', 'Verbot, gesperrt, nicht erlaubt'],
   frage: ['Red question mark', 'Frage, unklar'],
   ausruf: ['Red exclamation mark', 'wichtig, Achtung'],
-  // Gesichter
-  denken: ['Thinking face', 'überlegen, lohnt sich das?'],
-  schock: ['Face screaming in fear', 'Schock, böse Überraschung'],
-  traurig: ['Pensive face', 'enttäuscht, Verlust'],
-  cool: ['Smiling face with sunglasses', 'clever, entspannt, gewonnen'],
+  // Keine Emojis mit Gesichtsausdruck: zu komisch für den Kanal (Arman, 07.11.2026).
   gehirn: ['Brain', 'verstehen, Denkfehler, Psychologie'],
   // Personen (Default-Hautton)
   daumen_hoch: ['Thumbs up', 'gut, empfehlenswert'],
