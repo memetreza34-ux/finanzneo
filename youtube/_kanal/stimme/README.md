@@ -16,12 +16,12 @@ npm run youtube:zusammenbau -- youtube/<Projekt> --whisper youtube/<Projekt>/_in
 
 1. liest `1-script/script.txt`, spricht **Zeile für Zeile** (lange Zeilen an Satzgrenzen geteilt)
 2. schreibt Ziffern deutsch aus (`15,9 %` → „fünfzehn Komma neun Prozent“, `20. November 2026` → „zwanzigsten November zweitausendsechsundzwanzig“) und ersetzt Abkürzungen aus `aussprache.json`. Skript und Untertitel bleiben unverändert.
-3. Pausen wie in den alten Aufnahmen: Zeile 0,5 s · Leerzeile (Absatz) 0,75 s · mehrere Leerzeilen (Kapitel) 1,0 s
+3. Pausen im fertigen Voiceover: Zeile 0,4 s · Leerzeile (Absatz) 0,6 s · mehrere Leerzeilen (Kapitel) 0,85 s
 4. prüft jede Zeile auf auffällige Länge (Verschlucker/Wiederholungen) und erzeugt sie bei Bedarf neu (max. 3 Versuche)
-5. mastert auf **−16 LUFS / −1 dBTP**, 48 kHz mono → `4-audio-hier-rein/voiceover.wav`
+5. bringt alles auf das Kanaltempo von **rund 160 Wörtern/Min** (Sprache 1,1-fach mit `atempo`, die Tonhöhe bleibt; Arman, 08.11.2026: 180 war im fertigen Video „viel zu schnell“) und mastert auf **−16 LUFS / −1 dBTP**, 48 kHz mono → `4-audio-hier-rein/voiceover.wav`
 6. erzeugt Whisper-Wortzeiten → `_intern/03-audio/whisper.json` und nennt den nächsten Befehl
 
-Zwischenstände liegen in `_intern/03-audio/stimme/` (nicht im Git). Wird das Skript geändert, spricht ein neuer Lauf **nur die geänderten Zeilen** neu. Eine vorhandene Aufnahme wird nie gelöscht: Mit `--ueberschreiben` wandert sie nach `_intern/03-audio/ersetzt/`.
+Zwischenstände liegen in `_intern/03-audio/stimme/` (nicht im Git), im Originaltempo. Ändert sich nur `tempo` in `stimme.json`, wird keine Zeile neu gesprochen. Wird das Skript geändert, spricht ein neuer Lauf **nur die geänderten Zeilen** neu. Eine vorhandene Aufnahme wird nie gelöscht: Mit `--ueberschreiben` wandert sie nach `_intern/03-audio/ersetzt/`.
 
 Optionen: `--ueberschreiben` · `--ohne-zeitstempel` · `--nur-zeilen N` (Probelauf) · `--whisper-modell large-v3-turbo` (Standard: `small`)
 
@@ -35,7 +35,8 @@ Optionen: `--ueberschreiben` · `--ohne-zeitstempel` · `--nur-zeilen N` (Probel
 | Referenz | `referenz-alte-stimme.wav` (16,95 s aus `Finanzneo 1.mp4`, Video 0 % Finanzierung) + exakter Text in `stimme.json` |
 | Engine | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), Apache 2.0 (kommerziell erlaubt), über [mlx-audio](https://github.com/Blaizzy/mlx-audio) (MIT) auf Apple Silicon |
 | Modell | `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16` (4,5 GB) |
-| Tempo | ca. 0,5× Echtzeit auf M4 / 16 GB → 10 min Skript ≈ 20 min Rechenzeit |
+| Sprechtempo | rund 160 Wörter/Min (`tempo` in `stimme.json`) |
+| Rechenzeit | ca. 0,5× Echtzeit auf M4 / 16 GB → 10 min Skript ≈ 20 min Rechenzeit |
 
 Feste Stimme: Referenz, Modell und Einstellungen stehen im Repo, die Seeds werden aus dem Sprechtext abgeleitet. Unveränderte Zeilen kommen aus dem Zwischenspeicher und bleiben dadurch gleich. Ob ein Neulauf ohne Zwischenspeicher exakt gleich klingt, wurde nicht getestet.
 

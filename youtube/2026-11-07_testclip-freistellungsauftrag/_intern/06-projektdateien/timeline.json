@@ -5,84 +5,1238 @@
   "timingSource": "03-audio/word-timings.json",
   "cutRule": "voice-beat-and-chapter-driven",
   "fixedVisualCount": false,
+  "vorschau": true,
+  "durationFrames": 2137,
+  "audio": "youtube/2026-11-07_testclip-freistellungsauftrag/voiceover.wav",
+  "untertitel": false,
+  "flaeche": "weiss",
   "visuals": [
     {
       "id": "visual-01",
       "type": "folie",
       "startFrame": 0,
-      "durationFrames": 0
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        15
+      ],
+      "folie": {
+        "icon": "euroschein",
+        "zahl": {
+          "wert": "20.000 €",
+          "label": "auf dem Tagesgeld",
+          "cue": "zwanzigtausend"
+        }
+      },
+      "durationFrames": 65
     },
     {
       "id": "visual-02",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 65,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        68
+      ],
+      "folie": {
+        "icon": "muenze",
+        "zahl": {
+          "wert": "+500 €",
+          "label": "Zinsen im Jahr (Beispiel)",
+          "cue": "fünfhundert",
+          "ton": "gruen"
+        }
+      },
+      "durationFrames": 120
     },
     {
       "id": "visual-03",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 185,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        48
+      ],
+      "folie": {
+        "icon": "quittung",
+        "zahl": {
+          "wert": "−130 €",
+          "label": "fehlen auf dem Konto",
+          "cue": "hundertdreißig",
+          "ton": "rot"
+        }
+      },
+      "durationFrames": 91
     },
     {
       "id": "visual-04",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 276,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        21,
+        44
+      ],
+      "folie": {
+        "ablauf": {
+          "von": {
+            "icon": "kreditkarte",
+            "text": "Bank",
+            "cue": "Bank"
+          },
+          "nach": {
+            "icon": "behoerde",
+            "text": "Finanzamt",
+            "cue": "Finanzamt"
+          }
+        }
+      },
+      "durationFrames": 83
     },
     {
       "id": "visual-05",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 359,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        26
+      ],
+      "folie": {
+        "icon": "kreuz",
+        "begriff": {
+          "text": "Gar nichts zahlen",
+          "cue": "nichts",
+          "betont": "nichts"
+        }
+      },
+      "durationFrames": 75
     },
     {
       "id": "visual-06",
       "type": "beleg",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 434,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        62
+      ],
+      "durationFrames": 155,
+      "beleg": {
+        "bild": "youtube/2026-11-07_testclip-freistellungsauftrag/bilder/visual-06-beleg.png",
+        "bildBreite": 640,
+        "skala": 4,
+        "innenRand": 12,
+        "quelle": "Einkommensteuergesetz, § 20",
+        "host": "gesetze-im-internet.de",
+        "abgerufenAm": "2026-11-07",
+        "teile": [
+          {
+            "art": "text",
+            "x": 197,
+            "y": 0,
+            "w": 413,
+            "h": 71
+          }
+        ],
+        "markierungen": [
+          {
+            "rects": [
+              {
+                "x": 527,
+                "y": 15,
+                "w": 39,
+                "h": 13
+              },
+              {
+                "x": 229,
+                "y": 28,
+                "w": 73,
+                "h": 13
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "visual-07",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 589,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        49
+      ],
+      "folie": {
+        "icon": "schild",
+        "begriff": {
+          "text": "Bis 1.000 € steuerfrei",
+          "cue": "steuerfrei",
+          "betont": "steuerfrei"
+        }
+      },
+      "durationFrames": 85
     },
     {
       "id": "visual-08",
       "type": "beleg",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 674,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        15
+      ],
+      "durationFrames": 125,
+      "beleg": {
+        "bild": "youtube/2026-11-07_testclip-freistellungsauftrag/bilder/visual-08-beleg.png",
+        "bildBreite": 640,
+        "skala": 4,
+        "innenRand": 12,
+        "quelle": "Einkommensteuergesetz, § 32d",
+        "host": "gesetze-im-internet.de",
+        "abgerufenAm": "2026-11-07",
+        "teile": [
+          {
+            "art": "text",
+            "x": 197,
+            "y": 0,
+            "w": 413,
+            "h": 134
+          }
+        ],
+        "markierungen": [
+          {
+            "rects": [
+              {
+                "x": 396,
+                "y": 91,
+                "w": 97,
+                "h": 13
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "visual-09",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 799,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        41
+      ],
+      "folie": {
+        "icon": "frage",
+        "begriff": {
+          "text": "Schon eingerichtet?",
+          "cue": "eingerichtet",
+          "betont": "eingerichtet"
+        }
+      },
+      "durationFrames": 130
     },
     {
       "id": "visual-10",
       "type": "beleg",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 929,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        13
+      ],
+      "durationFrames": 119,
+      "beleg": {
+        "bild": "youtube/2026-11-07_testclip-freistellungsauftrag/bilder/visual-10-beleg.png",
+        "bildBreite": 640,
+        "skala": 4,
+        "innenRand": 12,
+        "quelle": "Einkommensteuergesetz, § 44a",
+        "host": "gesetze-im-internet.de",
+        "abgerufenAm": "2026-11-07",
+        "teile": [
+          {
+            "art": "titel",
+            "x": 197,
+            "y": 0,
+            "w": 413,
+            "h": 42
+          },
+          {
+            "art": "text",
+            "x": 197,
+            "y": 585,
+            "w": 413,
+            "h": 41
+          }
+        ],
+        "markierungen": [
+          {
+            "rects": [
+              {
+                "x": 391,
+                "y": 585,
+                "w": 144,
+                "h": 13
+              },
+              {
+                "x": 271,
+                "y": 598,
+                "w": 154,
+                "h": 13
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "visual-11",
       "type": "data",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 1048,
+      "beats": [
+        0,
+        38,
+        112,
+        152,
+        184,
+        232,
+        301
+      ],
+      "akzente": [],
+      "durationFrames": 330
     },
     {
       "id": "visual-12",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 1378,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        60,
+        100,
+        168
+      ],
+      "folie": {
+        "titel": "In 3 Schritten",
+        "icon": "handy",
+        "zeilen": [
+          {
+            "text": "Im Online-Banking anmelden",
+            "cue": "Online-Banking"
+          },
+          {
+            "text": "Freistellungsauftrag suchen",
+            "cue": "Suche"
+          },
+          {
+            "text": "Betrag eintragen",
+            "cue": "Betrag",
+            "betont": "Betrag"
+          }
+        ]
+      },
+      "durationFrames": 198
     },
     {
       "id": "visual-13",
       "type": "folie",
-      "startFrame": 0,
-      "durationFrames": 0
+      "startFrame": 1576,
+      "beats": [],
+      "akzente": [],
+      "marken": [
+        56
+      ],
+      "folie": {
+        "icon": "waage",
+        "zahl": {
+          "wert": "1.000 €",
+          "label": "auf alle Banken aufteilen",
+          "cue": "tausend"
+        }
+      },
+      "durationFrames": 111
+    },
+    {
+      "id": "endkarte",
+      "type": "endkarte",
+      "startFrame": 1687,
+      "durationFrames": 450,
+      "beats": [],
+      "akzente": []
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 65,
+      "words": [
+        {
+          "text": "Lena",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "text": "hat",
+          "start": 8,
+          "end": 15
+        },
+        {
+          "text": "zwanzigtausend",
+          "start": 15,
+          "end": 34
+        },
+        {
+          "text": "Euro",
+          "start": 34,
+          "end": 43
+        },
+        {
+          "text": "auf",
+          "start": 43,
+          "end": 49
+        },
+        {
+          "text": "dem",
+          "start": 49,
+          "end": 51
+        },
+        {
+          "text": "Tagesgeld.",
+          "start": 51,
+          "end": 65
+        }
+      ]
+    },
+    {
+      "start": 65,
+      "end": 185,
+      "words": [
+        {
+          "text": "Zweieinhalb",
+          "start": 65,
+          "end": 96
+        },
+        {
+          "text": "Prozent",
+          "start": 96,
+          "end": 104
+        },
+        {
+          "text": "Zinsen,",
+          "start": 104,
+          "end": 119
+        },
+        {
+          "text": "also",
+          "start": 125,
+          "end": 133
+        },
+        {
+          "text": "fünfhundert",
+          "start": 133,
+          "end": 146
+        },
+        {
+          "text": "Euro",
+          "start": 146,
+          "end": 159
+        },
+        {
+          "text": "im",
+          "start": 159,
+          "end": 165
+        },
+        {
+          "text": "Jahr.",
+          "start": 165,
+          "end": 172
+        }
+      ]
+    },
+    {
+      "start": 185,
+      "end": 276,
+      "words": [
+        {
+          "text": "Trotzdem",
+          "start": 185,
+          "end": 197
+        },
+        {
+          "text": "fehlen",
+          "start": 197,
+          "end": 206
+        },
+        {
+          "text": "auf",
+          "start": 206,
+          "end": 211
+        },
+        {
+          "text": "ihrem",
+          "start": 211,
+          "end": 216
+        },
+        {
+          "text": "Konto",
+          "start": 216,
+          "end": 225
+        },
+        {
+          "text": "rund",
+          "start": 225,
+          "end": 233
+        },
+        {
+          "text": "hundertdreißig",
+          "start": 233,
+          "end": 251
+        },
+        {
+          "text": "Euro.",
+          "start": 251,
+          "end": 263
+        }
+      ]
+    },
+    {
+      "start": 276,
+      "end": 359,
+      "words": [
+        {
+          "text": "Das",
+          "start": 276,
+          "end": 280
+        },
+        {
+          "text": "Geld",
+          "start": 280,
+          "end": 286
+        },
+        {
+          "text": "hat",
+          "start": 286,
+          "end": 292
+        },
+        {
+          "text": "ihre",
+          "start": 292,
+          "end": 297
+        },
+        {
+          "text": "Bank",
+          "start": 297,
+          "end": 304
+        },
+        {
+          "text": "direkt",
+          "start": 304,
+          "end": 313
+        },
+        {
+          "text": "ans",
+          "start": 313,
+          "end": 320
+        },
+        {
+          "text": "Finanzamt",
+          "start": 320,
+          "end": 334
+        },
+        {
+          "text": "abgeführt.",
+          "start": 334,
+          "end": 347
+        }
+      ]
+    },
+    {
+      "start": 359,
+      "end": 424,
+      "words": [
+        {
+          "text": "Dabei",
+          "start": 359,
+          "end": 368
+        },
+        {
+          "text": "hätte",
+          "start": 368,
+          "end": 375
+        },
+        {
+          "text": "sie",
+          "start": 375,
+          "end": 379
+        },
+        {
+          "text": "gar",
+          "start": 379,
+          "end": 385
+        },
+        {
+          "text": "nichts",
+          "start": 385,
+          "end": 389
+        },
+        {
+          "text": "zahlen",
+          "start": 389,
+          "end": 399
+        },
+        {
+          "text": "müssen.",
+          "start": 399,
+          "end": 406
+        }
+      ]
+    },
+    {
+      "start": 434,
+      "end": 589,
+      "words": [
+        {
+          "text": "Das",
+          "start": 434,
+          "end": 438
+        },
+        {
+          "text": "Einkommensteuergesetz",
+          "start": 438,
+          "end": 470
+        },
+        {
+          "text": "gibt",
+          "start": 470,
+          "end": 485
+        },
+        {
+          "text": "dir",
+          "start": 485,
+          "end": 490
+        },
+        {
+          "text": "einen",
+          "start": 490,
+          "end": 496
+        },
+        {
+          "text": "Sparer-Pauschbetrag",
+          "start": 496,
+          "end": 509
+        },
+        {
+          "text": "von",
+          "start": 528,
+          "end": 541
+        },
+        {
+          "text": "tausend",
+          "start": 541,
+          "end": 553
+        },
+        {
+          "text": "Euro",
+          "start": 553,
+          "end": 565
+        },
+        {
+          "text": "im",
+          "start": 565,
+          "end": 570
+        },
+        {
+          "text": "Jahr.",
+          "start": 570,
+          "end": 576
+        }
+      ]
+    },
+    {
+      "start": 589,
+      "end": 673,
+      "words": [
+        {
+          "text": "Bis",
+          "start": 589,
+          "end": 592
+        },
+        {
+          "text": "dahin",
+          "start": 592,
+          "end": 605
+        },
+        {
+          "text": "bleiben",
+          "start": 605,
+          "end": 611
+        },
+        {
+          "text": "deine",
+          "start": 611,
+          "end": 618
+        },
+        {
+          "text": "Kapitalerträge",
+          "start": 618,
+          "end": 638
+        },
+        {
+          "text": "steuerfrei.",
+          "start": 638,
+          "end": 655
+        }
+      ]
+    },
+    {
+      "start": 674,
+      "end": 799,
+      "words": [
+        {
+          "text": "Darüber",
+          "start": 674,
+          "end": 682
+        },
+        {
+          "text": "werden",
+          "start": 682,
+          "end": 689
+        },
+        {
+          "text": "fünfundzwanzig",
+          "start": 689,
+          "end": 699
+        },
+        {
+          "text": "Prozent",
+          "start": 699,
+          "end": 724
+        },
+        {
+          "text": "fällig,",
+          "start": 724,
+          "end": 738
+        },
+        {
+          "text": "plus",
+          "start": 738,
+          "end": 751
+        },
+        {
+          "text": "Solidaritätszuschlag.",
+          "start": 751,
+          "end": 787
+        }
+      ]
+    },
+    {
+      "start": 799,
+      "end": 871,
+      "words": [
+        {
+          "text": "Hast",
+          "start": 799,
+          "end": 803
+        },
+        {
+          "text": "du",
+          "start": 803,
+          "end": 807
+        },
+        {
+          "text": "deinen",
+          "start": 807,
+          "end": 811
+        },
+        {
+          "text": "Freistellungsauftrag",
+          "start": 811,
+          "end": 835
+        },
+        {
+          "text": "schon",
+          "start": 835,
+          "end": 840
+        },
+        {
+          "text": "eingerichtet?",
+          "start": 840,
+          "end": 853
+        }
+      ]
+    },
+    {
+      "start": 871,
+      "end": 919,
+      "words": [
+        {
+          "text": "Schreib's",
+          "start": 871,
+          "end": 885
+        },
+        {
+          "text": "mir",
+          "start": 885,
+          "end": 887
+        },
+        {
+          "text": "in",
+          "start": 887,
+          "end": 890
+        },
+        {
+          "text": "die",
+          "start": 890,
+          "end": 892
+        },
+        {
+          "text": "Kommentare.",
+          "start": 892,
+          "end": 901
+        }
+      ]
+    },
+    {
+      "start": 929,
+      "end": 983,
+      "words": [
+        {
+          "text": "Ohne",
+          "start": 929,
+          "end": 937
+        },
+        {
+          "text": "diesen",
+          "start": 937,
+          "end": 942
+        },
+        {
+          "text": "Auftrag",
+          "start": 942,
+          "end": 955
+        },
+        {
+          "text": "zieht",
+          "start": 955,
+          "end": 964
+        },
+        {
+          "text": "deine",
+          "start": 964,
+          "end": 968
+        },
+        {
+          "text": "Bank",
+          "start": 968,
+          "end": 977
+        },
+        {
+          "text": "die",
+          "start": 977,
+          "end": 983
+        }
+      ]
+    },
+    {
+      "start": 983,
+      "end": 1048,
+      "words": [
+        {
+          "text": "Steuer",
+          "start": 983,
+          "end": 992
+        },
+        {
+          "text": "schon",
+          "start": 992,
+          "end": 999
+        },
+        {
+          "text": "ab",
+          "start": 999,
+          "end": 1005
+        },
+        {
+          "text": "dem",
+          "start": 1005,
+          "end": 1009
+        },
+        {
+          "text": "ersten",
+          "start": 1009,
+          "end": 1017
+        },
+        {
+          "text": "Euro",
+          "start": 1017,
+          "end": 1028
+        },
+        {
+          "text": "ab.",
+          "start": 1028,
+          "end": 1034
+        }
+      ]
+    },
+    {
+      "start": 1048,
+      "end": 1086,
+      "words": [
+        {
+          "text": "Schau",
+          "start": 1048,
+          "end": 1052
+        },
+        {
+          "text": "dir",
+          "start": 1052,
+          "end": 1057
+        },
+        {
+          "text": "Lena",
+          "start": 1057,
+          "end": 1061
+        },
+        {
+          "text": "an.",
+          "start": 1061,
+          "end": 1068
+        }
+      ]
+    },
+    {
+      "start": 1086,
+      "end": 1200,
+      "words": [
+        {
+          "text": "Ohne",
+          "start": 1086,
+          "end": 1094
+        },
+        {
+          "text": "Auftrag",
+          "start": 1094,
+          "end": 1107
+        },
+        {
+          "text": "gehen",
+          "start": 1107,
+          "end": 1117
+        },
+        {
+          "text": "von",
+          "start": 1117,
+          "end": 1123
+        },
+        {
+          "text": "fünfhundert",
+          "start": 1123,
+          "end": 1138
+        },
+        {
+          "text": "Euro",
+          "start": 1138,
+          "end": 1150
+        },
+        {
+          "text": "rund",
+          "start": 1150,
+          "end": 1160
+        },
+        {
+          "text": "hundertdreißig",
+          "start": 1160,
+          "end": 1177
+        },
+        {
+          "text": "weg.",
+          "start": 1177,
+          "end": 1186
+        }
+      ]
+    },
+    {
+      "start": 1200,
+      "end": 1266,
+      "words": [
+        {
+          "text": "Mit",
+          "start": 1200,
+          "end": 1204
+        },
+        {
+          "text": "Auftrag",
+          "start": 1204,
+          "end": 1216
+        },
+        {
+          "text": "bleiben",
+          "start": 1216,
+          "end": 1223
+        },
+        {
+          "text": "ihr",
+          "start": 1223,
+          "end": 1229
+        },
+        {
+          "text": "die",
+          "start": 1229,
+          "end": 1232
+        },
+        {
+          "text": "vollen",
+          "start": 1232,
+          "end": 1241
+        },
+        {
+          "text": "fünfhundert.",
+          "start": 1241,
+          "end": 1266
+        }
+      ]
+    },
+    {
+      "start": 1266,
+      "end": 1327,
+      "words": [
+        {
+          "text": "Das",
+          "start": 1266,
+          "end": 1270
+        },
+        {
+          "text": "sind",
+          "start": 1270,
+          "end": 1275
+        },
+        {
+          "text": "rund",
+          "start": 1275,
+          "end": 1280
+        },
+        {
+          "text": "hundertdreißig",
+          "start": 1280,
+          "end": 1298
+        },
+        {
+          "text": "Euro",
+          "start": 1298,
+          "end": 1310
+        },
+        {
+          "text": "mehr",
+          "start": 1310,
+          "end": 1316
+        },
+        {
+          "text": "im",
+          "start": 1316,
+          "end": 1321
+        },
+        {
+          "text": "Jahr,",
+          "start": 1321,
+          "end": 1327
+        }
+      ]
+    },
+    {
+      "start": 1327,
+      "end": 1378,
+      "words": [
+        {
+          "text": "nur",
+          "start": 1327,
+          "end": 1339
+        },
+        {
+          "text": "durch",
+          "start": 1339,
+          "end": 1344
+        },
+        {
+          "text": "ein",
+          "start": 1344,
+          "end": 1349
+        },
+        {
+          "text": "Formular.",
+          "start": 1349,
+          "end": 1361
+        }
+      ]
+    },
+    {
+      "start": 1378,
+      "end": 1478,
+      "words": [
+        {
+          "text": "So",
+          "start": 1378,
+          "end": 1385
+        },
+        {
+          "text": "holst",
+          "start": 1385,
+          "end": 1392
+        },
+        {
+          "text": "du",
+          "start": 1392,
+          "end": 1394
+        },
+        {
+          "text": "dir",
+          "start": 1394,
+          "end": 1397
+        },
+        {
+          "text": "das:",
+          "start": 1397,
+          "end": 1403
+        },
+        {
+          "text": "Melde",
+          "start": 1420,
+          "end": 1429
+        },
+        {
+          "text": "dich",
+          "start": 1429,
+          "end": 1433
+        },
+        {
+          "text": "im",
+          "start": 1433,
+          "end": 1438
+        },
+        {
+          "text": "Online-Banking",
+          "start": 1438,
+          "end": 1447
+        },
+        {
+          "text": "an.",
+          "start": 1457,
+          "end": 1463
+        }
+      ]
+    },
+    {
+      "start": 1478,
+      "end": 1520,
+      "words": [
+        {
+          "text": "Suche",
+          "start": 1478,
+          "end": 1489
+        },
+        {
+          "text": "den",
+          "start": 1489,
+          "end": 1493
+        },
+        {
+          "text": "Freistellungsauftrag.",
+          "start": 1493,
+          "end": 1520
+        }
+      ]
+    },
+    {
+      "start": 1520,
+      "end": 1576,
+      "words": [
+        {
+          "text": "Trag",
+          "start": 1520,
+          "end": 1540
+        },
+        {
+          "text": "deinen",
+          "start": 1540,
+          "end": 1546
+        },
+        {
+          "text": "Betrag",
+          "start": 1546,
+          "end": 1556
+        },
+        {
+          "text": "ein.",
+          "start": 1556,
+          "end": 1564
+        }
+      ]
+    },
+    {
+      "start": 1576,
+      "end": 1679,
+      "words": [
+        {
+          "text": "Hast",
+          "start": 1576,
+          "end": 1580
+        },
+        {
+          "text": "du",
+          "start": 1580,
+          "end": 1583
+        },
+        {
+          "text": "mehrere",
+          "start": 1583,
+          "end": 1590
+        },
+        {
+          "text": "Banken,",
+          "start": 1590,
+          "end": 1604
+        },
+        {
+          "text": "teilst",
+          "start": 1621,
+          "end": 1625
+        },
+        {
+          "text": "du",
+          "start": 1625,
+          "end": 1630
+        },
+        {
+          "text": "die",
+          "start": 1630,
+          "end": 1632
+        },
+        {
+          "text": "tausend",
+          "start": 1632,
+          "end": 1640
+        },
+        {
+          "text": "Euro",
+          "start": 1640,
+          "end": 1648
+        },
+        {
+          "text": "einfach",
+          "start": 1648,
+          "end": 1655
+        },
+        {
+          "text": "auf.",
+          "start": 1655,
+          "end": 1661
+        }
+      ]
     }
   ]
 }

@@ -23,11 +23,19 @@
     "einheit": "eine Skriptzeile pro Durchgang, lange Zeilen an Satzgrenzen geteilt",
     "maxZeichenProStueck": 220
   },
+  "tempo": {
+    "zielWoerterProMinute": 160,
+    "sprechFaktor": 1.1,
+    "gewaehlt": "2026-11-08",
+    "gewaehltVon": "Arman",
+    "quelle": "Hörvergleich 165 / 180 / 195 Wörter/Min am Testclip Freistellungsauftrag (vorher 143). 180 war Arman nach dem fertigen Video „viel zu schnell“, deshalb 160. Finanzbär spricht rund 190–205.",
+    "verfahren": "ffmpeg atempo beim Mastern: schneller, Tonhöhe bleibt. Der Zwischenspeicher bleibt im Originaltempo."
+  },
   "pausenSekunden": {
-    "zeile": 0.5,
-    "absatz": 0.75,
-    "kapitel": 1.0,
-    "quelle": "gemessen an den alten Aufnahmen (Satzpause Median 0,42–0,56 s, P90 0,84–1,0 s)"
+    "zeile": 0.4,
+    "absatz": 0.6,
+    "kapitel": 0.85,
+    "quelle": "Pausen im fertigen Voiceover, nach dem Tempo (seit 08.11.2026; vorher 0,5 / 0,75 / 1,0 aus den alten Aufnahmen)"
   },
   "mastering": {
     "lufs": -16,

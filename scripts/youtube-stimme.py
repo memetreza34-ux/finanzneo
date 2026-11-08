@@ -131,10 +131,12 @@ def ffmpeg(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", *args], capture_output=True, text=True)
 
 
-def mastern(roh: Path, ziel: Path, lufs: float, tp: float, sr: int) -> dict:
-    erste = ffmpeg("-i", str(roh), "-af", f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-")
+def mastern(roh: Path, ziel: Path, lufs: float, tp: float, sr: int, tempo: float = 1.0) -> dict:
+    # atempo macht schneller, ohne die Tonhöhe zu ändern; gemessen wird erst nach dem Tempo.
+    vor = f"atempo={tempo:.4f}," if tempo != 1.0 else ""
+    erste = ffmpeg("-i", str(roh), "-af", f"{vor}loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-")
     m = json.loads(re.findall(r"\{[^{}]*\}", erste.stderr)[-1])
-    filt = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+    filt = (f"{vor}loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
             f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     r = ffmpeg("-i", str(roh), "-af", filt, "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", str(ziel))
     if r.returncode != 0:
@@ -189,7 +191,8 @@ def main() -> int:
     temp = stimme["erzeugung"]["temperature"]
     sprache = stimme["erzeugung"]["sprache"]
     sr = 24000
-    pausen = stimme["pausenSekunden"]
+    pausen = stimme["pausenSekunden"]  # Werte im fertigen Voiceover, also nach dem Tempo
+    tempo = stimme.get("tempo", {}).get("sprechFaktor", 1.0)
     audio: list[np.ndarray] = []
     protokoll = []
 
@@ -223,12 +226,12 @@ def main() -> int:
             quelle = "neu"
             mx.clear_cache()
         if pause and audio:
-            audio.append(np.zeros(int(sr * pausen[pause]), np.float32))
+            audio.append(np.zeros(int(sr * pausen[pause] * tempo), np.float32))
         audio.append(stueck)
         dauer = len(stueck) / sr
         warnung = "" if 0.6 <= dauer / max(erwartet, 0.1) <= 1.6 else "  ⚠ Länge auffällig, bitte reinhören"
         protokoll.append({"nr": nr, "text": text, "gesprochen": gesprochen, "pause": pause,
-                          "sekunden": round(dauer, 2), "datei": datei.name})
+                          "sekunden": round(dauer / tempo, 2), "datei": datei.name})
         print(f"  {nr:3d}/{len(teile)} {quelle:5s} {dauer:5.1f} s  {text[:60]}{warnung}", flush=True)
 
     roh = intern / "voiceover-roh.wav"
@@ -240,9 +243,9 @@ def main() -> int:
         print(f"  alte Aufnahme verschoben: _intern/03-audio/ersetzt/{p.name}")
     inbox.mkdir(parents=True, exist_ok=True)
     m = stimme["mastering"]
-    pegel = mastern(roh, ziel, m["lufs"], m["truePeakDb"], m["sampleRate"])
+    pegel = mastern(roh, ziel, m["lufs"], m["truePeakDb"], m["sampleRate"], tempo)
     roh.unlink()
-    gesamt = sum(len(a) for a in audio) / sr
+    gesamt = sum(len(a) for a in audio) / sr / tempo
     woerter = sum(len(t.split()) for t, _ in teile)
     print(f"✓ {ziel.relative_to(REPO)} · {gesamt / 60:.1f} min · {woerter / gesamt * 60:.0f} Wörter/Min "
           f"· {pegel['lufs']:.1f} LUFS · Peak {pegel['truePeak']:.1f} dBFS")
@@ -250,7 +253,7 @@ def main() -> int:
         print("✗ Zielpegel verfehlt", file=sys.stderr)
         return 1
     (intern / "stimme-protokoll.json").write_text(json.dumps(
-        {"stimme": stimme["id"], "modell": stimme["engine"]["modell"], "sekunden": round(gesamt, 2),
+        {"stimme": stimme["id"], "modell": stimme["engine"]["modell"], "tempo": tempo, "sekunden": round(gesamt, 2),
          "pegel": pegel, "stuecke": protokoll}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if args.ohne_zeitstempel:
