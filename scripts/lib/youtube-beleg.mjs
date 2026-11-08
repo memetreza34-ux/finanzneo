@@ -64,14 +64,16 @@ export const pruefeBelegAufnahme = (visual, daten) => {
  * Ausschnitte eines Belegs in Seiten-CSS-Pixeln: Kopf (Logo der Quelle), Titel und Textblock(e),
  * später übereinander auf eine Karte gesetzt. Nah beieinander liegende Teile werden verschmolzen,
  * damit kein Satz zerschnitten wirkt; große Lücken (Video, Werbung, Bild) fallen weg.
+ * `rand: 0` schneidet exakt auf die Blöcke, damit keine angeschnittene Nachbarzeile mitkommt.
  */
-export const berechneBelegTeile = ({bloecke, titel, kopf, seitenBreite = 1440}) => {
+export const berechneBelegTeile = ({bloecke, titel, kopf, seitenBreite = 1440, rand = 20}) => {
   const spalte = [...bloecke, ...(titel ? [titel] : [])];
   const x0 = Math.max(0, Math.min(...spalte.map((b) => b.x)) - 32);
   const x1 = Math.min(seitenBreite, Math.max(...spalte.map((b) => b.x + b.w)) + 32);
   const w = x1 - x0;
-  const roh = [...bloecke].sort((a, b) => a.y - b.y).map((b) => ({art: 'text', y0: b.y - 20, y1: b.y + b.h + 20}));
-  if (titel && titel.y + titel.h < roh[0].y0) roh.unshift({art: 'titel', y0: titel.y - 16, y1: titel.y + titel.h + 16});
+  const roh = [...bloecke].sort((a, b) => a.y - b.y).map((b) => ({art: 'text', y0: b.y - rand, y1: b.y + b.h + rand}));
+  const titelRand = Math.min(16, rand);
+  if (titel && titel.y + titel.h < roh[0].y0) roh.unshift({art: 'titel', y0: titel.y - titelRand, y1: titel.y + titel.h + titelRand});
   const teile = [];
   for (const t of roh) {
     const letzter = teile[teile.length - 1];

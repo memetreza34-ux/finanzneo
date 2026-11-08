@@ -3,10 +3,10 @@
 //
 //   npm run youtube:belege -- youtube/<Projekt> [--nur visual-07]
 //
-// Öffnet jede `url` im lokalen Chrome (headless, 1440 px breit, doppelte Auflösung), entfernt
+// Öffnet jede `url` im lokalen Chrome (headless, 640 px breit, vierfache Auflösung), entfernt
 // Cookie-Banner und Overlays, sucht jede `markierungen[].text` im echten Seitentext und speichert
 // pro Visual:
-//   beleg.png   Seite von oben bis unter die letzte Fundstelle (2880 px breit)
+//   beleg.png   Seitenbereich vom ersten bis zum letzten Ausschnitt
 //   beleg.json  Ausschnitte (Kopf, Titel, Textblock) und die exakten Positionen der Markierungen
 //
 // Nur Text, der wirklich auf der Seite steht, kann markiert werden — fehlt eine Markierung,
@@ -42,10 +42,14 @@ if (planFehler.length) {
 }
 
 // Schmal aufnehmen: Kurze Zeilen lassen sich im 16:9-Bild ganz und groß zeigen.
-const BREITE = 1000;
+const BREITE = 640;
 const HOEHE = 1000;
-const SKALA = 2;
-const MAX_SEITENHOEHE = 12000;
+const SKALA = 4;
+/** Chrome und das PNG vertragen bei vierfacher Auflösung nicht mehr als rund 16.000 px Höhe. */
+const MAX_AUFNAHME = 4000;
+/** Liegen Kopf und Titel weiter weg als das, entfallen sie: Die Quelle steht ohnehin im Video. */
+const MAX_MIT_TITEL = 2400;
+const INNENRAND = 12;
 
 // ─── Chrome ──────────────────────────────────────────────────────────────────
 const starteChrome = async () => {
@@ -149,6 +153,24 @@ const SEITENSKRIPT = String(async (marken, entfernen) => {
   const norm = (s) => s.replace(/­/g, '').replace(/\s+/g, ' ').trim();
   const box = (r) => ({x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height)});
   const BLOCK = 'p, li, td, th, blockquote, dd, dt, figcaption, h1, h2, h3, h4, h5, h6';
+  // Längere Absätze zeigen nur die Fundstelle mit je 2 Zeilen davor und danach.
+  const MAX_ZEILEN = 8;
+  const UMFELD = 2;
+  const alsZeilen = (rechtecke) => {
+    const zeilen = [];
+    for (const r of rechtecke) {
+      const z = zeilen.find((q) => Math.abs(q.y + q.h / 2 - (r.y + r.h / 2)) < r.h / 2);
+      if (z) {
+        const rechts = Math.max(z.x + z.w, r.x + r.w);
+        const unten = Math.max(z.y + z.h, r.y + r.h);
+        z.x = Math.min(z.x, r.x);
+        z.w = rechts - z.x;
+        z.y = Math.min(z.y, r.y);
+        z.h = unten - z.y;
+      } else zeilen.push({...r});
+    }
+    return zeilen.sort((a, b) => a.y - b.y);
+  };
 
   const ergebnis = [];
   const bloecke = [];
@@ -162,27 +184,28 @@ const SEITENSKRIPT = String(async (marken, entfernen) => {
     range.setStart(startKnoten, startOffset);
     range.setEnd(endKnoten, endOffset + 1);
     // Zeilenweise zusammenfassen (Inline-Elemente liefern mehrere Rechtecke pro Zeile).
-    const zeilen = [];
-    for (const r of [...range.getClientRects()].filter((q) => q.width > 1 && q.height > 1).map(box)) {
-      const z = zeilen.find((q) => Math.abs(q.y + q.h / 2 - (r.y + r.h / 2)) < r.h / 2);
-      if (z) {
-        const rechts = Math.max(z.x + z.w, r.x + r.w);
-        z.x = Math.min(z.x, r.x);
-        z.w = rechts - z.x;
-        z.y = Math.min(z.y, r.y);
-        z.h = Math.max(z.h, r.h);
-      } else zeilen.push({...r});
-    }
+    const zeilen = alsZeilen([...range.getClientRects()].filter((q) => q.width > 1 && q.height > 1).map(box));
     ergebnis.push({text, rects: zeilen});
     const block = startKnoten.parentElement.closest(BLOCK) ?? startKnoten.parentElement;
     const b = box(block.getBoundingClientRect());
-    if (b.h <= 700) {
-      if (!bloecke.some((q) => q.x === b.x && q.y === b.y)) {bloecke.push(b); auszug += norm(block.innerText).length;}
-    } else {
-      const oben = Math.min(...zeilen.map((z) => z.y));
-      const unten = Math.max(...zeilen.map((z) => z.y + z.h));
-      bloecke.push({x: b.x, y: oben - 60, w: b.w, h: unten - oben + 120});
-      auszug += norm(text).length + 200;
+    const blockRange = document.createRange();
+    blockRange.selectNodeContents(block);
+    const blockZeilen = alsZeilen([...blockRange.getClientRects()].filter((q) => q.width > 1 && q.height > 1).map(box));
+    const trifft = (q) => zeilen.some((z) => z.y < q.y + q.h && q.y < z.y + z.h);
+    const erste = blockZeilen.findIndex(trifft);
+    const letzte = blockZeilen.length - 1 - [...blockZeilen].reverse().findIndex(trifft);
+    const kuerzen = blockZeilen.length > MAX_ZEILEN && erste >= 0;
+    const von = kuerzen ? Math.max(0, erste - UMFELD) : 0;
+    const bis = kuerzen ? Math.min(blockZeilen.length - 1, letzte + UMFELD) : blockZeilen.length - 1;
+    // Ausschnitt exakt auf ganzen Textzeilen: Nichts wird quer durchgeschnitten.
+    // Die 2 px unten lassen Unterlängen (g, p) frei, ohne die nächste Zeile anzuschneiden.
+    const oben = blockZeilen[von]?.y ?? b.y;
+    const unten = blockZeilen[bis] ? blockZeilen[bis].y + blockZeilen[bis].h + 2 : b.y + b.h;
+    const ausschnitt = {x: b.x, y: oben, w: b.w, h: unten - oben};
+    if (!bloecke.some((q) => q.x === ausschnitt.x && q.y === ausschnitt.y && q.h === ausschnitt.h)) {
+      bloecke.push(ausschnitt);
+      const anteil = blockZeilen.length ? (bis - von + 1) / blockZeilen.length : 1;
+      auszug += Math.ceil(norm(block.innerText).length * anteil);
     }
   }
 
@@ -252,10 +275,16 @@ const nimmAuf = async (cdp, visual) => {
       throw new Error(`Markierung nicht im Seitentext gefunden: ${fehlend.map((t) => `„${t}“`).join(', ')}. Exakten Wortlaut der Seite übernehmen. Seitenanfang: „${seite.seitenText.slice(0, 160)}…“`);
     }
 
-    const teile = berechneBelegTeile({...seite, seitenBreite: BREITE});
-    const hoehe = Math.ceil(Math.max(...teile.map((t) => t.y + t.h)) + 8);
-    if (hoehe > MAX_SEITENHOEHE) throw new Error(`Fundstelle liegt ${hoehe} px tief — direkteren Link (Anker/Unterseite) verwenden.`);
-    const {data} = await s('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip: {x: 0, y: 0, width: BREITE, height: hoehe, scale: 1}});
+    const spanne = (liste) => Math.ceil(Math.max(...liste.map((t) => t.y + t.h)) - Math.min(...liste.map((t) => t.y)));
+    const alleTeile = berechneBelegTeile({...seite, seitenBreite: BREITE, rand: 0});
+    const textTeile = alleTeile.filter((t) => t.art === 'text');
+    const roheTeile = spanne(alleTeile) > MAX_MIT_TITEL ? textTeile : alleTeile;
+    const hoehe = spanne(roheTeile);
+    if (hoehe > MAX_AUFNAHME) throw new Error(`Fundstellen liegen ${hoehe} px auseinander — Beleg aufteilen oder direkteren Link verwenden.`);
+    // Nur den gebrauchten Bereich aufnehmen; alle Positionen zählen ab dessen Oberkante.
+    const abY = Math.min(...roheTeile.map((t) => t.y));
+    const teile = roheTeile.map((t) => ({...t, y: t.y - abY}));
+    const {data} = await s('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip: {x: 0, y: abY, width: BREITE, height: hoehe, scale: 1}});
     const png = Buffer.from(data, 'base64');
 
     return {
@@ -270,12 +299,14 @@ const nimmAuf = async (cdp, visual) => {
         abgerufenAm: datum(),
         bild: YOUTUBE_BELEG_BILD,
         skala: SKALA,
+        innenRand: INNENRAND,
         bildBreite: BREITE,
         bildHoehe: hoehe,
+        seitenY: abY,
         sha256: createHash('sha256').update(png).digest('hex'),
         auszugZeichen: seite.auszugZeichen,
         teile,
-        markierungen: visual.markierungen.map((m, k) => ({text: m.text, cue: m.cue, rects: seite.marken[k].rects})),
+        markierungen: visual.markierungen.map((m, k) => ({text: m.text, cue: m.cue, rects: seite.marken[k].rects.map((r) => ({...r, y: r.y - abY}))})),
       },
     };
   } finally {

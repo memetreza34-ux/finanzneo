@@ -7,25 +7,27 @@
   "seitenTitel": "§ 44a EStG - Einzelnorm",
   "abgerufenAm": "2026-11-07",
   "bild": "beleg.png",
-  "skala": 2,
-  "bildBreite": 1000,
-  "bildHoehe": 580,
-  "sha256": "d22abeb75ad2546bdbf1310be375210f3ba4a7a116cb95c4fa9cb082f1ecefbd",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 626,
+  "seitenY": 201,
+  "sha256": "908b1bbb02b45bb4e4f3b01d2ff4683cbcca3a5ce34069c482cf4661810f677f",
   "auszugZeichen": 122,
   "teile": [
     {
       "art": "titel",
       "x": 197,
-      "y": 185,
-      "w": 773,
-      "h": 74
+      "y": 0,
+      "w": 413,
+      "h": 42
     },
     {
       "art": "text",
       "x": 197,
-      "y": 519,
-      "w": 773,
-      "h": 53
+      "y": 585,
+      "w": 413,
+      "h": 41
     }
   ],
   "markierungen": [
@@ -35,8 +37,14 @@
       "rects": [
         {
           "x": 391,
-          "y": 539,
-          "w": 301,
+          "y": 585,
+          "w": 144,
+          "h": 13
+        },
+        {
+          "x": 271,
+          "y": 598,
+          "w": 154,
           "h": 13
         }
       ]

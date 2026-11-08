@@ -55,6 +55,10 @@ test('Beleg-Ausschnitte: Kopf mit Logo, Titel und Textblock; große Lücken (Vid
   const nah = berechneBelegTeile({kopf: null, titel: {x: 135, y: 900, w: 682, h: 86}, bloecke: [{x: 135, y: 1044, w: 683, h: 208}]});
   assert.equal(nah.length, 1);
   assert.equal(nah[0].art, 'text');
+  // rand: 0 schneidet exakt auf ganze Zeilen, ohne angeschnittene Nachbarzeile.
+  const exakt = berechneBelegTeile({kopf: null, titel: null, bloecke: [{x: 135, y: 1044, w: 683, h: 208}], rand: 0});
+  assert.equal(exakt[0].y, 1044);
+  assert.equal(exakt[0].h, 208);
 });
 
 test('Qualitätsregel V3: genug Belege, der erste früh, Markierungs-Cue im eigenen Abschnitt', () => {

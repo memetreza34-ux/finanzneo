@@ -289,6 +289,8 @@ for (const v of visuals) {
   v.beleg = {
     bild: `youtube/${slug}/bilder/${datei}`,
     bildBreite: daten.bildBreite,
+    skala: daten.skala,
+    innenRand: daten.innenRand,
     quelle: daten.quelle,
     host: new URL(daten.endUrl ?? daten.url).hostname.replace(/^www\./, ''),
     abgerufenAm: daten.abgerufenAm,

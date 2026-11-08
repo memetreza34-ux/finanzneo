@@ -7,18 +7,20 @@
   "seitenTitel": "§ 32d EStG - Einzelnorm",
   "abgerufenAm": "2026-11-07",
   "bild": "beleg.png",
-  "skala": 2,
-  "bildBreite": 1000,
-  "bildHoehe": 423,
-  "sha256": "add931dd5eb107a668978ac32f2fa5c479164bb111c8522ec7e12fc6c9c62f7e",
-  "auszugZeichen": 691,
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 134,
+  "seitenY": 201,
+  "sha256": "ea2671313c5fae71a401135d5eb58e6a225170e1e0cd22b8c3599730bb64445b",
+  "auszugZeichen": 185,
   "teile": [
     {
       "art": "text",
       "x": 197,
-      "y": 234,
-      "w": 773,
-      "h": 181
+      "y": 0,
+      "w": 413,
+      "h": 134
     }
   ],
   "markierungen": [
@@ -27,8 +29,8 @@
       "cue": "fünfundzwanzig",
       "rects": [
         {
-          "x": 745,
-          "y": 256,
+          "x": 396,
+          "y": 91,
           "w": 97,
           "h": 13
         }

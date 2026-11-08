@@ -55,7 +55,7 @@ npm run youtube:validate -- youtube/<Projekt>
 
 ## Was `youtube:belege` macht
 
-1. Öffnet die URL im lokalen Chrome (headless, 1440 px breit, doppelte Auflösung).
+1. Öffnet die URL im lokalen Chrome (headless, 640 px breit, vierfache Auflösung). Die schmale Seite gibt kurze Zeilen, die im Video groß stehen.
 2. Entfernt Cookie-Banner und Overlays.
 3. Sucht jede Markierung im **echten Seitentext**. Steht der Text nicht auf der Seite, bricht es ab. Erfundene oder umformulierte Zitate sind damit unmöglich.
 4. Speichert `beleg.png` und `beleg.json` im Visual-Ordner:
@@ -64,6 +64,14 @@ npm run youtube:validate -- youtube/<Projekt>
    - das Abrufdatum
 
 Bilder, Videos und Werbung zwischen Titel und Text fallen automatisch weg. Am Wortlaut wird nichts verändert.
+
+**Lesbarkeit (Arman, 07.11.2026):** Ein Beleg zeigt keine ganze Seite, sondern die Fundstelle groß.
+
+- Absätze über 8 Zeilen werden auf die Fundstelle mit je 2 Zeilen davor und danach gekürzt.
+- Ausschnitte enden immer auf ganzen Zeilen, nie quer durch den Text.
+- Liegen Kopf und Titel mehr als 2.400 px von der Fundstelle entfernt, entfallen sie. Die Quelle steht ohnehin im Video.
+
+Ältere Aufnahmen (2×, ohne `skala`) rendern unverändert. Für die neue Darstellung `youtube:belege` erneut ausführen.
 
 Wenn eine Seite den Abruf blockiert (Bot-Schutz, Paywall), nimm eine andere Primärquelle: Pressemitteilung, Bundestag, Ministerium, Gesetzestext.
 
@@ -75,7 +83,7 @@ Wenn eine Seite den Abruf blockiert (Bot-Schutz, Paywall), nimm eine andere Prim
 - oben links die Quelle mit Domain und Abrufdatum
 - eine Kamerafahrt zu jeder Fundstelle kurz vor ihrem gesprochenen Wort und einen gelben Textmarker, der Zeile für Zeile über den Wortlaut läuft
 
-Die Zeitpunkte setzt `youtube:zusammenbau` aus den echten Wort-Zeitstempeln. Der Zoom ist auf 2,4 begrenzt, damit der Screenshot scharf bleibt.
+Die Zeitpunkte setzt `youtube:zusammenbau` aus den echten Wort-Zeitstempeln. Der Zoom ist auf das 1,2-Fache der Aufnahme-Auflösung begrenzt (4,8 bei 4×, 2,4 bei älteren 2×-Aufnahmen), damit der Screenshot scharf bleibt.
 
 ## Recht und Fairness
 

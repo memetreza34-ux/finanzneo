@@ -14,6 +14,10 @@ export type BelegDaten = {
   bild: string;
   /** Breite des Screenshots in Seiten-CSS-Pixeln (das PNG hat die doppelte Auflösung). */
   bildBreite: number;
+  /** Auflösungsfaktor des PNG. Fehlt er, ist es eine ältere 2×-Aufnahme. */
+  skala?: number;
+  /** Weißraum um jeden Ausschnitt, wenn dieser exakt auf ganzen Textzeilen endet. */
+  innenRand?: number;
   quelle: string;
   host: string;
   abgerufenAm: string;
@@ -25,8 +29,8 @@ const MITTE_X = 960;
 const MITTE_Y = 575;
 const LUECKE = 28;
 const MARKER = 'rgba(255, 210, 70, 0.72)';
-/** Höher zoomen macht das 2×-PNG unscharf. */
-const MAX_ZOOM = 2.4;
+/** Höher zoomen als das 1,2-Fache der PNG-Auflösung macht den Screenshot unscharf. */
+const ZOOM_JE_SKALA = 1.2;
 /** Zielhöhe einer markierten Textzeile auf dem 1080p-Bild. */
 const ZEILE_PX = 54;
 const KAMERA_VORLAUF = 18;
@@ -38,10 +42,11 @@ type Kamera = {cx: number; cy: number; z: number};
 
 /** Seitenkoordinaten → Kartenkoordinaten (Teile liegen mit Lücke untereinander). */
 const kartenLayout = (beleg: BelegDaten) => {
+  const rand = beleg.innenRand ?? 0;
   let y = 0;
   const teile = beleg.teile.map((t) => {
-    const teil = {...t, kartenY: y};
-    y += t.h + LUECKE;
+    const teil = {...t, kartenY: y + rand};
+    y += t.h + 2 * rand + LUECKE;
     return teil;
   });
   const breite = Math.max(...beleg.teile.map((t) => t.w));
@@ -55,14 +60,14 @@ const kartenLayout = (beleg: BelegDaten) => {
 
 const klemme = (wert: number, min: number, max: number) => (min > max ? (min + max) / 2 : Math.min(Math.max(wert, min), max));
 
-const einstellung = (zeilen: BelegRechteck[], breite: number, hoehe: number, uebersicht: Kamera): Kamera => {
+const einstellung = (zeilen: BelegRechteck[], breite: number, hoehe: number, uebersicht: Kamera, maxZoom: number): Kamera => {
   const x0 = Math.min(...zeilen.map((r) => r.x));
   const y0 = Math.min(...zeilen.map((r) => r.y));
   const x1 = Math.max(...zeilen.map((r) => r.x + r.w));
   const y1 = Math.max(...zeilen.map((r) => r.y + r.h));
   const zeile = Math.max(...zeilen.map((r) => r.h));
   // Nie breiter als das Bild zoomen: Der Text bleibt vollständig lesbar und wird nicht abgeschnitten.
-  const z = Math.max(uebersicht.z, Math.min(MAX_ZOOM, ZEILE_PX / zeile, 1760 / breite, 760 / (y1 - y0 + 40)));
+  const z = Math.max(uebersicht.z, Math.min(maxZoom, ZEILE_PX / zeile, 1760 / breite, 760 / (y1 - y0 + 40)));
   // Möglichst die ganze Textspalte zeigen; nur verschieben, wenn die Markierung sonst rausfällt.
   const halb = MITTE_X / z;
   const cx = Math.min(Math.max(breite / 2, x1 + 20 - halb), x0 - 20 + halb);
@@ -77,9 +82,10 @@ export const BelegVisual: React.FC<{beleg: BelegDaten; marken: number[]}> = ({be
   const frame = useCurrentFrame();
   const flaeche = useFlaeche();
   const {teile, breite, hoehe, aufKarte} = kartenLayout(beleg);
-  const uebersicht: Kamera = {cx: breite / 2, cy: hoehe / 2, z: Math.min(1600 / breite, 800 / hoehe)};
+  const maxZoom = (beleg.skala ?? 2) * ZOOM_JE_SKALA;
+  const uebersicht: Kamera = {cx: breite / 2, cy: hoehe / 2, z: Math.min(1600 / breite, 800 / hoehe, maxZoom)};
   const markierungen = beleg.markierungen.map((m) => m.rects.map(aufKarte));
-  const einstellungen = markierungen.map((zeilen) => einstellung(zeilen, breite, hoehe, uebersicht));
+  const einstellungen = markierungen.map((zeilen) => einstellung(zeilen, breite, hoehe, uebersicht, maxZoom));
 
   // Kamera: Übersicht, dann nacheinander zu jeder Markierung — jeweils kurz vor ihrem Wort.
   let kamera = uebersicht;

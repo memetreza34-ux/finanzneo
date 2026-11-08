@@ -74,7 +74,7 @@ Nach dem echten Zusammenbau prüfen, ob die Animation visual-11 mit den echten `
 
 ## Bekannte offene Punkte
 
-- **Screenshots aus Gesetzen:** Die Schrift ist klein, und oben und unten bleiben angeschnittene Zeilen. Besser sind kurze Quellen oder ein enger Zoom auf einen Satz.
+- **Screenshots aus Gesetzen:** Erledigt am 07.11.: schmale 4×-Aufnahme, nur noch die Fundstelle auf ganzen Zeilen (`docs/YOUTUBE-BELEG-SZENEN.md`).
 - **Bildwelt im Testclip:** Er nutzt noch 3D-Icons statt der gewünschten Illustrationen.
 - **Endkarte:** Sie hat bewusst Platz für die YouTube-Endelemente, zeigt aber sonst fast nichts.
 - **Rechtsfrage Stimme:** Die Referenz stammt aus einer Google-KI-Stimme und liegt im öffentlichen Repo. Vor der Monetarisierung klären.
