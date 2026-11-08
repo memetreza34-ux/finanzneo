@@ -1,0 +1,40 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.gesetze-im-internet.de/zkg/__22.html",
+  "endUrl": "https://www.gesetze-im-internet.de/zkg/__22.html",
+  "quelle": "Zahlungskontengesetz, § 22",
+  "quellenArt": "gesetz",
+  "seitenTitel": "§ 22 ZKG - Einzelnorm",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 233,
+  "seitenY": 201,
+  "sha256": "ff9dc64f7fedf5f661473b496feee4b3b863a48bc0e88c8ed64f6b5e16baecbf",
+  "auszugZeichen": 192,
+  "teile": [
+    {
+      "art": "text",
+      "x": 197,
+      "y": 0,
+      "w": 413,
+      "h": 233
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "innerhalb von zwei Geschäftstagen",
+      "cue": "zwei Geschäftstagen",
+      "rects": [
+        {
+          "x": 302,
+          "y": 192,
+          "w": 183,
+          "h": 13
+        }
+      ]
+    }
+  ]
+}

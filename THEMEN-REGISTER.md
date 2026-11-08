@@ -18,3 +18,4 @@
 | 2 | 2026-10-17 | YouTube | 0-%-Finanzierung: Wann sie wirklich gratis ist – und wann sie teuer wird | Kredit / Verbraucher | Neu | in Arbeit | youtube/2026-10-17_null-prozent-finanzierung |
 | 3 | 2026-10-23 | YouTube | Altersvorsorgedepot 2027 | Rente / Gesetz | Neu | in Arbeit | youtube/2026-10-23_altersvorsorgedepot |
 | 4 | 2026-11-07 | YouTube | Freistellungsauftrag: 1.000 € steuerfrei | Steuern / Sparen | Test | in Arbeit | youtube/2026-11-07_testclip-freistellungsauftrag |
+| 5 | 2026-11-08 | YouTube | Girokonto-Gebühren: teurer, obwohl du nie zugestimmt hast | Banken / Verbraucher | Neu | in Arbeit | youtube/2026-11-08_girokonto-gebuehren |

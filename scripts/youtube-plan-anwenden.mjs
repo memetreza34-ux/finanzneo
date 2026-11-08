@@ -296,4 +296,20 @@ tl.title = title;
 tl.visuals = index.visuals.map((v) => ({id: v.id, type: v.type, startFrame: 0, durationFrames: 0}));
 write('06-projektdateien/timeline.json', `${JSON.stringify(tl, null, 2)}\n`);
 write(VISUAL_INDEX, `${JSON.stringify(index, null, 2)}\n`);
+
+// Verschiebt der Plan Nummern, bleiben in einem Ordner Dateien eines anderen Typs liegen (Girokonto-Video,
+// 08.11.2026: remotion.md in Beleg-Ordnern, bildprompt.txt in Folien-Ordnern). Plan-Dateien werden entfernt;
+// Handarbeit (animation.tsx, beleg.png/json) nur gemeldet, damit nichts Wertvolles verloren geht.
+const DATEI_TYP = {'bildprompt.txt': ['image'], 'beleg.md': ['beleg'], 'remotion.md': ['animation', 'data', 'hybrid'], 'data-notes.md': ['animation', 'data', 'hybrid']};
+const HANDARBEIT = {'animation.tsx': ['animation', 'data', 'hybrid'], 'beleg.png': ['beleg'], 'beleg.json': ['beleg']};
+for (const v of index.visuals) {
+  const dir = resolve(root, '04-visuals/EINZELNE-VISUALS', v.id);
+  if (!existsSync(dir)) continue;
+  for (const [datei, typen] of Object.entries(DATEI_TYP)) {
+    if (!typen.includes(v.type) && existsSync(resolve(dir, datei))) rmSync(resolve(dir, datei));
+  }
+  for (const [datei, typen] of Object.entries(HANDARBEIT)) {
+    if (!typen.includes(v.type) && existsSync(resolve(dir, datei))) console.warn(`⚠ ${v.id} ist jetzt ${v.type}, enthält aber noch ${datei} aus einem früheren Planstand. Prüfen und verschieben oder löschen.`);
+  }
+}
 console.log(`✓ Plan angewendet: ${visuals.length} Visuals · ${blocks.size} Bilder + ${stickerJobs.size} Sticker + Thumbnail in ${batchNr} Batches · Motion: ${motion.join(', ') || '—'} · Belege: ${belege.join(', ') || '—'} · Folien: ${folien.join(', ') || '—'} · neue Sticker: ${[...stickerJobs.keys()].join(', ') || '—'}`);

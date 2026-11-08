@@ -1,0 +1,46 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.gesetze-im-internet.de/bgb/__675h.html",
+  "endUrl": "https://www.gesetze-im-internet.de/bgb/__675h.html",
+  "quelle": "Bürgerliches Gesetzbuch, § 675h",
+  "quellenArt": "gesetz",
+  "seitenTitel": "§ 675h BGB - Einzelnorm",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 256,
+  "seitenY": 201,
+  "sha256": "74206750e065fa1d90e3aa295a437f4e7ead7964ed0b0a6c6557f5704cf78897",
+  "auszugZeichen": 373,
+  "teile": [
+    {
+      "art": "text",
+      "x": 197,
+      "y": 0,
+      "w": 413,
+      "h": 256
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "Die Kündigungsfrist darf zwei Monate nicht unterschreiten",
+      "cue": "zwei Monate",
+      "rects": [
+        {
+          "x": 414,
+          "y": 202,
+          "w": 152,
+          "h": 13
+        },
+        {
+          "x": 229,
+          "y": 215,
+          "w": 145,
+          "h": 13
+        }
+      ]
+    }
+  ]
+}

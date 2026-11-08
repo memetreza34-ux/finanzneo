@@ -1,0 +1,90 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2024/2024219.html",
+  "endUrl": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2024/2024219.html",
+  "quelle": "Bundesgerichtshof, Pressemitteilung 219/2024",
+  "quellenArt": "behoerde",
+  "seitenTitel": "Der Bundesgerichtshof - Presse : Pressemitteilungen aus dem Jahr 2024 - Bundesgerichtshof entscheidet über die Rückzahlung von Bankentgelten",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 1530,
+  "seitenY": 180,
+  "sha256": "264210bf10f6299e30b837843017e025e389a90542835f45ab6d643f278cef73",
+  "auszugZeichen": 1371,
+  "teile": [
+    {
+      "art": "titel",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 78
+    },
+    {
+      "art": "text",
+      "x": 0,
+      "y": 1132,
+      "w": 640,
+      "h": 133
+    },
+    {
+      "art": "text",
+      "x": 0,
+      "y": 1420,
+      "w": 640,
+      "h": 110
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "Die Nutzung des Girokontos allein ist deshalb kein Ausdruck des Einverständnisses",
+      "cue": "Nutzung",
+      "rects": [
+        {
+          "x": 312,
+          "y": 1177,
+          "w": 306,
+          "h": 18
+        },
+        {
+          "x": 10,
+          "y": 1200,
+          "w": 193,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "text": "die Entgelte behalten darf",
+      "cue": "behalten",
+      "rects": [
+        {
+          "x": 557,
+          "y": 1442,
+          "w": 18,
+          "h": 18
+        },
+        {
+          "x": 10,
+          "y": 1465,
+          "w": 136,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "text": "mehr als drei Jahren",
+      "cue": "drei Jahre",
+      "rects": [
+        {
+          "x": 36,
+          "y": 1442,
+          "w": 122,
+          "h": 18
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.test.de/Girokonto-im-Test-5069390-0/",
+  "endUrl": "https://www.test.de/Girokonto-im-Test-5069390-0/",
+  "quelle": "Stiftung Warentest, Girokonto im Test",
+  "quellenArt": "verbraucherschutz",
+  "seitenTitel": "Girokonten im Vergleich: Hier geht Bank noch kostenlos | Stiftung Warentest",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 1993,
+  "seitenY": 0,
+  "sha256": "7448126ca533e037581ff1c8365445b11fcef10f07015ca18217b6359e152705",
+  "auszugZeichen": 429,
+  "teile": [
+    {
+      "art": "kopf",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 44
+    },
+    {
+      "art": "titel",
+      "x": 0,
+      "y": 180,
+      "w": 640,
+      "h": 60
+    },
+    {
+      "art": "text",
+      "x": 0,
+      "y": 1804,
+      "w": 640,
+      "h": 189
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "knapp 130 Euro pro Jahr",
+      "cue": "knapp hundertdreißig",
+      "rects": [
+        {
+          "x": 150,
+          "y": 1858,
+          "w": 203,
+          "h": 25
+        }
+      ]
+    }
+  ]
+}

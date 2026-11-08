@@ -1,0 +1,65 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2021/2021088.html",
+  "endUrl": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2021/2021088.html",
+  "quelle": "Bundesgerichtshof, Pressemitteilung 088/2021",
+  "quellenArt": "behoerde",
+  "seitenTitel": "Der Bundesgerichtshof - Presse : Pressemitteilungen aus dem Jahr 2021 - Zur Unwirksamkeit von Klauseln, die die Zustimmung des Kunden bei einer Änderung der AGB der Bank fingieren",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 1456,
+  "seitenY": 180,
+  "sha256": "c4de66ace862b9f1014934a2777e94ea66d8b900608144e894b7007e4964dd17",
+  "auszugZeichen": 572,
+  "teile": [
+    {
+      "art": "text",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 266
+    },
+    {
+      "art": "text",
+      "x": 0,
+      "y": 1324,
+      "w": 640,
+      "h": 132
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "Urteil vom 27. April 2021",
+      "cue": "April",
+      "rects": [
+        {
+          "x": 10,
+          "y": 246,
+          "w": 154,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "text": "Schweigen des Verwendungsgegners als Annahme eines Vertragsänderungsantrags",
+      "cue": "Schweigen",
+      "rects": [
+        {
+          "x": 355,
+          "y": 1369,
+          "w": 244,
+          "h": 18
+        },
+        {
+          "x": 10,
+          "y": 1391,
+          "w": 257,
+          "h": 18
+        }
+      ]
+    }
+  ]
+}

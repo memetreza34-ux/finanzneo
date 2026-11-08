@@ -1,0 +1,64 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.gesetze-im-internet.de/zkg/__10.html",
+  "endUrl": "https://www.gesetze-im-internet.de/zkg/__10.html",
+  "quelle": "Zahlungskontengesetz, § 10",
+  "quellenArt": "gesetz",
+  "seitenTitel": "§ 10 ZKG - Einzelnorm",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 298,
+  "seitenY": 201,
+  "sha256": "ff2a17019445f60d70410c33503bfd9072a6477fef053fc8ea7b661f064dd488",
+  "auszugZeichen": 870,
+  "teile": [
+    {
+      "art": "text",
+      "x": 197,
+      "y": 0,
+      "w": 413,
+      "h": 298
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "unentgeltlich",
+      "cue": "Kostenlos",
+      "rects": [
+        {
+          "x": 333,
+          "y": 257,
+          "w": 66,
+          "h": 13
+        }
+      ]
+    },
+    {
+      "text": "sämtliche Entgelte",
+      "cue": "alle Entgelte",
+      "rects": [
+        {
+          "x": 429,
+          "y": 205,
+          "w": 96,
+          "h": 13
+        }
+      ]
+    },
+    {
+      "text": "Sollzinssatz",
+      "cue": "Zinsen für den Dispo",
+      "rects": [
+        {
+          "x": 395,
+          "y": 231,
+          "w": 62,
+          "h": 13
+        }
+      ]
+    }
+  ]
+}

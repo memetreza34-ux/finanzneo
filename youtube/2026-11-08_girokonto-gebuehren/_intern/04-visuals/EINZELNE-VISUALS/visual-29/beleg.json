@@ -1,0 +1,40 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.vzhh.de/themen/finanzen/konto/gebuehrenerhoehung-nur-bei-zustimmung-des-kunden",
+  "endUrl": "https://www.vzhh.de/themen/finanzen/konto-karte/muss-ich-den-bedingungen-preisen-meiner-bank-zustimmen",
+  "quelle": "Verbraucherzentrale Hamburg",
+  "quellenArt": "verbraucherschutz",
+  "seitenTitel": "Muss ich den Bedingungen und Preisen meiner Bank zustimmen? | Verbraucherzentrale Hamburg",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 98,
+  "seitenY": 2720,
+  "sha256": "439e8acdcaebeefdf261f3d3350111437f2e8dda70c9d14c7b6733a5996a2c7d",
+  "auszugZeichen": 269,
+  "teile": [
+    {
+      "art": "text",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 98
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "1. Januar 2023",
+      "cue": "rückwirkend",
+      "rects": [
+        {
+          "x": 15,
+          "y": 77,
+          "w": 99,
+          "h": 19
+        }
+      ]
+    }
+  ]
+}

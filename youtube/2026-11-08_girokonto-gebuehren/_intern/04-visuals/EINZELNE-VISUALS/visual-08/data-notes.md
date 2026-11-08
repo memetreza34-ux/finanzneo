@@ -1,0 +1,3 @@
+# Daten / Rechenweg
+
+Eine waagerechte €-Skala für Kontokosten pro Jahr. Bei „null Euro“ erscheint links ein grüner Punkt „0 €“, bei „siebenhundertachtzig“ wächst die Skala nach rechts bis „780 €“ (rot). Bei „Gehalt“ und „Miete“ zeigen zwei kleine Symbole über der Skala: dieselbe Leistung. Bei „zwölf Konten“ stapeln sich genau zwölf kleine grüne Punkte bei 0 €. Bei „sechzig Euro“ zieht sich eine grüne Linie „günstig bis 60 €“, bei „dreißig Euro“ eine zweite „junge Leute bis 30 €“. Bei „mehr als doppelt“ springt Toms Marker auf 130,80 € und eine Klammer zeigt den Abstand zu 60 €. Wertgenau skaliert. Quelle klein: „Stiftung Warentest, Stand 31.08.2026“.

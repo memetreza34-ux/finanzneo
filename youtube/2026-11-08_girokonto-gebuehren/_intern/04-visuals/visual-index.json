@@ -1,0 +1,1754 @@
+{
+  "version": 3,
+  "title": "Girokonto-Gebühren: teurer, obwohl du nie zugestimmt hast",
+  "format": "youtube-longform",
+  "shortsForbidden": true,
+  "fixedVisualCount": false,
+  "fixedImageAnimationRatio": false,
+  "video": {
+    "aspectRatio": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "thumbnail": {
+    "type": "image",
+    "googleFlowFileName": "YouTube Thumbnail - Girokonto-Gebuehren.png",
+    "planFile": "04-visuals/thumbnail-prompt.txt",
+    "cover": {
+      "zeilen": [
+        "Konto teurer?",
+        "Geld zurück!"
+      ],
+      "marker": "Geld zurück!",
+      "ton": "gruen"
+    }
+  },
+  "userCreatesImages": true,
+  "antigravityGeneratesImages": false,
+  "googleFlow": {
+    "protocolId": "finanzneo-flow-batch5-v1",
+    "generationMode": "parallel-batches",
+    "batchSize": 5,
+    "oneJobPerImage": true,
+    "strictSequential": false,
+    "waitForBatch": true,
+    "renameImmediately": true,
+    "qaBeforeNextBatch": true,
+    "germanTextOnly": true,
+    "retrySameImageOnFailure": true,
+    "referenceImagesAllowed": true,
+    "continuationReferenceRequiredWhenDeclared": true,
+    "referenceMustUseApprovedPriorImage": true,
+    "finalCollectionDirectory": "../3-bilder-hier-rein/",
+    "distributeToVisualFolders": false
+  },
+  "qualityRules": "finanzneo-youtube-quality-v4",
+  "story": {
+    "protagonist": "Tom",
+    "reason": "Tom ist ein Rechenbeispiel (Annahme): 2019 Erhöhung von 6,90 € auf 10,90 €/Monat ohne aktive Zustimmung; heute 130,80 €/Jahr; 4 € × 46 Monate = 184 € zurückforderbar; Wechsel spart 1.308 € in zehn Jahren.",
+    "figurBild": 1
+  },
+  "dramaturgie": {
+    "kapitelFazit": {
+      "Kapitel 1 — Was dein Konto wirklich kostet": "Merk dir also",
+      "Kapitel 2 — Ohne dein Ja kein neuer Preis": "Kurz gesagt",
+      "Kapitel 3 — Auch die Bank darf Nein sagen": "Merk dir: Du musst nicht"
+    },
+    "rechenbeispiel": {
+      "was": "Toms Kontogebühren: Jahrespreis, Rückforderung, Wechsel",
+      "schritte": [
+        "hundertdreißig Euro achtzig im Jahr",
+        "achtundvierzig Euro im Jahr",
+        "hundertvierundachtzig Euro, die Tom",
+        "eintausenddreihundertacht Euro"
+      ],
+      "ueberraschung": "gehört gar nicht der Bank"
+    },
+    "leitbild": 1,
+    "fuerDich": {
+      "kapitel": "Kapitel 4 — Was das für dich heißt",
+      "faelle": [
+        "Fall eins",
+        "Fall zwei",
+        "Fall drei",
+        "Fall vier"
+      ]
+    }
+  },
+  "imageWorld": {
+    "styleMaster": "kanal",
+    "illustrationOnly": true,
+    "id": "finanzneo-editorial-finance-v1",
+    "seriesLockId": "finanzneo-editorial-consistency-v1",
+    "authority": "docs/FINANZNEO-IMAGE-WORLD.md",
+    "generatedImageAspectRatio": "16:9",
+    "horizontalGeneratedImagesRequired": true,
+    "referencePromptFile": "04-visuals/bildwelt.txt",
+    "promptLanguage": "en",
+    "primaryStyle": "clean-editorial-finance-illustration",
+    "flexibleBackgrounds": true,
+    "fixedBlackBackgroundForbidden": true,
+    "fixed3DRenderingForbidden": true,
+    "twoDAllowed": true,
+    "subtleTwoPointFiveDAllowed": true,
+    "selectiveSimple3DAllowed": true,
+    "firstGlanceUnderstandingRequired": true,
+    "oneCoreIdeaPerImageRequired": true,
+    "progressiveSequencesAllowed": true,
+    "approvedPriorImageReferenceAllowed": true,
+    "genericHeadlineByDefault": false,
+    "aiSlopAvoidanceRequired": true
+  },
+  "motionStandard": {
+    "id": "finanzneo-youtube-motion-v3",
+    "visualMotionWorld": "finanzneo-youtube-light-motion-v2",
+    "visualTargetWorld": "finanzneo-youtube-light-motion-v2",
+    "minimumMotionPreferred": false,
+    "motionDensityStoryDriven": true,
+    "cameraStillDefault": true,
+    "cameraStoryDriven": false,
+    "staticImageStyleCopyRequired": false,
+    "youtubeNativeCompositionRequired": true,
+    "conceptCandidatesRequired": 3,
+    "keyframeQaRequired": true,
+    "keyframeQaPercentages": [
+      10,
+      35,
+      65,
+      90
+    ],
+    "fixed3DStyleForbidden": true,
+    "fixedArtDirectionForbidden": false,
+    "flexibleBackgrounds": true,
+    "darkBackgroundAllowed": false,
+    "blackBackgroundAllowed": false,
+    "full3DAllowed": false,
+    "simpleComparisonAllowed": true,
+    "chartAllowed": true,
+    "sceneArtDirectionOpen": false,
+    "mixedStyleAcrossScenesAllowed": true,
+    "brandStyleMatchRequired": false,
+    "lightBackgroundRequired": true,
+    "flat2DPreferred": true,
+    "genericSceneHeadlinesForbidden": true,
+    "viewerChangeFirstRequired": true,
+    "contentFirstTechniqueSelection": true,
+    "openTechniqueSelection": true,
+    "compositionFamiliesAreExamplesOnly": true,
+    "motionSignatureRequired": true,
+    "recentMotionWindow": 4,
+    "customReactAllowed": true,
+    "svgAllowed": true,
+    "css3dAllowed": false,
+    "canvasAllowed": true,
+    "threeAllowed": false,
+    "hybridAllowed": true,
+    "dataVisualizationAllowed": true,
+    "existingComponentsOptional": true,
+    "physicalPrimitivesOptional": true,
+    "semanticVariationRequired": false
+  },
+  "timelineRules": {
+    "timingSource": "03-audio/word-timings.json",
+    "cutsFollowVoiceAndChapters": true,
+    "equalLengthVisualsForbiddenByDefault": true,
+    "beatFirst": true
+  },
+  "audio": {
+    "targetIntegratedLufs": -16,
+    "targetTruePeakDbtp": -1
+  },
+  "publishing": {
+    "youtube": {
+      "titleOptions": "05-publishing/title-options.txt",
+      "finalTitle": "05-publishing/final-title.txt",
+      "description": "05-publishing/description.txt",
+      "chapters": "05-publishing/chapters.txt",
+      "tagsKeywords": "05-publishing/tags-keywords.txt",
+      "hashtags": "05-publishing/hashtags.txt",
+      "thumbnailBrief": "05-publishing/thumbnail-brief.txt",
+      "pinnedComment": "05-publishing/pinned-comment.txt",
+      "communityPost": "05-publishing/community-post.txt",
+      "sourcesDisclaimer": "05-publishing/sources-disclaimer.txt",
+      "uploadChecklist": "05-publishing/upload-checklist.md"
+    },
+    "socialPromo": {
+      "instagram": "05-publishing/social-promo/instagram.txt",
+      "tiktok": "05-publishing/social-promo/tiktok.txt",
+      "facebook": "05-publishing/social-promo/facebook.txt",
+      "snapchat": "05-publishing/social-promo/snapchat.txt"
+    }
+  },
+  "visuals": [
+    {
+      "id": "visual-01",
+      "type": "image",
+      "chapter": "Hook — Tom und der Brief seiner Bank",
+      "scriptBeat": "Tom hat Post von seiner Bank: Das Konto wird teurer.",
+      "googleFlowFileName": "YouTube Bild 01 - Tom mit dem Brief seiner Bank.png",
+      "expectedVisual": "Tom am Küchentisch mit einem geöffneten Brief der Bank",
+      "imageSequence": {
+        "mode": "independent",
+        "referenceVisualId": null,
+        "plannedChange": null
+      },
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-01/bildprompt.txt",
+      "startCue": "Tom, vierunddreißig, hat Post",
+      "keyword": "Post",
+      "objectLabels": [
+        "Tom",
+        "Brief der Bank",
+        "Küchentisch"
+      ],
+      "akzente": [
+        {
+          "cue": "teurer",
+          "text": "Konto wird teurer"
+        }
+      ]
+    },
+    {
+      "id": "visual-02",
+      "type": "image",
+      "chapter": "Hook — Tom und der Brief seiner Bank",
+      "scriptBeat": "Tom überlegt: Was passiert, wenn ich nicht zustimme?",
+      "googleFlowFileName": "YouTube Bild 02 - Tom zögert beim Zustimmen.png",
+      "expectedVisual": "Tom hält den Stift über dem Brief und zögert",
+      "imageSequence": {
+        "mode": "continuation",
+        "referenceVisualId": "visual-01",
+        "plannedChange": "Tom now holds a pen above the letter and hesitates, a thoughtful look; everything else stays the same."
+      },
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-02/bildprompt.txt",
+      "startCue": "Tom fragt sich",
+      "keyword": "zustimme",
+      "figur": true,
+      "objectLabels": [
+        "Tom",
+        "Stift",
+        "Brief der Bank"
+      ],
+      "akzente": [
+        {
+          "cue": "überrascht",
+          "text": "Die Antwort überrascht"
+        },
+        {
+          "cue": "Geld zurück",
+          "text": "Geld zurück?"
+        }
+      ]
+    },
+    {
+      "id": "visual-03",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Kapitelkarte 1: Was dein Konto wirklich kostet",
+      "startCue": "Kapitel eins",
+      "folie": {
+        "kapitel": {
+          "nummer": 1,
+          "text": "Was dein Konto wirklich kostet",
+          "cue": "Kapitel eins"
+        }
+      }
+    },
+    {
+      "id": "visual-04",
+      "type": "data",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Toms Konto: 10,90 € im Monat mal zwölf ergibt 130,80 € im Jahr.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-04/remotion.md",
+      "animationSourceFile": "04-visuals/EINZELNE-VISUALS/visual-04/animation.tsx",
+      "animationExport": "YouTubeVisual04Animation",
+      "contentBrief": "Toms Kontopreis „10,90 € im Monat“ steht groß. Bei „aufs Jahr“ legen sich zwölf gleiche Monatskacheln zu 10,90 € nebeneinander (Januar bis Dezember). Bei „mal zwölf“ schieben sie sich zu einem Jahresbalken zusammen, der Wert zählt exakt auf „130,80 € im Jahr“. Ergebnis mindestens 15 Frames stehen lassen. Kleiner Hinweis: „Beispiel“.",
+      "startCue": "Fangen wir mit Toms Konto",
+      "bridgeObject": "Konto",
+      "dataNotesFile": "04-visuals/EINZELNE-VISUALS/visual-04/data-notes.md",
+      "viewerChange": "Toms Kontokarte steht groß in der Mitte. Bei „zehn Euro neunzig“ rückt sie nach oben links, darunter steht groß „10,90 € im Monat“ und eine erste Monatskachel „Jan“ mit 10,90 €. Bei „aufs Jahr“ legen sich elf weitere gleiche Kacheln bis „Dez“ daneben. Bei „mal zwölf“ erscheint „× 12“; die Kacheln werden von links nach rechts kräftig rot und schließen ihre Lücken, über der Füllkante zählt die Summe in exakten Schritten (10,90 €, 21,80 €, … 130,80 €). Bei „hundertdreißig“ ist es ein einziger Jahresbalken mit „130,80 € im Jahr“.",
+      "animationIntent": "Der kleine Monatspreis soll sichtbar zum Jahrespreis werden: zwölf gleiche Stücke, die zusammen einen langen Balken ergeben. So versteht man ohne Rechnen, warum 10,90 € im Monat 130,80 € im Jahr sind.",
+      "mechanicId": "monthly-price-tiles-merge-into-year-bar",
+      "visualTechniqueId": "twelve-month-tiles-close-gaps-left-to-right-with-running-sum-to-year-total",
+      "techniqueDescription": "Eine €-Skala für Kacheln und Balken: 130,80 € = 1.600 px, ein Monat (10,90 €) = 133,3 px. Jede Kachel hat ihren festen Platz auf der Skala; anfangs trennt sie eine 14-px-Lücke, beim Verschmelzen schließt sie die Lücke, wechselt von hellem zu kräftigem Rot und ihre Ecken werden innen gerade. Die Welle läuft von Jan bis Dez zwischen „mal zwölf“ und „hundertdreißig“; über der Füllkante steht die laufende Summe, immer exakt n × 10,90 € (keine Zwischenwerte). Danach verschwinden die Kachelwerte und „130,80 € im Jahr“ (132 px) steht im Balken; die Monatsnamen bleiben als Skala darunter. Kontokarte (Bridge „Konto“) gleitet von groß-mittig nach oben links.",
+      "compositionFamilyId": "tiles-to-total-bar",
+      "toolStack": [
+        "Remotion (interpolate, interpolateColors, Easing, useVideoConfig)",
+        "React",
+        "SVG (Kontokarte)",
+        "src/design-system/daten.tsx (DATEN, DatenBuehne, skala, euroText, zahlText)"
+      ],
+      "motionSignature": {
+        "camera": "still",
+        "layout": "Kontokarte und Monatspreis oben links, zwölf Monatskacheln über die volle Inhaltsbreite darunter, Monatsnamen als Skala",
+        "transformation": "zwölf getrennte Monatskacheln schließen sich von links nach rechts zu einem Jahresbalken, die Summe läuft an der Füllkante mit"
+      },
+      "repeatTechniqueReason": "",
+      "motionChannels": [
+        "Kontokarte gleitet von groß-mittig nach oben links",
+        "Monatspreis „10,90 € im Monat“ und erste Kachel erscheinen",
+        "elf weitere Monatskacheln legen sich nacheinander daneben",
+        "„× 12“ erscheint",
+        "Kacheln werden von links nach rechts rot und schließen ihre Lücken",
+        "laufende Summe zählt in exakten 10,90-€-Schritten an der Füllkante",
+        "„130,80 € im Jahr“ erscheint im Jahresbalken"
+      ],
+      "visualBeats": [
+        "Toms Konto",
+        "10,90 € im Monat, erste Monatskachel",
+        "Zwölf Monatskacheln Jan bis Dez",
+        "× 12: Kacheln verschmelzen, Summe zählt mit",
+        "130,80 € im Jahr"
+      ],
+      "beatCues": [
+        "Fangen wir mit Toms Konto",
+        "zehn Euro neunzig",
+        "aufs Jahr",
+        "mal zwölf",
+        "hundertdreißig"
+      ]
+    },
+    {
+      "id": "visual-05",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Ist das viel? Stiftung Warentest vergleicht über 750 Kontomodelle von 190 Banken.",
+      "startCue": "Ist das viel",
+      "folie": {
+        "titel": "Ist das viel?",
+        "icon": "frage",
+        "zeilen": [
+          {
+            "text": "Stiftung Warentest 2026",
+            "cue": "Warentest"
+          },
+          {
+            "text": "über 750 Kontomodelle",
+            "cue": "siebenhundertfünfzig"
+          },
+          {
+            "text": "von 190 Banken",
+            "cue": "hundertneunzig Banken"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-06",
+      "type": "beleg",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Stiftung Warentest: Modellkundin zahlt im Schnitt knapp 130 € im Jahr.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-06/beleg.md",
+      "startCue": "Ihre Modellkundin zahlt",
+      "quelle": "Stiftung Warentest, Girokonto im Test",
+      "quellenArt": "verbraucherschutz",
+      "url": "https://www.test.de/Girokonto-im-Test-5069390-0/",
+      "markierungen": [
+        {
+          "text": "knapp 130 Euro pro Jahr",
+          "cue": "knapp hundertdreißig"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-06/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-06/beleg.json"
+    },
+    {
+      "id": "visual-07",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Tom liegt genau im Durchschnitt.",
+      "startCue": "Tom liegt also",
+      "folie": {
+        "icon": "balken",
+        "begriff": {
+          "text": "Tom: genau im Schnitt",
+          "cue": "Durchschnitt",
+          "betont": "im Schnitt"
+        }
+      }
+    },
+    {
+      "id": "visual-08",
+      "type": "data",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Spanne der Kontopreise von 0 € bis 780 € im Jahr, Grenze für günstig 60 €, Tom liegt bei 130,80 €.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-08/remotion.md",
+      "animationSourceFile": "04-visuals/EINZELNE-VISUALS/visual-08/animation.tsx",
+      "animationExport": "YouTubeVisual08Animation",
+      "contentBrief": "Eine waagerechte €-Skala für Kontokosten pro Jahr. Bei „null Euro“ erscheint links ein grüner Punkt „0 €“, bei „siebenhundertachtzig“ wächst die Skala nach rechts bis „780 €“ (rot). Bei „Gehalt“ und „Miete“ zeigen zwei kleine Symbole über der Skala: dieselbe Leistung. Bei „zwölf Konten“ stapeln sich genau zwölf kleine grüne Punkte bei 0 €. Bei „sechzig Euro“ zieht sich eine grüne Linie „günstig bis 60 €“, bei „dreißig Euro“ eine zweite „junge Leute bis 30 €“. Bei „mehr als doppelt“ springt Toms Marker auf 130,80 € und eine Klammer zeigt den Abstand zu 60 €. Wertgenau skaliert. Quelle klein: „Stiftung Warentest, Stand 31.08.2026“.",
+      "startCue": "Aber der Durchschnitt verdeckt",
+      "bridgeObject": "Tom",
+      "dataNotesFile": "04-visuals/EINZELNE-VISUALS/visual-08/data-notes.md",
+      "viewerChange": "Tom (dieselbe Figur wie in den Bildern) steht groß mit „130,80 € im Jahr – Tom: genau im Schnitt“. Bei „null Euro“ rückt Tom klein nach oben rechts, links erscheint ein grüner Punkt „0 €“. Bei „siebenhundertachtzig“ wächst eine dicke €-Skala wertgenau bis zum roten Punkt „780 €“, mit Strichen bei 200, 400 und 600 €. Bei „Gehalt“ und „Miete“ erscheinen ein Geldschein „Gehalt rein“ und ein Haus „Miete raus“, darunter „dieselbe Leistung“. Bei „zwölf Konten“ fallen genau zwölf grüne Punkte auf 0 €: „12 Konten wirklich kostenlos“. Bei „sechzig Euro“ färbt sich die Skala bis 60 € grün und eine Linie führt zu „günstig bis 60 €“, bei „dreißig Euro“ bis 30 € dunkelgrün mit „junge Leute bis 30 €“. Bei „mehr als doppelt“ springt Tom auf 130,80 €; eine rote Klammer zeigt den Abstand zu 60 € („+70,80 €“), daneben „Tom: 130,80 € – mehr als 2 × 60 €“.",
+      "animationIntent": "Der Durchschnitt soll aufgebrochen werden: Erst sieht man, wie riesig die Spanne von 0 € bis 780 € für dieselbe Leistung ist, dann wo „günstig“ endet – und dass Tom deutlich dahinter liegt, mehr als doppelt so teuer wie ein günstiges Konto.",
+      "mechanicId": "price-range-scale-with-thresholds-and-protagonist-marker",
+      "visualTechniqueId": "euro-scale-grows-0-to-780-free-accounts-stack-thresholds-drop-tom-jumps-onto-scale",
+      "techniqueDescription": "Eine waagerechte €-Skala: 780 € = 1.480 px (1 € = 1,897 px); 30 € = 57 px, 60 € = 114 px, 130,80 € = 248 px. Die Skala wächst in 30 Frames von 0 € bis 780 €, die Striche 200/400/600 € erscheinen, wenn die Kante sie erreicht. Zwölf Punkte (2 × 6) fallen gestaffelt auf 0 €. Die Grenzen 60 € und 30 € sind wertgenaue grüne Abschnitte auf der Skala mit Fallinie nach unten zum Label. Tom ist eine Figur mit drei Plätzen (groß mittig → klein geparkt oben rechts → Marker bei 130,80 € mit Stiel und Spitze); die Klammer läuft wertgenau von 60 € bis 130,80 € (+70,80 €). Gehalt/Miete treten ab „zwölf Konten“ zurück. Quelle: Stiftung Warentest, Stand 31.08.2026; Tom als Beispiel markiert.",
+      "compositionFamilyId": "value-scale-with-markers",
+      "toolStack": [
+        "Remotion (interpolate, Easing, useVideoConfig)",
+        "React",
+        "SVG (Tom-Figur, Geldschein, Haus)",
+        "src/design-system/daten.tsx (DATEN, DatenBuehne, useFlaeche, skala, euroText)"
+      ],
+      "motionSignature": {
+        "camera": "still",
+        "layout": "eine dicke €-Skala über die volle Inhaltsbreite in der Bildmitte, 0 € links, 780 € rechts; Punkte und Tom darüber, Grenz-Labels darunter, Gehalt/Miete oben rechts",
+        "transformation": "Skala wächst von 0 € bis 780 €, Grenzen färben den kleinen günstigen Anfang grün, Tom springt aus der Ecke auf 130,80 € hinter die Grenze"
+      },
+      "repeatTechniqueReason": "",
+      "motionChannels": [
+        "Tom rückt von groß-mittig klein nach oben rechts",
+        "grüner Punkt „0 €“ springt auf",
+        "Skala wächst wertgenau bis 780 €, Striche erscheinen",
+        "Symbole Gehalt und Miete erscheinen, später treten sie zurück",
+        "zwölf grüne Punkte fallen auf 0 €",
+        "Grenzen 60 € und 30 € färben die Skala und ziehen Linien zu ihren Labels",
+        "Tom springt auf 130,80 €, Stiel und Spitze zeichnen sich",
+        "rote Klammer von 60 € bis 130,80 € mit +70,80 €"
+      ],
+      "visualBeats": [
+        "Tom: 130,80 € im Jahr, genau im Schnitt",
+        "Günstigstes Konto: 0 €",
+        "Teuerstes Konto: 780 € im Jahr",
+        "Gehalt rein",
+        "Miete raus – dieselbe Leistung",
+        "Nur 12 Konten wirklich kostenlos",
+        "Günstig bis 60 €",
+        "Junge Leute bis 30 €",
+        "Tom bei 130,80 €: mehr als doppelt so viel wie günstig"
+      ],
+      "beatCues": [
+        "Aber der Durchschnitt verdeckt",
+        "null Euro",
+        "siebenhundertachtzig",
+        "Gehalt",
+        "Miete",
+        "zwölf Konten",
+        "sechzig Euro",
+        "dreißig Euro",
+        "mehr als doppelt"
+      ]
+    },
+    {
+      "id": "visual-09",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Nebenkosten: Girocard, Überweisung auf Papier, Kontoauszug per Post.",
+      "startCue": "Dazu kommt",
+      "folie": {
+        "titel": "Kostet oft extra",
+        "icon": "quittung",
+        "zeilen": [
+          {
+            "text": "Girocard",
+            "cue": "Girocard"
+          },
+          {
+            "text": "Überweisung auf Papier",
+            "cue": "Papier"
+          },
+          {
+            "text": "Kontoauszug per Post",
+            "cue": "Kontoauszug"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-10",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Nicht nur auf den Monatspreis schauen, sondern auf das, was abgebucht wird.",
+      "startCue": "Schau deshalb nicht nur",
+      "folie": {
+        "icon": "lupe",
+        "begriff": {
+          "text": "Was wird wirklich abgebucht?",
+          "cue": "wirklich abgebucht",
+          "betont": "wirklich"
+        }
+      }
+    },
+    {
+      "id": "visual-11",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Die Entgeltaufstellung.",
+      "startCue": "Dafür gibt es ein Dokument",
+      "folie": {
+        "icon": "dokument",
+        "begriff": {
+          "text": "Die Entgeltaufstellung",
+          "cue": "Entgeltaufstellung",
+          "betont": "Entgeltaufstellung"
+        }
+      }
+    },
+    {
+      "id": "visual-12",
+      "type": "beleg",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "§ 10 ZKG: Entgeltaufstellung mindestens jährlich und unentgeltlich.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-12/beleg.md",
+      "startCue": "Deine Bank muss sie",
+      "quelle": "Zahlungskontengesetz, § 10",
+      "quellenArt": "gesetz",
+      "url": "https://www.gesetze-im-internet.de/zkg/__10.html",
+      "markierungen": [
+        {
+          "text": "unentgeltlich",
+          "cue": "Kostenlos"
+        },
+        {
+          "text": "sämtliche Entgelte",
+          "cue": "alle Entgelte"
+        },
+        {
+          "text": "Sollzinssatz",
+          "cue": "Zinsen für den Dispo"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-12/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-12/beleg.json"
+    },
+    {
+      "id": "visual-13",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Entgeltaufstellung im Postfach des Onlinebankings suchen.",
+      "startCue": "Oft landet sie unbemerkt",
+      "folie": {
+        "titel": "Such sie dir heraus",
+        "icon": "handy",
+        "zeilen": [
+          {
+            "text": "Postfach im Onlinebanking",
+            "cue": "Postfach"
+          },
+          {
+            "text": "Heraussuchen",
+            "cue": "Such sie"
+          },
+          {
+            "text": "Die ehrlichste Zahl",
+            "cue": "ehrlichste",
+            "betont": "ehrlichste"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-14",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Tom zahlt nur den Grundpreis: 10,90 € im Monat.",
+      "startCue": "Bei Tom ist das einfach",
+      "folie": {
+        "icon": "quittung",
+        "zahl": {
+          "wert": "10,90 €",
+          "label": "Grundpreis im Monat",
+          "cue": "Grundpreis"
+        }
+      }
+    },
+    {
+      "id": "visual-15",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Bei diesem Grundpreis ist etwas faul.",
+      "startCue": "Aber bei diesem Grundpreis",
+      "folie": {
+        "icon": "lupe",
+        "begriff": {
+          "text": "Etwas ist faul",
+          "cue": "faul",
+          "betont": "faul"
+        }
+      }
+    },
+    {
+      "id": "visual-16",
+      "type": "image",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Der Brief von 2019 mit Kleingedrucktem, Tom heftet ihn ab.",
+      "googleFlowFileName": "YouTube Bild 16 - Toms Brief von 2019.png",
+      "expectedVisual": "Tom heftet einen älteren Bankbrief mit Kleingedrucktem in einen Ordner",
+      "imageSequence": {
+        "mode": "continuation",
+        "referenceVisualId": "visual-01",
+        "plannedChange": "Instead of the new letter Tom files an older letter dated \"2019\" into a ring binder; the small print at the bottom of the letter is visible."
+      },
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-16/bildprompt.txt",
+      "startCue": "Zweitausendneunzehn kam ein Brief",
+      "keyword": "Brief",
+      "figur": true,
+      "objectLabels": [
+        "Tom",
+        "Brief 2019",
+        "Ordner",
+        "Kleingedrucktes"
+      ],
+      "akzente": [
+        {
+          "cue": "sechs Euro neunzig",
+          "text": "6,90 € → 10,90 €"
+        },
+        {
+          "cue": "Kleingedruckten",
+          "text": "„gilt als Zustimmung“"
+        },
+        {
+          "cue": "widersprochen",
+          "text": "nie widersprochen"
+        }
+      ]
+    },
+    {
+      "id": "visual-17",
+      "type": "folie",
+      "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
+      "scriptBeat": "Zwischenfazit: aufs Jahr rechnen und mit 60 € vergleichen.",
+      "startCue": "Merk dir also",
+      "folie": {
+        "titel": "Merk dir",
+        "icon": "gluehbirne",
+        "zeilen": [
+          {
+            "text": "Konto aufs Jahr rechnen",
+            "cue": "aufs Jahr"
+          },
+          {
+            "text": "Mit 60 € vergleichen",
+            "cue": "sechzig",
+            "betont": "60 €"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-18",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Kapitelkarte 2: Ohne dein Ja kein neuer Preis",
+      "startCue": "Kapitel zwei",
+      "folie": {
+        "kapitel": {
+          "nummer": 2,
+          "text": "Ohne dein Ja kein neuer Preis",
+          "cue": "Kapitel zwei"
+        }
+      }
+    },
+    {
+      "id": "visual-19",
+      "type": "beleg",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "BGH 2021: Schweigen ist keine Zustimmung.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-19/beleg.md",
+      "startCue": "Genau diese Art von Brief",
+      "quelle": "Bundesgerichtshof, Pressemitteilung 088/2021",
+      "quellenArt": "behoerde",
+      "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2021/2021088.html",
+      "markierungen": [
+        {
+          "text": "Urteil vom 27. April 2021",
+          "cue": "April"
+        },
+        {
+          "text": "Schweigen des Verwendungsgegners als Annahme eines Vertragsänderungsantrags",
+          "cue": "Schweigen"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-19/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-19/beleg.json"
+    },
+    {
+      "id": "visual-20",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Für einen neuen Preis braucht die Bank ein ausdrückliches Ja.",
+      "startCue": "Wenn sich der Preis",
+      "folie": {
+        "vergleich": [
+          {
+            "icon": "kreuz",
+            "oben": "gilt nicht",
+            "text": "Schweigen",
+            "cue": "Hauptleistung"
+          },
+          {
+            "icon": "haken",
+            "oben": "nötig",
+            "text": "Ausdrückliches Ja",
+            "cue": "ausdrückliches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-21",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Seitdem bitten Banken um Zustimmung.",
+      "startCue": "Seitdem bitten die Banken",
+      "folie": {
+        "icon": "brief",
+        "begriff": {
+          "text": "Bitte stimmen Sie zu",
+          "cue": "Zustimmung",
+          "betont": "zu"
+        }
+      }
+    },
+    {
+      "id": "visual-22",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Manche Banken buchen alte Erhöhungen weiter ab.",
+      "startCue": "Manche Banken haben aber",
+      "folie": {
+        "titel": "Manche Banken",
+        "icon": "bank",
+        "zeilen": [
+          {
+            "text": "buchen die alte Erhöhung weiter ab",
+            "cue": "abgebucht"
+          },
+          {
+            "text": "als gäbe es kein Urteil",
+            "cue": "Urteil"
+          },
+          {
+            "text": "„Kunde nutzt das Konto ja weiter“",
+            "cue": "Argument"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-23",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "BGH 2024: Sparkassenkunde zahlt seit 2018 ohne Zustimmung.",
+      "startCue": "Auch das hat der Bundesgerichtshof",
+      "folie": {
+        "titel": "BGH, November 2024",
+        "icon": "richter",
+        "zeilen": [
+          {
+            "text": "Ein Sparkassenkunde",
+            "cue": "Sparkassenkunden"
+          },
+          {
+            "text": "zahlt seit 2018 ohne Zustimmung",
+            "cue": "zweitausendachtzehn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-24",
+      "type": "beleg",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "BGH 2024: Nutzung des Kontos ist kein Einverständnis, keine Dreijahresfrist.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-24/beleg.md",
+      "startCue": "Das Gericht sagt klar",
+      "quelle": "Bundesgerichtshof, Pressemitteilung 219/2024",
+      "quellenArt": "behoerde",
+      "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2024/2024219.html",
+      "markierungen": [
+        {
+          "text": "Die Nutzung des Girokontos allein ist deshalb kein Ausdruck des Einverständnisses",
+          "cue": "Nutzung"
+        },
+        {
+          "text": "die Entgelte behalten darf",
+          "cue": "behalten"
+        },
+        {
+          "text": "mehr als drei Jahren",
+          "cue": "drei Jahre"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-24/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-24/beleg.json"
+    },
+    {
+      "id": "visual-25",
+      "type": "data",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Toms Entgelte: 6,90 € vereinbart, 4 € ohne Zustimmung; mal zwölf ergibt 48 € im Jahr.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-25/remotion.md",
+      "animationSourceFile": "04-visuals/EINZELNE-VISUALS/visual-25/animation.tsx",
+      "animationExport": "YouTubeVisual25Animation",
+      "contentBrief": "Toms Balken „10,90 € im Monat“ (Entgelte). Bei „gehört gar nicht der Bank“ teilt er sich wertgenau in 6,90 € (grau, „vereinbart“) und 4,00 € (rot, „nie zugestimmt“). Bei „vier Euro mehr“ hebt sich das rote Stück leicht ab. Bei „mal zwölf“ vervielfältigt sich das rote Stück zu zwölf Stücken und stapelt sich zu „48 € im Jahr“. Ergebnis mindestens 15 Frames stehen lassen. Hinweis: „Beispiel“.",
+      "startCue": "Jetzt kommt der Teil",
+      "bridgeObject": "Entgelte",
+      "dataNotesFile": "04-visuals/EINZELNE-VISUALS/visual-25/data-notes.md",
+      "viewerChange": "Toms Balken „10,90 €“ unter „Toms Entgelte im Monat“ wird bei „gehört gar nicht“ an einer Linie wertgenau geteilt: 6,90 € grau, 4,00 € rot. Bei „nie aktiv zugestimmt“ stehen darunter „vereinbart“ und „nie zugestimmt“, bei „vier Euro mehr“ hebt sich das rote Stück leicht ab. Bei „Vier Euro mal“ wechselt die Zeile auf eine kleinere €-Skala, „× 12“ erscheint und aus dem roten Stück fallen zwölf gleich große 4-€-Kacheln (Jan bis Dez) in eine Reihe. Bei „achtundvierzig“ schließen sich die Lücken zu einem roten Jahresbalken mit „48 € im Jahr“.",
+      "animationIntent": "Der Zuschauer soll sehen, dass nur ein Teil von Toms Monatspreis unrechtmäßig ist, und zwar genau die 4 € ohne Zustimmung, und dass dieses kleine Stück übers Jahr zu 48 € wird, ohne selbst rechnen zu müssen.",
+      "mechanicId": "monthly-fee-bar-splits-red-share-lifts-then-copies-twelve-times-into-year-bar",
+      "visualTechniqueId": "value-exact-fee-bar-cut-into-agreed-and-unagreed-rescale-red-share-cloned-into-twelve-month-tiles-merging",
+      "techniqueDescription": "Ein Balken auf einer €-Skala (10,90 € = 1.526 px, 1 € = 140 px): Schnittlinie bei 6,90 € (966 px), das Stück 4,00 € (560 px) färbt sich rot und hebt sich um 30 px ab. Danach gleitet die ganze Zeile auf eine kleinere Skala (1 € = 32 px, alle Längen bleiben im Verhältnis), das rote Stück ist dann 128 px breit. Zwölf Kopien davon fallen erst nach unten aus dem Balken und gleiten dann seitlich in ihren Monat; die Reihe mit 12 px Lücken schließt sich zu genau 12 × 128 px = 1.536 px = 48 €. Feine weiße Trennlinien halten die zwölf Stücke sichtbar, „48 €“ (120 px) und „im Jahr“ stehen im Balken.",
+      "compositionFamilyId": "split-bar-multiply",
+      "toolStack": [
+        "Remotion (interpolate, interpolateColors, Easing, useVideoConfig)",
+        "React (absolut positionierte Flächen)",
+        "src/design-system/daten.tsx (DATEN, DatenBuehne, euroText)"
+      ],
+      "motionSignature": {
+        "camera": "still",
+        "layout": "ein Monatsbalken über die volle Inhaltsbreite, danach kleiner oben links, darunter eine Reihe aus zwölf Monatskacheln auf derselben €-Skala",
+        "transformation": "Balken wird geteilt, rotes Stück hebt sich ab, Skala verkleinert sich, das rote Stück wird zwölfmal kopiert und die Kopien schließen sich zu einem Jahresbalken"
+      },
+      "repeatTechniqueReason": "",
+      "motionChannels": [
+        "Schnittlinie zeichnet sich bei 6,90 €",
+        "rechtes Stück färbt sich rot, Werte wechseln von 10,90 € auf 6,90 € und 4,00 €",
+        "Beschriftungen „vereinbart“ und „nie zugestimmt“ erscheinen",
+        "rotes Stück hebt sich ab",
+        "Zeile wechselt wertgenau auf eine kleinere €-Skala",
+        "zwölf Kopien des roten Stücks fallen in die Monatsreihe, „× 12“ erscheint",
+        "Lücken schließen sich, „48 € im Jahr“ erscheint"
+      ],
+      "visualBeats": [
+        "Toms Entgelte: 10,90 € im Monat",
+        "Teilung: 6,90 € grau und 4,00 € rot",
+        "„vereinbart“ und „nie zugestimmt“",
+        "Das rote 4-€-Stück hebt sich ab",
+        "× 12: zwölf rote 4-€-Kacheln von Jan bis Dez",
+        "Jahresbalken: 48 € im Jahr"
+      ],
+      "beatCues": [
+        "Jetzt kommt der Teil",
+        "gehört gar nicht",
+        "nie aktiv zugestimmt",
+        "vier Euro mehr",
+        "Vier Euro mal",
+        "achtundvierzig"
+      ]
+    },
+    {
+      "id": "visual-26",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Kann Tom alles seit 2019 zurückholen?",
+      "startCue": "Aber kann Tom alles",
+      "folie": {
+        "icon": "frage",
+        "begriff": {
+          "text": "Alles seit 2019 zurück?",
+          "cue": "zurückholen"
+        }
+      }
+    },
+    {
+      "id": "visual-27",
+      "type": "beleg",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "BGH 2025: Drei Jahre Verjährung, ab Jahresende.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-27/beleg.md",
+      "startCue": "Im Juni zweitausendfünfundzwanzig",
+      "quelle": "Bundesgerichtshof, Pressemitteilung 102/2025",
+      "quellenArt": "behoerde",
+      "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2025/2025102.html",
+      "markierungen": [
+        {
+          "text": "Urteil vom 3. Juni 2025",
+          "cue": "Juni"
+        },
+        {
+          "text": "regelmäßigen Verjährungsfrist von drei Jahren",
+          "cue": "drei Jahren"
+        },
+        {
+          "text": "mit dem Schluss des Jahres",
+          "cue": "Ende des Jahres"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-27/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-27/beleg.json"
+    },
+    {
+      "id": "visual-28",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Wissen um das Urteil spielt keine Rolle.",
+      "startCue": "Ob du von dem Urteil",
+      "folie": {
+        "icon": "gehirn",
+        "begriff": {
+          "text": "Wissen spielt keine Rolle",
+          "cue": "wusstest"
+        }
+      }
+    },
+    {
+      "id": "visual-29",
+      "type": "beleg",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Verbraucherzentrale Hamburg: 2026 rückwirkend bis 1. Januar 2023.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-29/beleg.md",
+      "startCue": "Die Verbraucherzentrale Hamburg rechnet",
+      "quelle": "Verbraucherzentrale Hamburg",
+      "quellenArt": "verbraucherschutz",
+      "url": "https://www.vzhh.de/themen/finanzen/konto/gebuehrenerhoehung-nur-bei-zustimmung-des-kunden",
+      "markierungen": [
+        {
+          "text": "1. Januar 2023",
+          "cue": "rückwirkend"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-29/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-29/beleg.json"
+    },
+    {
+      "id": "visual-30",
+      "type": "data",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Zeitstrahl 2019 bis 2026: verjährt bis 2022, ab Januar 2023 46 Monate mal 4 € ergibt 184 €; 2023 verjährt an Silvester.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-30/remotion.md",
+      "animationSourceFile": "04-visuals/EINZELNE-VISUALS/visual-30/animation.tsx",
+      "animationExport": "YouTubeVisual30Animation",
+      "contentBrief": "Zeitstrahl mit Monatskästchen von 2019 bis Oktober 2026, jedes Kästchen ein rotes 4-€-Stück. 2019 bis 2022 werden grau und durchgestrichen („verjährt“). Bei „sechsundvierzig Monate“ zählen die Kästchen ab Januar 2023 hoch bis 46, sie werden grün. Bei „hundertvierundachtzig“ fließen sie zu „184 € zurückfordern“ zusammen. Bei „dringend“ leuchtet der Block 2023 (48 €) orange, ein Datum „31.12.2026“ erscheint; bei „für immer“ zeigt eine Zange, dass dieser Block sonst grau wird. Ergebnis 15 Frames stehen lassen. Hinweis: „Beispiel, vereinfacht“.",
+      "startCue": "Für Tom heißt das",
+      "bridgeObject": "2023",
+      "dataNotesFile": "04-visuals/EINZELNE-VISUALS/visual-30/data-notes.md",
+      "viewerChange": "Ein Zeitstrahl aus acht Jahresblöcken 2019 bis 2026 mit einem roten Kästchen pro Monat (Legende: 1 Kästchen = 1 Monat, 4 €; 2026 endet im Oktober, 94 Kästchen). Bei „Von Januar“ werden 2019 bis 2022 grau, liegen auf einer Fläche, werden durchgestrichen und heißen „verjährt“. Bei „sechsundvierzig Monate“ werden ab Januar 2023 Kästchen für Kästchen grün, die Zahl zählt bis „46 Monate“, unter den Jahren stehen 48 €, 48 €, 48 €, 40 €. Bei „Sechsundvierzig mal“ steht „× 4 € =“ daneben. Bei „hundertvierundachtzig“ fliegen die 46 grünen Kästchen in einen Balken aus 46 gleichen Stücken: „184 € zurückfordern“. Bei „dringend“ werden der Block 2023 (mit Rahmen) und sein Stück im Balken (12 von 46, „48 €“) orange, bei „einunddreißigsten“ erscheint „verjährt am 31.12.2026“, bei „für immer“ legt sich eine graue Schraffur über den Block 2023 und „sonst für immer weg“ erscheint.",
+      "animationIntent": "Der Zuschauer soll auf einen Blick sehen, welche Monate verloren sind und welche Tom noch zurückholen kann, dass 46 Monate × 4 € genau 184 € sind, und dass das Stück 2023 (48 €) als nächstes verjährt, wenn er bis Silvester nichts tut.",
+      "mechanicId": "month-box-timeline-old-years-expire-claimable-months-count-green-flow-into-claim-bar",
+      "visualTechniqueId": "year-grouped-month-boxes-grey-strike-2019-2022-green-count-46-boxes-fly-into-value-exact-184-bar-2023-share-orange-deadline",
+      "techniqueDescription": "94 gleich große Monatskästchen (54,7 px) in acht Jahresblöcken à 3 × 4 über 1.598 px, damit sie am Handy lesbar bleiben. Die verjährten Blöcke werden nacheinander grau, eine helle Fläche und ein Strich legen sich darüber. Ab Januar 2023 werden 46 Kästchen in 0,65-Frame-Abständen grün, ein Zähler zeigt die Zahl der grünen Kästchen, Jahressummen erscheinen, sobald ein Jahr voll ist. 46 Kopien fliegen als Kästchen in einen Balken und strecken sich erst am Ziel in ihr Stück (790 px / 46 = 17,2 px pro Monat), danach ist der Balken eine Fläche mit „184 €“ (100 px). Das Stück 2023 ist exakt 12 Stücke breit und wird wie der Block 2023 orange; Frist-Linie mit Datum; graue Schraffur über dem Block 2023 als Vorschau auf die Verjährung.",
+      "compositionFamilyId": "timeline",
+      "toolStack": [
+        "Remotion (interpolate, interpolateColors, Easing, useVideoConfig)",
+        "React (absolut positionierte Kästchen, CSS repeating-linear-gradient für die Schraffur)",
+        "src/design-system/daten.tsx (DATEN, DatenBuehne, useFlaeche, euroText)"
+      ],
+      "motionSignature": {
+        "camera": "still",
+        "layout": "Zeitstrahl aus acht Jahresblöcken mit Monatskästchen über die volle Breite, darunter Rechnung links und Summenbalken rechts unter den offenen Jahren",
+        "transformation": "alte Jahre werden grau und durchgestrichen, offene Monate zählen grün und fliegen in einen Balken, das Stück 2023 wird orange und grau schraffiert"
+      },
+      "repeatTechniqueReason": "",
+      "motionChannels": [
+        "2019 bis 2022 werden Block für Block grau, Fläche und Strich legen sich darüber, „verjährt“ erscheint",
+        "Kästchen ab Januar 2023 werden nacheinander grün, Zähler zählt bis 46, Jahressummen erscheinen",
+        "„× 4 € =“ erscheint",
+        "46 grüne Kästchen fliegen in einen Balken aus 46 Stücken, „184 € zurückfordern“ erscheint",
+        "Block 2023 und sein Stück im Balken werden orange, Rahmen erscheint",
+        "Frist „verjährt am 31.12.2026“ erscheint",
+        "graue Schraffur legt sich über den Block 2023, „sonst für immer weg“ erscheint"
+      ],
+      "visualBeats": [
+        "Zeitstrahl 2019 bis Oktober 2026: jedes Kästchen ein Monat mit 4 €",
+        "2019 bis 2022 grau und durchgestrichen: verjährt",
+        "Ab Januar 2023 zählen 46 Monate grün",
+        "46 Monate × 4 €",
+        "Die 46 Kästchen werden zum Balken: 184 € zurückfordern",
+        "Block 2023 (48 €) leuchtet orange",
+        "verjährt am 31.12.2026",
+        "Sonst wird 2023 grau: für immer weg"
+      ],
+      "beatCues": [
+        "Für Tom heißt das",
+        "Von Januar",
+        "sechsundvierzig Monate",
+        "Sechsundvierzig mal",
+        "hundertvierundachtzig",
+        "dringend",
+        "einunddreißigsten",
+        "für immer"
+      ]
+    },
+    {
+      "id": "visual-31",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Erst prüfen: Seit 2021 aktiv zugestimmt?",
+      "startCue": "Bevor du jetzt losschreibst",
+      "folie": {
+        "titel": "Erst prüfen",
+        "icon": "lupe",
+        "zeilen": [
+          {
+            "text": "Seit 2021 aktiv zugestimmt?",
+            "cue": "aktiv zugestimmt"
+          },
+          {
+            "text": "Ein Häkchen im Onlinebanking zählt",
+            "cue": "Häkchen"
+          },
+          {
+            "text": "Neuer Preis gilt ab dann",
+            "cue": "diesem Tag"
+          },
+          {
+            "text": "Zurück nur, was davor lag",
+            "cue": "davor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-32",
+      "type": "image",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Tom schreibt seiner Bank und verlangt die Differenz zurück.",
+      "googleFlowFileName": "YouTube Bild 32 - Tom schreibt seiner Bank.png",
+      "expectedVisual": "Tom schreibt am Küchentisch einen Brief an seine Bank",
+      "imageSequence": {
+        "mode": "continuation",
+        "referenceVisualId": "visual-16",
+        "plannedChange": "Tom now writes a letter to his bank on the same kitchen table, the 2019 letter lies open next to it."
+      },
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-32/bildprompt.txt",
+      "startCue": "Wenn du nie zugestimmt hast",
+      "keyword": "schreibst",
+      "figur": true,
+      "objectLabels": [
+        "Tom",
+        "Brief an die Bank",
+        "Brief 2019"
+      ],
+      "akzente": [
+        {
+          "cue": "nicht genehmigt",
+          "text": "nicht genehmigt"
+        },
+        {
+          "cue": "Differenz",
+          "text": "Differenz zurück"
+        },
+        {
+          "cue": "Musterbriefe",
+          "text": "Musterbrief der Verbraucherzentrale"
+        }
+      ]
+    },
+    {
+      "id": "visual-33",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Bank lehnt ab: kostenlose Schlichtungsstelle.",
+      "startCue": "Und wenn die Bank ablehnt",
+      "folie": {
+        "titel": "Bank lehnt ab?",
+        "icon": "waage",
+        "zeilen": [
+          {
+            "text": "Nicht sofort vor Gericht",
+            "cue": "Gericht"
+          },
+          {
+            "text": "Schlichtungsstelle",
+            "cue": "Schlichtungsstellen"
+          },
+          {
+            "text": "kostenlos für Verbraucher",
+            "cue": "kostenlos"
+          },
+          {
+            "text": "Sparkassen: eigener Antrag",
+            "cue": "eigenen Antrag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-34",
+      "type": "beleg",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "§ 204 BGB: Antrag bei der Streitbeilegungsstelle hemmt die Verjährung.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-34/beleg.md",
+      "startCue": "Und noch ein Vorteil",
+      "quelle": "Bürgerliches Gesetzbuch, § 204",
+      "quellenArt": "gesetz",
+      "url": "https://www.gesetze-im-internet.de/bgb/__204.html",
+      "markierungen": [
+        {
+          "text": "die Verjährung wird schon durch den Eingang des Antrags bei der Streitbeilegungsstelle gehemmt",
+          "cue": "gehemmt"
+        },
+        {
+          "text": "Hemmung der Verjährung",
+          "cue": "Gesetzbuch"
+        },
+        {
+          "text": "staatlich anerkannten Streitbeilegungsstelle",
+          "cue": "Schlichtungsantrag"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-34/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-34/beleg.json"
+    },
+    {
+      "id": "visual-35",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Kommentarfrage: Hat deine Bank um Zustimmung gebeten?",
+      "startCue": "Mich interessiert",
+      "folie": {
+        "titel": "Und deine Bank?",
+        "icon": "frage",
+        "zeilen": [
+          {
+            "text": "Um Zustimmung gebeten?",
+            "cue": "gebeten"
+          },
+          {
+            "text": "Hast du zugestimmt?",
+            "cue": "hast du zugestimmt"
+          },
+          {
+            "text": "Schreib’s in die Kommentare",
+            "cue": "Kommentare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-36",
+      "type": "folie",
+      "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
+      "scriptBeat": "Zwischenfazit: ohne Ja kein neuer Preis, drei Jahre rückwirkend zurück.",
+      "startCue": "Kurz gesagt",
+      "folie": {
+        "titel": "Kurz gesagt",
+        "icon": "gluehbirne",
+        "zeilen": [
+          {
+            "text": "Ohne dein Ja kein neuer Preis",
+            "cue": "ausdrückliches"
+          },
+          {
+            "text": "3 Jahre rückwirkend zurückholen",
+            "cue": "rückwirkend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-37",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Kapitelkarte 3: Auch die Bank darf Nein sagen",
+      "startCue": "Kapitel drei",
+      "folie": {
+        "kapitel": {
+          "nummer": 3,
+          "text": "Auch die Bank darf Nein sagen",
+          "cue": "Kapitel drei"
+        }
+      }
+    },
+    {
+      "id": "visual-38",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Einfach nie zustimmen?",
+      "startCue": "Jetzt denkst du vielleicht",
+      "folie": {
+        "icon": "kreuz",
+        "begriff": {
+          "text": "Einfach nie zustimmen?",
+          "cue": "nie zu"
+        }
+      }
+    },
+    {
+      "id": "visual-39",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Die Bank darf kündigen.",
+      "startCue": "Die Bank darf dein Konto",
+      "folie": {
+        "titel": "Die Bank darf kündigen",
+        "icon": "bank",
+        "zeilen": [
+          {
+            "text": "steht im Bürgerlichen Gesetzbuch",
+            "cue": "Gesetzbuch"
+          },
+          {
+            "text": "Private Bank: ohne Grund",
+            "cue": "keinen Grund"
+          },
+          {
+            "text": "Sparkassen: strengere Regeln",
+            "cue": "Sparkassen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-40",
+      "type": "beleg",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "§ 675h BGB: Kündigungsfrist der Bank mindestens zwei Monate.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-40/beleg.md",
+      "startCue": "Aber jede Bank muss",
+      "quelle": "Bürgerliches Gesetzbuch, § 675h",
+      "quellenArt": "gesetz",
+      "url": "https://www.gesetze-im-internet.de/bgb/__675h.html",
+      "markierungen": [
+        {
+          "text": "Die Kündigungsfrist darf zwei Monate nicht unterschreiten",
+          "cue": "zwei Monate"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-40/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-40/beleg.json"
+    },
+    {
+      "id": "visual-41",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Manche Banken kündigen Kunden, die nicht zustimmen.",
+      "startCue": "Genau das passiert",
+      "folie": {
+        "icon": "warnung",
+        "begriff": {
+          "text": "Passiert wirklich",
+          "cue": "Praxis"
+        }
+      }
+    },
+    {
+      "id": "visual-42",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Kein Recht auf den alten Preis, aber ein Recht, gefragt zu werden.",
+      "startCue": "Du hast also kein Recht",
+      "folie": {
+        "vergleich": [
+          {
+            "icon": "kreuz",
+            "oben": "Kein Recht auf",
+            "text": "alten Preis für immer",
+            "cue": "für immer"
+          },
+          {
+            "icon": "haken",
+            "oben": "Recht darauf",
+            "text": "gefragt zu werden",
+            "cue": "gefragt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-43",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Du darfst jederzeit kündigen.",
+      "startCue": "Und dieses Recht ist",
+      "folie": {
+        "icon": "haken",
+        "begriff": {
+          "text": "Du darfst jederzeit kündigen",
+          "cue": "jederzeit",
+          "betont": "jederzeit"
+        }
+      }
+    },
+    {
+      "id": "visual-44",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Vergleichen statt Nein.",
+      "startCue": "Die beste Antwort",
+      "folie": {
+        "icon": "balken",
+        "begriff": {
+          "text": "Vergleichen statt Nein",
+          "cue": "Vergleichen",
+          "betont": "Vergleichen"
+        }
+      }
+    },
+    {
+      "id": "visual-45",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "BaFin-Kontenvergleich: amtlich, kostenlos, neutral.",
+      "startCue": "Dafür gibt es seit Januar",
+      "folie": {
+        "titel": "BaFin-Kontenvergleich",
+        "icon": "laptop",
+        "zeilen": [
+          {
+            "text": "amtlich, seit 2025",
+            "cue": "amtliches"
+          },
+          {
+            "text": "kostenlos und neutral",
+            "cue": "Kostenlos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-46",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Zahlungskontengesetz: Kontowechselhilfe.",
+      "startCue": "Grundlage ist das",
+      "folie": {
+        "titel": "Zahlungskontengesetz",
+        "icon": "behoerde",
+        "zeilen": [
+          {
+            "text": "Beide Banken müssen helfen",
+            "cue": "helfen"
+          },
+          {
+            "text": "Kontowechselhilfe",
+            "cue": "Kontowechselhilfe"
+          },
+          {
+            "text": "Einmal Erlaubnis geben",
+            "cue": "Erlaubnis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-47",
+      "type": "beleg",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "§ 22 ZKG: Neue Bank fordert innerhalb von zwei Geschäftstagen an.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-47/beleg.md",
+      "startCue": "Die neue Bank fordert",
+      "quelle": "Zahlungskontengesetz, § 22",
+      "quellenArt": "gesetz",
+      "url": "https://www.gesetze-im-internet.de/zkg/__22.html",
+      "markierungen": [
+        {
+          "text": "innerhalb von zwei Geschäftstagen",
+          "cue": "zwei Geschäftstagen"
+        }
+      ],
+      "belegFile": "04-visuals/EINZELNE-VISUALS/visual-47/beleg.png",
+      "belegDatenFile": "04-visuals/EINZELNE-VISUALS/visual-47/beleg.json"
+    },
+    {
+      "id": "visual-48",
+      "type": "animation",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Kontowechselhilfe: Daueraufträge, Lastschriften und Eingänge wandern von der alten zur neuen Bank, das alte Konto schließt.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-48/remotion.md",
+      "animationSourceFile": "04-visuals/EINZELNE-VISUALS/visual-48/animation.tsx",
+      "animationExport": "YouTubeVisual48Animation",
+      "contentBrief": "Links das alte Konto, rechts das neue Konto. Bei „Daueraufträge“, „Lastschriften“ und „dreizehn Monaten“ wandern drei beschriftete Karten nacheinander von links nach rechts und rasten im neuen Konto ein. Bei „Restguthaben“ fließt ein Betrag hinüber, bei „geschlossen“ bekommt das alte Konto ein Schloss und wird blass. Bei „nicht jedem einzeln“ erscheinen um das neue Konto kleine Kontakte (Arbeitgeber, Vermieter, Versicherung) mit Haken, ohne dass Tom etwas tut. Ergebnis 15 Frames stehen lassen.",
+      "startCue": "Deine Daueraufträge",
+      "bridgeObject": "Konto",
+      "viewerChange": "Zwei Konto-Tafeln mit Bank-Icon stehen nebeneinander, darüber „Kontowechselhilfe“, dazwischen ein Pfeil: links „Altes Konto“ mit den Karten „Daueraufträge“ (z. B. Miete), „Lastschriften“ (z. B. Versicherung), „Geldeingänge“ (letzte 13 Monate) und dem grünen „Restguthaben“ (auf Wunsch), rechts „Neues Konto“ mit vier leeren, gestrichelten Plätzen. Bei „Daueraufträge“, „Lastschriften“ und „dreizehn Monaten“ hebt sich je eine Karte, fliegt im Bogen über den Pfeil und rastet im neuen Konto ein (grüner Rand, Haken); links bleibt ein leerer Platz. Bei „Restguthaben“ wandert das grüne Geld genauso hinüber. Bei „geschlossen“ wird das alte Konto blass und bekommt ein Schloss mit „geschlossen“. Bei „nicht jedem einzeln“ ziehen sich gepunktete Linien von den Karten zu Vermieter, Versicherung und Arbeitgeber, jeder bekommt einen Haken, darüber „läuft ohne Tom“. Bei „Angst“ erscheint unten „jedem einzeln Bescheid sagen“ und wird rot durchgestrichen, bei „Gesetz“ ersetzt es „geregelt im Zahlungskontengesetz“ mit gelbem Marker.",
+      "animationIntent": "Die Angst vor dem Kontowechsel ist der Papierkram. Das Bild soll zeigen, dass nicht Tom, sondern die Banken die Daueraufträge, Lastschriften und Eingänge hinüberbringen: Das alte Konto leert sich sichtbar Stück für Stück, das neue füllt sich, und am Ende sind alle Zahlungspartner versorgt, ohne dass Tom jemandem schreibt.",
+      "mechanicId": "account-switch-cards-travel-old-to-new-lock-old",
+      "visualTechniqueId": "two-account-panels-labelled-cards-arc-across-snap-in-old-panel-locks-contacts-tick",
+      "techniqueDescription": "Zwei gleich große Konto-Tafeln (je 560 × 712 px, Fläche useFlaeche().karte) mit Bank-Icon aus dem Folien-Icon-Katalog; vier feste Plätze je Tafel (120 px hoch, 142 px Raster). Jede Karte ist ein eigenes Objekt mit stabiler Identität: Beim gesprochenen Wort fliegt sie in 30 Frames auf einem Parabelbogen (90 px Hub, 5 % Skalierung, weicher Schatten nur im Flug) exakt auf den gleichen Platz im neuen Konto und rastet mit grünem Rand und Haken ein; zurück bleibt der gestrichelte Platz. Abstand zwischen zwei Flügen mindestens 10 Frames. Das alte Konto blendet auf 40 % ab, ein 3D-Schloss springt per spring() ein. Kontakte stehen in der Zeile ihrer Karte, Verbindungslinien zeichnen sich von links, Haken mit Back-Easing. Unten wechselt eine durchgestrichene Angst-Zeile zur Gesetzeszeile mit wanderndem gelbem Marker. Ergebnis wird so gelegt, dass es mindestens 15 Frames steht.",
+      "compositionFamilyId": "account-transfer-panels",
+      "toolStack": [
+        "Remotion (interpolate, spring, Easing, useVideoConfig, Img, staticFile)",
+        "React",
+        "SVG (Pfeil, Haken)",
+        "public/icons/fluent-3d (bank, kalender, quittung, notiz, euroschein, schloss, haus, schild, buero, brief, behoerde)",
+        "src/design-system/daten.tsx (DATEN, DatenBuehne, useFlaeche)"
+      ],
+      "motionSignature": {
+        "camera": "still",
+        "layout": "zwei Konto-Tafeln nebeneinander mit Pfeil dazwischen, Zahlungspartner rechts in den Zeilen ihrer Karten, Merkzeile unten",
+        "transformation": "beschriftete Karten fliegen im Bogen vom alten ins neue Konto und rasten ein, altes Konto wird blass und verschlossen, Partner bekommen Haken"
+      },
+      "repeatTechniqueReason": "",
+      "motionChannels": [
+        "Karte „Daueraufträge“ fliegt hinüber und rastet ein",
+        "Karte „Lastschriften“ fliegt hinüber und rastet ein",
+        "Karte „Geldeingänge, letzte 13 Monate“ fliegt hinüber und rastet ein",
+        "grünes „Restguthaben“ wandert hinüber",
+        "altes Konto wird blass, Schloss springt ein",
+        "Linien zu Vermieter, Versicherung, Arbeitgeber zeichnen sich, Haken erscheinen",
+        "„jedem einzeln Bescheid sagen“ wird durchgestrichen",
+        "„geregelt im Zahlungskontengesetz“ mit gelbem Marker"
+      ],
+      "visualBeats": [
+        "Altes Konto voll, neues Konto leer",
+        "Daueraufträge wandern ins neue Konto",
+        "Lastschriften wandern ins neue Konto",
+        "Geldeingänge der letzten 13 Monate wandern hinüber",
+        "Restguthaben wird übertragen",
+        "Altes Konto geschlossen",
+        "Vermieter, Versicherung und Arbeitgeber laufen ohne Tom weiter",
+        "Einzeln Bescheid sagen entfällt",
+        "Geregelt im Zahlungskontengesetz"
+      ],
+      "beatCues": [
+        "Daueraufträge",
+        "Lastschriften",
+        "dreizehn Monaten",
+        "Restguthaben",
+        "geschlossen",
+        "nicht jedem einzeln",
+        "Angst",
+        "Gesetz"
+      ]
+    },
+    {
+      "id": "visual-49",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Kontowechsel in drei Schritten.",
+      "startCue": "In der Praxis sind es",
+      "folie": {
+        "titel": "In 3 Schritten",
+        "icon": "klemmbrett",
+        "zeilen": [
+          {
+            "text": "Neues Konto zuerst eröffnen",
+            "cue": "Erstens"
+          },
+          {
+            "text": "Wechselhilfe beantragen",
+            "cue": "Zweitens"
+          },
+          {
+            "text": "Datum festlegen",
+            "cue": "Datum"
+          },
+          {
+            "text": "Altes Konto beobachten",
+            "cue": "Drittens"
+          },
+          {
+            "text": "Späte Lastschrift selbst melden",
+            "cue": "Lastschrift"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-50",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Zustimmung für die Zukunft ohne Verzicht auf alte Ansprüche.",
+      "startCue": "Bei der Zustimmung gibt es",
+      "folie": {
+        "titel": "Du kannst beides",
+        "icon": "waage",
+        "zeilen": [
+          {
+            "text": "Laut Verbraucherzentrale Hamburg",
+            "cue": "Verbraucherzentrale Hamburg"
+          },
+          {
+            "text": "Zustimmen ohne Verzicht",
+            "cue": "Ansprüche"
+          },
+          {
+            "text": "Zukunft: neu entscheiden",
+            "cue": "beides"
+          },
+          {
+            "text": "Vergangenheit: zurückfordern",
+            "cue": "Vergangenheit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-51",
+      "type": "data",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Tom wechselt: 130,80 € im Jahr gespart, in zehn Jahren 1.308 €, plus 184 € zurück, zusammen fast 1.500 €.",
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-51/remotion.md",
+      "animationSourceFile": "04-visuals/EINZELNE-VISUALS/visual-51/animation.tsx",
+      "animationExport": "YouTubeVisual51Animation",
+      "contentBrief": "Toms Jahresbalken „130,80 €“ aus Kapitel 1. Bei „null Euro“ wird er zu einer leeren Kontur „0 €“, das gesparte Stück wird grün. Bei „zehn Jahren“ stapeln sich zehn grüne Jahresstücke zu einer Säule, der Wert zählt exakt auf „1.308 €“. Bei „hundertvierundachtzig“ legt sich ein zweiter grüner Block „184 € zurück“ obendrauf. Bei „fast eintausendfünfhundert“ erscheint die Summe „1.492 €“ mit „fast 1.500 €“. Ergebnis 15 Frames stehen lassen. Hinweis: „Beispiel“.",
+      "startCue": "Schauen wir, was das für Tom",
+      "bridgeObject": "zurückfordern",
+      "dataNotesFile": "04-visuals/EINZELNE-VISUALS/visual-51/data-notes.md",
+      "viewerChange": "Oben „Toms Kontokosten im Jahr“ mit Hinweis „Beispiel“. Die Zeile „Altes Konto“ zeigt ein rotes Jahresstück mit 130,80 €, ein rot gestrichelter Pfeil führt „an die Bank“ (Bank-Icon); Tom steht als Marke am alten Konto. Bei „vergleicht“ erscheint darunter „Neues Konto“ als leere Kontur, bei „nichts kostet“ steht daneben 0 €, bei „wechselt“ springt Tom hinüber. Bei „null Euro“ wird die 0 € grün, der Weg zur Bank verschwindet, die Zeilen rücken nach oben, und das Jahresstück wird grün: Es läuft auf dem alten Weg nach rechts, biegt nach unten ab und landet als „Jahr 1“ am Boden einer Säule; links erscheint „bleibt bei Tom 130,80 € jedes Jahr“. Bei „zehn Jahren“ fallen neun gleich große Stücke „Jahr 2“ bis „Jahr 10“ darauf, der Zähler springt Jahr für Jahr exakt bis 1.308 €, eine Klammer zeigt „10 Jahre, je 130,80 €“. Bei „hundertvierundachtzig“ legt sich der dunkelgrüne Block „184 € zurück“ obendrauf, der Zähler läuft auf 1.492 €. Bei „fast eintausendfünfhundert“ umfasst eine Klammer die ganze Säule, „1.492 €“ wird dunkelgrün und „fast 1.500 €“ erscheint.",
+      "animationIntent": "Aus einer kleinen jährlichen Gebühr soll ein greifbarer Betrag werden: Das Geld, das bisher jedes Jahr zur Bank ging, bleibt nach dem Wechsel bei Tom. Dasselbe Jahresstück wird zur Einheit der Säule, so sieht man ohne Rechnen, dass zehn Jahre 1.308 € sind und die 184 € zurück das Ganze auf fast 1.500 € bringen.",
+      "mechanicId": "yearly-fee-slab-redirected-from-bank-to-savings-stack",
+      "visualTechniqueId": "red-fee-slab-turns-green-leaves-bank-arrow-ten-year-slabs-stack-plus-refund-block",
+      "techniqueDescription": "Eine €-Skala für die ganze Säule (1.492 € = 720 px, 1 € = 0,483 px): ein Jahresstück 130,80 € = 63,1 px hoch, 184 € = 88,8 px, alle 480 px breit; zehn Stücke = 631,2 px = 1.308 €. Das Jahresstück aus der Zeile „Altes Konto“ ist dasselbe Objekt wie das erste Säulenstück: Farbe Rot → Grün (interpolateColors), Weg als L-Kurve auf dem alten Pfeil zur Bank nach rechts und dann senkrecht in die Säule. Startlage um 190 px tiefer (vertikal mittig), rückt bei „null Euro“ nach oben. Neun Stücke fallen mit Ease-in je 7 Frames versetzt; der Zähler zeigt stufenweise exakt n × 130,80 € (2 Nachkommastellen, 1.308 € ganzzahlig), danach ganzzahlig 1.308 € → 1.492 €. Block 184 € fällt in 18 Frames. Klammern zeichnen sich von der Mitte auf. Rechnung wird im Code geprüft (wirft bei Abweichung). Ergebnis steht mindestens 15 Frames.",
+      "compositionFamilyId": "savings-stack-column",
+      "toolStack": [
+        "Remotion (interpolate, interpolateColors, Easing, useVideoConfig, Img, staticFile)",
+        "React",
+        "SVG (Pfeil zur Bank, Klammern)",
+        "public/icons/fluent-3d (bank)",
+        "src/design-system/daten.tsx (DATEN, DatenBuehne, useFlaeche, skala, euroText)"
+      ],
+      "motionSignature": {
+        "camera": "still",
+        "layout": "links zwei Kontozeilen und ein großer Zähler, rechts eine senkrechte Säule aus Jahresstücken auf einer €-Skala",
+        "transformation": "rotes Jahresstück verlässt den Weg zur Bank, wird grün und zur Basis einer Säule, auf die neun gleiche Stücke und der 184-€-Block fallen"
+      },
+      "repeatTechniqueReason": "",
+      "motionChannels": [
+        "neues Konto erscheint als leere Kontur, dann 0 €",
+        "Tom-Marke springt vom alten ins neue Konto",
+        "Jahresstück wird grün und wandert vom Weg zur Bank in die Säule",
+        "neun Jahresstücke fallen, Zähler steigt Jahr für Jahr bis 1.308 €",
+        "Block „184 € zurück“ fällt obendrauf, Zähler läuft auf 1.492 €",
+        "Klammer um die Säule, „fast 1.500 €“ erscheint"
+      ],
+      "visualBeats": [
+        "Altes Konto: 130,80 € im Jahr an die Bank",
+        "Tom vergleicht: neues Konto erscheint",
+        "Neues Konto: 0 €",
+        "Tom wechselt",
+        "Die 130,80 € bleiben bei Tom",
+        "Zehn Jahre: 1.308 €",
+        "Plus 184 € zurück: 1.492 €",
+        "Zusammen fast 1.500 €"
+      ],
+      "beatCues": [
+        "Schauen wir",
+        "vergleicht",
+        "nichts kostet",
+        "wechselt",
+        "null Euro",
+        "zehn Jahren",
+        "hundertvierundachtzig",
+        "fast eintausendfünfhundert"
+      ]
+    },
+    {
+      "id": "visual-52",
+      "type": "folie",
+      "chapter": "Kapitel 3 — Auch die Bank darf Nein sagen",
+      "scriptBeat": "Zwischenfazit: vergleichen statt Nein, Wechseln ist einfach.",
+      "startCue": "Merk dir: Du musst nicht",
+      "folie": {
+        "titel": "Merk dir",
+        "icon": "gluehbirne",
+        "zeilen": [
+          {
+            "text": "Nicht Nein sagen, vergleichen",
+            "cue": "vergleichen"
+          },
+          {
+            "text": "Wechseln ist einfach",
+            "cue": "Wechseln"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-53",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Kapitelkarte 4: Was das für dich heißt",
+      "startCue": "Kapitel vier",
+      "folie": {
+        "kapitel": {
+          "nummer": 4,
+          "text": "Was das für dich heißt",
+          "cue": "Kapitel vier"
+        }
+      }
+    },
+    {
+      "id": "visual-54",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Typische Fälle, keine Rechtsberatung.",
+      "startCue": "Nicht jeder ist Tom",
+      "folie": {
+        "icon": "klemmbrett",
+        "begriff": {
+          "text": "Vier typische Fälle",
+          "cue": "Fälle",
+          "betont": "Fälle"
+        }
+      }
+    },
+    {
+      "id": "visual-55",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Fall 1: Brief mit neuen Preisen liegt da.",
+      "startCue": "Fall eins",
+      "folie": {
+        "titel": "Fall 1: Brief liegt da",
+        "icon": "brief",
+        "zeilen": [
+          {
+            "text": "Nicht sofort zustimmen",
+            "cue": "Klick nicht"
+          },
+          {
+            "text": "Neuen Preis aufs Jahr rechnen",
+            "cue": "aufs Jahr"
+          },
+          {
+            "text": "BaFin-Vergleich prüfen",
+            "cue": "BaFin-Vergleich"
+          },
+          {
+            "text": "Zustimmen, Modell wählen, wechseln",
+            "cue": "entscheidest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-56",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Fall 2: Mehr gezahlt, nie zugestimmt.",
+      "startCue": "Fall zwei",
+      "folie": {
+        "titel": "Fall 2: Nie zugestimmt",
+        "icon": "wecker",
+        "zeilen": [
+          {
+            "text": "Mehr gezahlt, nie zugestimmt",
+            "cue": "nie aktiv"
+          },
+          {
+            "text": "Musterbrief holen",
+            "cue": "Musterbrief"
+          },
+          {
+            "text": "Noch dieses Jahr abschicken",
+            "cue": "dieses Jahr"
+          },
+          {
+            "text": "2023 verjährt an Silvester",
+            "cue": "Silvester",
+            "betont": "Silvester"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-57",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Fall 3: Filiale wirklich nötig.",
+      "startCue": "Fall drei",
+      "folie": {
+        "titel": "Fall 3: Filiale nötig",
+        "icon": "bank",
+        "zeilen": [
+          {
+            "text": "Bargeld, Beratung, Papier",
+            "cue": "Bargeld"
+          },
+          {
+            "text": "Gebühr kann okay sein",
+            "cue": "Konto mit Gebühr"
+          },
+          {
+            "text": "Günstigeres Modell prüfen",
+            "cue": "günstigeres Modell"
+          },
+          {
+            "text": "Oft reicht ein kleineres Paket",
+            "cue": "kleineres Paket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-58",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Fall 4: jung, Ausbildung, Studium.",
+      "startCue": "Fall vier",
+      "folie": {
+        "titel": "Fall 4: Du bist jung",
+        "icon": "doktorhut",
+        "zeilen": [
+          {
+            "text": "Ausbildung, Studium, unter 25",
+            "cue": "Ausbildung"
+          },
+          {
+            "text": "Eigene Konten für junge Leute",
+            "cue": "junge Leute"
+          },
+          {
+            "text": "Günstig: höchstens 30 € im Jahr",
+            "cue": "dreißig"
+          },
+          {
+            "text": "Mehr? Dann vergleichen",
+            "cue": "lohnt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visual-59",
+      "type": "image",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Tom fordert 184 € zurück und eröffnet ein Konto, das nichts kostet.",
+      "googleFlowFileName": "YouTube Bild 59 - Tom antwortet seiner Bank.png",
+      "expectedVisual": "Tom wirft einen Brief ein und hält eine neue Bankkarte",
+      "imageSequence": {
+        "mode": "continuation",
+        "referenceVisualId": "visual-32",
+        "plannedChange": "Tom now stands at a yellow mailbox, drops his letter in and holds a new bank card in the other hand, smiling."
+      },
+      "planFile": "04-visuals/EINZELNE-VISUALS/visual-59/bildprompt.txt",
+      "startCue": "Und was macht Tom",
+      "keyword": "Brief",
+      "figur": true,
+      "objectLabels": [
+        "Tom",
+        "Briefkasten",
+        "neue Bankkarte"
+      ],
+      "akzente": [
+        {
+          "cue": "hundertvierundachtzig",
+          "text": "184 € zurück"
+        },
+        {
+          "cue": "nicht zu",
+          "text": "nicht zugestimmt"
+        },
+        {
+          "cue": "eröffnet",
+          "text": "neues Konto: 0 €"
+        }
+      ]
+    },
+    {
+      "id": "visual-60",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Tom hat geantwortet, nur anders als erwartet.",
+      "startCue": "Seine Bank hat ihn gefragt",
+      "folie": {
+        "icon": "haendedruck",
+        "begriff": {
+          "text": "Tom hat geantwortet",
+          "cue": "geantwortet",
+          "betont": "geantwortet"
+        }
+      }
+    },
+    {
+      "id": "visual-61",
+      "type": "folie",
+      "chapter": "Kapitel 4 — Was das für dich heißt",
+      "scriptBeat": "Abo-Bitte.",
+      "startCue": "Wenn dir das Video",
+      "folie": {
+        "icon": "glocke",
+        "begriff": {
+          "text": "FinanzNeo abonnieren",
+          "cue": "abonnier"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "version": 2,
+  "title": "Girokonto-Gebühren: teurer, obwohl du nie zugestimmt hast",
+  "fps": 30,
+  "timingSource": "03-audio/word-timings.json",
+  "cutRule": "voice-beat-and-chapter-driven",
+  "fixedVisualCount": false,
+  "visuals": [
+    {
+      "id": "visual-01",
+      "type": "image",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-02",
+      "type": "image",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-03",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-04",
+      "type": "data",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-05",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-06",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-07",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-08",
+      "type": "data",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-09",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-10",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-11",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-12",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-13",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-14",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-15",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-16",
+      "type": "image",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-17",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-18",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-19",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-20",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-21",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-22",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-23",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-24",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-25",
+      "type": "data",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-26",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-27",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-28",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-29",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-30",
+      "type": "data",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-31",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-32",
+      "type": "image",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-33",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-34",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-35",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-36",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-37",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-38",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-39",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-40",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-41",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-42",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-43",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-44",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-45",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-46",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-47",
+      "type": "beleg",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-48",
+      "type": "animation",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-49",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-50",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-51",
+      "type": "data",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-52",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-53",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-54",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-55",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-56",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-57",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-58",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-59",
+      "type": "image",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-60",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    },
+    {
+      "id": "visual-61",
+      "type": "folie",
+      "startFrame": 0,
+      "durationFrames": 0
+    }
+  ]
+}

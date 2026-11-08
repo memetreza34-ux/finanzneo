@@ -1,0 +1,84 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2025/2025102.html",
+  "endUrl": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2025/2025102.html",
+  "quelle": "Bundesgerichtshof, Pressemitteilung 102/2025",
+  "quellenArt": "behoerde",
+  "seitenTitel": "Der Bundesgerichtshof - Presse : Pressemitteilungen aus dem Jahr 2025 - Bundesgerichtshof entscheidet über Musterfeststellungsklage zur Rückzahlung von Kontoführungsentgelten",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 2979,
+  "seitenY": 180,
+  "sha256": "35f5b00de7547966dbe0c77fce19a41fabc03ba4ce98cbb23ef2977caa3bc9a2",
+  "auszugZeichen": 890,
+  "teile": [
+    {
+      "art": "text",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 266
+    },
+    {
+      "art": "text",
+      "x": 0,
+      "y": 1521,
+      "w": 640,
+      "h": 110
+    },
+    {
+      "art": "text",
+      "x": 0,
+      "y": 2869,
+      "w": 640,
+      "h": 110
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "Urteil vom 3. Juni 2025",
+      "cue": "Juni",
+      "rects": [
+        {
+          "x": 10,
+          "y": 246,
+          "w": 142,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "text": "regelmäßigen Verjährungsfrist von drei Jahren",
+      "cue": "drei Jahren",
+      "rects": [
+        {
+          "x": 359,
+          "y": 2891,
+          "w": 236,
+          "h": 18
+        },
+        {
+          "x": 10,
+          "y": 2914,
+          "w": 40,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "text": "mit dem Schluss des Jahres",
+      "cue": "Ende des Jahres",
+      "rects": [
+        {
+          "x": 348,
+          "y": 1589,
+          "w": 166,
+          "h": 18
+        }
+      ]
+    }
+  ]
+}

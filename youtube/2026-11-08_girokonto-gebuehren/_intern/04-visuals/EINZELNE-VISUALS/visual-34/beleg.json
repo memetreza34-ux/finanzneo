@@ -1,0 +1,83 @@
+{
+  "standard": "finanzneo-youtube-beleg-v1",
+  "url": "https://www.gesetze-im-internet.de/bgb/__204.html",
+  "endUrl": "https://www.gesetze-im-internet.de/bgb/__204.html",
+  "quelle": "Bürgerliches Gesetzbuch, § 204",
+  "quellenArt": "gesetz",
+  "seitenTitel": "§ 204 BGB - Einzelnorm",
+  "abgerufenAm": "2026-11-08",
+  "bild": "beleg.png",
+  "skala": 4,
+  "innenRand": 12,
+  "bildBreite": 640,
+  "bildHoehe": 424,
+  "seitenY": 201,
+  "sha256": "c25f5a4c503e8fbc4f1d262ef4768a57de90cf4408c3c9f50c910ccb6cb26b6f",
+  "auszugZeichen": 569,
+  "teile": [
+    {
+      "art": "text",
+      "x": 197,
+      "y": 0,
+      "w": 413,
+      "h": 64
+    },
+    {
+      "art": "text",
+      "x": 197,
+      "y": 274,
+      "w": 413,
+      "h": 150
+    }
+  ],
+  "markierungen": [
+    {
+      "text": "die Verjährung wird schon durch den Eingang des Antrags bei der Streitbeilegungsstelle gehemmt",
+      "cue": "gehemmt",
+      "rects": [
+        {
+          "x": 271,
+          "y": 383,
+          "w": 303,
+          "h": 13
+        },
+        {
+          "x": 271,
+          "y": 396,
+          "w": 203,
+          "h": 13
+        }
+      ]
+    },
+    {
+      "text": "Hemmung der Verjährung",
+      "cue": "Gesetzbuch",
+      "rects": [
+        {
+          "x": 295,
+          "y": 21,
+          "w": 212,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "text": "staatlich anerkannten Streitbeilegungsstelle",
+      "cue": "Schlichtungsantrag",
+      "rects": [
+        {
+          "x": 400,
+          "y": 306,
+          "w": 112,
+          "h": 13
+        },
+        {
+          "x": 313,
+          "y": 319,
+          "w": 112,
+          "h": 13
+        }
+      ]
+    }
+  ]
+}
