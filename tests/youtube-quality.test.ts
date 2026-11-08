@@ -188,7 +188,7 @@ test('V3: Veränderungs-Beats werden Animation (oder statischWeil), Mindestantei
   assert.ok(!fehler(v3({scriptBeat: 'Ein Investment gegenüber der Bank.'})).some((f) => f.startsWith('visual-02: Beat zeigt')));
 });
 
-test('V3: neue YouTube-Projekte starten mit Qualitätsregeln V3', async () => {
+test('V4: neue YouTube-Projekte starten mit Qualitätsregeln V4 (schließt V3 ein)', async () => {
   const {readFileSync} = await import('node:fs');
-  assert.match(readFileSync('scripts/scaffold-finanzneo-youtube.mjs', 'utf8'), /qualityRules:YOUTUBE_QUALITY_RULES_V3_ID,/);
+  assert.match(readFileSync('scripts/scaffold-finanzneo-youtube.mjs', 'utf8'), /qualityRules:YOUTUBE_QUALITY_RULES_V4_ID,/);
 });

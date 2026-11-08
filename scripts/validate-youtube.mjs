@@ -33,7 +33,7 @@ import {
   EXPORT_DIR,
   SCRIPT_FILE,
   YOUTUBE_QUALITY_RULES_IDS,
-  YOUTUBE_QUALITY_RULES_V3_ID,
+  istV3Regel,
   internWurzel,
 } from './lib/youtube-contract.mjs';
 import {pruefeYouTubeQualitaet} from './lib/youtube-quality.mjs';
@@ -200,8 +200,8 @@ if (index) {
     }
   }
   errors.push(...validateYouTubeMotionVariety(index.visuals ?? []));
-  // Cover V1 (Regel V3): fester Thumbnail-Text statt Flow-Text.
-  if (index.qualityRules === YOUTUBE_QUALITY_RULES_V3_ID) errors.push(...pruefeCover(index.thumbnail?.cover));
+  // Cover V1 (ab Regel V3): fester Thumbnail-Text statt Flow-Text.
+  if (istV3Regel(index.qualityRules)) errors.push(...pruefeCover(index.thumbnail?.cover));
 
   // Qualitätsregeln (finanzneo-youtube-quality-v1): Haltezeit, Hook, Kommentarfrage, Stilvorlage.
   if (YOUTUBE_QUALITY_RULES_IDS.includes(index.qualityRules)) {

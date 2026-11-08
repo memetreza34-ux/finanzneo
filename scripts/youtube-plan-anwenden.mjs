@@ -9,9 +9,11 @@
 // chapter, cue, beat, bridgeObject, brief}. Beleg-Visuals (echter Quellen-Screenshot, docs/YOUTUBE-BELEG-SZENEN.md):
 // {type:'beleg', chapter, cue, beat, quelle, quellenArt, url, markierungen:[{text, cue}], entfernen?}.
 // Erklär-Folien (docs/YOUTUBE-BILDMIX-UND-COVER.md): {type:'folie', chapter, cue, beat, folie:{titel?, icon?, <eine Form>}}
-// Formen: begriff · ablauf · vergleich · zahl · zeilen · metapher · wolke · zitat; Icons aus `npm run youtube:icons -- --liste`.
+// Formen: begriff · ablauf · vergleich · zahl · zeilen · metapher · wolke · zitat · kapitel; Icons aus `npm run youtube:icons -- --liste`.
 // Metapher-Sticker (metapher/wolke): {sticker, motiv} — fehlt der Sticker in public/sticker/, bekommt Flow einen Sticker-Auftrag. Cover: thumbnail.cover = {zeilen:[..], marker, ton?, kicker?}.
-// keyword/bridgeObject prüft youtube:validate (Qualitätsregeln V2), Belege V3.
+// keyword/bridgeObject prüft youtube:validate (Qualitätsregeln V2), Belege V3. Regel V4: `export const dramaturgie`
+// {kapitelFazit, rechenbeispiel, leitbild, fuerDich, kurzWeil?} → index.dramaturgie (docs/YOUTUBE-DRAMATURGIE-V4.md);
+// Kapitelkarte = Folienform kapitel {nummer, text, cue}.
 //
 // Schreibt Visual-Index, alle Einzel-Bildprompts, die Flow-Übergabe (Batch 1 = nur Thumbnail
 // als Stilvorlage, Fortsetzungen immer in einem späteren Batch als ihre Referenz), die Motion-
@@ -50,7 +52,7 @@ if (!existsSync(planPfad)) {
   console.error(`Visual-Plan fehlt: ${planPfad}`);
   process.exit(1);
 }
-const {title, thumbnail, visuals, story} = await import(`${pathToFileURL(planPfad).href}?t=${Date.now()}`);
+const {title, thumbnail, visuals, story, dramaturgie} = await import(`${pathToFileURL(planPfad).href}?t=${Date.now()}`);
 
 const write = (rel, content) => {
   const p = resolve(root, rel);
@@ -108,6 +110,7 @@ const stickerJobs = new Map();
 
 index.title = title;
 if (story) index.story = story;
+if (dramaturgie !== undefined) index.dramaturgie = dramaturgie;
 index.thumbnail.googleFlowFileName = thumbnail.file;
 // Cover V1: Flow zeichnet nur das Motiv rechts, den Text setzt youtube:cover exakt.
 if (thumbnail.cover) index.thumbnail.cover = thumbnail.cover;

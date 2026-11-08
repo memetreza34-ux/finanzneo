@@ -1,7 +1,7 @@
 // Erklär-Folie (finanzneo-youtube-folie-v2): weiße Folie, wenig Text, farbiges 3D-Icon — das
 // Finanzbär-Prinzip. Jedes Teil erscheint beim gesprochenen Wort (`marken`, in der Reihenfolge von
 // folieCues); betonte Stellen bekommen den gelben FinanzNeo-Marker (derselbe wie in Belegen und auf
-// dem Cover). Formen: zeilen · zahl · begriff · ablauf · vergleich · metapher · wolke · zitat.
+// dem Cover). Formen: zeilen · zahl · begriff · ablauf · vergleich · metapher · wolke · zitat · kapitel.
 // Metapher-Sticker kommen aus der Kanal-Bibliothek public/sticker/ (scripts/lib/youtube-sticker.mjs).
 // Regel: docs/YOUTUBE-BILDMIX-UND-COVER.md · Icons: scripts/lib/youtube-icons.mjs
 
@@ -22,6 +22,7 @@ export type FolieDaten = {
   metapher?: {sticker: string; text?: string; betont?: string};
   wolke?: {sticker: string; woerter: Teil[]};
   zitat?: {text: string; von: string; betont?: string};
+  kapitel?: {nummer: number; text: string};
 };
 
 const WEISS = '#FFFFFF';
@@ -269,7 +270,27 @@ const Zitat: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken})
   );
 };
 
+/**
+ * Kapitelkarte (Regel V4, Finanzbär-Analyse 08.11.2026): dunkle Fläche als klarer Rhythmuswechsel zwischen den
+ * weißen Folien. Nummer und Titel stehen sofort, die grüne Linie zieht sich beim gesprochenen Titel durch.
+ */
+const Kapitel: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken}) => {
+  const frame = useCurrentFrame();
+  const ab = marken[0] ?? 0;
+  const {nummer, text} = folie.kapitel!;
+  return (
+    <AbsoluteFill style={{backgroundColor: DATEN.text, fontFamily: FONT.body, color: WEISS, alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34, maxWidth: 1500}}>
+        <Ein ab={SOFORT} style={{fontSize: 52, fontWeight: 700, letterSpacing: 6, color: DATEN.neutral}}>KAPITEL {nummer}</Ein>
+        <Ein ab={SOFORT} style={{fontSize: 108, fontWeight: 800, letterSpacing: -1, lineHeight: 1.08, textAlign: 'center'}}>{text}</Ein>
+        <div style={{width: 220, height: 10, borderRadius: 5, backgroundColor: DATEN.gruen, transformOrigin: 'center', transform: `scaleX(${weich(frame, ab, 16).toFixed(3)})`}} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const FolieVisual: React.FC<{folie: FolieDaten; marken: number[]}> = ({folie, marken}) => {
+  if (folie.kapitel) return <Kapitel folie={folie} marken={marken} />;
   const inhalt = folie.zahl ? (
     <Zahl folie={folie} marken={marken} />
   ) : folie.begriff ? (

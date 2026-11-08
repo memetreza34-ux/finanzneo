@@ -11,8 +11,13 @@ import {
   YOUTUBE_SPEECH_WPM,
   YOUTUBE_STYLE_REFERENCE_MARKER,
   YOUTUBE_BINDUNG_RULES_IDS,
-  YOUTUBE_QUALITY_RULES_V3_ID,
+  YOUTUBE_QUALITY_RULES_V4_ID,
   YOUTUBE_V3_MAX_HOLD_SECONDS,
+  YOUTUBE_V4_SPEECH_WPM,
+  YOUTUBE_V4_MIN_WOERTER,
+  YOUTUBE_ABO_BITTE_PATTERN,
+  YOUTUBE_DISCLAIMER_PATTERN,
+  istV3Regel,
   YOUTUBE_V3_MAX_BILD_ANTEIL,
   YOUTUBE_VERAENDERUNG_PATTERN,
   YOUTUBE_ANIMATION_MIN_SHARE,
@@ -40,13 +45,15 @@ export const findeCue = (woerter, cue, ab = 0) => {
   return -1;
 };
 
-const sekunden = (woerter) => (woerter * 60) / YOUTUBE_SPEECH_WPM;
+/** Sprechtempo der Regelversion: V4 rechnet mit der schnelleren Kanalstimme (160 Wörter/Min). */
+export const sprechTempo = (qualityRules) => (qualityRules === YOUTUBE_QUALITY_RULES_V4_ID ? YOUTUBE_V4_SPEECH_WPM : YOUTUBE_SPEECH_WPM);
+const sekunden = (woerter, tempo = YOUTUBE_SPEECH_WPM) => (woerter * 60) / tempo;
 
 /**
  * Geschätzte Startwörter und längste Haltezeit je Visual. Akzente auf einem Standbild zählen als
  * neue sichtbare Information und teilen die Haltezeit.
  */
-export const schaetzeHaltezeiten = (scriptText, visuals) => {
+export const schaetzeHaltezeiten = (scriptText, visuals, tempo = YOUTUBE_SPEECH_WPM) => {
   const woerter = skriptWoerter(scriptText);
   const fehler = [];
   const starts = [];
@@ -74,7 +81,7 @@ export const schaetzeHaltezeiten = (scriptText, visuals) => {
     }
     marken.push(naechster);
     let laengste = 0;
-    for (let m = 1; m < marken.length; m++) laengste = Math.max(laengste, sekunden(marken[m] - marken[m - 1]));
+    for (let m = 1; m < marken.length; m++) laengste = Math.max(laengste, sekunden(marken[m] - marken[m - 1], tempo));
     return {id: v.id, type: v.type, startWort: start, laengsteHaltung: laengste};
   });
   return {woerter, ergebnis, fehler};
@@ -88,10 +95,11 @@ export const schaetzeHaltezeiten = (scriptText, visuals) => {
 export const pruefeYouTubeQualitaet = ({index, scriptText, prompts, bildprompt, echteHaltezeiten = null}) => {
   const fehler = [];
   const visuals = index.visuals ?? [];
-  const {woerter, ergebnis, fehler: cueFehler} = schaetzeHaltezeiten(scriptText, visuals);
+  const tempo = sprechTempo(index.qualityRules);
+  const {woerter, ergebnis, fehler: cueFehler} = schaetzeHaltezeiten(scriptText, visuals, tempo);
   fehler.push(...cueFehler);
 
-  const maxHalten = index.qualityRules === YOUTUBE_QUALITY_RULES_V3_ID ? YOUTUBE_V3_MAX_HOLD_SECONDS : YOUTUBE_IMAGE_MAX_HOLD_SECONDS;
+  const maxHalten = istV3Regel(index.qualityRules) ? YOUTUBE_V3_MAX_HOLD_SECONDS : YOUTUBE_IMAGE_MAX_HOLD_SECONDS;
   for (const e of ergebnis) {
     if (!['image', 'beleg', 'folie'].includes(e.type) || e.startWort === null) continue;
     const echt = echteHaltezeiten?.get(e.id);
@@ -107,7 +115,7 @@ export const pruefeYouTubeQualitaet = ({index, scriptText, prompts, bildprompt, 
   const hookKapitel = visuals[0]?.chapter;
   const ersterInhalt = visuals.findIndex((v) => v.chapter !== hookKapitel);
   if (ersterInhalt > 0 && ergebnis[ersterInhalt]?.startWort != null) {
-    const hook = sekunden(ergebnis[ersterInhalt].startWort);
+    const hook = sekunden(ergebnis[ersterInhalt].startWort, tempo);
     if (hook > YOUTUBE_HOOK_MAX_SECONDS) fehler.push(`Hook dauert geschätzt ${hook.toFixed(0)} s bis zum ersten Kapitel (max. ${YOUTUBE_HOOK_MAX_SECONDS} s). Intro kürzen.`);
   }
 
@@ -141,7 +149,8 @@ export const pruefeYouTubeQualitaet = ({index, scriptText, prompts, bildprompt, 
   }
 
   if (YOUTUBE_BINDUNG_RULES_IDS.includes(index.qualityRules)) fehler.push(...pruefeBindungV2({index, scriptText, ergebnis, woerter, ersterInhalt, bildprompt}));
-  if (index.qualityRules === YOUTUBE_QUALITY_RULES_V3_ID) fehler.push(...pruefeBelegeV3({visuals, woerter}), ...pruefeBildmixV3({ergebnis, woerter}), ...pruefeAnimationV3({visuals, ergebnis, woerter}));
+  if (istV3Regel(index.qualityRules)) fehler.push(...pruefeBelegeV3({visuals, woerter, tempo}), ...pruefeBildmixV3({ergebnis, woerter}), ...pruefeAnimationV3({visuals, ergebnis, woerter}));
+  if (index.qualityRules === YOUTUBE_QUALITY_RULES_V4_ID) fehler.push(...pruefeDramaturgieV4({index, scriptText, ergebnis, woerter}));
 
   return {fehler, haltezeiten: ergebnis, wortzahl: woerter.length};
 };
@@ -215,11 +224,11 @@ export const pruefeBindungV2 = ({index, scriptText, ergebnis, woerter, ersterInh
  * werden mit einem echten Quellen-Screenshot gezeigt. Einer je volle 90 s Sprechzeit, mindestens 3,
  * und der erste spätestens im ersten inhaltlichen Kapitel nach dem Hook.
  */
-export const pruefeBelegeV3 = ({visuals, woerter}) => {
+export const pruefeBelegeV3 = ({visuals, woerter, tempo = YOUTUBE_SPEECH_WPM}) => {
   const fehler = [];
   const belege = visuals.filter((v) => v.type === 'beleg');
-  const soll = youtubeBelegSoll(sekunden(woerter.length));
-  if (belege.length < soll) fehler.push(`Nur ${belege.length} Beleg-Szene(n) mit echtem Quellen-Screenshot; für ${Math.round(sekunden(woerter.length) / 60)} min Sprechzeit sind mindestens ${soll} Pflicht (docs/YOUTUBE-BELEG-SZENEN.md).`);
+  const soll = youtubeBelegSoll(sekunden(woerter.length, tempo));
+  if (belege.length < soll) fehler.push(`Nur ${belege.length} Beleg-Szene(n) mit echtem Quellen-Screenshot; für ${Math.round(sekunden(woerter.length, tempo) / 60)} min Sprechzeit sind mindestens ${soll} Pflicht (docs/YOUTUBE-BELEG-SZENEN.md).`);
   const kapitel = [...new Set(visuals.map((v) => v.chapter))];
   const erstesInhaltsKapitel = kapitel[1];
   if (belege.length && erstesInhaltsKapitel) {
@@ -271,6 +280,132 @@ export const pruefeAnimationV3 = ({visuals, ergebnis, woerter}) => {
   const anteil = woerter.length ? animiert / woerter.length : 0;
   if (anteil < YOUTUBE_ANIMATION_MIN_SHARE) {
     fehler.push(`Animationen zeigen nur ${Math.round(anteil * 100)} % der Sprechzeit (mindestens ${Math.round(YOUTUBE_ANIMATION_MIN_SHARE * 100)} %, Richtwert 20–30 %). Rechnungen, Vergleiche und Veränderungen animieren.`);
+  }
+  return fehler;
+};
+
+const gesetzt = (s) => typeof s === 'string' && s.trim() !== '' && !s.trim().startsWith('[');
+
+/** Kapitel in Reihenfolge mit Wortbereich [start, ende) aus den geschätzten Visual-Starts. */
+export const kapitelBereiche = (visuals, ergebnis, wortzahl) => {
+  const kapitel = [];
+  visuals.forEach((v, k) => {
+    const s = ergebnis[k]?.startWort ?? null;
+    const kap = kapitel.find((x) => x.name === v.chapter);
+    if (!kap) kapitel.push({name: v.chapter, start: s, erstes: v});
+    else if (kap.start === null && s !== null) kap.start = s;
+  });
+  kapitel.forEach((kap, i) => {
+    kap.ende = kapitel.slice(i + 1).find((x) => x.start !== null)?.start ?? wortzahl;
+  });
+  return kapitel;
+};
+
+/**
+ * V4 — Dramaturgie nach der Finanzbär-Analyse (Arman, 08.11.2026; docs/FINANZBAER-ANALYSE.md).
+ * Felder im Visual-Plan (`export const dramaturgie`), landen als index.dramaturgie:
+ *   kurzWeil?        Begründung, wenn das Skript unter YOUTUBE_V4_MIN_WOERTER bleibt
+ *   kapitelFazit     {[Kapitel]: cue} — ein Satz zum Mitnehmen in der zweiten Hälfte jedes Kapitels (außer Hook und letztem)
+ *   rechenbeispiel   {was, schritte:[cue, …≥3], ueberraschung: cue} über mind. 2 Inhaltskapitel — oder null + rechenbeispielWeil
+ *   leitbild         Nummer des Bildes, das als Fortsetzung (ref) in mind. 3 Kapiteln wiederkommt — oder null + leitbildWeil
+ *   fuerDich         {kapitel, faelle:[cue, …≥2]} — letztes Kapitel: „Was das für dich heißt“, Fälle nach Situation
+ * Dazu: Jedes Kapitel nach dem Hook beginnt mit einer Kapitelkarte (folie.kapitel), und vor dem Ende des ersten
+ * Inhaltskapitels steht weder eine Abo-Bitte noch ein gesprochener Disclaimer.
+ */
+export const pruefeDramaturgieV4 = ({index, scriptText, ergebnis, woerter}) => {
+  const fehler = [];
+  const visuals = index.visuals ?? [];
+  const d = index.dramaturgie ?? {};
+  const kapitel = kapitelBereiche(visuals, ergebnis, woerter.length);
+  const inhalt = kapitel.slice(1);
+  const kapitelVon = (wort) => kapitel.findLast((x) => x.start !== null && x.start <= wort)?.name;
+
+  if (woerter.length < YOUTUBE_V4_MIN_WOERTER && !gesetzt(d.kurzWeil)) {
+    fehler.push(`Skript hat ${woerter.length} Wörter (Ziel ${YOUTUBE_V4_MIN_WOERTER}–2.200, also 10–14 min). Mehr Substanz einplanen oder dramaturgie.kurzWeil begründen, warum das Thema nicht mehr hergibt.`);
+  }
+
+  const roh = scriptText.replace(/^\s*\[[^\]]*\]\s*$/gm, '').split(/\s+/).filter((w) => normWort(w));
+  const ersterInhalt = inhalt[0];
+  if (ersterInhalt) {
+    const vorher = roh.slice(0, ersterInhalt.ende).join(' ');
+    const abo = YOUTUBE_ABO_BITTE_PATTERN.exec(vorher);
+    if (abo) fehler.push(`Abo-Bitte („${abo[0]}“) vor dem Ende von „${ersterInhalt.name}“. Erst echten Wert liefern, die Bitte frühestens danach.`);
+    const hinweis = YOUTUBE_DISCLAIMER_PATTERN.exec(vorher);
+    if (hinweis) fehler.push(`Gesprochener Hinweis („${hinweis[0]}“) vor dem ersten Inhalt. Er gehört in die Beschreibung (05-publishing/sources-disclaimer.txt), nicht als Pflichtblock an den Anfang.`);
+  }
+
+  for (const kap of inhalt) {
+    const f = kap.erstes?.type === 'folie' ? kap.erstes.folie : null;
+    if (!f?.kapitel) fehler.push(`Kapitel „${kap.name}“ beginnt ohne Kapitelkarte (folie mit Form kapitel: {nummer, text, cue}).`);
+  }
+
+  for (const kap of inhalt.slice(0, -1)) {
+    const cue = d.kapitelFazit?.[kap.name];
+    if (!gesetzt(cue)) {
+      fehler.push(`Kapitel „${kap.name}“: Zwischenfazit fehlt (dramaturgie.kapitelFazit: ein Satz zum Mitnehmen am Kapitelende).`);
+      continue;
+    }
+    if (kap.start === null) continue;
+    const i = findeCue(woerter, cue, kap.start);
+    if (i < 0 || i >= kap.ende) fehler.push(`Kapitel „${kap.name}“: Zwischenfazit „${cue}“ steht nicht in diesem Kapitel.`);
+    else if (i < kap.start + (kap.ende - kap.start) / 2) fehler.push(`Kapitel „${kap.name}“: Zwischenfazit „${cue}“ steht in der ersten Hälfte. Es gehört ans Kapitelende.`);
+  }
+
+  if (d.rechenbeispiel === null) {
+    if (!gesetzt(d.rechenbeispielWeil)) fehler.push('dramaturgie.rechenbeispiel ist null: in rechenbeispielWeil begründen, warum das Thema ohne durchlaufende Rechnung auskommt.');
+  } else {
+    const r = d.rechenbeispiel ?? {};
+    const schritte = (Array.isArray(r.schritte) ? r.schritte : []).filter(gesetzt);
+    if (!gesetzt(r.was) || schritte.length < 3) {
+      fehler.push('dramaturgie.rechenbeispiel braucht was und mindestens 3 schritte (Cues der Rechnung, die durchs Video läuft).');
+    } else {
+      let cursor = 0;
+      const kapitelDerSchritte = new Set();
+      for (const cue of schritte) {
+        const i = findeCue(woerter, cue, cursor);
+        if (i < 0) {
+          fehler.push(`Rechenbeispiel: Schritt „${cue}“ nicht (in Reihenfolge) im Skript gefunden.`);
+          continue;
+        }
+        cursor = i + 1;
+        const kap = kapitelVon(i);
+        if (kap && kap !== kapitel[0]?.name) kapitelDerSchritte.add(kap);
+      }
+      if (kapitelDerSchritte.size < 2) fehler.push(`Rechenbeispiel läuft nur durch ${kapitelDerSchritte.size} Inhaltskapitel. Es soll das Video tragen: mindestens 2 Kapitel.`);
+    }
+    if (!gesetzt(r.ueberraschung)) fehler.push('dramaturgie.rechenbeispiel.ueberraschung fehlt (Cue der Stelle, an der die Rechnung überrascht).');
+    else if (findeCue(woerter, r.ueberraschung) < 0) fehler.push(`Rechenbeispiel: Überraschung „${r.ueberraschung}“ nicht im Skript gefunden.`);
+  }
+
+  if (d.leitbild === null) {
+    if (!gesetzt(d.leitbildWeil)) fehler.push('dramaturgie.leitbild ist null: in leitbildWeil begründen, warum kein Bild wiederkommt.');
+  } else {
+    const id = typeof d.leitbild === 'number' ? `visual-${String(d.leitbild).padStart(2, '0')}` : d.leitbild;
+    const basis = visuals.find((v) => v.id === id);
+    if (!basis || basis.type !== 'image') {
+      fehler.push(`dramaturgie.leitbild „${d.leitbild ?? ''}“ ist kein Bild-Visual. Ein Bild festlegen, das als Fortsetzung (ref) wiederkommt.`);
+    } else {
+      const ref = new Map(visuals.map((v) => [v.id, v.imageSequence?.referenceVisualId ?? null]));
+      const fuehrtZu = (v) => {
+        for (let x = v.id, n = 0; x && n < visuals.length; x = ref.get(x), n++) if (x === id) return true;
+        return false;
+      };
+      const kapitelMitLeitbild = new Set(visuals.filter((v) => v.type === 'image' && fuehrtZu(v)).map((v) => v.chapter));
+      if (kapitelMitLeitbild.size < 3) fehler.push(`Leitbild ${id} kommt nur in ${kapitelMitLeitbild.size} Kapitel(n) vor. Es soll wiederkehren: in mindestens 3 Kapiteln als Fortsetzung (ref).`);
+    }
+  }
+
+  const letztes = kapitel.at(-1);
+  const fd = d.fuerDich ?? {};
+  if (!gesetzt(fd.kapitel) || fd.kapitel !== letztes?.name || inhalt.length === 0) {
+    fehler.push(`dramaturgie.fuerDich.kapitel muss das letzte Kapitel sein („Was das für dich heißt“, aktuell „${letztes?.name ?? ''}“).`);
+  } else {
+    const faelle = (Array.isArray(fd.faelle) ? fd.faelle : []).filter(gesetzt);
+    if (faelle.length < 2) fehler.push('dramaturgie.fuerDich.faelle braucht mindestens 2 Fälle nach Situation (Cues), klar als Beispiel, nicht als Beratung.');
+    for (const cue of faelle) {
+      const i = letztes.start === null ? -1 : findeCue(woerter, cue, letztes.start);
+      if (i < 0 || i >= letztes.ende) fehler.push(`„Was das für dich heißt“: Fall „${cue}“ steht nicht im letzten Kapitel.`);
+    }
   }
   return fehler;
 };

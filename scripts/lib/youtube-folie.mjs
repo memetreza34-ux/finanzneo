@@ -16,7 +16,7 @@ export const YOUTUBE_FOLIE_MAX_ZEICHEN = 46;
 export const YOUTUBE_FOLIE_TITEL_MAX_ZEICHEN = 40;
 /** Kurze Beschriftungen neben Icons (Ablauf, Vergleich). */
 export const YOUTUBE_FOLIE_KURZ_MAX_ZEICHEN = 24;
-export const YOUTUBE_FOLIE_FORMEN = ['zeilen', 'zahl', 'begriff', 'ablauf', 'vergleich', 'metapher', 'wolke', 'zitat'];
+export const YOUTUBE_FOLIE_FORMEN = ['zeilen', 'zahl', 'begriff', 'ablauf', 'vergleich', 'metapher', 'wolke', 'zitat', 'kapitel'];
 export const YOUTUBE_FOLIE_ZITAT_MAX_ZEICHEN = 220;
 
 const text = (wert) => typeof wert === 'string' && wert.trim() && !wert.trim().startsWith('[');
@@ -31,6 +31,7 @@ const text = (wert) => typeof wert === 'string' && wert.trim() && !wert.trim().s
  *   metapher:  {sticker, motiv?, cue, text?, betont?}          Metapher-Sticker groß, optional ein Satz darunter
  *   wolke:     {sticker, motiv?, woerter:[{text,cue}]}          Sticker in der Mitte, 3–6 Begriffe erscheinen drumherum
  *   zitat:     {text, von, cue, betont?}                        Zitat, kursiv, mit Quelle
+ *   kapitel:   {nummer, text, cue}                              Kapitelkarte (dunkel), eröffnet ein Kapitel (Regel V4)
  * Sticker kommen aus der Kanal-Bibliothek (scripts/lib/youtube-sticker.mjs). `motiv` ist nur Pflicht, wenn
  * der Sticker dort noch fehlt — `optionen.stickerVorhanden(name)` sagt das (ohne Funktion: keine Prüfung).
  */
@@ -111,6 +112,10 @@ export const pruefeFoliePlan = (visual, optionen = {}) => {
     kurz(f.zitat.von, 'folie.zitat.von', 40);
     cue(f.zitat.cue, 'folie.zitat');
     betont(f.zitat, 'folie.zitat');
+  } else if (form === 'kapitel') {
+    if (!Number.isInteger(f.kapitel.nummer) || f.kapitel.nummer < 1) fehler.push(`${id}: folie.kapitel.nummer ist eine ganze Zahl ab 1.`);
+    kurz(f.kapitel.text, 'folie.kapitel.text', YOUTUBE_FOLIE_TITEL_MAX_ZEICHEN);
+    cue(f.kapitel.cue, 'folie.kapitel');
   } else if (form === 'vergleich') {
     const zeilen = Array.isArray(f.vergleich) ? f.vergleich : [];
     if (zeilen.length < 2 || zeilen.length > 3) fehler.push(`${id}: folie.vergleich braucht 2–3 Varianten.`);
@@ -135,13 +140,14 @@ export const folieCues = (folie) => {
   if (folie.metapher) return [folie.metapher.cue].filter(Boolean);
   if (folie.wolke) return (folie.wolke.woerter ?? []).map((w) => w.cue).filter(Boolean);
   if (folie.zitat) return [folie.zitat.cue].filter(Boolean);
+  if (folie.kapitel) return [folie.kapitel.cue].filter(Boolean);
   return (folie.zeilen ?? []).map((z) => z.cue).filter(Boolean);
 };
 
 /** Sichtbarer Text einer Folie (für Bezugsprüfungen). */
 export const folieText = (folie) => {
   if (!folie) return '';
-  const teile = [folie.titel, folie.zahl?.wert, folie.zahl?.label, folie.begriff?.text, folie.ablauf?.von?.text, folie.ablauf?.nach?.text, ...(folie.ablauf?.punkte ?? []).map((p) => p.text), ...(folie.vergleich ?? []).flatMap((z) => [z.oben, z.text, z.hinweis]), ...(folie.zeilen ?? []).map((z) => z.text), folie.metapher?.text, ...(folie.wolke?.woerter ?? []).map((w) => w.text), folie.zitat?.text];
+  const teile = [folie.titel, folie.zahl?.wert, folie.zahl?.label, folie.begriff?.text, folie.ablauf?.von?.text, folie.ablauf?.nach?.text, ...(folie.ablauf?.punkte ?? []).map((p) => p.text), ...(folie.vergleich ?? []).flatMap((z) => [z.oben, z.text, z.hinweis]), ...(folie.zeilen ?? []).map((z) => z.text), folie.metapher?.text, ...(folie.wolke?.woerter ?? []).map((w) => w.text), folie.zitat?.text, folie.kapitel?.text];
   return teile.filter(Boolean).join(' ');
 };
 

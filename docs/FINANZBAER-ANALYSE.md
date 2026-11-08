@@ -156,14 +156,14 @@ Feste Marke, sofort erkennbar:
 
 ### Sofort
 1. ✅ **Stimmtempo testen** (erledigt 08.11.2026): Testclip mit 165, 180 und 195 Wörtern/Min angehört, Arman wählte erst 180, im fertigen Video war das „viel zu schnell“: jetzt 160. Steht in `youtube/_kanal/stimme/stimme.json`.
-2. **Pflichtblock streichen:** Hinweis als kleine Einblendung, die Abo-Bitte erst nach dem ersten echten Aha.
-3. **Zwischenfazit als Regel:** Jeder Abschnitt endet mit einem Satz, den man mitnimmt.
+2. ✅ **Pflichtblock streichen** (Regel V4, 08.11.2026): Hinweis als kleine Einblendung, die Abo-Bitte erst nach dem ersten echten Aha.
+3. ✅ **Zwischenfazit als Regel** (Regel V4): Jeder Abschnitt endet mit einem Satz, den man mitnimmt.
 
 ### Beim nächsten Video
-4. **Länge auf 1.800–2.500 Wörter:** Das sind bei 180 Wörtern/Min 10–14 Minuten und bei einem Wechsel alle 8 Sekunden rund 75–105 Visuals. Dafür muss das Thema genug hergeben, sonst lieber kürzer.
-5. **Ein durchlaufendes Rechenbeispiel** mit mindestens einer Überraschung pro Video
-6. **Wiederkehrendes Leitbild und Kapitelkarten** als feste Bausteine
-7. **„Was das für dich heißt“ am Ende:** Fälle nach Situation statt „meiner Meinung“, klar als Beispiel und nicht als Beratung
+4. ✅ **Länge auf 1.600–2.200 Wörter** (Regel V4): Das sind bei 160 Wörtern/Min 10–14 Minuten und bei einem Wechsel alle 8 Sekunden rund 75–105 Visuals. Dafür muss das Thema genug hergeben, sonst lieber kürzer.
+5. ✅ **Ein durchlaufendes Rechenbeispiel** (Regel V4) mit mindestens einer Überraschung pro Video
+6. ✅ **Wiederkehrendes Leitbild und Kapitelkarten** (Regel V4) als feste Bausteine
+7. ✅ **„Was das für dich heißt“ am Ende** (Regel V4): Fälle nach Situation statt „meiner Meinung“, klar als Beispiel und nicht als Beratung
 8. **Fester Plan:** ein Tag und eine Uhrzeit pro Woche
 
 ### Danach
@@ -182,4 +182,4 @@ Feste Marke, sofort erkennbar:
 
 - **Rechtsfrage Stimme:** vor Monetarisierung klären, auch ob KI-Stimmen zu kennzeichnen sind (schon in `docs/MAC-WEITERARBEIT.md` notiert).
 - **Unsere eigenen Daten fehlen:** Für den Kanal sind noch keine Studio-Zahlen erfasst. Ohne sie wissen wir nicht, wo unsere Zuschauer abspringen. Allgemeine Richtwerte aus dem Netz widersprechen sich stark (20–70 % Verlust in den ersten 30 Sekunden), deshalb zählen am Ende unsere eigenen Kurven.
-- **Noch nicht in Regeln oder Validatoren übernommen:** Dieses Dokument ist eine Empfehlung. Jede Änderung braucht erst deine Entscheidung.
+- **Übernommen als Regel V4 (08.11.2026):** Punkte 2–7 prüft `youtube:validate` für neue Projekte, siehe `docs/YOUTUBE-DRAMATURGIE-V4.md`. Punkt 8 und alles unter „Danach“ sind noch offen.

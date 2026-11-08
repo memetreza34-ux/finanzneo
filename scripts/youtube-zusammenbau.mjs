@@ -20,7 +20,7 @@
 import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {basename, relative, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {ACTIVE_WORD_COLOR, AUDIO_INBOX, IMAGE_INBOX, INTERN_DIR, SCRIPT_FILE, SUBTITLE_MODE, YOUTUBE_ENDCARD_SECONDS, YOUTUBE_PUBLISHING_FILES, YOUTUBE_IMAGE_WARN_HOLD_SECONDS, YOUTUBE_QUALITY_RULES_IDS, YOUTUBE_QUALITY_RULES_V3_ID, internWurzel} from './lib/youtube-contract.mjs';
+import {ACTIVE_WORD_COLOR, AUDIO_INBOX, IMAGE_INBOX, INTERN_DIR, SCRIPT_FILE, SUBTITLE_MODE, YOUTUBE_ENDCARD_SECONDS, YOUTUBE_PUBLISHING_FILES, YOUTUBE_IMAGE_WARN_HOLD_SECONDS, YOUTUBE_QUALITY_RULES_IDS, istV3Regel, internWurzel} from './lib/youtube-contract.mjs';
 import {verbindeAudioTeile} from './youtube-audio-teile.mjs';
 import {folieCues, folieDoodles, folieSticker} from './lib/youtube-folie.mjs';
 import {doodleNachweise, ladeDoodles} from './lib/youtube-doodle.mjs';
@@ -307,7 +307,7 @@ if (fehler.length) {
 
 // Bildgrund: Animationen und Endkarte übernehmen den gemessenen Hintergrund der Flow-Bilder.
 // Nur für Projekte mit Kanal-Stilvorlage (ab 17.10.2026); ältere Videos behalten DATEN.grund.
-const bildGrund = index.qualityRules !== YOUTUBE_QUALITY_RULES_V3_ID && index.imageWorld?.styleMaster === 'kanal'
+const bildGrund = !istV3Regel(index.qualityRules) && index.imageWorld?.styleMaster === 'kanal'
   ? messeBildGrund(visuals.filter((v) => v.type === 'image' && v.bild).map((v) => resolve(inbox, v.googleFlowFileName)))
   : null;
 
@@ -328,7 +328,7 @@ const zeitplan = {
   audio: `youtube/${slug}/${audioDatei}`,
   untertitel: args.includes('--untertitel'),
   // Bildwelt seit 30.10.2026: Regel-V3-Videos sind durchgehend weiß, ältere bleiben Creme.
-  flaeche: index.qualityRules === YOUTUBE_QUALITY_RULES_V3_ID ? 'weiss' : 'creme',
+  flaeche: istV3Regel(index.qualityRules) ? 'weiss' : 'creme',
   ...(bildGrund ? {grund: bildGrund.grund} : {}),
   visuals: visuals.map((v) => {
     const ohneDatei = {...v};

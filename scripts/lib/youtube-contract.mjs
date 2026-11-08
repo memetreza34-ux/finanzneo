@@ -123,9 +123,16 @@ export const YOUTUBE_QUALITY_RULES_V2_ID = 'finanzneo-youtube-quality-v2';
 // Wachsen/Schrumpfen, Fluss von A nach B), wird Animation — oder das Visual begründet mit `statischWeil`,
 // warum ein Standbild besser ist. Dazu ein Mindestanteil Animation.
 export const YOUTUBE_QUALITY_RULES_V3_ID = 'finanzneo-youtube-quality-v3';
-export const YOUTUBE_QUALITY_RULES_IDS = [YOUTUBE_QUALITY_RULES_ID, YOUTUBE_QUALITY_RULES_V2_ID, YOUTUBE_QUALITY_RULES_V3_ID];
+// V4 = V3 + Dramaturgie nach der Finanzbär-Analyse (Arman, 08.11.2026, docs/FINANZBAER-ANALYSE.md):
+// kein Pflichtblock vor dem ersten Inhalt, Zwischenfazit je Kapitel, Länge, durchlaufendes Rechenbeispiel,
+// Kapitelkarten, wiederkehrendes Leitbild, „Was das für dich heißt“ am Ende. Schätzt mit 160 Wörtern/Min.
+export const YOUTUBE_QUALITY_RULES_V4_ID = 'finanzneo-youtube-quality-v4';
+export const YOUTUBE_QUALITY_RULES_IDS = [YOUTUBE_QUALITY_RULES_ID, YOUTUBE_QUALITY_RULES_V2_ID, YOUTUBE_QUALITY_RULES_V3_ID, YOUTUBE_QUALITY_RULES_V4_ID];
 /** Regeln, die die V2-Bindung (Hook, Figur, keyword, bridgeObject) einschließen. */
-export const YOUTUBE_BINDUNG_RULES_IDS = [YOUTUBE_QUALITY_RULES_V2_ID, YOUTUBE_QUALITY_RULES_V3_ID];
+export const YOUTUBE_BINDUNG_RULES_IDS = [YOUTUBE_QUALITY_RULES_V2_ID, YOUTUBE_QUALITY_RULES_V3_ID, YOUTUBE_QUALITY_RULES_V4_ID];
+/** Regeln, die alles aus V3 einschließen (Belege, Bildmix, Animation, Cover, weiße Fläche). */
+export const YOUTUBE_V3_RULES_IDS = [YOUTUBE_QUALITY_RULES_V3_ID, YOUTUBE_QUALITY_RULES_V4_ID];
+export const istV3Regel = (id) => YOUTUBE_V3_RULES_IDS.includes(id);
 /** Beat-Text, der eine sichtbare Veränderung beschreibt (Wortgrenzen auch für Umlaute). */
 export const YOUTUBE_VERAENDERUNG_PATTERN = /→|->|(?<!\p{L})(?:vs\.?|gegen|statt|wächst|wachsen|steigt|steigen|sinkt|sinken|schrumpft|schrumpfen|fällt|verdoppelt|halbiert|summiert|addiert|übertragen|überträgt|fließt|fließen|wandert|wandern|wird zu|werden zu|von [\d.,]+\s?(?:€|%|Euro|Prozent)? auf)(?!\p{L})/iu;
 /** Mindestanteil der Sprechzeit, die eine Animation zeigt (Richtwert 20–30 %). */
@@ -135,6 +142,13 @@ export const YOUTUBE_HOOK_ANNOUNCEMENT_PATTERN = /\b(?:in diesem video|heute (?:
 /** Sprechtempo des echten FinanzNeo-Voiceovers inkl. Pausen (gemessen: Supermarkt-Tricks 141,6 und
  *  0-%-Finanzierung 142,1 Wörter/Min.; vorher 154 ohne Pausen → Haltezeiten wurden ~10 % unterschätzt). */
 export const YOUTUBE_SPEECH_WPM = 142;
+/** V4: Kanalstimme seit 08.11.2026 auf 160 Wörter/Min inkl. Pausen (youtube/_kanal/stimme/stimme.json → tempo). */
+export const YOUTUBE_V4_SPEECH_WPM = 160;
+/** V4: Ziel 10–14 min ≈ 1.600–2.200 Wörter. Kürzer nur mit `dramaturgie.kurzWeil` (Thema gibt nicht mehr her). */
+export const YOUTUBE_V4_MIN_WOERTER = 1600;
+/** V4: Abo-Bitte und gesprochener Disclaimer erst nach dem ersten Inhaltskapitel (erst Wert, dann Bitte). */
+export const YOUTUBE_ABO_BITTE_PATTERN = /abonnier|(?:lass|lasst|da\s?lassen)\b[^.!?]{0,20}\babo\b|\bein abo da\b|glocke/i;
+export const YOUTUBE_DISCLAIMER_PATTERN = /keine\s+(?:anlage|steuer|finanz|rechts)?beratung|keine\s+anlageempfehlung|keine\s+empfehlung/i;
 /** Ein Standbild ohne neue sichtbare Information höchstens so lange (geschätzt aus dem Skript). */
 export const YOUTUBE_IMAGE_MAX_HOLD_SECONDS = 8;
 /** V3 (Bildmix nach Finanzbär-Analyse): schnellere Wechsel — höchstens 6 s ohne neue Information. */
