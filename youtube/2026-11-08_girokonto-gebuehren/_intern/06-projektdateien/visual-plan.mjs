@@ -9,12 +9,12 @@ export const title = 'Girokonto-Gebühren: teurer, obwohl du nie zugestimmt hast
 export const story = {
   protagonist: 'Tom',
   reason: 'Tom ist ein Rechenbeispiel (Annahme): 2019 Erhöhung von 6,90 € auf 10,90 €/Monat ohne aktive Zustimmung; heute 130,80 €/Jahr; 4 € × 46 Monate = 184 € zurückforderbar; Wechsel spart 1.308 € in zehn Jahren.',
-  figurBild: 1,
+  // Bildstil zeigt keine Personen (Arman, 11.11.2026): Tom ist nur im Ton, sein Brief ist das Leitbild.
 };
 
 export const thumbnail = {
   file: 'YouTube Thumbnail - Girokonto-Gebuehren.png',
-  prompt: 'A simple hand-drawn illustration in the right half of the image: a man in his thirties holds an opened bank letter and looks at it with raised eyebrows; a red price tag is attached to the letter. Left half stays empty.',
+  prompt: 'In the right half of the image, large: an opened white envelope with a bank letter sticking out, a small red price tag hanging from the letter, and a green bank card leaning against the envelope. Left half stays empty pure white.',
   cover: {zeilen: ['Konto teurer?', 'Geld zurück!'], marker: 'Geld zurück!', ton: 'gruen'},
 };
 
@@ -22,19 +22,13 @@ const folie = (chapter, cue, beat, inhalt) => ({type: 'folie', chapter, cue, bea
 const karte = (chapter, cue, nummer, text) => folie(chapter, cue, `Kapitelkarte ${nummer}: ${text}`, {kapitel: {nummer, text, cue}});
 const beleg = (chapter, cue, beat, quelle, quellenArt, url, markierungen) => ({type: 'beleg', chapter, cue, beat, quelle, quellenArt, url, markierungen});
 
-const TOM = 'Tom is a friendly man in his mid-thirties with short dark hair, a light stubble and a dark green sweater.';
-
 const plan = [
   // HOOK
-  {key: 'leitbild', type: 'image', chapter: K0, cue: 'Tom, vierunddreißig, hat Post', beat: 'Tom hat Post von seiner Bank: Das Konto wird teurer.',
-    keyword: 'Post', name: 'Tom mit dem Brief seiner Bank', expected: 'Tom am Küchentisch mit einem geöffneten Brief der Bank',
-    prompt: `${TOM} He sits at a simple kitchen table and holds an opened letter from his bank. On the letter the large heading "Ihr Girokonto wird teurer" and below the line "Bitte stimmen Sie zu". He looks at it surprised. A coffee mug and the opened envelope lie on the table.`,
-    labels: ['Tom', 'Brief der Bank', 'Küchentisch'], akzente: [{cue: 'teurer', text: 'Konto wird teurer'}]},
-  {key: 'frage', type: 'image', chapter: K0, cue: 'Tom fragt sich', beat: 'Tom überlegt: Was passiert, wenn ich nicht zustimme?',
-    keyword: 'zustimme', name: 'Tom zögert beim Zustimmen', expected: 'Tom hält den Stift über dem Brief und zögert', ref: 'leitbild', figur: true,
-    change: 'Tom now holds a pen above the letter and hesitates, a thoughtful look; everything else stays the same.',
-    prompt: `${TOM} He sits at the same kitchen table with the same opened bank letter "Ihr Girokonto wird teurer" and holds a pen above the line "Bitte stimmen Sie zu", hesitating with a thoughtful look.`,
-    labels: ['Tom', 'Stift', 'Brief der Bank'], akzente: [{cue: 'überrascht', text: 'Die Antwort überrascht'}, {cue: 'Geld zurück', text: 'Geld zurück?'}]},
+  folie(K0, 'Tom, vierunddreißig, hat Post', 'Tom hat Post von seiner Bank: Das Konto wird teurer.',
+    {metapher: {sticker: 'streamline-freehand-color:envelope-letter-front', cue: 'Post', text: 'Ihr Konto wird teurer', betont: 'teurer'}}),
+  folie(K0, 'Tom fragt sich', 'Tom überlegt: Was passiert, wenn ich nicht zustimme?',
+    {wolke: {sticker: 'streamline-freehand-color:cash-payment-pen-signature', woerter: [
+      {text: 'Zustimmen?', cue: 'zustimme'}, {text: 'Überraschung', cue: 'überrascht'}, {text: 'Geld zurück?', cue: 'Geld zurück'}]}}),
 
   // KAPITEL 1
   karte(K1, 'Kapitel eins', 1, 'Was dein Konto wirklich kostet'),
@@ -78,12 +72,9 @@ const plan = [
     {icon: 'quittung', zahl: {wert: '10,90 €', label: 'Grundpreis im Monat', cue: 'Grundpreis'}}),
   folie(K1, 'Aber bei diesem Grundpreis', 'Bei diesem Grundpreis ist etwas faul.',
     {icon: 'lupe', begriff: {text: 'Etwas ist faul', cue: 'faul', betont: 'faul'}}),
-  {key: 'brief2019', type: 'image', chapter: K1, cue: 'Zweitausendneunzehn kam ein Brief', beat: 'Der Brief von 2019 mit Kleingedrucktem, Tom heftet ihn ab.',
-    keyword: 'Brief', name: 'Toms Brief von 2019', expected: 'Tom heftet einen älteren Bankbrief mit Kleingedrucktem in einen Ordner', ref: 'leitbild', figur: true,
-    change: 'Instead of the new letter Tom files an older letter dated "2019" into a ring binder; the small print at the bottom of the letter is visible.',
-    prompt: `${TOM} He sits at the same kitchen table and files an older bank letter into an open ring binder labelled "Bank". The letter shows the date "2019", the line "Neuer Preis: 10,90 € pro Monat" and at the bottom small print "Wenn Sie nicht widersprechen, gilt das als Zustimmung." He looks relaxed and unbothered.`,
-    labels: ['Tom', 'Brief 2019', 'Ordner', 'Kleingedrucktes'],
-    akzente: [{cue: 'sechs Euro neunzig', text: '6,90 € → 10,90 €'}, {cue: 'Kleingedruckten', text: '„gilt als Zustimmung“'}, {cue: 'widersprochen', text: 'nie widersprochen'}]},
+  folie(K1, 'Zweitausendneunzehn kam ein Brief', 'Der Brief von 2019 mit Kleingedrucktem, Tom heftet ihn ab.',
+    {wolke: {sticker: 'streamline-freehand-color:envelope-paper-document', woerter: [
+      {text: '6,90 → 10,90 €', cue: 'sechs Euro neunzig'}, {text: 'Schweigen = Ja?', cue: 'Kleingedruckten'}, {text: 'kein Widerspruch', cue: 'widersprochen'}]}}),
   folie(K1, 'Merk dir also', 'Zwischenfazit: aufs Jahr rechnen und mit 60 € vergleichen.',
     {titel: 'Merk dir', icon: 'gluehbirne', zeilen: [
       {text: 'Konto aufs Jahr rechnen', cue: 'aufs Jahr'},
@@ -143,12 +134,9 @@ const plan = [
       {text: 'Neuer Preis gilt ab dann', cue: 'diesem Tag'},
       {text: 'Zurück nur, was davor lag', cue: 'davor'},
     ]}),
-  {key: 'schreibt', type: 'image', chapter: K2, cue: 'Wenn du nie zugestimmt hast', beat: 'Tom schreibt seiner Bank und verlangt die Differenz zurück.',
-    keyword: 'schreibst', name: 'Tom schreibt seiner Bank', expected: 'Tom schreibt am Küchentisch einen Brief an seine Bank', ref: 'brief2019', figur: true,
-    change: 'Tom now writes a letter to his bank on the same kitchen table, the 2019 letter lies open next to it.',
-    prompt: `${TOM} He sits at the same kitchen table with the ring binder and writes a letter to his bank. The open letter on the table starts with "Rückforderung der Kontoführungsentgelte". The old letter dated "2019" lies next to it. He looks focused and determined.`,
-    labels: ['Tom', 'Brief an die Bank', 'Brief 2019'],
-    akzente: [{cue: 'nicht genehmigt', text: 'nicht genehmigt'}, {cue: 'Differenz', text: 'Differenz zurück'}, {cue: 'Musterbriefe', text: 'Musterbrief der Verbraucherzentrale'}]},
+  folie(K2, 'Wenn du nie zugestimmt hast', 'Tom schreibt seiner Bank und verlangt die Differenz zurück.',
+    {wolke: {sticker: 'streamline-freehand-color:edit-pen-write-paper', woerter: [
+      {text: 'nicht genehmigt', cue: 'nicht genehmigt'}, {text: 'Differenz zurück', cue: 'Differenz'}, {text: 'Musterbrief', cue: 'Musterbriefe'}]}}),
   folie(K2, 'Und wenn die Bank ablehnt', 'Bank lehnt ab: kostenlose Schlichtungsstelle.',
     {titel: 'Bank lehnt ab?', icon: 'waage', zeilen: [
       {text: 'Nicht sofort vor Gericht', cue: 'Gericht'},
@@ -270,12 +258,9 @@ const plan = [
       {text: 'Günstig: höchstens 30 € im Jahr', cue: 'dreißig'},
       {text: 'Mehr? Dann vergleichen', cue: 'lohnt'},
     ]}),
-  {key: 'antwort', type: 'image', chapter: K4, cue: 'Und was macht Tom', beat: 'Tom fordert 184 € zurück und eröffnet ein Konto, das nichts kostet.',
-    keyword: 'Brief', name: 'Tom antwortet seiner Bank', expected: 'Tom wirft einen Brief ein und hält eine neue Bankkarte', ref: 'schreibt', figur: true,
-    change: 'Tom now stands at a yellow mailbox, drops his letter in and holds a new bank card in the other hand, smiling.',
-    prompt: `${TOM} He stands next to a simple yellow mailbox on a sunny street, drops his sealed letter to the bank into it and holds a new bank card in his other hand. He smiles confidently.`,
-    labels: ['Tom', 'Briefkasten', 'neue Bankkarte'],
-    akzente: [{cue: 'hundertvierundachtzig', text: '184 € zurück'}, {cue: 'nicht zu', text: 'nicht zugestimmt'}, {cue: 'eröffnet', text: 'neues Konto: 0 €'}]},
+  folie(K4, 'Und was macht Tom', 'Tom fordert 184 € zurück und eröffnet ein Konto, das nichts kostet.',
+    {wolke: {sticker: 'streamline-freehand-color:mailbox-post-1', woerter: [
+      {text: '184 € zurück', cue: 'hundertvierundachtzig'}, {text: 'nicht zugestimmt', cue: 'nicht zu'}, {text: 'neues Konto: 0 €', cue: 'eröffnet'}]}}),
   folie(K4, 'Seine Bank hat ihn gefragt', 'Tom hat geantwortet, nur anders als erwartet.',
     {icon: 'haendedruck', begriff: {text: 'Tom hat geantwortet', cue: 'geantwortet', betont: 'geantwortet'}}),
   folie(K4, 'Wenn dir das Video', 'Abo-Bitte.',
@@ -292,6 +277,7 @@ export const dramaturgie = {
     schritte: ['hundertdreißig Euro achtzig im Jahr', 'achtundvierzig Euro im Jahr', 'hundertvierundachtzig Euro, die Tom', 'eintausenddreihundertacht Euro'],
     ueberraschung: 'gehört gar nicht der Bank',
   },
-  leitbild: nummer.get('leitbild'),
+  leitbild: null,
+  leitbildWeil: 'Keine Flow-Szenenbilder (Arman, 11.11.2026, Finanzbär-Prinzip: kleine Clipart + Text auf Weiß). Wiederkehrend sind Toms Brief als Doodle (Hook, Kapitel 1, 2, 4) und sein Jahresbalken in den Datenszenen.',
   fuerDich: {kapitel: K4, faelle: ['Fall eins', 'Fall zwei', 'Fall drei', 'Fall vier']},
 };

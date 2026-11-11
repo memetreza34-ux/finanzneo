@@ -6,45 +6,43 @@ YouTube Thumbnail - Girokonto-Gebuehren.png
 
 Generate this image together with the other images of its batch (at most 5 in parallel). Rename it immediately to the exact final file name above as soon as it returns. Verify that the visual matches the script beat, reads clearly at first glance, follows the Editorial Finance image world, uses horizontal 16:9 and contains only German text. If REFERENCE_IMAGE points to an approved prior visual, attach that exact file before generating and preserve its composition while making only the planned change; such an image always belongs to a later batch than its reference. If any check fails, regenerate the same image number before the next batch starts. Never render the file name inside the image.
 
-STYLE_REFERENCE:
-FinanzNeo Stilvorlage.png — attach this approved FinanzNeo style master to EVERY image as a style reference (from youtube/_kanal/FinanzNeo Stilvorlage.png in the repository). Copy only its drawing style: warm cream background, gentle pencil-like outlines, softly painted flat fills, muted palette and hand-lettered labels. Never copy its composition, amount of detail, people, objects or text — the composition always follows the current scene.
 
 REFERENCE_IMAGE:
 NONE
 
 THUMBNAIL PROMPT:
-Soft hand-drawn 2D editorial illustration, not a photo. A simple hand-drawn illustration in the right half of the image: a man in his thirties holds an opened bank letter and looks at it with raised eyebrows; a red price tag is attached to the letter. Left half stays empty.
+Soft 3D icon-style illustration of objects only (smooth clay-like shapes, gentle soft shading, rounded edges), isolated on a pure white background, not a photo. No people, no hands, no faces. In the right half of the image, large: an opened white envelope with a bank letter sticking out, a small red price tag hanging from the letter, and a green bank card leaning against the envelope. Left half stays empty pure white.
 
-COVER LAYOUT (FinanzNeo Cover V1): NO TEXT, NO LETTERS, NO NUMBERS anywhere in this image — the headline is added later. Put the main subject large and close in the RIGHT 45 % of the frame with a clear facial expression or one strong object. Keep the LEFT 55 % completely empty plain warm cream background without objects, lines or shadows.
+COVER LAYOUT (FinanzNeo Cover V1): NO TEXT, NO LETTERS, NO NUMBERS anywhere in this image — the headline is added later. Put the main subject large and close in the RIGHT 45 % of the frame with a clear facial expression or one strong object. Keep the LEFT 55 % completely empty pure white without objects, lines or shadows.
 
 TEXT IN THIS IMAGE: Only the exact words and numbers written in quotes in the prompt may appear in the image. Never invent extra prices, numbers, brand names, headlines or captions.
 
-
+This thumbnail is the STYLE MASTER of the whole video: every later image attaches it as a style reference.
 
 FINANZNEO_IMAGE_WORLD: finanzneo-editorial-finance-v1
 FINANZNEO_IMAGE_SERIES: finanzneo-editorial-consistency-v1
 GENERATED_IMAGE_ASPECT_RATIO: 16:9
 
 IMAGE WORLD:
-FinanzNeo Editorial Finance V1 — the hand-drawn look of video 1 and 2 (Arman, 17.10.2026).
+FinanzNeo White 3D (Arman, 11.11.2026): keeps the FinanzNeo Editorial Finance V1 logic (one spoken thought, one clear visual) in a clean white explainer look like successful German finance channels.
 
 CORE:
-One spoken thought becomes one simple visual idea that is understandable at first glance.
+One spoken thought becomes one simple visual idea that is understandable at first glance. The image shows only the object or objects that carry the idea. Never people, characters, faces, hands or body parts; a story's protagonist is only heard, never shown. Text, numbers and labels are added later in the video, not drawn into the image.
 
-STYLE (STRICT — the drawing style never changes):
-Soft hand-drawn editorial illustration, like a calm finance explainer book: gentle pencil-like outlines, softly painted flat color fills with a very light paper feel, warm cream background, muted earthy palette (sand, terracotta, sage green, dusty blue, warm gray) with at most one stronger accent color for the key information. Simple, friendly, slightly rounded shapes; people are simplified illustrated characters; labels look neatly hand-lettered. No heavy shading, no dramatic lighting, no dark or saturated backgrounds; never photorealistic, never a photo, never a glossy 3D render.
+STYLE (STRICT — the same in every image):
+Soft 3D icon-style illustration of everyday objects: smooth clay-like shapes, gentle soft shading, rounded edges, clean simple materials. Bright, friendly, saturated but not neon colors; never photorealistic, never a photo, never a sketch or pencil drawing.
 
-COMPOSITION (FREE — follows the scene):
-Choose whatever explains this exact sentence best: a full everyday scene with several people and objects, a single object in close-up, a wide landscape metaphor (path, stairs, mountain, bridge, scale), a top-down plan or a side-by-side comparison. A full, detailed scene is just as welcome as a sparse one. It must stay readable at first glance with one clear focal point.
+COMPOSITION:
+One to three objects, large and centered or on the side named in the prompt, cut out on a pure white background. No room, no landscape, no furniture unless the prompt names it, no floor line, no background pattern. Generous white space.
 
 BACKGROUND:
-Warm cream, always light. Water, sky or ground are drawn as calm flat color areas, never as a dark full-frame background.
+Pure white (#FFFFFF), always. At most a very soft shadow directly under the subject.
 
 ANTI-AI-SLOP:
-Avoid decorative neon finance glow, holograms, floating coin showers, futuristic dashboards, generic UI cards, miniature cities, glowing networks, podiums, cinematic spectacle and glossy toy-like 3D.
+Avoid decorative neon finance glow, holograms, floating coin showers, futuristic dashboards, generic UI cards, miniature cities, glowing networks, podiums and cinematic spectacle.
 
 TEXT:
-No automatic generic headline. Very little text: only short labels or numbers that explain. All visible text in the image must be German: labels, numbers, buttons, screens and documents. Never use English words. Only the exact words and numbers written in quotes in the prompt may appear in the image. Never invent extra prices, numbers, brand names, headlines or captions.
+Prefer no text at all. All visible text in the image must be German: labels, numbers, buttons, screens and documents. Never use English words. Only the exact words and numbers written in quotes in the prompt may appear, always in German and always large and straight. Never invent extra prices, numbers, brand names, headlines or captions.
 
 FORMAT:
 Horizontal 16:9 source image.

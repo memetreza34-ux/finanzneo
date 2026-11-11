@@ -54,10 +54,14 @@ test('YouTube-Scaffolder erzeugt Motion V3 mit offener Technik und Viewer Change
     // Stilvorlage zuerst: Batch 1 nur das Thumbnail, danach hängt es an jedem Bild.
     assert.match(alle, /BATCH 1 — START ALL TOGETHER: Thumbnail\n/);
     assert.match(alle, /BATCH 2 — START ALL TOGETHER: Bild 01/);
-    assert.match(alle, /STYLE_REFERENCE:\nFinanzNeo Stilvorlage\.png — attach/);
-    assert.match(alle, /STYLE MASTER \(WHOLE CHANNEL\)/);
+    // Seit 11.11.2026 (Arman: Bildwelt wie Finanzbär): weiße 3D-Bildwelt, das Thumbnail ist die Stilvorlage.
+    assert.match(alle, /STYLE_REFERENCE:\nYouTube Thumbnail - \[KURZER NAME\]\.png — attach/);
+    assert.equal(index.imageWorld.bildstil, 'finanzneo-weiss-3d-v1');
+    assert.match(prompt, /isolated on a pure white background/);
+    assert.match(alle, /STYLE MASTER FIRST/);
     assert.match(alle, /never photorealistic, never a photo/);
-    assert.match(alle, /COMPOSITION \(FREE — follows the scene\)/);
+    assert.match(alle, /COMPOSITION:\nOne to three objects/);
+    assert.match(alle, /Never people, characters, faces, hands/);
     assert.doesNotMatch(alle, /at least half of the image stays calm and empty/);
     assert.equal(index.googleFlow.batchSize, 5);
     assert.equal(index.motionStandard.contentFirstTechniqueSelection, true);

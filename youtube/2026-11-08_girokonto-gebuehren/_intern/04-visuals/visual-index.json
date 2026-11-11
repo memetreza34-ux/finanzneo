@@ -46,8 +46,7 @@
   "qualityRules": "finanzneo-youtube-quality-v4",
   "story": {
     "protagonist": "Tom",
-    "reason": "Tom ist ein Rechenbeispiel (Annahme): 2019 Erhöhung von 6,90 € auf 10,90 €/Monat ohne aktive Zustimmung; heute 130,80 €/Jahr; 4 € × 46 Monate = 184 € zurückforderbar; Wechsel spart 1.308 € in zehn Jahren.",
-    "figurBild": 1
+    "reason": "Tom ist ein Rechenbeispiel (Annahme): 2019 Erhöhung von 6,90 € auf 10,90 €/Monat ohne aktive Zustimmung; heute 130,80 €/Jahr; 4 € × 46 Monate = 184 € zurückforderbar; Wechsel spart 1.308 € in zehn Jahren."
   },
   "dramaturgie": {
     "kapitelFazit": {
@@ -65,7 +64,8 @@
       ],
       "ueberraschung": "gehört gar nicht der Bank"
     },
-    "leitbild": 1,
+    "leitbild": null,
+    "leitbildWeil": "Keine Flow-Szenenbilder (Arman, 11.11.2026, Finanzbär-Prinzip: kleine Clipart + Text auf Weiß). Wiederkehrend sind Toms Brief als Doodle (Hook, Kapitel 1, 2, 4) und sein Jahresbalken in den Datenszenen.",
     "fuerDich": {
       "kapitel": "Kapitel 4 — Was das für dich heißt",
       "faelle": [
@@ -77,7 +77,7 @@
     }
   },
   "imageWorld": {
-    "styleMaster": "kanal",
+    "styleMaster": "thumbnail",
     "illustrationOnly": true,
     "id": "finanzneo-editorial-finance-v1",
     "seriesLockId": "finanzneo-editorial-consistency-v1",
@@ -98,7 +98,8 @@
     "progressiveSequencesAllowed": true,
     "approvedPriorImageReferenceAllowed": true,
     "genericHeadlineByDefault": false,
-    "aiSlopAvoidanceRequired": true
+    "aiSlopAvoidanceRequired": true,
+    "bildstil": "finanzneo-weiss-3d-v1"
   },
   "motionStandard": {
     "id": "finanzneo-youtube-motion-v3",
@@ -183,62 +184,44 @@
   "visuals": [
     {
       "id": "visual-01",
-      "type": "image",
+      "type": "folie",
       "chapter": "Hook — Tom und der Brief seiner Bank",
       "scriptBeat": "Tom hat Post von seiner Bank: Das Konto wird teurer.",
-      "googleFlowFileName": "YouTube Bild 01 - Tom mit dem Brief seiner Bank.png",
-      "expectedVisual": "Tom am Küchentisch mit einem geöffneten Brief der Bank",
-      "imageSequence": {
-        "mode": "independent",
-        "referenceVisualId": null,
-        "plannedChange": null
-      },
-      "planFile": "04-visuals/EINZELNE-VISUALS/visual-01/bildprompt.txt",
       "startCue": "Tom, vierunddreißig, hat Post",
-      "keyword": "Post",
-      "objectLabels": [
-        "Tom",
-        "Brief der Bank",
-        "Küchentisch"
-      ],
-      "akzente": [
-        {
-          "cue": "teurer",
-          "text": "Konto wird teurer"
+      "folie": {
+        "metapher": {
+          "sticker": "streamline-freehand-color:envelope-letter-front",
+          "cue": "Post",
+          "text": "Ihr Konto wird teurer",
+          "betont": "teurer"
         }
-      ]
+      }
     },
     {
       "id": "visual-02",
-      "type": "image",
+      "type": "folie",
       "chapter": "Hook — Tom und der Brief seiner Bank",
       "scriptBeat": "Tom überlegt: Was passiert, wenn ich nicht zustimme?",
-      "googleFlowFileName": "YouTube Bild 02 - Tom zögert beim Zustimmen.png",
-      "expectedVisual": "Tom hält den Stift über dem Brief und zögert",
-      "imageSequence": {
-        "mode": "continuation",
-        "referenceVisualId": "visual-01",
-        "plannedChange": "Tom now holds a pen above the letter and hesitates, a thoughtful look; everything else stays the same."
-      },
-      "planFile": "04-visuals/EINZELNE-VISUALS/visual-02/bildprompt.txt",
       "startCue": "Tom fragt sich",
-      "keyword": "zustimme",
-      "figur": true,
-      "objectLabels": [
-        "Tom",
-        "Stift",
-        "Brief der Bank"
-      ],
-      "akzente": [
-        {
-          "cue": "überrascht",
-          "text": "Die Antwort überrascht"
-        },
-        {
-          "cue": "Geld zurück",
-          "text": "Geld zurück?"
+      "folie": {
+        "wolke": {
+          "sticker": "streamline-freehand-color:cash-payment-pen-signature",
+          "woerter": [
+            {
+              "text": "Zustimmen?",
+              "cue": "zustimme"
+            },
+            {
+              "text": "Überraschung",
+              "cue": "überrascht"
+            },
+            {
+              "text": "Geld zurück?",
+              "cue": "Geld zurück"
+            }
+          ]
         }
-      ]
+      }
     },
     {
       "id": "visual-03",
@@ -570,40 +553,29 @@
     },
     {
       "id": "visual-16",
-      "type": "image",
+      "type": "folie",
       "chapter": "Kapitel 1 — Was dein Konto wirklich kostet",
       "scriptBeat": "Der Brief von 2019 mit Kleingedrucktem, Tom heftet ihn ab.",
-      "googleFlowFileName": "YouTube Bild 16 - Toms Brief von 2019.png",
-      "expectedVisual": "Tom heftet einen älteren Bankbrief mit Kleingedrucktem in einen Ordner",
-      "imageSequence": {
-        "mode": "continuation",
-        "referenceVisualId": "visual-01",
-        "plannedChange": "Instead of the new letter Tom files an older letter dated \"2019\" into a ring binder; the small print at the bottom of the letter is visible."
-      },
-      "planFile": "04-visuals/EINZELNE-VISUALS/visual-16/bildprompt.txt",
       "startCue": "Zweitausendneunzehn kam ein Brief",
-      "keyword": "Brief",
-      "figur": true,
-      "objectLabels": [
-        "Tom",
-        "Brief 2019",
-        "Ordner",
-        "Kleingedrucktes"
-      ],
-      "akzente": [
-        {
-          "cue": "sechs Euro neunzig",
-          "text": "6,90 € → 10,90 €"
-        },
-        {
-          "cue": "Kleingedruckten",
-          "text": "„gilt als Zustimmung“"
-        },
-        {
-          "cue": "widersprochen",
-          "text": "nie widersprochen"
+      "folie": {
+        "wolke": {
+          "sticker": "streamline-freehand-color:envelope-paper-document",
+          "woerter": [
+            {
+              "text": "6,90 → 10,90 €",
+              "cue": "sechs Euro neunzig"
+            },
+            {
+              "text": "Schweigen = Ja?",
+              "cue": "Kleingedruckten"
+            },
+            {
+              "text": "kein Widerspruch",
+              "cue": "widersprochen"
+            }
+          ]
         }
-      ]
+      }
     },
     {
       "id": "visual-17",
@@ -994,39 +966,29 @@
     },
     {
       "id": "visual-32",
-      "type": "image",
+      "type": "folie",
       "chapter": "Kapitel 2 — Ohne dein Ja kein neuer Preis",
       "scriptBeat": "Tom schreibt seiner Bank und verlangt die Differenz zurück.",
-      "googleFlowFileName": "YouTube Bild 32 - Tom schreibt seiner Bank.png",
-      "expectedVisual": "Tom schreibt am Küchentisch einen Brief an seine Bank",
-      "imageSequence": {
-        "mode": "continuation",
-        "referenceVisualId": "visual-16",
-        "plannedChange": "Tom now writes a letter to his bank on the same kitchen table, the 2019 letter lies open next to it."
-      },
-      "planFile": "04-visuals/EINZELNE-VISUALS/visual-32/bildprompt.txt",
       "startCue": "Wenn du nie zugestimmt hast",
-      "keyword": "schreibst",
-      "figur": true,
-      "objectLabels": [
-        "Tom",
-        "Brief an die Bank",
-        "Brief 2019"
-      ],
-      "akzente": [
-        {
-          "cue": "nicht genehmigt",
-          "text": "nicht genehmigt"
-        },
-        {
-          "cue": "Differenz",
-          "text": "Differenz zurück"
-        },
-        {
-          "cue": "Musterbriefe",
-          "text": "Musterbrief der Verbraucherzentrale"
+      "folie": {
+        "wolke": {
+          "sticker": "streamline-freehand-color:edit-pen-write-paper",
+          "woerter": [
+            {
+              "text": "nicht genehmigt",
+              "cue": "nicht genehmigt"
+            },
+            {
+              "text": "Differenz zurück",
+              "cue": "Differenz"
+            },
+            {
+              "text": "Musterbrief",
+              "cue": "Musterbriefe"
+            }
+          ]
         }
-      ]
+      }
     },
     {
       "id": "visual-33",
@@ -1687,39 +1649,29 @@
     },
     {
       "id": "visual-59",
-      "type": "image",
+      "type": "folie",
       "chapter": "Kapitel 4 — Was das für dich heißt",
       "scriptBeat": "Tom fordert 184 € zurück und eröffnet ein Konto, das nichts kostet.",
-      "googleFlowFileName": "YouTube Bild 59 - Tom antwortet seiner Bank.png",
-      "expectedVisual": "Tom wirft einen Brief ein und hält eine neue Bankkarte",
-      "imageSequence": {
-        "mode": "continuation",
-        "referenceVisualId": "visual-32",
-        "plannedChange": "Tom now stands at a yellow mailbox, drops his letter in and holds a new bank card in the other hand, smiling."
-      },
-      "planFile": "04-visuals/EINZELNE-VISUALS/visual-59/bildprompt.txt",
       "startCue": "Und was macht Tom",
-      "keyword": "Brief",
-      "figur": true,
-      "objectLabels": [
-        "Tom",
-        "Briefkasten",
-        "neue Bankkarte"
-      ],
-      "akzente": [
-        {
-          "cue": "hundertvierundachtzig",
-          "text": "184 € zurück"
-        },
-        {
-          "cue": "nicht zu",
-          "text": "nicht zugestimmt"
-        },
-        {
-          "cue": "eröffnet",
-          "text": "neues Konto: 0 €"
+      "folie": {
+        "wolke": {
+          "sticker": "streamline-freehand-color:mailbox-post-1",
+          "woerter": [
+            {
+              "text": "184 € zurück",
+              "cue": "hundertvierundachtzig"
+            },
+            {
+              "text": "nicht zugestimmt",
+              "cue": "nicht zu"
+            },
+            {
+              "text": "neues Konto: 0 €",
+              "cue": "eröffnet"
+            }
+          ]
         }
-      ]
+      }
     },
     {
       "id": "visual-60",

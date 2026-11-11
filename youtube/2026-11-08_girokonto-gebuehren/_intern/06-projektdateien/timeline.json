@@ -8,13 +8,13 @@
   "visuals": [
     {
       "id": "visual-01",
-      "type": "image",
+      "type": "folie",
       "startFrame": 0,
       "durationFrames": 0
     },
     {
       "id": "visual-02",
-      "type": "image",
+      "type": "folie",
       "startFrame": 0,
       "durationFrames": 0
     },
@@ -98,7 +98,7 @@
     },
     {
       "id": "visual-16",
-      "type": "image",
+      "type": "folie",
       "startFrame": 0,
       "durationFrames": 0
     },
@@ -194,7 +194,7 @@
     },
     {
       "id": "visual-32",
-      "type": "image",
+      "type": "folie",
       "startFrame": 0,
       "durationFrames": 0
     },
@@ -356,7 +356,7 @@
     },
     {
       "id": "visual-59",
-      "type": "image",
+      "type": "folie",
       "startFrame": 0,
       "durationFrames": 0
     },

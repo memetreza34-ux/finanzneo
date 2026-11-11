@@ -29,7 +29,9 @@
     "gewaehlt": "2026-11-08",
     "gewaehltVon": "Arman",
     "quelle": "Hörvergleich 165 / 180 / 195 Wörter/Min am Testclip Freistellungsauftrag (vorher 143). 180 war Arman nach dem fertigen Video „viel zu schnell“, deshalb 160. Finanzbär spricht rund 190–205.",
-    "verfahren": "ffmpeg atempo beim Mastern: schneller, Tonhöhe bleibt. Der Zwischenspeicher bleibt im Originaltempo."
+    "verfahren": "Faktor wird je Skript so gerechnet, dass das fertige Voiceover genau zielWoerterProMinute trifft (Pausen fest), begrenzt auf minFaktor–maxFaktor; ffmpeg atempo beim Mastern, Tonhöhe bleibt. sprechFaktor gilt nur ohne Ziel. Der Zwischenspeicher bleibt im Originaltempo.",
+    "minFaktor": 0.9,
+    "maxFaktor": 1.3
   },
   "pausenSekunden": {
     "zeile": 0.4,

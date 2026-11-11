@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {YOUTUBE_BILDSTIL_STANDARD, youtubeBildstil, youtubeBildweltWeiss3d} from './lib/youtube-bildstil.mjs';
 import {existsSync, mkdirSync, writeFileSync} from 'node:fs';
 import {relative, resolve, sep} from 'node:path';
 import {
@@ -22,14 +23,11 @@ import {
   YOUTUBE_FLOW_BATCH_SIZE,
   YOUTUBE_FLOW_PROTOCOL_ID,
   YOUTUBE_FLOW_PROTOCOL_MARKER,
-  YOUTUBE_IMAGE_TEXT_LANGUAGE_RULE,
   ALL_PROMPTS,
   AUDIO_INBOX,
   YOUTUBE_QUALITY_RULES_V4_ID,
-  YOUTUBE_STYLE_MASTER_KANAL,
-  YOUTUBE_CHANNEL_STYLE_FILE,
-  YOUTUBE_CHANNEL_STYLE_PATH,
-  youtubeStyleReferenceText,
+  YOUTUBE_STYLE_MASTER,
+  YOUTUBE_IMAGE_TEXT_LANGUAGE_RULE,
   YOUTUBE_STYLE_REFERENCE_MARKER,
   YOUTUBE_IMAGE_MAX_HOLD_SECONDS,
   YOUTUBE_HOOK_MAX_SECONDS,
@@ -90,34 +88,8 @@ const visualFileName = (index) => `YouTube Bild ${numberOf(index)} - [KURZER NAM
 const thumbnailFileName = 'YouTube Thumbnail - [KURZER NAME].png';
 const exportNameFor = (index) => `YouTubeVisual${numberOf(index)}Animation`;
 
-const styleBlock = `${WORLD_ID_MARKER}
-${SERIES_LOCK_MARKER}
-${GENERATED_IMAGE_ASPECT_MARKER}
-
-IMAGE WORLD:
-FinanzNeo Editorial Finance V1 — the hand-drawn look of video 1 and 2 (Arman, 17.10.2026).
-
-CORE:
-One spoken thought becomes one simple visual idea that is understandable at first glance.
-
-STYLE (STRICT — the drawing style never changes):
-Soft hand-drawn editorial illustration, like a calm finance explainer book: gentle pencil-like outlines, softly painted flat color fills with a very light paper feel, warm cream background, muted earthy palette (sand, terracotta, sage green, dusty blue, warm gray) with at most one stronger accent color for the key information. Simple, friendly, slightly rounded shapes; people are simplified illustrated characters; labels look neatly hand-lettered. No heavy shading, no dramatic lighting, no dark or saturated backgrounds; never photorealistic, never a photo, never a glossy 3D render.
-
-COMPOSITION (FREE — follows the scene):
-Choose whatever explains this exact sentence best: a full everyday scene with several people and objects, a single object in close-up, a wide landscape metaphor (path, stairs, mountain, bridge, scale), a top-down plan or a side-by-side comparison. A full, detailed scene is just as welcome as a sparse one. It must stay readable at first glance with one clear focal point.
-
-BACKGROUND:
-Warm cream, always light. Water, sky or ground are drawn as calm flat color areas, never as a dark full-frame background.
-
-ANTI-AI-SLOP:
-Avoid decorative neon finance glow, holograms, floating coin showers, futuristic dashboards, generic UI cards, miniature cities, glowing networks, podiums, cinematic spectacle and glossy toy-like 3D.
-
-TEXT:
-No automatic generic headline. Very little text: only short labels or numbers that explain. ${YOUTUBE_IMAGE_TEXT_LANGUAGE_RULE} Only the exact words and numbers written in quotes in the prompt may appear in the image. Never invent extra prices, numbers, brand names, headlines or captions.
-
-FORMAT:
-Horizontal 16:9 source image.
-`;
+// Seit 11.11.2026: weiße 3D-Bildwelt (Arman: „wie Finanzbär“), scripts/lib/youtube-bildstil.mjs.
+const styleBlock = youtubeBildweltWeiss3d(`${WORLD_ID_MARKER}\n${SERIES_LOCK_MARKER}\n${GENERATED_IMAGE_ASPECT_MARKER}`, YOUTUBE_IMAGE_TEXT_LANGUAGE_RULE);
 
 const flowStep = (fileName) => `${YOUTUBE_FLOW_PROTOCOL_MARKER}
 ONE IMAGE OF THE CURRENT BATCH — SEE BATCH HEADER
@@ -132,26 +104,24 @@ const promptFor = (index) => {
   const name = visualFileName(index);
   return `${flowStep(name)}
 ${YOUTUBE_STYLE_REFERENCE_MARKER}
-${youtubeStyleReferenceText(YOUTUBE_CHANNEL_STYLE_FILE)}
+${thumbnailFileName} — attach the approved thumbnail to EVERY image as a style reference. Copy only its illustration style, never its composition or text.
 
 REFERENCE_IMAGE:
 [NONE OR EXACT APPROVED FILE FROM visual-XX]
 
 IMAGE PROMPT:
-Soft hand-drawn 2D editorial illustration, not a photo. [WRITE THE COMPLETE ENGLISH PROMPT FOR THIS EXACT STATIC VISUAL. DESCRIBE THE VISUAL ITSELF FIRST. IF THIS IS A PROGRESSIVE CONTINUATION, REPEAT THE FULL COMPOSITION AND ADD ONLY THE ONE PLANNED CHANGE.]
+${youtubeBildstil({imageWorld: {bildstil: YOUTUBE_BILDSTIL_STANDARD}}).lead} [WRITE THE COMPLETE ENGLISH PROMPT FOR THIS EXACT STATIC VISUAL. DESCRIBE THE VISUAL ITSELF FIRST. IF THIS IS A PROGRESSIVE CONTINUATION, REPEAT THE FULL COMPOSITION AND ADD ONLY THE ONE PLANNED CHANGE.]
 
 ${styleBlock}`;
 };
 
 const thumbnailPrompt = `${flowStep(thumbnailFileName)}
-${YOUTUBE_STYLE_REFERENCE_MARKER}
-${youtubeStyleReferenceText(YOUTUBE_CHANNEL_STYLE_FILE)}
 
 REFERENCE_IMAGE:
 NONE
 
 THUMBNAIL PROMPT:
-Soft hand-drawn 2D editorial illustration, not a photo. [WRITE A COMPLETE ENGLISH THUMBNAIL PROMPT WITH ONE CLEAR FOCAL IDEA. DO NOT FORCE THE NORMAL VIDEO-IMAGE COMPOSITION.]
+${youtubeBildstil({imageWorld: {bildstil: YOUTUBE_BILDSTIL_STANDARD}}).lead} [WRITE A COMPLETE ENGLISH THUMBNAIL PROMPT WITH ONE CLEAR FOCAL IDEA. DO NOT FORCE THE NORMAL VIDEO-IMAGE COMPOSITION.]
 
 
 ${styleBlock}`;
@@ -259,7 +229,7 @@ write('03-audio/word-timings.json', `${JSON.stringify({version:'finanzneo-captio
 write(`${IMAGE_INBOX}/.gitkeep`, '');
 write('04-visuals/bildwelt.txt', `FINANZNEO YOUTUBE IMAGE WORLD\n\n${styleBlock}`);
 write('04-visuals/thumbnail-prompt.txt', thumbnailPrompt);
-write(ALL_PROMPTS, `FINANZNEO — SINGLE HANDOFF FILE FOR THE GOOGLE FLOW AI AGENT\n\n${YOUTUBE_FLOW_PROTOCOL_MARKER}\n\nSTYLE MASTER (WHOLE CHANNEL):\nBefore you start, open ${YOUTUBE_CHANNEL_STYLE_PATH} (file name: "${YOUTUBE_CHANNEL_STYLE_FILE}"). Attach it to EVERY image of this file, including the thumbnail, as ${YOUTUBE_STYLE_REFERENCE_MARKER.replace(':', '')}. Every image of every FinanzNeo video must look like it was drawn by the same illustrator as this file.\nBatch 1 contains ONLY the thumbnail. Generate it, wait until it is complete, rename it and verify it. Never start batch 2 before the thumbnail is approved.\n\nBATCH WORKFLOW (MAX. ${YOUTUBE_FLOW_BATCH_SIZE} IMAGES IN PARALLEL):\n1. Read the full file once. Images are grouped into numbered BATCH blocks of up to ${YOUTUBE_FLOW_BATCH_SIZE}.\n2. Start every image of the current batch at the same time, each as its own single-image job. Never put several prompts into one request and never make a collage or contact sheet.\n3. As soon as an image returns, rename it immediately to the exact final file name stated in its block.\n4. Verify every image of the batch: soft hand-drawn illustration in the style master's style (reject anything photorealistic), script-beat fit, first-glance clarity, Editorial Finance style, 16:9 format, German-only text and file name. For a continuation visual, also verify that the approved reference composition is preserved and only the planned change was made.\n5. Regenerate every failed image (same image number, replace the failed file) before the next batch starts.\n6. Start the next batch only after all images of the current batch pass. A continuation image is never in the same batch as its reference.\n7. Skip non-image blocks without closing the numbering gap.\n8. At the end, place every generated and correctly named image together in ${IMAGE_INBOX.replace(/^\.\.\//, '')}/.\n\n${batchKopf('Thumbnail')}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nTHUMBNAIL\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n${thumbnailPrompt}\n${promptSections}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nFINISH\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nFinish only after every expected image has been generated in its batch, renamed immediately and verified. All final files must be together in ${IMAGE_INBOX.replace(/^\.\.\//, '')}/.\n`);
+write(ALL_PROMPTS, `FINANZNEO — SINGLE HANDOFF FILE FOR THE GOOGLE FLOW AI AGENT\n\n${YOUTUBE_FLOW_PROTOCOL_MARKER}\n\nSTYLE MASTER FIRST:\nBatch 1 contains ONLY the thumbnail. It becomes the style master: every later image attaches it as ${YOUTUBE_STYLE_REFERENCE_MARKER.replace(':', '')}.\nBatch 1 contains ONLY the thumbnail. Generate it, wait until it is complete, rename it and verify it. Never start batch 2 before the thumbnail is approved.\n\nBATCH WORKFLOW (MAX. ${YOUTUBE_FLOW_BATCH_SIZE} IMAGES IN PARALLEL):\n1. Read the full file once. Images are grouped into numbered BATCH blocks of up to ${YOUTUBE_FLOW_BATCH_SIZE}.\n2. Start every image of the current batch at the same time, each as its own single-image job. Never put several prompts into one request and never make a collage or contact sheet.\n3. As soon as an image returns, rename it immediately to the exact final file name stated in its block.\n4. Verify every image of the batch: soft hand-drawn illustration in the style master's style (reject anything photorealistic), script-beat fit, first-glance clarity, Editorial Finance style, 16:9 format, German-only text and file name. For a continuation visual, also verify that the approved reference composition is preserved and only the planned change was made.\n5. Regenerate every failed image (same image number, replace the failed file) before the next batch starts.\n6. Start the next batch only after all images of the current batch pass. A continuation image is never in the same batch as its reference.\n7. Skip non-image blocks without closing the numbering gap.\n8. At the end, place every generated and correctly named image together in ${IMAGE_INBOX.replace(/^\.\.\//, '')}/.\n\n${batchKopf('Thumbnail')}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nTHUMBNAIL\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n${thumbnailPrompt}\n${promptSections}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nFINISH\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nFinish only after every expected image has been generated in its batch, renamed immediately and verified. All final files must be together in ${IMAGE_INBOX.replace(/^\.\.\//, '')}/.\n`);
 write('06-projektdateien/visual-plan.md', `# Visual-Plan — Viewer Change First\n\n1. Skript in gesprochene Gedanken zerlegen.\n2. Jedem Gedanken einen sichtbaren Visual Beat geben.\n3. Für jeden Motion-Beat zuerst in einem Satz festlegen: Was soll der Zuschauer tatsächlich sehen, das sich verändert, enthüllt, vergleicht oder räumlich erschließt?\n4. Erst danach den besten Typ und die beste konkrete Technik wählen.\n5. Technik darf frei erfunden oder kombiniert werden; Familien sind nur Beschreibungen, keine Whitelist.\n6. Vor Freigabe die letzten vier Motion-Visuals auf echte Wiederholung von Kamera, Layout und Transformation prüfen.\n7. Kein Standbild länger als ca. ${YOUTUBE_IMAGE_MAX_HOLD_SECONDS} s ohne neue Information: sonst zusätzliches Bild oder akzente[] ({cue, text, ton}) setzen. youtube:validate schätzt das aus dem Skript.\n8. Die Endkarte (${YOUTUBE_ENDCARD_SECONDS} s für YouTube-Endelemente) hängt der Zusammenbau automatisch an.\n9. Belege (Qualitätsregel V3): Zahlen, Gesetze, Fristen und Aussagen Dritter als echten Quellen-Screenshot zeigen — type 'beleg' mit quelle, quellenArt, url und markierungen[{text, cue}] (exakter Wortlaut der Seite). Einer je 90 s Sprechzeit, mindestens 3, der erste spätestens im ersten Kapitel nach dem Hook. Danach npm run youtube:belege. Regel: docs/YOUTUBE-BELEG-SZENEN.md\n10. Bildwelt (V3): die meisten Beats als type 'folie' — weiße Folie mit 3D-Icon, Formen begriff / ablauf / vergleich / zahl / zeilen / metapher / wolke / zitat (Icons: npm run youtube:icons -- --liste; Metapher-Bilder individuell pro Video als Freehand-Doodle suchen: npm run youtube:doodles -- --suche "<englischer Begriff>"; Flow-Sticker mit motiv nur, wenn kein Doodle passt); Flow-Bilder nur für Hook, Gefühl, Alltagsszene (Ziel 10–15 %, max. 40 % der Sprechzeit); nichts steht länger als 6 s ohne neue Information.\n11. Cover (V3): thumbnail.cover = {zeilen: max. 2, max. 5 Wörter, marker, ton?, kicker?}; Flow zeichnet nur das Motiv rechts ohne Text. Regel: docs/YOUTUBE-BILDMIX-UND-COVER.md\n12. Dramaturgie (V4, docs/YOUTUBE-DRAMATURGIE-V4.md): export const dramaturgie = {kapitelFazit, rechenbeispiel, leitbild, fuerDich, kurzWeil?}. 1.600–2.200 Wörter (160 Wörter/Min), jedes Kapitel nach dem Hook startet mit einer Kapitelkarte (folie kapitel: {nummer, text, cue}), Abo-Bitte und Hinweis erst nach dem ersten Inhaltskapitel.\n\nKeine feste Visualzahl. Keine feste Bild-/Animationsquote. Keine Standardanimation. Keine bestehende Komponente auswählen, bevor klar ist, was der Zuschauer sehen soll. Variation dient der Erklärung, nicht der Effekthascherei.\n`);
 write('06-projektdateien/remotion-plan.md', `# Remotion-Plan — ${YOUTUBE_MOTION_STANDARD_ID}\n\n- Ausgabe: 1920 × 1080, 16:9, 30 fps\n- Viewer Change zuerst; Technik danach.\n- Motion World: finanzneo-youtube-light-motion-v2. Die Animation bleibt hell, sauber und 2D. Unterschiedliche Designs sind erlaubt, aber keine dunklen Welten, kein Full-3D und keine großen generischen Szenenüberschriften. Die aktuelle Mechanik/Visual-Bibliothek liegt unter src/youtube-motion/light-v3/.
 Wähle pro Szene frei zwischen Vergleich, Chart, Tabelle, Icons, Dokument, Timeline, Prozess, Flow-Diagramm, Route, abstrakter 2D-Geometrie oder einer anderen hellen Custom-Lösung.\n- Erlaubt: Custom React, SVG, Canvas, Masks, clip-path, Paths, Shapes, Motion Blur, Effects, Lottie als Support, Datenvisualisierung, Bild+Motion-Hybrid und neue sinnvolle Kombinationen.\n- Composition Families sind freie Beschreibungen, keine erlaubte Endmenge.\n- Neue kanonische Light-2D-Bibliothek: src/youtube-motion/light-v3/. Dort sind Mechanik/Core von Visual-Komponenten getrennt.\n- Bestehende FinanzNeo-Komponenten sind optionale Werkzeuge, keine Pflichtvorlagen.\n- Pro Motion-Visual: viewerChange + animationIntent + mechanicId + visualTechniqueId + techniqueDescription + toolStack + motionSignature + mindestens eine klare erklärende Bewegung + Start/Result-Beats.\n- Anti-Fake-Variation: neuer Name allein reicht nicht; Kamera + Layout + Transformation werden gegen die letzten vier Motion-Visuals geprüft.\n- Wiederholung bleibt erlaubt, wenn sie für den Inhalt wirklich die beste Lösung ist und mit repeatTechniqueReason begründet wird.\n- Schnitte und finale Dauern folgen dem finalen Voiceover.\n`);
@@ -280,7 +250,7 @@ write('04-visuals/visual-index.json', `${JSON.stringify({
   qualityRules:YOUTUBE_QUALITY_RULES_V4_ID,
   story:{protagonist:'[NAME DER HAUPTFIGUR ODER null]',reason:'[WARUM DIESE FIGUR / WARUM KEINE]'},
   dramaturgie:{kapitelFazit:{},rechenbeispiel:{was:'[RECHNUNG, DIE DURCHS VIDEO LÄUFT]',schritte:[],ueberraschung:'[CUE DER ÜBERRASCHUNG]'},leitbild:'[NUMMER DES WIEDERKEHRENDEN BILDES ODER null]',fuerDich:{kapitel:'[LETZTES KAPITEL]',faelle:[]}},
-  imageWorld:{styleMaster:YOUTUBE_STYLE_MASTER_KANAL,illustrationOnly:true,id:WORLD_ID,seriesLockId:SERIES_LOCK_ID,authority:'docs/FINANZNEO-IMAGE-WORLD.md',generatedImageAspectRatio:GENERATED_IMAGE_ASPECT_RATIO,horizontalGeneratedImagesRequired:true,referencePromptFile:'04-visuals/bildwelt.txt',promptLanguage:'en',primaryStyle:'clean-editorial-finance-illustration',flexibleBackgrounds:true,fixedBlackBackgroundForbidden:true,fixed3DRenderingForbidden:true,twoDAllowed:true,subtleTwoPointFiveDAllowed:true,selectiveSimple3DAllowed:true,firstGlanceUnderstandingRequired:true,oneCoreIdeaPerImageRequired:true,progressiveSequencesAllowed:true,approvedPriorImageReferenceAllowed:true,genericHeadlineByDefault:false,aiSlopAvoidanceRequired:true},
+  imageWorld:{styleMaster:YOUTUBE_STYLE_MASTER,bildstil:YOUTUBE_BILDSTIL_STANDARD,illustrationOnly:true,id:WORLD_ID,seriesLockId:SERIES_LOCK_ID,authority:'docs/FINANZNEO-IMAGE-WORLD.md',generatedImageAspectRatio:GENERATED_IMAGE_ASPECT_RATIO,horizontalGeneratedImagesRequired:true,referencePromptFile:'04-visuals/bildwelt.txt',promptLanguage:'en',primaryStyle:'clean-editorial-finance-illustration',flexibleBackgrounds:true,fixedBlackBackgroundForbidden:true,fixed3DRenderingForbidden:true,twoDAllowed:true,subtleTwoPointFiveDAllowed:true,selectiveSimple3DAllowed:true,firstGlanceUnderstandingRequired:true,oneCoreIdeaPerImageRequired:true,progressiveSequencesAllowed:true,approvedPriorImageReferenceAllowed:true,genericHeadlineByDefault:false,aiSlopAvoidanceRequired:true},
   motionStandard:{id:YOUTUBE_MOTION_STANDARD_ID,visualMotionWorld:'finanzneo-youtube-light-motion-v2',visualTargetWorld:'finanzneo-youtube-light-motion-v2',minimumMotionPreferred:false,motionDensityStoryDriven:true,cameraStillDefault:true,cameraStoryDriven:false,staticImageStyleCopyRequired:false,youtubeNativeCompositionRequired:true,conceptCandidatesRequired:3,keyframeQaRequired:true,keyframeQaPercentages:[10,35,65,90],fixed3DStyleForbidden:true,fixedArtDirectionForbidden:false,flexibleBackgrounds:true,darkBackgroundAllowed:false,blackBackgroundAllowed:false,full3DAllowed:false,simpleComparisonAllowed:true,chartAllowed:true,sceneArtDirectionOpen:false,mixedStyleAcrossScenesAllowed:true,brandStyleMatchRequired:false,lightBackgroundRequired:true,flat2DPreferred:true,genericSceneHeadlinesForbidden:true,viewerChangeFirstRequired:true,contentFirstTechniqueSelection:true,openTechniqueSelection:true,compositionFamiliesAreExamplesOnly:true,motionSignatureRequired:true,recentMotionWindow:4,customReactAllowed:true,svgAllowed:true,css3dAllowed:false,canvasAllowed:true,threeAllowed:false,hybridAllowed:true,dataVisualizationAllowed:true,existingComponentsOptional:true,physicalPrimitivesOptional:true,semanticVariationRequired:false},
   timelineRules:{timingSource:'03-audio/word-timings.json',cutsFollowVoiceAndChapters:true,equalLengthVisualsForbiddenByDefault:true,beatFirst:true},
   audio:{targetIntegratedLufs:-16,targetTruePeakDbtp:-1},

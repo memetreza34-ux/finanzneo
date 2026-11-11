@@ -31,6 +31,8 @@ import {
   YOUTUBE_FLOW_PROTOCOL_MARKER,
   YOUTUBE_MOTION_STANDARD_ID,
   YOUTUBE_STYLE_REFERENCE_MARKER,
+  GENERATED_IMAGE_ASPECT_MARKER,
+  YOUTUBE_IMAGE_TEXT_LANGUAGE_RULE,
   YOUTUBE_CHARACTER_REFERENCE_MARKER,
   YOUTUBE_CHANNEL_STYLE_FILE,
   YOUTUBE_CHANNEL_STYLE_PATH,
@@ -38,6 +40,8 @@ import {
   internWurzel,
 } from './lib/youtube-contract.mjs';
 import {folieSticker} from './lib/youtube-folie.mjs';
+import {YOUTUBE_BILDSTIL_WEISS_3D, youtubeBildstil, youtubeBildweltWeiss3d} from './lib/youtube-bildstil.mjs';
+import {SERIES_LOCK_MARKER, WORLD_ID_MARKER} from './lib/finanzneo-media-contract.mjs';
 import {YOUTUBE_STICKER_STIL, stickerVorhanden, youtubeStickerFlowDatei} from './lib/youtube-sticker.mjs';
 import {YOUTUBE_BELEG_BILD, YOUTUBE_BELEG_DATEN, YOUTUBE_BELEG_PLAN, YOUTUBE_BELEG_STANDARD_ID} from './lib/youtube-beleg.mjs';
 
@@ -60,6 +64,11 @@ const write = (rel, content) => {
   writeFileSync(p, content);
 };
 const nr = (i) => String(i).padStart(2, '0');
+// Bildwelt „weiß + 3D“ kommt immer aus youtube-bildstil.mjs: Ändert sich der Stil (z. B. 11.11.2026: keine
+// Personen mehr), übernimmt ein neuer Plan-Lauf ihn automatisch statt eines veralteten bildwelt.txt.
+if (JSON.parse(readFileSync(resolve(root, VISUAL_INDEX), 'utf8')).imageWorld?.bildstil === YOUTUBE_BILDSTIL_WEISS_3D) {
+  write('04-visuals/bildwelt.txt', `FINANZNEO YOUTUBE IMAGE WORLD\n\n${youtubeBildweltWeiss3d(`${WORLD_ID_MARKER}\n${SERIES_LOCK_MARKER}\n${GENERATED_IMAGE_ASPECT_MARKER}`, YOUTUBE_IMAGE_TEXT_LANGUAGE_RULE)}`);
+}
 const styleBlock = readFileSync(resolve(root, '04-visuals/bildwelt.txt'), 'utf8').replace(/^FINANZNEO YOUTUBE IMAGE WORLD\n\n/, '');
 const flowStep = (fileName) => `${YOUTUBE_FLOW_PROTOCOL_MARKER}
 ONE IMAGE OF THE CURRENT BATCH — SEE BATCH HEADER
@@ -85,6 +94,7 @@ const fileOf = (n) => `YouTube Bild ${nr(n)} - ${visuals[n - 1].name}.png`;
 const AKZENT_FREIRAUM = 'FREE CORNER: Keep the top-left corner (left third of the width, top quarter of the height) calm and empty — no faces, people, labels or key objects there. Small note cards are placed there later in the video.';
 const indexVorab = JSON.parse(readFileSync(resolve(root, VISUAL_INDEX), 'utf8'));
 const kanalStil = indexVorab.imageWorld?.styleMaster === 'kanal';
+const stil = youtubeBildstil(indexVorab);
 if (kanalStil && !existsSync(resolve(YOUTUBE_CHANNEL_STYLE_PATH))) {
   console.error(`Kanal-Stilvorlage fehlt: ${YOUTUBE_CHANNEL_STYLE_PATH}`);
   process.exit(1);
@@ -92,12 +102,18 @@ if (kanalStil && !existsSync(resolve(YOUTUBE_CHANNEL_STYLE_PATH))) {
 const styleReference = kanalStil
   ? `${YOUTUBE_STYLE_REFERENCE_MARKER}\n${youtubeStyleReferenceText(YOUTUBE_CHANNEL_STYLE_FILE)}\n`
   : `${YOUTUBE_STYLE_REFERENCE_MARKER}
-${thumbnail.file} — attach the approved thumbnail to EVERY image as a style reference. Copy only its illustration style: line weight, flat shapes, color palette and level of detail. Never copy its composition, objects or headline text.
+${thumbnail.file} — attach the approved thumbnail to EVERY image as a style reference. ${stil.referenz} Never copy its composition, objects or headline text.
 `;
 
 // Hauptfigur ohne Flow-„Charakter“: Die Figur wird einmal festgelegt (story.figurBild = 'Thumbnail' oder eine
 // Bildnummer). Jedes Bild mit `figur: true` hängt genau dieses freigegebene Bild als Figur-Referenz an.
 const figurBild = story?.protagonist ? story.figurBild ?? null : null;
+if (stil.szenenbilder === false && visuals.some((v) => v.type === 'image')) {
+  throw new Error(`Bildstil ohne Flow-Szenenbilder (Arman, 11.11.2026, Finanzbär-Prinzip): ${visuals.filter((v) => v.type === 'image').length} image-Visual(s) als folie metapher/wolke mit Doodle planen.`);
+}
+if (!stil.personen && (figurBild != null || visuals.some((v) => v.figur))) {
+  throw new Error('Bildstil zeigt keine Personen (Arman, 11.11.2026): story.figurBild und figur:true entfernen, Hauptfigur nur im Ton.');
+}
 const figurDatei = figurBild === 'Thumbnail' ? thumbnail.file : (typeof figurBild === 'number' ? fileOf(figurBild) : null);
 const characterReference = (n) => (figurDatei && visuals[n - 1].figur && figurBild !== n ? `${YOUTUBE_CHARACTER_REFERENCE_MARKER}
 ${figurDatei} — attach this approved image as character reference. The person called ${story.protagonist} is exactly the same character as in that image: same face, hair, clothes, colors and proportions. Never invent a new person for ${story.protagonist}.
@@ -115,7 +131,7 @@ index.thumbnail.googleFlowFileName = thumbnail.file;
 // Cover V1: Flow zeichnet nur das Motiv rechts, den Text setzt youtube:cover exakt.
 if (thumbnail.cover) index.thumbnail.cover = thumbnail.cover;
 const coverMotiv = thumbnail.cover
-  ? `\nCOVER LAYOUT (FinanzNeo Cover V1): NO TEXT, NO LETTERS, NO NUMBERS anywhere in this image — the headline is added later. Put the main subject large and close in the RIGHT 45 % of the frame with a clear facial expression or one strong object. Keep the LEFT 55 % completely empty plain warm cream background without objects, lines or shadows.\n`
+  ? `\nCOVER LAYOUT (FinanzNeo Cover V1): NO TEXT, NO LETTERS, NO NUMBERS anywhere in this image — the headline is added later. Put the main subject large and close in the RIGHT 45 % of the frame with a clear facial expression or one strong object. ${stil.coverGrund}\n`
   : '';
 const thumbBlock = `${flowStep(thumbnail.file)}
 ${kanalStil ? styleReference : ''}${story?.protagonist && story.figurBild === 'Thumbnail' ? `The person in this thumbnail is ${story.protagonist}, the protagonist of the video. This thumbnail becomes the character reference for every image that shows ${story.protagonist}.\n` : ''}
@@ -123,7 +139,7 @@ REFERENCE_IMAGE:
 NONE
 
 THUMBNAIL PROMPT:
-Soft hand-drawn 2D editorial illustration, not a photo. ${thumbnail.prompt}
+${stil.lead} ${thumbnail.prompt}
 ${coverMotiv}
 TEXT IN THIS IMAGE: Only the exact words and numbers written in quotes in the prompt may appear in the image. Never invent extra prices, numbers, brand names, headlines or captions.
 
@@ -149,7 +165,7 @@ REFERENCE_IMAGE:
 ${v.ref ? fileOf(v.ref) : 'NONE'}
 
 IMAGE PROMPT:
-Soft hand-drawn 2D editorial illustration, not a photo. ${v.prompt}
+${stil.lead} ${v.prompt}
 ${v.akzente?.length ? `\n${AKZENT_FREIRAUM}\n` : ''}
 TEXT IN THIS IMAGE: Only the exact words and numbers written in quotes in the prompt may appear in the image. Never invent extra prices, numbers, brand names, headlines or captions.
 
@@ -272,13 +288,13 @@ ${YOUTUBE_FLOW_PROTOCOL_MARKER}
 ${kanalStil ? `STYLE MASTER (WHOLE CHANNEL):
 Before you start, open ${YOUTUBE_CHANNEL_STYLE_PATH} (file name: "${YOUTUBE_CHANNEL_STYLE_FILE}"). Attach it to EVERY scene image of this file, including the thumbnail, as STYLE_REFERENCE. Exception: STICKER blocks never attach it — they follow the sticker style written in their block. Every image of every FinanzNeo video must look like it was drawn by the same illustrator as this file.
 Batch 1 contains ONLY the thumbnail. Generate it, wait until it is complete, rename it and verify it. Never start batch 2 before the thumbnail is approved.` : `STYLE MASTER FIRST:
-Batch 1 contains ONLY the thumbnail. Generate it, wait until it is complete, rename it and verify it is a soft hand-drawn illustration (no photo look). Every later scene image attaches this approved thumbnail as STYLE_REFERENCE (STICKER blocks never do). Never start batch 2 before the thumbnail is approved.`}
+Batch 1 contains ONLY the thumbnail. Generate it, wait until it is complete, rename it and verify it is a ${stil.pruefung}. Every later scene image attaches this approved thumbnail as STYLE_REFERENCE (STICKER blocks never do). Never start batch 2 before the thumbnail is approved.`}
 
 BATCH WORKFLOW (MAX. ${YOUTUBE_FLOW_BATCH_SIZE} IMAGES IN PARALLEL):
 1. Read the full file once. Images are grouped into numbered BATCH blocks of up to ${YOUTUBE_FLOW_BATCH_SIZE}.
 2. Start every image of the current batch at the same time, each as its own single-image job. Never put several prompts into one request and never make a collage or contact sheet.
 3. As soon as an image returns, rename it immediately to the exact final file name stated in its block.
-4. Verify every image of the batch (STICKER blocks: their own sticker checks instead): soft hand-drawn illustration in the style master's style (reject anything photorealistic), script-beat fit, first-glance clarity, Editorial Finance style, 16:9 format, German-only text and file name. For a continuation visual, also verify that the approved reference composition is preserved and only the planned change was made.
+4. Verify every image of the batch (STICKER blocks: their own sticker checks instead): ${stil.pruefung}, script-beat fit, first-glance clarity, Editorial Finance style, 16:9 format, German-only text and file name. For a continuation visual, also verify that the approved reference composition is preserved and only the planned change was made.
 5. Regenerate every failed image (same image number, replace the failed file) before the next batch starts.
 6. Start the next batch only after all images of the current batch pass. A continuation image is never in the same batch as its reference.
 7. Skip non-image blocks without closing the numbering gap.

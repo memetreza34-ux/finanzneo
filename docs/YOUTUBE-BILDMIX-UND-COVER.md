@@ -153,3 +153,13 @@ Ohne Projekt lässt sich ein Entwurf direkt testen:
 ```bash
 npm run youtube:cover -- --bild <png> --zeilen "Kostet Jonas|40.000 €" --marker "40.000 €" --aus entwurf.png
 ```
+
+## Flow-Bilder seit 11.11.2026: keine Szenenbilder mehr
+
+Arman zu den ersten Gegenstand-Bildern: „er macht nicht solche Bilder“. Storyboard-Analyse von drei Finanzbär-Videos (Zinseszins, 100.000 €, ETF-Steuern): Es gibt **keine großen Szenenbilder**. Jeder Moment ist eine weiße Folie mit dünner Schrift und **kleiner Clipart** (flache Vektor-Figuren, Icons, ab und zu ein 3D-Emoji), dazu Zeitstrahlen, Pfeile, einfache Balken, Charts und Quellen. Das entspricht genau unseren Folien (`metapher`, `wolke`, `zeilen` …), Doodles, Datenszenen und Belegen.
+
+Regel für Projekte mit `bildstil = finanzneo-weiss-3d-v1`: **kein `type: 'image'`**. Metaphern werden `folie.metapher` oder `folie.wolke` mit Freehand-Doodle (Flow-Sticker nur als Ausnahme). Flow erzeugt nur noch das Thumbnail. `youtube-plan-anwenden` bricht sonst ab. Das Leitbild ist dann `null` mit `leitbildWeil` (wiederkehrendes Doodle oder Datenszene).
+
+### Thumbnail-Stil (weiß + 3D)
+
+Arman: „Bildwelt wie Finanzbär“. Flow-Bilder sind weiche 3D-Gegenstände im Icon-Stil, freigestellt auf reinem Weiß, **ohne Personen, Hände oder Gesichter** (Arman, 11.11.2026: eine 3D-Person „sieht komisch aus“; die Hauptfigur einer Geschichte ist nur zu hören, ihr Gegenstand wird zum Leitbild), ohne Raum oder Landschaft und möglichst ohne Text. Text und Zahlen setzt das Video darüber (Akzente, Folien). Technisch: `imageWorld.bildstil = finanzneo-weiss-3d-v1`, das Thumbnail ist die Stilvorlage (`scripts/lib/youtube-bildstil.mjs`). Ältere Projekte ohne `bildstil` bleiben beim gezeichneten Stil.

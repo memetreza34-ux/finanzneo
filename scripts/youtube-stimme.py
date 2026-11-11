@@ -192,8 +192,7 @@ def main() -> int:
     sprache = stimme["erzeugung"]["sprache"]
     sr = 24000
     pausen = stimme["pausenSekunden"]  # Werte im fertigen Voiceover, also nach dem Tempo
-    tempo = stimme.get("tempo", {}).get("sprechFaktor", 1.0)
-    audio: list[np.ndarray] = []
+    stuecke_audio: list[tuple[np.ndarray, str]] = []
     protokoll = []
 
     for nr, (text, pause) in enumerate(teile, 1):
@@ -225,14 +224,32 @@ def main() -> int:
             schreib_wav(datei, stueck, sr)
             quelle = "neu"
             mx.clear_cache()
-        if pause and audio:
-            audio.append(np.zeros(int(sr * pausen[pause] * tempo), np.float32))
-        audio.append(stueck)
+        stuecke_audio.append((stueck, pause))
         dauer = len(stueck) / sr
         warnung = "" if 0.6 <= dauer / max(erwartet, 0.1) <= 1.6 else "  ⚠ Länge auffällig, bitte reinhören"
         protokoll.append({"nr": nr, "text": text, "gesprochen": gesprochen, "pause": pause,
-                          "sekunden": round(dauer / tempo, 2), "datei": datei.name})
+                          "sekundenRoh": round(dauer, 2), "datei": datei.name})
         print(f"  {nr:3d}/{len(teile)} {quelle:5s} {dauer:5.1f} s  {text[:60]}{warnung}", flush=True)
+
+    # Tempo: Jedes Skript spricht sich unterschiedlich schnell (Girokonto-Video 11.11.2026: fester Faktor 1,1
+    # ergab 176 statt 160 Wörter/Min). Deshalb den Faktor so rechnen, dass das fertige Voiceover genau das
+    # Ziel trifft; die Pausen stehen im fertigen Voiceover fest. Grenzen schützen den Klang.
+    woerter = sum(len(t.split()) for t, _ in teile)
+    sprech_roh = sum(len(a) for a, _ in stuecke_audio) / sr
+    pausen_summe = sum(pausen[p] for k, (_, p) in enumerate(stuecke_audio) if p and k)
+    tempo_cfg = stimme.get("tempo", {})
+    ziel_wpm = tempo_cfg.get("zielWoerterProMinute")
+    if ziel_wpm:
+        tempo = sprech_roh / max(woerter / ziel_wpm * 60 - pausen_summe, 1e-3)
+        tempo = min(max(tempo, tempo_cfg.get("minFaktor", 0.9)), tempo_cfg.get("maxFaktor", 1.3))
+    else:
+        tempo = tempo_cfg.get("sprechFaktor", 1.0)
+    print(f"  Tempo-Faktor {tempo:.3f} (Sprache roh {woerter / sprech_roh * 60:.0f} Wörter/Min, Ziel {ziel_wpm or '–'})")
+    audio: list[np.ndarray] = []
+    for k, (stueck, pause) in enumerate(stuecke_audio):
+        if pause and k:
+            audio.append(np.zeros(int(sr * pausen[pause] * tempo), np.float32))
+        audio.append(stueck)
 
     roh = intern / "voiceover-roh.wav"
     schreib_wav(roh, np.concatenate(audio), sr)
@@ -246,7 +263,6 @@ def main() -> int:
     pegel = mastern(roh, ziel, m["lufs"], m["truePeakDb"], m["sampleRate"], tempo)
     roh.unlink()
     gesamt = sum(len(a) for a in audio) / sr / tempo
-    woerter = sum(len(t.split()) for t, _ in teile)
     print(f"✓ {ziel.relative_to(REPO)} · {gesamt / 60:.1f} min · {woerter / gesamt * 60:.0f} Wörter/Min "
           f"· {pegel['lufs']:.1f} LUFS · Peak {pegel['truePeak']:.1f} dBFS")
     if abs(pegel["lufs"] - m["lufs"]) > 0.5 or pegel["truePeak"] > m["truePeakDb"] + 0.1:
