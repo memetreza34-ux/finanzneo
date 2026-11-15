@@ -3,7 +3,10 @@ import {AbsoluteFill} from 'remotion';
 import {FONT} from '../fonts';
 import {AnimationStage, VISUAL_BOTTOM, VISUAL_TOP} from './ReelStage';
 
-export type EditorialSurface = 'cream' | 'off-white' | 'light-gray' | 'muted-green' | 'dark';
+// 'black' (Arman, 12.11.2026, Vorbild Finanzbär-Shorts): keine Fläche, Inhalt direkt auf dem schwarzen Reel-Canvas,
+// weiße Schrift, kräftiges Kanal-Grün. Standard für neue Reels.
+// 'white' (Arman, 13.11.2026, Reel-Look V3 nach finanz.lehre): reines Weiß in der Visualzone, Schrift fast schwarz.
+export type EditorialSurface = 'cream' | 'off-white' | 'light-gray' | 'muted-green' | 'dark' | 'black' | 'white';
 
 export const EDITORIAL_MOTION_COLORS = {
   cream: '#F4EFE4',
@@ -21,6 +24,30 @@ export const EDITORIAL_MOTION_COLORS = {
   neutral: '#A8AEA9',
   line: '#D5D7D2',
   white: '#FFFFFF',
+  // Nacht-Palette für surface 'black' (Kanal-Grün = Untertitel-Grün aus tokens.ts)
+  nightInk: '#FFFFFF',
+  nightSoft: '#B7C0BA',
+  nightLine: 'rgba(255,255,255,0.16)',
+  nightPanel: '#121815',
+  nightGreen: '#34D399',
+  nightRed: '#FF6B5B',
+  nightGold: '#F5C451',
+  // Tag-Palette für surface 'white' (Reel-Look V3, 13.11.2026): fast schwarze Schrift, Kanal-Grün bleibt #34D399,
+  // dunkleres Grün für Linien/Text auf Weiß, kräftiges Rot für Kosten, Gold für Beträge.
+  whiteInk: '#111111',
+  whiteSoft: '#5A615E',
+  whiteGreen: '#34D399',
+  whiteGreenDark: '#0B8A5C',
+  whiteRed: '#E5483A',
+  whiteGold: '#F5B800',
+  whiteFill: '#F1F3F2',
+  // Sachlicher Schaubild-Look (Muster 13.11.2026, Vorbild finanz.lehre in voller Auflösung): fast nur Schwarz auf Weiß,
+  // Farbe nur als Signal auf dem gerade besprochenen Pfeil (Grün = für dich, Rot = Kosten), Rest grau ausgeblendet.
+  sachInk: '#111111',
+  sachGray: '#8E9592',
+  sachLine: '#C9CECB',
+  sachGreen: '#16A34A',
+  sachRed: '#DC2626',
 } as const;
 
 const SURFACES: Record<EditorialSurface, {background: string; ink: string; soft: string; line: string}> = {
@@ -29,7 +56,11 @@ const SURFACES: Record<EditorialSurface, {background: string; ink: string; soft:
   'light-gray': {background: EDITORIAL_MOTION_COLORS.lightGray, ink: EDITORIAL_MOTION_COLORS.ink, soft: EDITORIAL_MOTION_COLORS.inkSoft, line: '#D1D5D2'},
   'muted-green': {background: EDITORIAL_MOTION_COLORS.mutedGreenSurface, ink: EDITORIAL_MOTION_COLORS.ink, soft: EDITORIAL_MOTION_COLORS.inkSoft, line: '#CBD8CE'},
   dark: {background: EDITORIAL_MOTION_COLORS.dark, ink: '#F8F5ED', soft: '#D6DAD6', line: '#4C5A52'},
+  black: {background: 'transparent', ink: EDITORIAL_MOTION_COLORS.nightInk, soft: EDITORIAL_MOTION_COLORS.nightSoft, line: 'transparent'},
+  white: {background: '#FFFFFF', ink: '#111111', soft: '#5A615E', line: 'transparent'},
 };
+
+export const editorialPalette = (surface: EditorialSurface) => SURFACES[surface];
 
 export const EditorialMotionStage: React.FC<{
   children: React.ReactNode;
@@ -44,13 +75,15 @@ export const EditorialMotionStage: React.FC<{
           data-finanzneo-editorial-motion-surface={surface}
           style={{
             position: 'absolute',
-            left: 70,
-            right: 70,
+            // 76 statt 70: Die Fläche selbst lag 2 px im Edge-Band (X<72 / X>1008) und ließ jede Szene in der
+            // Render-Rand-QA durchfallen (Reel Girokonto, 11.11.2026).
+            left: 76,
+            right: 76,
             top: VISUAL_TOP + 18,
             height: VISUAL_BOTTOM - VISUAL_TOP - 36,
             borderRadius: 42,
             background: palette.background,
-            border: `1px solid ${palette.line}`,
+            border: palette.line === 'transparent' ? 'none' : `1px solid ${palette.line}`,
             overflow: 'hidden',
           }}
         />

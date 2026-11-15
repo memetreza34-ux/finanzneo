@@ -37,6 +37,7 @@ export {
   EditorialBuilding,
   EditorialMountain,
   EDITORIAL_MOTION_COLORS,
+  editorialPalette,
 } from './components/EditorialMotion';
 export type { EditorialSurface } from './components/EditorialMotion';
 export { Title, Body, Kicker, WordReveal } from './components/Text';

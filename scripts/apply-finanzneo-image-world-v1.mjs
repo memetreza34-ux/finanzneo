@@ -25,6 +25,8 @@ index.imageWorld = {
   seriesLockId: SERIES,
   authority: 'docs/FINANZNEO-IMAGE-WORLD.md',
   generatedImageAspectRatio: '1:1',
+  squareGeneratedImagesRequired: true,
+  referencePromptFile: '03-szenen/bildwelt.txt',
   promptLanguage: 'en',
   primaryStyle: 'clean-editorial-finance-illustration',
   flexibleBackgrounds: true,

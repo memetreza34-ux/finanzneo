@@ -1,6 +1,6 @@
 # FinanzNeo-Reel-Produktionsstandard
 
-> Bei Widersprüchen gilt immer `CLAUDE.md`. Themen-Scope: `docs/CONTENT-SCOPE.md`.
+> Rangfolge bei Widersprüchen: `PRODUKTION.md` (Ablauf) → `CLAUDE.md` (Technik, Gates) → diese Datei. Themen-Scope: `docs/CONTENT-SCOPE.md`.
 
 ## 1. Struktur
 
@@ -15,27 +15,13 @@
 
 `04-caption/` enthält nur `caption.txt` und `word-timings.json`. Es gibt keine separaten Plattform-Captiondateien.
 
-## 2. Drei Phasen
+## 2. Ablauf
 
-### Phase 1 — ChatGPT / Motion Authoring
-- Recherche + Quellen
-- thematisch frei innerhalb des gesamten Finanzbereichs
-- verständliches Skript auch bei fortgeschrittenen Themen
-- Szenenplan und Editorial-Finance-Flow-Prompts
-- Header + Icons
-- fertige kanonische `animation.tsx` je Animationsszene
-- Sound-Cue-Plan
-- genau eine universelle Caption: `04-caption/caption.txt`
+Ein durchgehender Autopilot-Lauf nach `PRODUKTION.md`: Recherche, Skript, Kanalstimme, Bilder (Flow MCP, echte Fotos, Remotion), Motion, Render, Endkontrolle – alles durch den Agenten. Genau eine universelle Caption: `04-caption/caption.txt`.
 
-### Phase 2 — Nutzer
-- finale Google-Flow-Bilder
-- genau ein finales Haupt-Voiceover
-- echte Wort-Timings aus diesem Voiceover
+## 3. Harte Szenentyp-Regel (Vorlagen-Pipeline)
 
-### Phase 3 — konfigurierter Executor
-Phase 3 integriert Nutzerassets, versiegelten Animationscode und SFX. Kreative Änderungen nach dem Animation-Seal müssen zurück in Phase 1.
-
-## 3. Harte Szenentyp-Regel
+Gilt für Reels aus `reel:create` mit `scene-index.json`. Shorts im Bild-Stil (eigene Komposition, §8) dürfen Bild und Animation verbinden.
 
 Für Reels ist jede Szene **exakt IMAGE oder ANIMATION**.
 
@@ -78,22 +64,12 @@ Neue Reels verwenden `finanzneo-cover-hook-v3`:
 
 Ab scene-02: normaler SceneHeader + Icon + Captions.
 
-## 6. Bilder / Google Flow
+## 6. Bilder
 
-- exakt ein Bildjob gleichzeitig
-- warten → umbenennen → Bildidee/Dateiname prüfen → erst dann nächster Job
-- keine Batch-/Parallelgenerierung
-- scene-01 ist automatisch das Cover; kein zusätzlicher Bildjob
-- finale Bilder liegen in `03-szenen/00-ALLE-BILDER-HIER-REIN/`
-
-Bildwelt: `finanzneo-editorial-finance-v1`.
-
-Kanonische Quelle: `docs/FINANZNEO-IMAGE-WORLD.md`.
-
-Für jedes Standbild gilt: ein gesprochener Gedanke → eine einfache visuelle Idee → sofort verständlich. Flow darf Metaphern, Illustrationen, Diagramme, Timelines, Vergleiche, Dokumente, Unternehmen/Marken und andere passende statische Visuals erzeugen. Hintergrund und Darstellungsart sind flexibel.
-
-Bei einer geplanten stufenweisen Bildfolge wird das exakt freigegebene vorherige Szenenbild als echte Referenz an Flow angehängt. Der Folgeprompt bleibt trotzdem vollständig und beschreibt nur eine kleine geplante Ergänzung/Änderung.
-
+- Flow-Bilder erzeugt der Agent selbst über Flow MCP (`CLAUDE.md` §7), 9:16, nur deutscher Text im Bild.
+- Echte Fotos nur mit freier Lizenz (z. B. Wikimedia Commons: CC0, CC BY); Quelle, Urheber und Lizenz in `public/arsenal/bilder/BILDNACHWEISE.json`.
+- Belege als echter Screenshot: `BELEG_BREITE=400 BELEG_RAND=70 node scripts/arsenal-beleg.mjs <name> <url> "<exakter Satz>"` – schmal aufgenommen, damit die ganze Passage im Hochformat lesbar ist.
+- Bildwelt-Grundlage: `docs/FINANZNEO-IMAGE-WORLD.md`. Ein gesprochener Gedanke → eine einfache visuelle Idee → sofort verständlich.
 
 ## 7. Layout und Safe-Zone
 
@@ -126,6 +102,21 @@ Pflicht: eine klar sichtbare inhaltliche Veränderung und mindestens 15 Frames E
 
 Quality Guards V1 lesen zusätzlich die **echte `animation.tsx`**. Unterschiedliche `MECHANIC_ID`, Labels, Icons oder Lotties reichen nicht, wenn tatsächliche Hauptobjekte und Komposition sichtbar gleich bleiben. Wiederholung braucht konkrete inhaltliche Begründung.
 
+### Shorts-Bildstil (seit 15.11.2026, Arman) – verbindlich für neue Shorts
+
+Muster: `reels/2026-11-16_bis_2026-11-22/reel-01_nvidia-ruecktritt/NvidiaBild.tsx` (Komposition `ShortNvidiaBild`).
+
+- **Bild ist der Held:** ein gesprochener Gedanke = ein passendes Bild. Werkzeugkasten offen: Flow-Bilder, echte freie Fotos, Folien, Mindmaps, Charts und Belege aus Remotion, Bausteine aus `src/brand/arsenal/`.
+- **Passende Animation:** die Bewegung erzählt den Satz (z. B. jemand tritt zurück, Kurs fällt, Zeitstrahl wächst) – keine Bewegung nur zur Deko.
+- **Seriös, kein KI-Slop:** keine 3D-Emoji-Icons (Roboter, Rakete, Glocke, Fragezeichen …), keine Maskottchen, keine Gold-/Konturschrift, keine schrägen Stempel.
+- **Mehr Details:** konkrete, belegte Fakten (Datum, Kurs, Name, Rolle, nächster Termin); jede Zahl mit Quelle in `quellen.md`.
+- **Kurse wie in einer Börsen-App:** Ticker, aktueller Kurs, Veränderung in %, Kursachse, Datumsachse, Linie zeichnet sich; Marken für Ereignisse.
+- **Belege ganz lesbar:** die ganze Passage in Lesegröße zeigen, Marker läuft beim Sprechen mit – **nicht** auf Wortteile heranzoomen.
+- **Text sparsam:** schlichte weiße Untertitel (ein Satzstück, keine Hervorhebung) auf ca. 66 % der Höhe (Y ≈ 1270), über der Plattform-Leiste; im Bild höchstens eine Schlüsselzahl oder eine Bauchbinde (Name + Rolle).
+- **Prüfen vor dem Zeigen:** `npm run reel:auto-qa -- <video.mp4>` plus Sichtprüfung aller Kontaktbögen.
+
+Verworfene Looks (Fluent-3D-Look V2, Weiß V3, Look A dunkel, Reel-Mix, Arsenal-Tafeln, Börsennews-Nachbau) liegen in `_archiv/`; ihre Geschichte steht in `VERBESSERUNGEN.md`.
+
 ## 9. SFX
 
 SFX bestätigen sichtbare Ereignisse framegenau. Voiceover bleibt dominant. Keine Placeholder-Beeps, Remote-Sound-URLs oder Casino-/Jackpot-Geldsounds.
@@ -136,7 +127,7 @@ Playwright Visual QA prüft Bild- und Animationsszenen. Geprüft werden Header/I
 
 Zusätzlich prüft die finale Candidate-QA bei neuen Reels die horizontalen Außenbänder. Sichtbarer Animationsinhalt außerhalb der Safe-Zone kann den Export blockieren.
 
-## 11. Phase 3 / Abschluss
+## 11. Render / Abschluss
 
 ```bash
 npm run reel:ready -- <Reel-Pfad>

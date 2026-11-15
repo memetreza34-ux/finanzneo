@@ -1,0 +1,28 @@
+{
+  "bild": "arsenal/belege/nvidia-ruecktritt-kurz.png",
+  "seitenverh": 2.857142857142857,
+  "marker": [
+    {
+      "x": 0.43,
+      "y": 0.4928571428571429,
+      "w": 0.4925,
+      "h": 0.15714285714285714
+    },
+    {
+      "x": 0.0325,
+      "y": 0.6714285714285714,
+      "w": 0.9125,
+      "h": 0.15714285714285714
+    },
+    {
+      "x": 0.0325,
+      "y": 0.8428571428571429,
+      "w": 0.6225,
+      "h": 0.15714285714285714
+    }
+  ],
+  "quelle": "NVIDIA Newsroom",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+  "satz": "Jensen Huang has resigned as President, Chief Executive Officer, and a member of the Board, effective immediately",
+  "abgerufenAm": "2026-11-15"
+}

@@ -107,6 +107,11 @@ import {FORMAT} from '../brand/tokens';
 import {DatenBaukastenDemo, DATEN_DEMO_FRAMES} from '../reels-test/DatenBaukastenDemo';
 import {SubscriptionYearTest} from '../youtube-motion/tests/SubscriptionYearTest';
 
+
+// FinanzNeo-Arsenal: Katalog der Remotion-Bausteine (Werkzeugkasten für Shorts)
+import {ArsenalKatalog, ARSENAL_KATALOG_FRAMES} from '../brand/arsenal/ArsenalKatalog';
+// Short Nvidia-Rücktritt (15.11.2026), Bild-Stil
+import {NvidiaBild, NVIDIA_BILD_FRAMES} from '../../reels/2026-11-16_bis_2026-11-22/reel-01_nvidia-ruecktritt/NvidiaBild';
 const FPS = FORMAT.fps;
 const VERTICAL = FORMAT.vertical;
 const WIDE = FORMAT.landscape;
@@ -244,5 +249,7 @@ export const ExperimentCompositions: React.FC = () => (
     <Composition id="Signature" component={Signature} durationInFrames={300} fps={FPS} {...VERTICAL} />
     <Composition id="RealDataDemo" component={RealDataDemo} durationInFrames={REAL_DATA_FRAMES} fps={FPS} {...VERTICAL} />
     <Composition id="LottieTest" component={LottieTest} durationInFrames={90} fps={FORMAT.fps} width={FORMAT.vertical.width} height={FORMAT.vertical.height} />
+    <Composition id="ShortNvidiaBild" component={NvidiaBild} durationInFrames={NVIDIA_BILD_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="ArsenalKatalog" component={ArsenalKatalog} durationInFrames={ARSENAL_KATALOG_FRAMES} fps={FPS} {...VERTICAL} />
   </>
 );

@@ -1,6 +1,7 @@
 # FinanzNeo — verbindliches Projekt-Gehirn
 
-> Höchste interne Quelle für Reel-Produktion. Bei Widersprüchen mit älteren Dateien gilt immer diese Datei. Für **neu erzeugte Reels mit `futureProductionStandard.id = finanzneo-future-production-v3`** gelten zusätzlich die strengeren Future-V3-Regeln aus `docs/FUTURE-REEL-PRODUCTION-V3.md`; ältere Reels werden nicht rückwirkend migriert.
+> **Arbeitsablauf:** [`PRODUKTION.md`](PRODUKTION.md) ist verbindlich – 1-Phasen-Autopilot mit Google Flow (Arman, 15.11.2026). Bei Widersprüchen gilt `PRODUKTION.md` vor dieser Datei. Diese Datei regelt Kanal, Format, Bildwelt, Layout, Technik und Gates.
+> Für **neu erzeugte Reels mit `futureProductionStandard.id = finanzneo-future-production-v3`** gelten zusätzlich die Future-V3-Regeln aus `docs/FUTURE-REEL-PRODUCTION-V3.md`; ältere Reels werden nicht rückwirkend migriert.
 
 ## 1. Kanal und Format
 
@@ -12,7 +13,7 @@
 - Reel-Plattformen: TikTok, Instagram Reels, Facebook Reels, Snapchat
 - YouTube: ausschließlich Longform unter `youtube/`; **keine YouTube Shorts**
 - YouTube zeigt Zahlen, Gesetze und Aussagen Dritter als **echte Quellen-Screenshots** (Visualtyp `beleg`, mind. 3 pro Video, Qualitätsregel V3): `docs/YOUTUBE-BELEG-SZENEN.md`
-- YouTube-Bildwelt (seit 30.10.2026): weiße Folien mit 3D-Icons (`folie`, Icon-Katalog `youtube:icons`), Metapher-Bilder als kostenlose Freehand-Doodles (`youtube:doodles`, KI-Sticker nur als Ausnahme) + Belege; Flow-Bilder nur selten (Ziel 10–15 %, max. 40 % der Sprechzeit), max. 6 s ohne neue Information; Cover-Text setzt `youtube:cover` (max. 5 Wörter): `docs/YOUTUBE-BILDMIX-UND-COVER.md`
+- YouTube-Bildwelt (seit 30.10.2026): weiße Folien mit 3D-Icons (`folie`, Icon-Katalog `youtube:icons`), Metapher-Bilder als kostenlose Freehand-Doodles (`youtube:doodles`, KI-Sticker nur als Ausnahme) + Belege; Flow-Bilder (erzeugt vom Agenten über Flow MCP) höchstens 40 % der Sprechzeit, Ziel 10–15 % (Validator `youtube-quality`), max. 6 s ohne neue Information; Cover-Text setzt `youtube:cover` (max. 5 Wörter): `docs/YOUTUBE-BILDMIX-UND-COVER.md`
 - YouTube-Dramaturgie (Qualitätsregel V4, seit 08.11.2026, für neue Projekte): 1.600–2.200 Wörter bei 160 Wörtern/Min, Kapitelkarten, Zwischenfazit je Kapitel, durchlaufendes Rechenbeispiel, wiederkehrendes Leitbild, „Was das für dich heißt“ am Ende, Abo-Bitte und Hinweis erst nach dem ersten Inhaltskapitel: `docs/YOUTUBE-DRAMATURGIE-V4.md`
 - Reel: 1080 × 1920, 9:16, 30 fps; typischerweise ca. 45–70 Sekunden, aber Inhalt und echtes Voiceover entscheiden
 
@@ -29,53 +30,18 @@ Kanonischer Themen-Scope: `docs/CONTENT-SCOPE.md`.
 - Validatoren, Tests und Gates nie abschwächen, nur damit etwas grün wird
 - technischer Erfolg darf niemals mit Platzhaltern oder visueller Minderqualität erkauft werden
 
-## 3. Drei Phasen — harte Verantwortungsgrenze
+## 3. Ablauf — 1-Phasen-Autopilot
 
-### Phase 1 — ChatGPT (Content/Storyboard) + Claude Code Opus 5.5 (Motion)
+Verbindlich: `PRODUKTION.md` (7 Schritte in einem durchgehenden Lauf). Der Agent erledigt alles selbst: Thema und Recherche, Skript, Kanalstimme, Bilder über Flow MCP, Cover-Auswahl, Motion, Render und Endkontrolle. Es gibt keine Nutzer-Phase und keine Freigabestopps mehr.
 
-Phase 1 liefert vollständig:
-
-- Recherche + Quellen
-- geprüftes Voiceover-Skript
-- Dramaturgie und Szenenplan
-- Bild-/Animations-Zuordnung
-- Google-Flow-Prompts
-- natürliche Szenenüberschriften + passende Icons
-- Remotion-Spezifikationen
-- **produktionsreife `animation.tsx` für jede Animationsszene — erstellt und visuell geprüft durch Claude Code Opus 5.5**
-- genau eine universelle Social-Caption: `04-caption/caption.txt`
-
-**Motion-Verantwortung für NEUE Reel- und YouTube-Projekte:** ChatGPT plant Recherche, Skript, visuelle Beats, Bildprompts und den inhaltlichen Motion-Brief; der projektspezifische Claude-Code-Agent `finanzneo-motion-director` mit `model: claude-opus-5-5` übernimmt allein die kreative Umsetzung und Korrektur produktiver Motion Graphics. Dies umfasst die finale Remotion-`animation.tsx`, echte Daten-/Wertbindung und die visuelle Prüfung am gerenderten Video. Antigravity darf Motion planen und integrieren, jedoch keine kreative Neufassung oder vereinfachende Ersatzanimation schreiben. Für Fixes an der Motion-Quelle erneut Claude Code einsetzen und danach neu validieren/versiegeln. Die aktive YouTube-Light-V3-Engine und die Reel-Editorial-V3-Regeln gelten jeweils unverändert. Details: `docs/MOTION-AUTHORSHIP-CLAUDE-OPUS.md`. Die reine Repository-Konfiguration startet Claude Code **nicht** selbst.
-
-Phase 1 ist erst fertig, wenn keine Platzhalter mehr vorkommen, alle Motion-Quellen geprüft sind und Phase 3 keine kreative Animation mehr erfinden muss.
-
-### Phase 2 — Nutzer
-
-- erzeugt die Szenenbilder mit Google Flow; **scene-01 ist automatisch das Cover**, kein separater Cover-Bildjob und kein Bild 00
-- legt alle finalen Bilder exakt benannt in `03-szenen/00-ALLE-BILDER-HIER-REIN/`
-- legt genau ein finales Voiceover in `02-audio/`
-- erzeugt echte Wort-Zeitstempel
-- finale Flow-Bilder bleiben Nutzerverantwortung; kein Agent ersetzt oder generiert sie eigenmächtig
-- **YouTube-Voiceover (Arman, 01.11.2026):** Das Haupt-Voiceover entsteht auf Armans ausdrücklichen Wunsch automatisch mit `npm run youtube:stimme -- youtube/<Projekt>` aus `1-script/script.txt`, lokal mit der festen Kanalstimme aus `youtube/_kanal/stimme/` (Qwen3-TTS, Apache 2.0). Arman hört vor dem Zusammenbau rein und gibt frei; eine eigene Aufnahme bleibt jederzeit möglich. Kein Agent wechselt Stimme, Referenz oder Engine eigenmächtig, und Phase 3 erzeugt nie ein Ersatz-Voiceover. Reels: unverändert Nutzeraufnahme in `02-audio/`.
-
-### Phase 3 — Antigravity oder Claude Code
-
-`scene-index.json -> phase3Executor` bestimmt den Executor.
-
-Phase 3 darf ausschließlich:
-
-- finale Nutzerbilder integrieren
-- den **versiegelten Phase-1-Animationscode** verwenden
-- Timeline, Header und Captions integrieren
-- bereits freigegebene SFX aus dem kanonischen Cue-Plan lokal und framegenau integrieren; optionale SFX dürfen vor dem finalen Render über den konfigurierten Sound-Skill erzeugt werden, niemals das Voiceover
-- Playwright Visual QA gegen die lokale Remotion-Preview ausführen und sichtbare Fehler an der kanonischen Quelle beheben
-- Preflight, Candidate-Render, Render-QA und Export ausführen
-
-Phase 3 darf versiegelte Animationen **nicht kreativ ersetzen, vereinfachen oder neu erfinden**. Eine neue Animations-/Lottie-Idee nach dem Seal bedeutet zurück zu Phase 1, Änderung der kanonischen Quelle, erneute Validation und erneutes Seal.
+- **Immer vorher Arman fragen:** Flow-Videoclips (kosten Credits), Veröffentlichen, alles aus §2 (Merge, Force-Push, Löschen von Branches/Reels).
+- **Stimme:** Longform mit `npm run youtube:stimme -- youtube/<Projekt>` (Qwen3-TTS, feste Kanalstimme aus `youtube/_kanal/stimme/`). Kein Agent wechselt Stimme, Referenz oder Engine eigenmächtig. Echte Wortzeiten kommen danach aus Whisper.
+- **Motion:** Produktive Remotion-Animationen schreibt Claude Code (Opus) selbst (`docs/MOTION-AUTHORSHIP-CLAUDE-OPUS.md`). Seal und Gates aus §12–13 bleiben Pflicht.
+- **Rückschau:** Nach jedem Video Erkenntnisse in `VERBESSERUNGEN.md` (§1).
 
 ## 4. Reel-Struktur
 
-**Cover-Regel:** `scene-01` ist immer eine Bildszene und automatisch das Cover. Es wird kein separates Cover und kein `Bild 00` erzeugt. `03-szenen/00-cover/cover.txt` ist nur ein technischer Alias/Vertrag auf das Bild von `scene-01`.
+**Cover-Regel:** Das Cover wählt der Agent nach `PRODUKTION.md` Schritt 4 (3 Kandidaten, nur der Sieger bleibt). Technisch ist es bei Reels das Bild von `scene-01`; `03-szenen/00-cover/cover.txt` ist nur ein Alias darauf. Kein `Bild 00`.
 
 ```text
 01-script/
@@ -170,47 +136,26 @@ Mehrere Bildszenen dürfen dieselbe Grundkomposition stufenweise weiterentwickel
 Nur „wie vorher“ oder „gleiches Bild“ in Textform reicht nicht ohne echte Referenzdatei.
 
 
-## 7. Google Flow
+## 7. Google Flow (Flow MCP)
 
-### YouTube — Batches zu je 5 (aktiv, Arman 10.10.2026)
-
-```text
-YOUTUBE_FLOW_PROTOCOL: finanzneo-flow-batch5-v1
-```
+Bilder erzeugt der Agent selbst über den MCP-Server `flow` (`~/flow-mcp`, eingetragen in `.mcp.json`):
 
 ```text
-Batch mit bis zu 5 Bildern lesen (BATCH-Kopf in alle-bildprompts.txt)
-→ alle Bilder des Batches gleichzeitig starten, jedes als eigener Einzelbild-Job
-→ jedes Ergebnis sofort exakt umbenennen
-→ jedes Bild prüfen (Satz-Bezug, First-Glance, Bildwelt, 16:9, nur deutscher Text)
-→ fehlerhafte Bilder im selben Batch neu erzeugen
-→ erst wenn alle bestanden haben: nächster Batch
+flow_status (Anmeldung, Credits, Warteschlange)
+→ flow_agent_images (bis 50 Bilder parallel, mit Referenzen) oder flow_generate type:"image" (genauer, einzeln)
+→ jedes Bild selbst ansehen und prüfen (Satz-Bezug, First-Glance, Bildwelt, Format, nur deutscher Text)
+→ fehlerhafte Szenen neu erzeugen, bis alle bestehen
 ```
 
-Verboten: mehrere Prompts in einem Request, Kontaktbogen/Collage als Ersatz, mehr als 5 Bilder gleichzeitig. Eine Fortsetzung mit Referenzbild liegt immer in einem späteren Batch als ihre Referenz. Alle sichtbaren Texte im Bild sind deutsch.
-
-### Reels (pausiert) — Strict Single Job V3
-
-```text
-FLOW_EXECUTION_MODE: finanzneo-flow-strict-single-job-v3
-FLOW_STATE_MACHINE: finanzneo-flow-state-machine-v1
-```
-
-Zu jedem Zeitpunkt maximal **ein** Bildjob:
-
-```text
-aktuellen Prompt lesen
-→ GENAU EIN Bild starten
-→ intern vollständig warten
-→ sofort exakt umbenennen
-→ V9-QA
-→ bei Fehler dieselbe Bildnummer neu erzeugen
-→ erst nach PASS nächsten Bildblock freischalten
-```
-
-Verboten: Batch, parallele Jobs, Queue späterer Bilder, Kontaktbogen/Galerie als Ersatz, Nutzer-„weiter“ zwischen Bildern und Bild-zu-Bild-Referenzen.
+- Bilder kosten 0 Credits. Videoclips kosten Credits und nur nach Armans Zustimmung.
+- Longform: Kanal-Stilvorlage `youtube/_kanal/FinanzNeo Stilvorlage.png` als Referenz an jedem Bild, 16:9.
+- Reels: 9:16; Flow ist ein Werkzeug unter mehreren (siehe §11 und `reels/PRODUKTIONSSTANDARD.md`).
+- Progressive Bildfolgen: das zuletzt freigegebene Bild als echte Referenz (§6).
+- Text im Bild nur deutsch und nur, wenn er erklärt.
 
 ## 8. Finales Reel-Layout V5
+
+**Geltungsbereich §8–§13:** die Vorlagen-Pipeline (`reel:create` … `reel:render`, `scene-index.json`). Shorts, die als eigene Remotion-Komposition im Bild-Stil gebaut werden, folgen `reels/PRODUKTIONSSTANDARD.md` → „Shorts-Bildstil“ und werden mit `npm run reel:auto-qa` geprüft.
 
 **Einzige technische Wahrheit:** `src/brand/tokens.ts -> REEL_STYLE`.
 
@@ -290,7 +235,7 @@ Streng verboten als Reel-Hintergrund:
 
 Hintergrundbewegung zählt niemals als Szenenanimation oder QA-Nachweis.
 
-## 11. Phase-1-Animationscode — Editorial Motion V3
+## 11. Animationscode — Editorial Motion V3
 
 Basis-Lock:
 
@@ -334,8 +279,8 @@ Neue Animationen:
 - 2D oder leichtes 2.5D bevorzugen
 - matte, ruhige Formen
 - wenige große Elemente
-- Creme / Off-White / Hellgrau / gedämpfte Farbe als bevorzugte Animationsfläche
-- Dark nur wenn inhaltlich sinnvoll
+- **Shorts (seit 15.11.2026, Arman):** kein Pflicht-Look mehr. Werkzeugkasten offen (Flow-Bilder, echte freie Fotos, Folien, Charts, Belege, Bausteine aus `src/brand/arsenal/`); verbindlich sind die Qualitätsregeln in `reels/PRODUKTIONSSTANDARD.md` → „Shorts-Bildstil“. Die verworfenen Looks (V2, V3 Weiß, Look A, Reel-Mix, Arsenal-Tafeln) liegen in `_archiv/`, ihre Geschichte steht in `VERBESSERUNGEN.md`
+- ältere Reels/Animationen: Creme / Off-White / Hellgrau / gedämpfte Farbe
 - einfaches 3D nur wenn Tiefe wirklich hilft
 - Kamera standardmäßig still
 - **eine** klare Hauptbewegung kann vollständig reichen
@@ -391,11 +336,11 @@ Streng nicht als neue Default-Sprache verwenden:
 Animationen müssen die Aussage **einfacher** machen und wie die bewegte Version der neuen FinanzNeo-Bildwelt aussehen.
 
 
-## 12. Phase-3-Seal und Dispatch
+## 12. Animations-Seal und Render-Dispatch
 
 `npm run reel:ready -- <Reel-Pfad>` versiegelt jede kanonische `animation.tsx` per SHA-256.
 
-Phase 3 verlangt danach:
+Der Render verlangt danach:
 
 - exakten `componentPath`
 - exakten Export
@@ -404,7 +349,7 @@ Phase 3 verlangt danach:
 
 Fehlt ein Binding: **Render hart abbrechen.** Kein CTA-/Text-/Black-Screen-Fallback.
 
-## 13. Phase-3-Completion-Gate
+## 13. Render-Completion-Gate
 
 Eine vorhandene MP4 bedeutet **nicht fertig**.
 
@@ -454,7 +399,7 @@ Dieselbe Caption wird für Instagram Reels, TikTok, Facebook Reels und Snapchat 
 
 ## 15. Produktionsbefehle
 
-Im normalen Phase-3-Lauf wird `reel:export` nach bestandener Render-QA automatisch von `render-validated.mjs` gestartet. Der direkte Befehl bleibt nur für einen kontrollierten erneuten Export vorhanden.
+Im normalen Render-Lauf wird `reel:export` nach bestandener Render-QA automatisch von `render-validated.mjs` gestartet. Der direkte Befehl bleibt nur für einen kontrollierten erneuten Export vorhanden.
 
 ```bash
 npm run reel:create -- --target <Reel-Pfad> --title "Titel"

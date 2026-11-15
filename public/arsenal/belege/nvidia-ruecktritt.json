@@ -1,0 +1,22 @@
+{
+  "bild": "arsenal/belege/nvidia-ruecktritt.png",
+  "seitenverh": 6.336633663366337,
+  "marker": [
+    {
+      "x": 0.9140625,
+      "y": 0.2871287128712871,
+      "w": 0.0453125,
+      "h": 0.21782178217821782
+    },
+    {
+      "x": 0.0203125,
+      "y": 0.5346534653465347,
+      "w": 0.8140625,
+      "h": 0.21782178217821782
+    }
+  ],
+  "quelle": "NVIDIA Newsroom",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+  "satz": "has resigned as President, Chief Executive Officer, and a member of the Board",
+  "abgerufenAm": "2026-11-14"
+}

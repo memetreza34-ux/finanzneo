@@ -33,6 +33,7 @@
     "reel:phase3:preflight": "node scripts/validate-phase3-preflight.mjs",
     "reel:phase3:qa": "node scripts/validate-render-completeness.mjs",
     "reel:render": "node scripts/render-validated.mjs",
+    "reel:auto-qa": "node scripts/reel-auto-qa.mjs",
     "youtube:create": "node scripts/scaffold-finanzneo-youtube.mjs",
     "youtube:validate": "node scripts/validate-youtube.mjs",
     "youtube:animation:validate": "node scripts/validate-youtube-animation-quality.mjs",

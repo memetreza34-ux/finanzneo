@@ -1,0 +1,34 @@
+{
+  "bild": "arsenal/belege/nvidia-untersuchung-kurz.png",
+  "seitenverh": 2.4390243902439024,
+  "marker": [
+    {
+      "x": 0.045,
+      "y": 0.42073170731707316,
+      "w": 0.86,
+      "h": 0.1402439024390244
+    },
+    {
+      "x": 0.045,
+      "y": 0.5670731707317073,
+      "w": 0.8425,
+      "h": 0.1402439024390244
+    },
+    {
+      "x": 0.045,
+      "y": 0.7134146341463414,
+      "w": 0.86,
+      "h": 0.1402439024390244
+    },
+    {
+      "x": 0.045,
+      "y": 0.8597560975609756,
+      "w": 0.695,
+      "h": 0.1402439024390244
+    }
+  ],
+  "quelle": "NVIDIA Investor Relations",
+  "url": "https://investor.nvidia.com/news/press-release-details/2026/Statement-from-NVIDIA-Board-of-Directors/default.aspx",
+  "satz": "The NVIDIA Board is initiating an independent investigation in light of recent reporting that founder and CEO Jensen Huang has been the target of a foreign intelligence effort",
+  "abgerufenAm": "2026-11-15"
+}

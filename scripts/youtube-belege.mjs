@@ -42,7 +42,7 @@ if (planFehler.length) {
 }
 
 // Schmal aufnehmen: Kurze Zeilen lassen sich im 16:9-Bild ganz und groß zeigen.
-const BREITE = 640;
+const BREITE = Number(process.env.BELEG_BREITE) || 640; // Shorts: schmal (z. B. 400), damit der Text im Hochformat ganz lesbar ist
 const HOEHE = 1000;
 const SKALA = 4;
 /** Chrome und das PNG vertragen bei vierfacher Auflösung nicht mehr als rund 16.000 px Höhe. */

@@ -83,3 +83,6 @@ youtube/**/04-visuals/_flow-download/
 youtube/**/4-audio-hier-rein/*.wav
 youtube/**/4-audio-hier-rein/*.mp3
 youtube/**/4-audio-hier-rein/*.m4a
+
+# Verworfene Entwürfe (lokal aufbewahrt, nicht im Repo)
+_archiv/
