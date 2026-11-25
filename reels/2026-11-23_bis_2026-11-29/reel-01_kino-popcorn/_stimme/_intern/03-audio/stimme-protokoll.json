@@ -1,0 +1,116 @@
+{
+  "stimme": "finanzneo-kanalstimme-v1",
+  "modell": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+  "tempo": 1.1129251700680272,
+  "sekunden": 37.87,
+  "pegel": {
+    "lufs": -16.3,
+    "truePeak": -1.0
+  },
+  "stuecke": [
+    {
+      "nr": 1,
+      "text": "Dein Kinoticket kostet rund zehn Euro. Und trotzdem macht das Kino damit Verlust.",
+      "gesprochen": "Dein Kinoticket kostet rund zehn Euro. Und trotzdem macht das Kino damit Verlust.",
+      "pause": "",
+      "sekundenRoh": 4.73,
+      "datei": "a073988d.wav"
+    },
+    {
+      "nr": 2,
+      "text": "Klingt verrückt? Der Kinoverband hat das Ticket mal zerlegt.",
+      "gesprochen": "Klingt verrückt? Der Kinoverband hat das Ticket mal zerlegt.",
+      "pause": "zeile",
+      "sekundenRoh": 3.12,
+      "datei": "f034152a.wav"
+    },
+    {
+      "nr": 3,
+      "text": "Zehn Prozent gehen an den Staat, für Steuern und Filmabgabe.",
+      "gesprochen": "Zehn Prozent gehen an den Staat, für Steuern und Filmabgabe.",
+      "pause": "zeile",
+      "sekundenRoh": 2.82,
+      "datei": "0d7f2448.wav"
+    },
+    {
+      "nr": 4,
+      "text": "Fünfundvierzig Prozent bekommt der Filmverleih.",
+      "gesprochen": "Fünfundvierzig Prozent bekommt der Filmverleih.",
+      "pause": "zeile",
+      "sekundenRoh": 2.4,
+      "datei": "2f76faf3.wav"
+    },
+    {
+      "nr": 5,
+      "text": "Miete und Technik: zweiundzwanzig Prozent.",
+      "gesprochen": "Miete und Technik: zweiundzwanzig Prozent.",
+      "pause": "zeile",
+      "sekundenRoh": 2.75,
+      "datei": "31906df3.wav"
+    },
+    {
+      "nr": 6,
+      "text": "Personal: siebzehn. Werbung: fünf. Sonstiges: zehn.",
+      "gesprochen": "Personal: siebzehn. Werbung: fünf. Sonstiges: zehn.",
+      "pause": "zeile",
+      "sekundenRoh": 4.46,
+      "datei": "9e49feed.wav"
+    },
+    {
+      "nr": 7,
+      "text": "Macht zusammen hundertneun Prozent.",
+      "gesprochen": "Macht zusammen hundertneun Prozent.",
+      "pause": "zeile",
+      "sekundenRoh": 1.87,
+      "datei": "70d12deb.wav"
+    },
+    {
+      "nr": 8,
+      "text": "Das Kino zahlt also bei jedem Ticket drauf.",
+      "gesprochen": "Das Kino zahlt also bei jedem Ticket drauf.",
+      "pause": "zeile",
+      "sekundenRoh": 2.02,
+      "datei": "01ca2cdd.wav"
+    },
+    {
+      "nr": 9,
+      "text": "Wo verdient es dann sein Geld?",
+      "gesprochen": "Wo verdient es dann sein Geld?",
+      "pause": "zeile",
+      "sekundenRoh": 1.23,
+      "datei": "894bd098.wav"
+    },
+    {
+      "nr": 10,
+      "text": "Am Popcorn. Und an Getränken und Snacks.",
+      "gesprochen": "Am Popcorn. Und an Getränken und Snacks.",
+      "pause": "zeile",
+      "sekundenRoh": 3.23,
+      "datei": "fc81c7fc.wav"
+    },
+    {
+      "nr": 11,
+      "text": "Erst die gleichen das Minus aus und bringen den Gewinn.",
+      "gesprochen": "Erst die gleichen das Minus aus und bringen den Gewinn.",
+      "pause": "zeile",
+      "sekundenRoh": 2.62,
+      "datei": "6754d5c1.wav"
+    },
+    {
+      "nr": 12,
+      "text": "Darum sehen Kinos eigene Snacks nicht gern.",
+      "gesprochen": "Darum sehen Kinos eigene Snacks nicht gern.",
+      "pause": "zeile",
+      "sekundenRoh": 2.13,
+      "datei": "343b3023.wav"
+    },
+    {
+      "nr": 13,
+      "text": "Du zahlst für den Film. Aber das Kino lebt vom Popcorn.",
+      "gesprochen": "Du zahlst für den Film. Aber das Kino lebt vom Popcorn.",
+      "pause": "zeile",
+      "sekundenRoh": 3.43,
+      "datei": "e973c292.wav"
+    }
+  ]
+}

@@ -112,6 +112,17 @@ import {SubscriptionYearTest} from '../youtube-motion/tests/SubscriptionYearTest
 import {ArsenalKatalog, ARSENAL_KATALOG_FRAMES} from '../brand/arsenal/ArsenalKatalog';
 // Short Nvidia-Rücktritt (15.11.2026), Bild-Stil
 import {NvidiaBild, NVIDIA_BILD_FRAMES} from '../../reels/2026-11-16_bis_2026-11-22/reel-01_nvidia-ruecktritt/NvidiaBild';
+import {MindestlohnBild, MINDESTLOHN_BILD_FRAMES} from '../../reels/2026-11-16_bis_2026-11-22/reel-02_mindestlohn-2027/MindestlohnBild';
+import {MindestlohnLeinwand, MINDESTLOHN_LEINWAND_FRAMES} from '../../reels/2026-11-16_bis_2026-11-22/reel-02_mindestlohn-2027/MindestlohnLeinwand';
+import {NewsStudioOhneFigur, NewsStudioMitFigur, NEWS_MUSTER_FRAMES} from '../../reels/2026-11-16_bis_2026-11-22/reel-02_mindestlohn-2027/NewsStudioMuster';
+import {MusterMix, MUSTER_MIX_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-mix/MusterMix';
+import {MusterMix2D, MUSTER_MIX2D_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-mix-2d/MusterMix2D';
+import {CoverGirokonto, ShortGirokonto, SHORT_GIROKONTO_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen/ShortGirokonto';
+import {MusterEcht, MUSTER_ECHT_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-echt/MusterEcht';
+import {ShortEchtzeit, CoverEchtzeit, ECHTZEIT_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/reel-02_echtzeitueberweisung/ShortEchtzeit';
+import {MusterHoodStil, MUSTER_HOOD_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-hood-stil/MusterHoodStil';
+import {KinoPopcorn, KinoCover, KINO_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/reel-01_kino-popcorn/KinoPopcorn';
+import {LehreStilMuster, LEHRE_MUSTER_FRAMES} from '../../reels/2026-11-16_bis_2026-11-22/reel-02_mindestlohn-2027/LehreStilMuster';
 const FPS = FORMAT.fps;
 const VERTICAL = FORMAT.vertical;
 const WIDE = FORMAT.landscape;
@@ -250,6 +261,21 @@ export const ExperimentCompositions: React.FC = () => (
     <Composition id="RealDataDemo" component={RealDataDemo} durationInFrames={REAL_DATA_FRAMES} fps={FPS} {...VERTICAL} />
     <Composition id="LottieTest" component={LottieTest} durationInFrames={90} fps={FORMAT.fps} width={FORMAT.vertical.width} height={FORMAT.vertical.height} />
     <Composition id="ShortNvidiaBild" component={NvidiaBild} durationInFrames={NVIDIA_BILD_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="ShortMindestlohnBild" component={MindestlohnBild} durationInFrames={MINDESTLOHN_BILD_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="MusterMix" component={MusterMix} durationInFrames={MUSTER_MIX_FRAMES} fps={FPS} {...VERTICAL} defaultProps={{clips: false}} />
+    <Composition id="MusterMix2D" component={MusterMix2D} durationInFrames={MUSTER_MIX2D_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="CoverGirokonto" component={CoverGirokonto} durationInFrames={1} fps={FPS} {...VERTICAL} />
+    <Composition id="ShortGirokonto" component={ShortGirokonto} durationInFrames={SHORT_GIROKONTO_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="MusterEcht" component={MusterEcht} durationInFrames={MUSTER_ECHT_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="CoverEchtzeit" component={CoverEchtzeit} durationInFrames={1} fps={FPS} {...VERTICAL} />
+    <Composition id="ShortEchtzeit" component={ShortEchtzeit} durationInFrames={ECHTZEIT_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="MusterHoodStil" component={MusterHoodStil} durationInFrames={MUSTER_HOOD_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="ShortKinoPopcorn" component={KinoPopcorn} durationInFrames={KINO_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="CoverKinoPopcorn" component={KinoCover} durationInFrames={1} fps={FPS} {...VERTICAL} />
+    <Composition id="MusterLehreStil" component={LehreStilMuster} durationInFrames={LEHRE_MUSTER_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="MusterNewsStudioA" component={NewsStudioOhneFigur} durationInFrames={NEWS_MUSTER_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="MusterNewsStudioB" component={NewsStudioMitFigur} durationInFrames={NEWS_MUSTER_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="ShortMindestlohnLeinwand" component={MindestlohnLeinwand} durationInFrames={MINDESTLOHN_LEINWAND_FRAMES} fps={FPS} {...VERTICAL} />
     <Composition id="ArsenalKatalog" component={ArsenalKatalog} durationInFrames={ARSENAL_KATALOG_FRAMES} fps={FPS} {...VERTICAL} />
   </>
 );

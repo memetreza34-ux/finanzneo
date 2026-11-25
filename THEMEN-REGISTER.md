@@ -20,3 +20,6 @@
 | 4 | 2026-11-07 | YouTube | Freistellungsauftrag: 1.000 € steuerfrei | Steuern / Sparen | Test | in Arbeit | youtube/2026-11-07_testclip-freistellungsauftrag |
 | 5 | 2026-11-08 | YouTube | Girokonto-Gebühren: teurer, obwohl du nie zugestimmt hast | Banken / Verbraucher | Neu | in Arbeit | youtube/2026-11-08_girokonto-gebuehren |
 | 6 | 2026-11-11 | Reel | Konto teurer? Hol dir dein Geld zurück | Banken / Verbraucher | Kurzfassung von Nr. 5 | in Arbeit | reels/2026-11-09_bis_2026-11-15/mittwoch/reel-01_girokonto-gebuehren |
+| 7 | 2026-11-20 | Reel | Ab Januar: 14,60 € Mindestlohn und 633 € Minijob | Gehalt / Gesetz | Neu | in Arbeit | reels/2026-11-16_bis_2026-11-22/reel-02_mindestlohn-2027 |
+| 8 | 2026-11-22 | Reel | Deutschlandticket: 66,80 € ab Januar – jetzt rechnet eine Formel | Mobilität / Verbraucher | Neu | in Arbeit | reels/2026-11-16_bis_2026-11-22/reel-03_deutschlandticket-2027 |
+| 9 | 2026-11-24 | Reel | Wer verdient an deinem Girokonto? (0 % gegen 2,5 %) | Banken / Verbraucher | Neu | fertig, freigegeben (nicht veröffentlicht) | reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen |

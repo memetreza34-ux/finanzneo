@@ -1,0 +1,209 @@
+// Eine Szene fährt von rechts auf die Linie und nach links wieder hinaus. Nie zwei gleichzeitig in der Mitte.
+const Szene: React.FC<{s: number; ab: number; bis: number; children: React.ReactNode}> = ({s, ab, bis, children}) => {
+  if (s < ab || s > bis + 0.3) return null;
+  const k = lauf(s, ab, ab + 0.42, 0, 1, EXPO), r = weg(s, bis - 0.02, 0.24);
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', clipPath: `inset(${BUEHNE}px 0 ${1920 - BODEN}px 0)`}}>
+      <g transform={`translate(${540 + (1 - k) * 1150 - r * 1150} ${BODEN})`}>{children}</g>
+    </svg>
+  );
+};
+const Auf: React.FC<{s: number; ab: number; x?: number; g?: number; children: React.ReactNode}> = ({s, ab, x = 0, g = 1, children}) => {
+  const a = schwung(zweier(s), ab);
+  if (a <= 0.01) return null;
+  return <g transform={`translate(${x} 0) scale(${g * (1 + (1 - a) * 0.25)} ${g * a})`}>{children}</g>;
+};
+
+// Null: leere Geldbörse mit Motte
+const Null: React.FC<{s: number}> = ({s}) => {
+  if (s < M.du + 0.14 || s > M.klein + 0.3) return null;
+  const r = weg(s, M.klein - 0.02, 0.24);
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', clipPath: `inset(${BUEHNE}px 0 ${1920 - BODEN}px 0)`}}>
+      <g transform={`translate(${540 - r * 1150} ${BODEN}) scale(1.32)`}><Geldboerse s={s} ab={M.du + 0.14} offenAb={M.null1 - 0.12} motteAb={M.null1 - 0.05} puff={M.null1} /></g>
+    </svg>
+  );
+};
+
+// „Kleingeld“: eine Münze rollt durchs Bild
+const Kleingeld: React.FC<{s: number}> = ({s}) => {
+  if (s < M.klein || s > M.haus + 0.2) return null;
+  const d = c((s - M.klein - 0.05) / (M.haus - M.klein + 0.1));
+  const x = mix(-180, 1260, 0.5 + 0.5 * Math.sign(d - 0.5) * Math.pow(Math.abs(d - 0.5) * 2, 1.35));
+  const R = 190;
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', clipPath: `inset(${BUEHNE}px 0 ${1920 - BODEN}px 0)`}}>
+      <g transform={`translate(${x} ${BODEN - R}) rotate(${(x / R) * 57.3})`}><Muenze r={R - 4} /></g>
+    </svg>
+  );
+};
+
+// Haushalte: Straße fährt vorbei, aus jedem Haus steigen Münzen
+const Haushalte: React.FC<{s: number}> = ({s}) => {
+  const z = zweier(s);
+  return (
+    <Szene s={s} ab={M.haus} bis={M.chart}>
+      <g transform={`translate(${-(s - M.haus) * 120} 0)`}>
+        {new Array(9).fill(0).map((_, i) => {
+          const x = -420 + i * 270;
+          return (
+            <g key={i} transform={`translate(${x} 0) scale(1.28)`}>
+              {[0, 1, 2].map((j) => { const p = ((z - M.haus) * 0.75 + j / 3 + random(`hm${i}`)) % 1; if (z < M.haus + 0.35) return null; return <g key={j} transform={`translate(${45 + Math.sin(p * 6 + i) * 10} ${-[190, 240, 170, 215][i % 4] - 90 - p * 190})`} opacity={p < 0.75 ? 1 : (1 - p) * 4}><Muenze r={24} dreh={Math.cos(z * 9 + i + j)} /></g>; })}
+              <Haus art={i % 4} auf={c((z - M.haus - 0.05 - i * 0.06) / 0.4)} licht={c((s - M.haus - 0.5) * 1.2)} />
+            </g>
+          );
+        })}
+      </g>
+    </Szene>
+  );
+};
+
+// Echter Chart: EZB-Einlagenzins gegen Durchschnittszins der Haushalte (Bundesbank SUD101)
+const EZB_STUFEN: [number, number][] = [[2022.565, 0], [2022.704, 0.75], [2022.838, 1.5], [2022.972, 2], [2023.107, 2.5], [2023.222, 3], [2023.356, 3.25], [2023.47, 3.5], [2023.586, 3.75], [2023.72, 4], [2024.448, 3.75], [2024.716, 3.5], [2024.811, 3.25], [2024.964, 3], [2025.098, 2.75], [2025.194, 2.5], [2025.31, 2.25], [2025.444, 2], [2026.46, 2.25], [2026.708, 2.5]];
+const HAUSHALT = [0.0, 0.01, 0.01, 0.02, 0.07, 0.09, 0.12, 0.17, 0.22, 0.3, 0.34, 0.41, 0.51, 0.55, 0.56, 0.59, 0.6, 0.62, 0.58, 0.6, 0.6, 0.6, 0.59, 0.58, 0.58, 0.57, 0.56, 0.54, 0.56, 0.56, 0.52, 0.52, 0.5, 0.51, 0.47, 0.43, 0.43, 0.44, 0.43, 0.43, 0.44, 0.43, 0.45, 0.47, 0.48, 0.48, 0.51, 0.5, 0.51, 0.52]; // 2022-08 … 2026-09
+const Chart: React.FC<{s: number}> = ({s}) => {
+  if (s < M.chart || s > M.waage + 0.3) return null;
+  const k = rein(s, M.chart, 0.3), r = weg(s, M.waage - 0.02, 0.24);
+  const X0 = 96, X1 = 800, J0 = 2022.56, J1 = 2026.75;
+  const px = (j: number) => X0 + ((j - J0) / (J1 - J0)) * (X1 - X0), py = (v: number) => BODEN - v * 150;
+  const bis = lauf(s, M.chart + 0.25, M.halb + 0.45, J0, J1, Easing.inOut(Easing.quad));
+  const hp: [number, number][] = HAUSHALT.map((v, i) => [2022 + (7 + i + 1) / 12 - 0.04, v] as [number, number]).filter(([j]) => j <= bis);
+  let ezb = 'M' + px(J0) + ',' + py(0), ve = 0;
+  for (const [j, v] of EZB_STUFEN) { if (j > bis) break; ezb += `H${px(j).toFixed(1)}V${py(v).toFixed(1)}`; ve = v; }
+  ezb += `H${px(bis).toFixed(1)}`;
+  const vh = hp.length ? hp[hp.length - 1][1] : 0;
+  const hl = 'M' + px(J0) + ',' + py(0) + hp.map(([j, v]) => `L${px(j).toFixed(1)},${py(v).toFixed(1)}`).join('');
+  const flaeche = ezb + [...hp].reverse().map(([j, v]) => `L${px(j).toFixed(1)},${py(v).toFixed(1)}`).join('') + 'Z';
+  const de = (v: number) => v.toFixed(2).replace('.', ',');
+  const puls = 1 + 0.12 * Math.sin(s * 8);
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', opacity: k, translate: `${-r * 1150}px 0`}}>
+      {[1, 2, 3, 4].map((v) => <g key={v}><line x1={X0} x2={X1} y1={py(v)} y2={py(v)} stroke="rgba(244,255,249,0.1)" strokeWidth={2} /><text x={X0 - 16} y={py(v) + 9} textAnchor="end" fontFamily={FONT.body} fontWeight={700} fontSize={26} fill="rgba(244,255,249,0.55)">{v}</text></g>)}
+      {[2023, 2024, 2025, 2026].map((j) => <text key={j} x={px(j)} y={BODEN + 46} textAnchor="middle" fontFamily={FONT.body} fontWeight={700} fontSize={26} fill="rgba(244,255,249,0.6)">{j}</text>)}
+      <path d={flaeche} fill={NEON} opacity={0.12} />
+      <path d={ezb} fill="none" stroke={F.k} strokeWidth={17} strokeLinejoin="round" /><path d={ezb} fill="none" stroke={NEON} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={hl} fill="none" stroke={F.k} strokeWidth={17} strokeLinejoin="round" /><path d={hl} fill="none" stroke={ROT} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={px(bis)} cy={py(ve)} r={15 * puls} fill={NEON} stroke={F.k} strokeWidth={6} />
+      <circle cx={px(bis)} cy={py(vh)} r={15 * puls} fill={ROT} stroke={F.k} strokeWidth={6} />
+      <g fontFamily={FONT.body} transform={`translate(${px(bis) + 30} 0)`}>
+        <text y={py(ve) - 2} fontWeight={900} fontSize={46} fill={NEON}>{de(ve)} %</text><text y={py(ve) + 34} fontWeight={700} fontSize={27} fill="rgba(244,255,249,0.75)">Bank bei EZB</text>
+        <text y={py(vh) - 2} fontWeight={900} fontSize={46} fill={ROT}>{de(vh)} %</text><text y={py(vh) + 34} fontWeight={700} fontSize={27} fill="rgba(244,255,249,0.75)">Haushalte</text>
+      </g>
+    </svg>
+  );
+};
+
+const WaageSzene: React.FC<{s: number}> = ({s}) => {
+  const z = zweier(s);
+  const d = z - M.nicht;
+  const kipp = d < 0 ? -0.8 + 0.06 * Math.sin(z * 5) : -0.15 - 0.65 * Math.exp(-3.2 * d) * Math.cos(9 * d);
+  return (
+    <Szene s={s} ab={M.waage} bis={M.kosten}>
+      <g transform="scale(1.16)"><Waage kipp={kipp}
+        links={<g><g transform="translate(-38 -32)"><Muenze r={38} /></g><g transform="translate(38 -32)"><Muenze r={38} /></g><g transform="translate(0 -92)"><Muenze r={38} /></g></g>}
+        rechts={d > -0.05 ? <g transform={`translate(0 ${-Math.max(0, 1 - (d + 0.05) / 0.16) * 300}) scale(0.5)`}><Filiale /></g> : null} /></g>
+    </Szene>
+  );
+};
+
+const Kosten: React.FC<{s: number}> = ({s}) => (
+  <Szene s={s} ab={M.kosten} bis={M.kredit}>
+    <Auf s={s} ab={M.filialen - 0.05} x={-325} g={1.08}><Filiale /></Auf>
+    <Auf s={s} ab={M.karten - 0.05} x={20} g={1.02}><Karte /></Auf>
+    <Auf s={s} ab={M.technik - 0.05} x={340} g={1.2}><Server t={s} /></Auf>
+  </Szene>
+);
+
+const Kredit: React.FC<{s: number}> = ({s}) => {
+  const z = zweier(s);
+  const d = c((z - M.kreditWort + 0.25) / 0.45);
+  return (
+    <Szene s={s} ab={M.kredit} bis={M.schlaf}>
+      <g transform="translate(-290 0) scale(0.66)"><Bank auf={1} licht={1} t={s} druck={d > 0 && d < 0.4 ? Math.sin(d * 7.8) * 0.8 : 0} /></g>
+      <g transform="translate(300 0) scale(1.75)"><Haus art={2} auf={c((z - M.kredit - 0.3) / 0.4)} licht={c((d - 0.8) * 5)} /></g>
+      {d > 0 && d < 1 && <g transform={`translate(${mix(-290, 300, d)} ${-120 - Math.sin(d * Math.PI) * 330}) rotate(${d * 360}) scale(0.62)`}><g transform="translate(0 26)"><Buendel i={2} /></g></g>}
+    </Szene>
+  );
+};
+
+const Schlaf: React.FC<{s: number}> = ({s}) => {
+  const z = zweier(s);
+  return (
+    <Szene s={s} ab={M.schlaf} bis={M.alltag}>
+      <g transform="translate(-60 0) scale(1.38)"><Schlaefer t={z} /></g>
+      {[0, 1, 2].map((i) => { const p = ((z - M.schlaf) * 0.55 + i / 3) % 1; return <text key={i} x={250 + p * 150 + Math.sin(p * 7) * 18} y={-330 - p * 330} fontFamily={FONT.body} fontWeight={900} fontSize={60 + p * 70} fill={F.mint} stroke={F.k} strokeWidth={7} paintOrder="stroke" opacity={p < 0.12 ? p * 8 : 1 - Math.max(0, p - 0.65) / 0.35}>z</text>; })}
+      {[0, 1, 2, 3, 4].map((i) => { const p = c((z - M.verdient - i * 0.22) / 0.6); return p <= 0 || p >= 1 ? null : <g key={i} transform={`translate(${mix(150, 660, p)} ${-120 - Math.abs(Math.sin(p * 9)) * 150 * (1 - p * 0.5) + 70})`}><Muenze r={46} dreh={Math.cos(z * 12 + i)} /></g>; })}
+    </Szene>
+  );
+};
+
+// Alltag: 2 von 10 Bündeln springen in die Geldbörse
+const sprungBahn = (p: number, x0: number, y0: number, x1: number, y1: number, h: number) => ({x: mix(x0, x1, p), y: mix(y0, y1, p) - Math.sin(p * Math.PI) * h});
+const Alltag: React.FC<{s: number}> = ({s}) => {
+  const z = zweier(s);
+  const p = (i: number) => c((z - M.monat + 0.3 - i * 0.2) / 0.42);
+  return (
+    <Szene s={s} ab={M.alltag} bis={M.rest}>
+      <g transform="translate(-250 0) scale(0.92)"><BoerseHinten offen={1} /></g>
+      {[9, 8].map((i, n) => { const q = p(n); if (q >= 1) return null; const b = sprungBahn(q, 270, -i * 52, -250, -190, 190); return <g key={i} transform={`translate(${b.x} ${b.y}) scale(${mix(0.98, 0.8, q)}) rotate(${-q * 180 + (q > 0.5 ? 180 : 0)})`}><Buendel i={i} /></g>; })}
+      <g transform={`translate(-250 0) scale(${0.92 * (1 + 0.03 * Math.sin(c(p(0)) * Math.PI))} 0.92)`}><BoerseVorn offen={1} /></g>
+      {new Array(8).fill(0).map((_, i) => <g key={i} transform={`translate(270 ${-i * 52}) scale(0.98)`}><Buendel i={i} /></g>)}
+    </Szene>
+  );
+};
+
+// Rest: 8 Bündel springen ins Sparschwein
+const Rest: React.FC<{s: number}> = ({s}) => {
+  const z = zweier(s);
+  const p = (i: number) => c((z - M.tg + 0.35 - i * 0.12) / 0.36);
+  const schluck = new Array(8).fill(0).reduce((a: number, _, i) => { const d = z - (M.tg - 0.35 + i * 0.12 + 0.36); return Math.max(a, d > 0 && d < 0.14 ? 1 - d / 0.14 : 0); }, 0) as number;
+  return (
+    <Szene s={s} ab={M.rest} bis={M.schwein}>
+      {new Array(8).fill(0).map((_, k) => { const i = 7 - k, q = p(k); if (q >= 1) return null; const b = sprungBahn(q, -300, -i * 52, 190, -360, 210); return <g key={i} transform={`translate(${b.x} ${b.y}) scale(${mix(0.98, 0.32, q)})`}><Buendel i={i} /></g>; })}
+      <g transform="translate(190 0) scale(1.16)"><Schwein huepf={schluck} zwinkern={s > M.zweiP ? 1 : 0} /></g>
+    </Szene>
+  );
+};
+
+const SchweinAllein: React.FC<{s: number}> = ({s}) => {
+  const z = zweier(s);
+  let h = 0;
+  return (
+    <Szene s={s} ab={M.schwein} bis={M.schild}>
+      {new Array(8).fill(0).map((_, i) => { const ab = M.zweihundert - 0.35 + i * 0.13, d = c((z - ab) / 0.34); if (z - ab > 0.34 && z - ab < 0.46) h = 1; return d <= 0 || d >= 1 ? null : <g key={i} transform={`translate(${Math.sin(i * 2) * 26 * (1 - d)} ${mix(-720, -420, d * d)})`}><Muenze r={44} dreh={Math.cos(z * 10 + i)} /></g>; })}
+      <g transform="scale(1.42)"><Schwein huepf={h} zwinkern={s > M.zweihundert + 0.5 ? 1 : 0} /></g>
+    </Szene>
+  );
+};
+
+const SchildSzene: React.FC<{s: number}> = ({s}) => {
+  const a = schwung(zweier(s), M.schild + 0.1);
+  return (
+    <Szene s={s} ab={M.schild} bis={M.lauf}>
+      <g transform={`translate(0 ${-30 - Math.sin(zweier(s) * 2.4) * 8}) scale(${1.62 * (0.8 + 0.2 * a)})`}><Schild haken={lauf(s, M.schutz - 0.05, M.schutz + 0.35, 0, 1)} /></g>
+    </Szene>
+  );
+};
+
+const Finale: React.FC<{s: number}> = ({s}) => {
+  if (s < M.lauf) return null;
+  const z = zweier(s);
+  const k = rein(s, M.lauf, 0.45);
+  const b = lauf(s, M.nur - 0.1, M.nichtDich + 0.05, 0, 1, EXPO);
+  const p = c((z - M.nichtDich - 0.05) / 0.34);
+  const drin = z > M.nichtDich + 0.39;
+  const gulp = drin ? Math.exp(-5 * (z - M.nichtDich - 0.39)) * Math.sin((z - M.nichtDich - 0.39) * 16 + 1.57) : 0;
+  const bx = mix(1250, 90, b), lx = mix(-30, -290, b);
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', clipPath: `inset(${BUEHNE}px 0 ${1920 - BODEN}px 0)`}}>
+      <g transform={`translate(540 ${BODEN})`}>
+        <g transform={`translate(${bx} 0) scale(1.1)`}><Bank auf={1} licht={drin ? 1 : 0.25} druck={gulp} t={s} /></g>
+        {!drin && <g transform={`translate(${mix(lx - (1 - k) * 900, bx, p)} ${-Math.sin(p * Math.PI) * 150 - p * 70}) scale(${mix(1.25, 0.25, p)})`}>
+          <Laeufer t={p > 0 ? 0.4 : z} />
+          {p === 0 && [0, 1, 2].map((i) => <path key={i} d={`M${-200 - ((z * 300 + i * 70) % 130)} ${-40 - i * 52} h${-80 + i * 14}`} stroke={NEON} strokeWidth={8} strokeLinecap="round" opacity={0.7} />)}
+        </g>}
+        {drin && [0, 1, 2, 3, 4, 5].map((i) => { const d = c((z - M.nichtDich - 0.42 - i * 0.05) / 0.7); return d <= 0 || d >= 1 ? null : <g key={i} transform={`translate(${bx + (i - 2.5) * 110 * d} ${-380 - Math.sin(d * Math.PI) * 200 + d * 120})`} opacity={1 - d * d}><Muenze r={34} dreh={Math.cos(z * 11 + i)} /></g>; })}
+      </g>
+    </svg>
+  );
+};

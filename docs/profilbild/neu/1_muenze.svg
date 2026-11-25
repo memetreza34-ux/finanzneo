@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><defs><radialGradient id="bg" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#0F4D30"/><stop offset="1" stop-color="#03190F"/></radialGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BEA9B"/><stop offset="1" stop-color="#0A8F4E"/></linearGradient></defs>
+<rect width="1080" height="1080" fill="url(#bg)"/>
+<circle cx="540" cy="540" r="330" fill="url(#c)"/>
+<circle cx="540" cy="540" r="282" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="10" stroke-dasharray="4 22"/>
+<circle cx="540" cy="540" r="250" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="6"/>
+<text x="540" y="655" text-anchor="middle" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="800" font-size="330" fill="#FFFFFF">F</text></svg>

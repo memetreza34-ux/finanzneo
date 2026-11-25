@@ -1,0 +1,28 @@
+{
+  "bild": "arsenal/belege/hood-bgb-675s.png",
+  "seitenverh": 6.597938144329897,
+  "marker": [
+    {
+      "x": 0.69375,
+      "y": 0.29896907216494845,
+      "w": 0.2078125,
+      "h": 0.16494845360824742
+    },
+    {
+      "x": 0.3546875,
+      "y": 0.4329896907216495,
+      "w": 0.4859375,
+      "h": 0.16494845360824742
+    },
+    {
+      "x": 0.3546875,
+      "y": 0.5670103092783505,
+      "w": 0.1234375,
+      "h": 0.16494845360824742
+    }
+  ],
+  "quelle": "§ 675s BGB",
+  "url": "https://www.gesetze-im-internet.de/bgb/__675s.html",
+  "satz": "spätestens am Ende des auf den Zugangszeitpunkt des Zahlungsauftrags folgenden Geschäftstags",
+  "abgerufenAm": "2026-11-22"
+}

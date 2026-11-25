@@ -1,0 +1,68 @@
+{
+  "stimme": "finanzneo-kanalstimme-v1",
+  "modell": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+  "tempo": 0.9359605911330049,
+  "sekunden": 17.62,
+  "pegel": {
+    "lufs": -16.5,
+    "truePeak": -0.9
+  },
+  "stuecke": [
+    {
+      "nr": 1,
+      "text": "Deine Überweisung darf bis zum nächsten Geschäftstag brauchen.",
+      "gesprochen": "Deine Überweisung darf bis zum nächsten Geschäftstag brauchen.",
+      "pause": "",
+      "sekundenRoh": 2.69,
+      "datei": "06fb52a1.wav"
+    },
+    {
+      "nr": 2,
+      "text": "Eine Echtzeitüberweisung muss in zehn Sekunden da sein.",
+      "gesprochen": "Eine Echtzeitüberweisung muss in zehn Sekunden da sein.",
+      "pause": "zeile",
+      "sekundenRoh": 2.56,
+      "datei": "07366ef8.wav"
+    },
+    {
+      "nr": 3,
+      "text": "Und kosten darf sie nicht mehr.",
+      "gesprochen": "Und kosten darf sie nicht mehr.",
+      "pause": "zeile",
+      "sekundenRoh": 1.46,
+      "datei": "4d81c6c7.wav"
+    },
+    {
+      "nr": 4,
+      "text": "Aber was hat es damit auf sich?",
+      "gesprochen": "Aber was hat es damit auf sich?",
+      "pause": "zeile",
+      "sekundenRoh": 1.58,
+      "datei": "0ccdbfe2.wav"
+    },
+    {
+      "nr": 5,
+      "text": "Willkommen zurück bei FinanzNeo.",
+      "gesprochen": "Willkommen zurück bei FinanzNeo.",
+      "pause": "zeile",
+      "sekundenRoh": 1.41,
+      "datei": "c75295f8.wav"
+    },
+    {
+      "nr": 6,
+      "text": "Bei der normalen Überweisung schickt deine Bank dein Geld nicht sofort los.",
+      "gesprochen": "Bei der normalen Überweisung schickt deine Bank dein Geld nicht sofort los.",
+      "pause": "zeile",
+      "sekundenRoh": 4.06,
+      "datei": "d2f8d952.wav"
+    },
+    {
+      "nr": 7,
+      "text": "Sie sammelt.",
+      "gesprochen": "Sie sammelt.",
+      "pause": "zeile",
+      "sekundenRoh": 0.49,
+      "datei": "efd3b4bf.wav"
+    }
+  ]
+}

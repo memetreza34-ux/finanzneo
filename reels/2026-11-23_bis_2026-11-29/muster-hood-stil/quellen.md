@@ -1,0 +1,4 @@
+# Quellen Muster Echtzeitüberweisung (22.11.2026)
+- § 675s Abs. 1 Satz 1 BGB: Zahlungsbetrag „spätestens am Ende des auf den Zugangszeitpunkt des Zahlungsauftrags folgenden Geschäftstags“ beim Zahlungsdienstleister des Empfängers. https://www.gesetze-im-internet.de/bgb/__675s.html
+- VO (EU) 2024/886, Art. 5a Abs. 4 Buchst. c: „innerhalb von zehn Sekunden nach Eingang des Zahlungsauftrags für eine Echtzeitüberweisung“; Art. 5b Abs. 1: Entgelte „dürfen nicht höher sein als die Entgelte, die dieser Zahlungsdienstleister für die Versendung und Entgegennahme anderer Überweisungen der entsprechenden Art erhebt.“ Euro-Staaten: Empfangen ab 9.1.2025, Senden ab 9.10.2025. https://eur-lex.europa.eu/eli/reg/2024/886/oj/deu
+- Hintergrund: „Frankfurt Skyline at night (Unsplash).jpg“, Mathias Konrath, CC0, https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg

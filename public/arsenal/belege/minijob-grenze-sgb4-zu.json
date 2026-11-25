@@ -1,0 +1,28 @@
+{
+  "bild": "arsenal/belege/minijob-grenze-sgb4-zu.png",
+  "seitenverh": 2.7611940298507465,
+  "marker": [
+    {
+      "x": 0.6297297297297297,
+      "y": 0.4925373134328358,
+      "w": 0.28378378378378377,
+      "h": 0.11940298507462686
+    },
+    {
+      "x": 0.01891891891891892,
+      "y": 0.5895522388059703,
+      "w": 0.9297297297297298,
+      "h": 0.11940298507462686
+    },
+    {
+      "x": 0.01891891891891892,
+      "y": 0.6865671641791045,
+      "w": 0.45135135135135135,
+      "h": 0.11940298507462686
+    }
+  ],
+  "quelle": "§ 8 SGB IV · gesetze-im-internet.de",
+  "url": "https://www.gesetze-im-internet.de/sgb_4/__8.html",
+  "satz": "Sie wird berechnet, indem der Mindestlohn mit 130 vervielfacht, durch drei geteilt und auf volle Euro aufgerundet wird",
+  "abgerufenAm": "2026-11-20"
+}

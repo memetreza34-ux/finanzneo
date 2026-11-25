@@ -86,3 +86,12 @@ youtube/**/4-audio-hier-rein/*.m4a
 
 # Verworfene Entwürfe (lokal aufbewahrt, nicht im Repo)
 _archiv/
+
+# Shorts: Stimmen-Zwischenstände (die benutzte Fassung liegt versioniert unter public/reels/<slug>/voiceover.wav)
+reels/**/_stimme/**/*.wav
+
+# Manim-Zwischenausgaben (regenerierbar)
+reels/**/manim/media/
+
+# Fremde Originaldokumente: nicht weiterverbreiten, Link steht in quellen.md
+reels/**/*.pdf

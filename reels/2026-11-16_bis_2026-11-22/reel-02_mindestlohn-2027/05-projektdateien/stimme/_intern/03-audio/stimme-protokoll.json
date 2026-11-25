@@ -1,0 +1,60 @@
+{
+  "stimme": "finanzneo-kanalstimme-v1",
+  "modell": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+  "tempo": 1.0386813186813186,
+  "sekunden": 24.75,
+  "pegel": {
+    "lufs": -16.2,
+    "truePeak": -1.0
+  },
+  "stuecke": [
+    {
+      "nr": 1,
+      "text": "Ab Januar steigt der Mindestlohn: auf 14 Euro 60 pro Stunde.",
+      "gesprochen": "Ab Januar steigt der Mindestlohn: auf vierzehn Euro sechzig pro Stunde.",
+      "pause": "",
+      "sekundenRoh": 3.54,
+      "datei": "25fdb23c.wav"
+    },
+    {
+      "nr": 2,
+      "text": "Heute sind es 13 Euro 90. Also 70 Cent mehr, rund 5 Prozent.",
+      "gesprochen": "Heute sind es dreizehn Euro neunzig. Also siebzig Cent mehr, rund fünf Prozent.",
+      "pause": "zeile",
+      "sekundenRoh": 4.56,
+      "datei": "e656fed8.wav"
+    },
+    {
+      "nr": 3,
+      "text": "Bei 40 Stunden pro Woche sind das gut 120 Euro mehr im Monat, brutto.",
+      "gesprochen": "Bei vierzig Stunden pro Woche sind das gut einhundertzwanzig Euro mehr im Monat, brutto.",
+      "pause": "zeile",
+      "sekundenRoh": 4.22,
+      "datei": "a70d23f7.wav"
+    },
+    {
+      "nr": 4,
+      "text": "Auch die Minijob-Grenze steigt: von 603 auf 633 Euro im Monat.",
+      "gesprochen": "Auch die Minijob-Grenze steigt: von sechshundertdrei auf sechshundertdreiunddreißig Euro im Monat.",
+      "pause": "zeile",
+      "sekundenRoh": 5.38,
+      "datei": "af7dfe80.wav"
+    },
+    {
+      "nr": 5,
+      "text": "Denn das Gesetz koppelt sie an den Mindestlohn: zehn Stunden pro Woche.",
+      "gesprochen": "Denn das Gesetz koppelt sie an den Mindestlohn: zehn Stunden pro Woche.",
+      "pause": "zeile",
+      "sekundenRoh": 3.78,
+      "datei": "de415a6d.wav"
+    },
+    {
+      "nr": 6,
+      "text": "Folge FinanzNeo für mehr Geld-News.",
+      "gesprochen": "Folge FinanzNeo für mehr Geld-News.",
+      "pause": "zeile",
+      "sekundenRoh": 2.15,
+      "datei": "a6a0c029.wav"
+    }
+  ]
+}
