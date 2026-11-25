@@ -86,7 +86,8 @@
     "motion:claude:test:qa": "node scripts/qa-claude-motion-test.mjs",
     "youtube:icons": "node scripts/youtube-icons.mjs",
     "youtube:doodles": "node scripts/youtube-doodles.mjs",
-    "youtube:zahlen": "node scripts/youtube-zahlen.mjs"
+    "youtube:zahlen": "node scripts/youtube-zahlen.mjs",
+    "shorts:hintergrund": "node scripts/linien-hintergrund.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",
@@ -97,6 +98,7 @@
     "@remotion/media-utils": "4.0.541",
     "@remotion/motion-blur": "4.0.541",
     "@remotion/paths": "4.0.541",
+    "@remotion/rough-notation": "4.0.541",
     "@remotion/shapes": "4.0.541",
     "@remotion/three": "4.0.541",
     "@remotion/transitions": "4.0.541",

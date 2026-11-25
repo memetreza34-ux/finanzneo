@@ -34,7 +34,7 @@ Kanonischer Themen-Scope: `docs/CONTENT-SCOPE.md`.
 
 Verbindlich: `PRODUKTION.md` (7 Schritte in einem durchgehenden Lauf). Der Agent erledigt alles selbst: Thema und Recherche, Skript, Kanalstimme, Bilder über Flow MCP, Cover-Auswahl, Motion, Render und Endkontrolle. Es gibt keine Nutzer-Phase und keine Freigabestopps mehr.
 
-- **Immer vorher Arman fragen:** Flow-Videoclips (kosten Credits), Veröffentlichen, alles aus §2 (Merge, Force-Push, Löschen von Branches/Reels).
+- **Immer vorher Arman fragen:** Flow-Videoclips über dem Budget aus §7, Veröffentlichen, alles aus §2 (Merge, Force-Push, Löschen von Branches/Reels).
 - **Stimme:** Longform mit `npm run youtube:stimme -- youtube/<Projekt>` (Qwen3-TTS, feste Kanalstimme aus `youtube/_kanal/stimme/`). Kein Agent wechselt Stimme, Referenz oder Engine eigenmächtig. Echte Wortzeiten kommen danach aus Whisper.
 - **Motion:** Produktive Remotion-Animationen schreibt Claude Code (Opus) selbst (`docs/MOTION-AUTHORSHIP-CLAUDE-OPUS.md`). Seal und Gates aus §12–13 bleiben Pflicht.
 - **Rückschau:** Nach jedem Video Erkenntnisse in `VERBESSERUNGEN.md` (§1).
@@ -147,7 +147,8 @@ flow_status (Anmeldung, Credits, Warteschlange)
 → fehlerhafte Szenen neu erzeugen, bis alle bestehen
 ```
 
-- Bilder kosten 0 Credits. Videoclips kosten Credits und nur nach Armans Zustimmung.
+- Bilder kosten 0 Credits.
+- **Flow-Videoclips (Arman, 16.11.2026):** Der Agent darf Clips selbst einplanen – pro Reel bis 2 Clips / höchstens 25 Credits, pro Langvideo bis 6 Clips / höchstens 80 Credits; alles darüber vorher fragen. Clips nur für Stimmung, Hook und Beispielszenen, nie für Zahlen, Charts oder Belege; keine echten Personen als KI-Video; kein Text im Clip. Ablauf: Standbild kostenlos erzeugen und prüfen, dann daraus animieren (`flow_generate` mit `first_frame`), Modell standardmäßig Omni 1.1 Flash.
 - Longform: Kanal-Stilvorlage `youtube/_kanal/FinanzNeo Stilvorlage.png` als Referenz an jedem Bild, 16:9.
 - Reels: 9:16; Flow ist ein Werkzeug unter mehreren (siehe §11 und `reels/PRODUKTIONSSTANDARD.md`).
 - Progressive Bildfolgen: das zuletzt freigegebene Bild als echte Referenz (§6).
