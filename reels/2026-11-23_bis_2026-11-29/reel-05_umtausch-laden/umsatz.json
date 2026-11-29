@@ -1,0 +1,54 @@
+{
+ "quelle": "Eurostat sts_trtu_m, DE, G47 Einzelhandel, Nettoumsatz, unbereinigt, Index 2021=100",
+ "stand": "2026-11-28T11:00:00+0100",
+ "werte": [
+  {
+   "monat": "2025-01",
+   "index": 109.7
+  },
+  {
+   "monat": "2025-02",
+   "index": 105.1
+  },
+  {
+   "monat": "2025-03",
+   "index": 119.3
+  },
+  {
+   "monat": "2025-04",
+   "index": 121.9
+  },
+  {
+   "monat": "2025-05",
+   "index": 122.0
+  },
+  {
+   "monat": "2025-06",
+   "index": 114.8
+  },
+  {
+   "monat": "2025-07",
+   "index": 120.8
+  },
+  {
+   "monat": "2025-08",
+   "index": 112.0
+  },
+  {
+   "monat": "2025-09",
+   "index": 115.5
+  },
+  {
+   "monat": "2025-10",
+   "index": 123.3
+  },
+  {
+   "monat": "2025-11",
+   "index": 125.1
+  },
+  {
+   "monat": "2025-12",
+   "index": 134.2
+  }
+ ]
+}

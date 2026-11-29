@@ -117,7 +117,10 @@ import {MindestlohnLeinwand, MINDESTLOHN_LEINWAND_FRAMES} from '../../reels/2026
 import {NewsStudioOhneFigur, NewsStudioMitFigur, NEWS_MUSTER_FRAMES} from '../../reels/2026-11-16_bis_2026-11-22/reel-02_mindestlohn-2027/NewsStudioMuster';
 import {MusterMix, MUSTER_MIX_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-mix/MusterMix';
 import {MusterMix2D, MUSTER_MIX2D_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-mix-2d/MusterMix2D';
+import {MusterSchlichtShort, MUSTER_SCHLICHT_SHORT_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-schlicht-short/MusterSchlichtShort';
 import {CoverGirokonto, ShortGirokonto, SHORT_GIROKONTO_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen/ShortGirokonto';
+import {ShortsCompositions} from '../shorts/Verzeichnis';
+import {CoverTanken, ShortTanken, SHORT_TANKEN_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/reel-04_tanken-12-uhr/ShortTanken';
 import {MusterEcht, MUSTER_ECHT_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-echt/MusterEcht';
 import {ShortEchtzeit, CoverEchtzeit, ECHTZEIT_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/reel-02_echtzeitueberweisung/ShortEchtzeit';
 import {MusterHoodStil, MUSTER_HOOD_FRAMES} from '../../reels/2026-11-23_bis_2026-11-29/muster-hood-stil/MusterHoodStil';
@@ -264,8 +267,12 @@ export const ExperimentCompositions: React.FC = () => (
     <Composition id="ShortMindestlohnBild" component={MindestlohnBild} durationInFrames={MINDESTLOHN_BILD_FRAMES} fps={FPS} {...VERTICAL} />
     <Composition id="MusterMix" component={MusterMix} durationInFrames={MUSTER_MIX_FRAMES} fps={FPS} {...VERTICAL} defaultProps={{clips: false}} />
     <Composition id="MusterMix2D" component={MusterMix2D} durationInFrames={MUSTER_MIX2D_FRAMES} fps={FPS} {...VERTICAL} />
+    <Composition id="MusterSchlichtShort" component={MusterSchlichtShort} durationInFrames={MUSTER_SCHLICHT_SHORT_FRAMES} fps={FPS} {...VERTICAL} />
     <Composition id="CoverGirokonto" component={CoverGirokonto} durationInFrames={1} fps={FPS} {...VERTICAL} />
     <Composition id="ShortGirokonto" component={ShortGirokonto} durationInFrames={SHORT_GIROKONTO_FRAMES} fps={FPS} {...VERTICAL} />
+    <ShortsCompositions />
+    <Composition id="CoverTanken" component={CoverTanken} durationInFrames={1} fps={FPS} {...VERTICAL} />
+    <Composition id="ShortTanken" component={ShortTanken} durationInFrames={SHORT_TANKEN_FRAMES} fps={FPS} {...VERTICAL} />
     <Composition id="MusterEcht" component={MusterEcht} durationInFrames={MUSTER_ECHT_FRAMES} fps={FPS} {...VERTICAL} />
     <Composition id="CoverEchtzeit" component={CoverEchtzeit} durationInFrames={1} fps={FPS} {...VERTICAL} />
     <Composition id="ShortEchtzeit" component={ShortEchtzeit} durationInFrames={ECHTZEIT_FRAMES} fps={FPS} {...VERTICAL} />

@@ -1,0 +1,2 @@
+Fluent Emoji Flat, Copyright (c) Microsoft Corporation, MIT License.
+Quelle: https://github.com/microsoft/fluentui-emoji, geladen über api.iconify.design am 26.11.2026.

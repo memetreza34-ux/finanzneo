@@ -89,6 +89,7 @@ _archiv/
 
 # Shorts: Stimmen-Zwischenstände (die benutzte Fassung liegt versioniert unter public/reels/<slug>/voiceover.wav)
 reels/**/_stimme/**/*.wav
+youtube/**/_stimme/**/*.wav
 
 # Manim-Zwischenausgaben (regenerierbar)
 reels/**/manim/media/

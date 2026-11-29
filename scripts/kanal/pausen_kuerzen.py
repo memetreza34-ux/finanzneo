@@ -25,7 +25,8 @@ for t in teile[1:]:  # kurze Überblendung gegen Knackser
     f = np.linspace(0, 1, fade)[:, None]
     out = np.concatenate([out[:-fade], out[-fade:] * (1 - f) + t[:fade] * f, t[fade:]])
 def neu(tm):
-    return tm - sum(min(e, max(s, tm)) - s for s, e in schnitte)
+    # jede Überblendung verkürzt den Ton zusätzlich um fade Samples
+    return tm - sum(min(e, max(s, tm)) - s + (fade / sr if tm >= e else 0) for s, e in schnitte)
 for w_ in W: w_['s'] = round(neu(w_['s']), 3); w_['e'] = round(neu(w_['e']), 3)
 d['zeilen'] = [{'s': min(w_['s'] for w_ in W if w_['zeile'] == i), 'e': max(w_['e'] for w_ in W if w_['zeile'] == i)} for i in range(len(d['zeilen']))]
 d['ende'] = max(w_['e'] for w_ in W)

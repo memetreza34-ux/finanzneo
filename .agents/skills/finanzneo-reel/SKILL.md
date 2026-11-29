@@ -1,9 +1,11 @@
 ---
 name: finanzneo-reel
-description: Safely executes or reviews FinanzNeo Reel production while preserving the three-phase contract, Editorial Finance image world, Editorial Motion V3, controlled Lottie/SFX enhancement, Playwright visual QA, sealed animations, pure-black canvas and completion gates.
+description: OLD scene-index reel system only, not for new Shorts (use finanzneo-short). Safely executes or reviews FinanzNeo Reel production while preserving the three-phase contract, Editorial Finance image world, Editorial Motion V3, controlled Lottie/SFX enhancement, Playwright visual QA, sealed animations, pure-black canvas and completion gates.
 ---
 
 # FinanzNeo Reel Skill
+
+> New Short requested? Stop and use the skill `finanzneo-short`.
 
 ## Authority
 

@@ -1,0 +1,47 @@
+# FinanzNeo-Langvideos: Stil „schlicht“ (Arman, 26.11.2026)
+
+**Für jeden Agenten** (Claude, Codex, Antigravity, Gemini). Jeder darf neue Langvideos in diesem Stil komplett bauen, auch die Animation (Arman, 27.11.2026). Für neue Langvideos gilt diese Datei **vor** den älteren Regeln (Flow-Bilder, Bildmix-Vertrag, 3 Phasen, Motion-Seal, Opus-Monopol).
+
+## Welcher Stil wofür (Arman, 27.11.2026)
+| Format | Stil | Quelle |
+|---|---|---|
+| **Langvideo 16:9** | **schlicht**: weiß, Wörter, Zahlen, Fluent-2D-Bilder, keine Gesichter | diese Datei |
+| **Short 9:16** | **Mix-2D**: dunkelgrün, Neon-Linie, selbst gezeichnete Figuren mit Humor | `docs/SHORTS-ANLEITUNG.md` |
+
+Nicht mischen. Der schlichte Stil wurde am 27.11.2026 als Short getestet (`reels/2026-11-23_bis_2026-11-29/muster-schlicht-short/`): Arman findet für Shorts den alten Mix-2D-Stil besser. Figuren und Gesichter gehören nie ins Langvideo.
+
+## Grundsatz
+Sehr einfach wie Finanzbär, aber mit guter Bewegung. **Keine Figuren, keine Gesichter, keine Landschaft.**
+Weiße Fläche, große Wörter und Zahlen, schlichte 2D-Bilder, Diagramme, echte Belege.
+
+## Bausteine (`src/langvideo/schlicht.tsx`, importieren, nicht kopieren)
+| Baustein | Wofür |
+|---|---|
+| `Folie` | eine Aussage pro Folie, kommt von unten, langsame Kamerafahrt |
+| `Satz` | Wörter im Takt der Stimme, Marker, Durchstreichen |
+| `Zaehler` | Zahlen zählen hoch |
+| `Bild` | 2D-Bilder aus `public/doodles/fluent-emoji-flat/` (Microsoft Fluent Emoji Flat, MIT). Motive mit $ meiden (z. B. `money-bag`) |
+| `Beleg` | echter Screenshot mit Schatten und laufendem Marker |
+| `Icon`, `Pfeil`, `Punktfeld` | Linien, die sich zeichnen; 750 Punkte für „viele“ |
+| `KapitelFolie`, `Rahmen` | große Kapitelnummer; Kopfzeile, Quelle, Fortschrittsbalken |
+
+Vorlage zum Nachsehen (nie umbauen): `youtube/2026-11-26_girokonto-schlicht/Video.tsx` (Hook, Titel, MerkF, BelegF, ListeF, FallF, Spalten, Buchung, Wort-Zeiten über `z()`/`w()`).
+
+## Stimme
+Kanalstimme bleibt (Arman 26.11.: „unseren jetzigen immer noch am besten“). Nie eine andere Stimme oder Engine.
+```
+HF_HOME=~/finanzneo-tts/hf HF_HUB_OFFLINE=1 TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme.py youtube/<projekt>/_stimme --takes 2 --nachlegen 1 --wpm 160 --natuerlich
+```
+Ergebnis: `_stimme/voiceover.wav` und `youtube/<projekt>/timing.json` (Wortzeiten). Die WAV nach `public/youtube/<slug>/voiceover.wav` kopieren. Läuft nur auf dem Mac mit Apple-Grafikchip (rund 1 Std. für 1.000 Wörter); in einer Sandbox ohne Grafikchip anhalten und Arman sagen. Alternativen (Chatterbox, Qwen mit Stil-Anweisung) wurden getestet und verworfen.
+
+## Ablauf
+0. SSD eingehängt? Sonst `hdiutil attach -nobrowse /Volumes/T7/FinanzNeo-Arbeit.sparsebundle`. Nie auf `main`, neuer Branch `youtube/<datum>-<slug>`. Alles bleibt auf der SSD.
+1. Fakten: jede Zahl mit amtlicher oder unabhängiger Quelle und Stand-Datum in `youtube/<projekt>/quellen.md`. Keine Zahl aus dem Gedächtnis.
+2. Skript `youtube/<projekt>/_stimme/1-script/script.txt`: eine Zeile = ein Bildtakt, Leerzeile = Sinnabschnitt, `||` = Pause vor Pointe, „Kapitel eins: …“ als eigene Zeile.
+3. Stimme (siehe oben), währenddessen Folien bauen.
+4. `youtube/<projekt>/Video.tsx`: Zeiten nur aus `timing.json`, nie geschätzt. Je Zeile eine Folie oder ein Schritt in einer Folie; jede Folie zeigt sofort etwas (nie leere Fläche). In `src/root/YouTubeCompositions.tsx` als 1920×1080, 30 fps eintragen.
+5. Vorschau: Standbilder mit `--scale=0.25`, Kontaktbogen wirklich als Bild ansehen. Dann voller Render mit `TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp npx remotion render …` nach `youtube/<projekt>/export/`, danach `scripts/kanal/pruefen.sh <video.mp4> out/<projekt>-pruefung`.
+6. Thumbnail dunkel mit 2D-Bildern, 3–4 Wörter, eine Zahl (`Cover.tsx`).
+7. Arman MP4 und Thumbnail zeigen. Nicht veröffentlichen, nicht mergen; Commit und Push nur, wenn Arman es sagt (Repo ist öffentlich).
+
+**Maßstab:** `youtube/2026-11-26_girokonto-schlicht/` (6:26), von Arman am 26.11.2026 freigegeben („Ja, passt“). Neue Langvideos so bauen, ohne neue Stilsuche.

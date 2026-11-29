@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+// Ein Befehl für alle Agenten (Claude, Codex, Antigravity …): FinanzNeo-Short von der Idee bis zur MP4.
+// Anleitung: docs/SHORTS-ANLEITUNG.md      node scripts/kanal/short.mjs hilfe
+import {spawnSync} from 'node:child_process';
+import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {homedir} from 'node:os';
+import {basename, dirname, join, relative, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+process.chdir(REPO);
+const TMP = existsSync(resolve(REPO, '../tmp')) ? resolve(REPO, '../tmp') : join(REPO, 'out/tmp');
+mkdirSync(TMP, {recursive: true});
+const ENV = {...process.env, TMPDIR: TMP, TOKENIZERS_PARALLELISM: 'false'};
+const [, , befehl = 'hilfe', ...rest] = process.argv;
+const flagge = (n) => { const i = rest.indexOf(`--${n}`); return i < 0 ? undefined : rest[i + 1]?.startsWith('--') || rest[i + 1] === undefined ? true : rest[i + 1]; };
+const ende = (t) => { console.error(`✗ ${t}`); process.exit(1); };
+const lauf = (cmd, args, o = {}) => { const r = spawnSync(cmd, args, {stdio: o.still ? 'pipe' : 'inherit', encoding: 'utf8', env: {...ENV, ...o.env}, cwd: REPO}); if (r.status !== 0 && !o.darf) { if (o.still) console.error(r.stderr?.slice(-800)); ende(o.fehler ?? `${basename(cmd)} ${args.slice(0, 3).join(' ')} ist fehlgeschlagen`); } return r; };
+const da = (cmd) => spawnSync('which', [cmd], {encoding: 'utf8'}).status === 0;
+const tts = () => [process.env.FINANZNEO_TTS_HOME, join(homedir(), 'finanzneo-tts'), resolve(REPO, '../finanzneo-tts')].filter(Boolean).find((p) => existsSync(join(p, '.venv/bin/python')));
+const ordnerAus = (a) => {
+  if (!a) ende('Ordner oder Slug fehlt, z. B. node scripts/kanal/short.mjs stimme tanken-12-uhr');
+  if (existsSync(join(REPO, a, '_stimme'))) return resolve(REPO, a);
+  if (existsSync(join(a, '_stimme'))) return resolve(a);
+  for (const w of readdirSync('reels').filter((x) => /^\d{4}-/.test(x)).sort().reverse()) for (const r of readdirSync(join('reels', w))) if (r.replace(/^reel-\d+_/, '') === a) return resolve(REPO, 'reels', w, r);
+  return ende(`Kein Short „${a}“ gefunden`);
+};
+const slugVon = (o) => basename(o).replace(/^reel-\d+_/, '');
+const pascal = (s) => s.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('').replace(/[^A-Za-z0-9]/g, '');
+const idVon = (o) => `Short-${slugVon(o)}`;
+const lies = (p) => readFileSync(p, 'utf8');
+const abschnitte = (o) => { let n = 0; return lies(join(o, '_stimme/1-script/script.txt')).trim().split(/\n\s*\n/).map((b) => b.split('\n').map((z) => z.trim()).filter((z) => z && !z.startsWith('#') && !/^\[.*\]$/.test(z)).map((z) => ({nr: n++, text: z.replace(/\|+/g, '').replace(/\s+/g, ' ').trim()}))).filter((a) => a.length); };
+const branch = () => spawnSync('git', ['branch', '--show-current'], {encoding: 'utf8'}).stdout.trim();
+
+function umgebung() {
+  const zeilen = []; const p = (ok, t, hilfe) => zeilen.push([ok, t, hilfe]);
+  p(Number(process.versions.node.split('.')[0]) >= 20, `Node ${process.versions.node}`, 'Node 20.19 oder neuer installieren');
+  p(existsSync('node_modules/remotion'), 'node_modules', 'npm ci');
+  for (const x of ['ffmpeg', 'ffprobe', 'whisper', 'python3']) p(da(x), x, x === 'whisper' ? 'brew install openai-whisper' : `brew install ${x === 'ffprobe' ? 'ffmpeg' : x}`);
+  const h = tts(); p(!!h, `Stimme: ${h ?? 'nicht gefunden'}`, 'SSD anschließen: hdiutil attach -nobrowse /Volumes/T7/FinanzNeo-Arbeit.sparsebundle · Einrichtung: youtube/_kanal/stimme/README.md');
+  if (h) p(existsSync(join(h, 'hf/hub/models--mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16')), 'Stimm-Modell Qwen3-TTS 1.7B', 'siehe youtube/_kanal/stimme/README.md');
+  p(existsSync('public/kanal/klang/musik.wav'), 'Klänge und Musik', 'python3 scripts/kanal/klangbaukasten.py public/kanal/klang');
+  p(branch() !== 'main', `Branch ${branch() || '(keiner)'}`, 'nie auf main arbeiten: git switch -c reel/<datum>-<slug>');
+  const testdatei = join(TMP, '.schreibtest'); let schreibt = true; try { writeFileSync(testdatei, 'x'); rmSync(testdatei); } catch { schreibt = false; }
+  p(schreibt, `Zwischenspeicher ${TMP}`, 'Schreibrecht fehlt: Sandbox auf workspace-write stellen und diesen Ordner freigeben');
+  if (h && process.platform === 'darwin') { const r = spawnSync(join(h, '.venv/bin/python'), ['-c', 'import mlx.core as m; m.eval(m.ones(4)+1); print("ok")'], {encoding: 'utf8', env: ENV}); p(r.stdout?.includes('ok'), 'Grafikchip für die Stimme (Metal)', 'Sandbox sperrt den Grafikchip: diesen Befehl außerhalb der Sandbox erlauben'); }
+  zeilen.forEach(([ok, t, hi]) => console.log(`${ok ? '✓' : '✗'} ${t}${ok ? '' : `\n    → ${hi}`}`));
+  process.exit(zeilen.every((z) => z[0]) ? 0 : 1);
+}
+
+function neu() {
+  const titel = rest[0], slug = flagge('slug');
+  if (!titel || titel.startsWith('--') || !/^[a-z0-9-]{3,40}$/.test(String(slug))) ende('Aufruf: neu "Titel" --slug klein-mit-bindestrich');
+  if (branch() === 'main') ende(`Nie auf main arbeiten. Erst: git switch -c reel/${new Date().toISOString().slice(0, 10)}-${slug}`);
+  const d = new Date(), mo = new Date(d); mo.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const so = new Date(mo); so.setDate(mo.getDate() + 6);
+  const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  const woche = join('reels', `${iso(mo)}_bis_${iso(so)}`); mkdirSync(woche, {recursive: true});
+  if (readdirSync(woche).some((x) => x.endsWith(`_${slug}`))) ende(`„${slug}“ gibt es diese Woche schon`);
+  const nr = Math.max(0, ...readdirSync(woche).map((x) => Number(/^reel-(\d+)_/.exec(x)?.[1] ?? 0))) + 1, o = join(woche, `reel-${String(nr).padStart(2, '0')}_${slug}`);
+  for (const x of ['_stimme/1-script', 'export']) mkdirSync(join(o, x), {recursive: true});
+  mkdirSync(join('public/reels', slug), {recursive: true});
+  writeFileSync(join(o, '_stimme/1-script/script.txt'), `# ${titel}\n# Drei Sätze zuerst: 1. Was verliert/gewinnt der Zuschauer?  2. Was glaubt er, das nicht stimmt?  3. Was macht er danach anders?\n# Leerzeile = neuer Abschnitt (2–4 Sätze) · Zeile = Bildtakt · | kurze Pause · || Pause vor der Pointe (höchstens 4)\n# Zahlen ausschreiben (fünfzehn Cent). Zeilen mit # werden nicht gesprochen. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md\n\n`);
+  writeFileSync(join(o, 'quellen.md'), `# Quellen – Short „${titel}“ (Stand ${iso(d)})\n\n| Aussage | Beleg |\n|---|---|\n\nAlle Motive selbst gezeichnet, keine KI-Bilder. Klänge: eigener Klangbaukasten. Stimme: FinanzNeo-Kanalstimme (KI).\nKeine Anlageberatung.\n`);
+  writeFileSync(join(o, 'export/UPLOAD.md'), `# Upload – „${titel}“\n\n**Titel (YouTube Shorts):** \n\n**Beschreibung:**\n\n\nQuellen:\n• \n\nStimme: KI-erzeugt. Keine Anlageberatung.\n\n**Hashtags:** #finanzen #shorts\n\n**Instagram/TikTok:** \n\n**Cover:** cover.png\n`);
+  console.log(`✓ ${o}\n\nJetzt:\n1. THEMEN-REGISTER.md prüfen und Zeile eintragen (Status „in Arbeit“)\n2. ${o}/_stimme/1-script/script.txt schreiben, quellen.md füllen\n3. node scripts/kanal/short.mjs skript ${slug}`);
+}
+
+function skript(o) { return lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}).status === 0; }
+
+function stimme(o) {
+  if (!flagge('trotzdem')) { const r = lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}); if (r.status !== 0) ende('Skript noch nicht freigabereif. Erst verbessern.'); }
+  const h = tts(); if (!h) ende('Kanalstimme nicht gefunden → node scripts/kanal/short.mjs umgebung. Keine andere Stimme benutzen.');
+  const args = [join(REPO, 'scripts/kanal/stimme.py'), join(o, '_stimme'), '--takes', String(flagge('takes') ?? 5)];
+  rest.forEach((x, i) => { if (x === '--take') args.push('--take', rest[i + 1]); });
+  lauf(join(h, '.venv/bin/python'), args, {env: {HF_HOME: join(h, 'hf'), HF_HUB_OFFLINE: '1'}, fehler: 'Stimme fehlgeschlagen. Grafikchip gesperrt oder Speicher voll? → umgebung'});
+  const ziel = join('public/reels', slugVon(o)); mkdirSync(ziel, {recursive: true}); cpSync(join(o, '_stimme/voiceover.wav'), join(ziel, 'voiceover.wav'));
+  console.log(`\n✓ Stimme liegt in ${ziel}/voiceover.wav, Wortzeiten in timing.json\nJetzt: node scripts/kanal/short.mjs bau ${slugVon(o)}`);
+}
+
+function bau(o) {
+  const slug = slugVon(o), P = pascal(slug), datei = join(o, 'Short.tsx');
+  if (!existsSync(join(o, 'timing.json'))) ende('timing.json fehlt. Erst: stimme');
+  if (existsSync(datei) && !flagge('neu')) console.log('Short.tsx gibt es schon, bleibt unverändert.');
+  else {
+    const ab = abschnitte(o), rel = (p) => relative(o, join(REPO, p)).replaceAll('\\', '/');
+    const szenen = ab.map((a, i) => `  s${i}: ${i === 0 ? '0' : `t(${a[0].nr}) - 0.2`}, // ${a.map((z) => `[${z.nr}] ${z.text}`).join(' ')}`).join('\n');
+    const teile = ab.map((a, i) => `      {/* Abschnitt ${i}: ${a.map((z) => z.text).join(' ').replaceAll('*/', '')} */}\n      <Szene s={s} ab={M.s${i}} bis={${i + 1 < ab.length ? `M.s${i + 1}` : '99'}}>{/* PLATZHALTER: eigenes Motiv, das genau diesen Abschnitt zeigt */}<Auf s={s} ab={M.s${i} + 0.3}><g transform="translate(0 -170)"><Muenze r={150} dreh={Math.cos(zweier(s) * 3)} /></g></Auf></Szene>`).join('\n');
+    const zahlen = ab.map((a, i) => `      <Zahl s={s} ab={M.s${i} + ${i === 0 ? '0' : '0.35'}} bis={${i + 1 < ab.length ? `M.s${i + 1}` : '99'}} text="${i + 1}" unter="PLATZHALTER" farbe={FARBE.neon} />`).join('\n');
+    writeFileSync(datei, `import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import Z from './timing.json';
+import {Auf, BODEN, FARBE, Grund, Kapitel, Klang, Linie, Quelle, Szene, Timing, Titel, Tonspur, Untertitel, useSekunde, Zahl, Zeichen, zeiten, zweier} from '${rel('src/shorts/kern')}';
+import {Muenze} from '${rel('src/shorts/motive')}';
+
+// SHORT „${slug}“. Bauanleitung: docs/SHORTS-ANLEITUNG.md · Motive: docs/shorts/motive.png · Fakten: ./quellen.md
+// Eigene Motive kommen in ./Zeichnungen.tsx. Alles mit PLATZHALTER muss ersetzt werden, sonst schlägt „pruefen“ fehl.
+const {t, frames} = zeiten(Z as Timing);
+export const FRAMES = frames;
+
+// Alle Zeitpunkte an einer Stelle: t(zeile) oder t(zeile, 'wortanfang')
+const M = {
+${szenen}
+};
+const ABSCHNITTE = [${ab.slice(1).map((_, i) => `M.s${i + 1}`).join(', ')}];
+const KAPITEL: Kapitel[] = [{ab: -1, a: 'PLATZHALTER', b: 'Kapitel-Titel'}];
+const GRUEN: string[] = [], ROT: string[] = []; // Schlüsselwörter klein geschrieben
+const ERSATZ: Record<string, string> = {}; // {fünfzehn: '15'}
+
+export const Short: React.FC = () => {
+  const s = useSekunde();
+  return (
+    <AbsoluteFill style={{background: FARBE.nacht}}>
+      <Grund s={s} art="stadt" abschnitte={ABSCHNITTE} />
+${teile}
+      <Linie s={s} />
+${zahlen}
+      <Quelle s={s} ab={0.4} bis={3} text="Quelle: PLATZHALTER" />
+      <Titel s={s} kapitel={KAPITEL} /><Untertitel s={s} worte={Z.worte} gruen={GRUEN} rot={ROT} ersatz={ERSATZ} /><Zeichen s={s} />
+      <Tonspur ordner="reels/${slug}" worte={Z.worte} />
+      {ABSCHNITTE.map((a) => <Klang key={a} ab={a} n="whoosh" v={0.22} />)}
+    </AbsoluteFill>
+  );
+};
+
+export const Cover: React.FC = () => (
+  <AbsoluteFill style={{background: FARBE.nacht}}>
+    <Grund s={3} />
+    <svg width={1080} height={1920} style={{position: 'absolute'}}><g transform={\`translate(540 \${BODEN - 200})\`}><Muenze r={190} /></g><path d={\`M0 \${BODEN}H1080\`} stroke={FARBE.neon} strokeWidth={11} /></svg>
+    <div style={{position: 'absolute', left: 70, right: 40, top: 240, fontFamily: 'Inter', fontWeight: 900, fontSize: 122, lineHeight: 1.06, letterSpacing: '-0.045em', color: FARBE.weiss}}>PLATZHALTER</div>
+  </AbsoluteFill>
+);
+`);
+    console.log(`✓ ${relative(REPO, datei)} mit ${ab.length} Szenen angelegt`);
+  }
+  const v = 'src/shorts/Verzeichnis.tsx'; let t = lies(v); const imp = `import {Short as ${P}, Cover as ${P}Cover, FRAMES as ${P}Frames} from '${relative('src/shorts', join(relative(REPO, o), 'Short')).replaceAll('\\', '/')}';`;
+  if (!t.includes(imp)) { t = t.replace('// </importe>', `${imp}\n// </importe>`).replace('  // </liste>', `  {id: '${idVon(o)}', video: ${P}, cover: ${P}Cover, frames: ${P}Frames},\n  // </liste>`); writeFileSync(v, t); console.log(`✓ als ${idVon(o)} eingetragen`); }
+  console.log(`Jetzt: Motive und Szenen bauen, dann: node scripts/kanal/short.mjs vorschau ${slug}`);
+}
+
+const typen = () => lauf('npx', ['tsc', '--noEmit'], {fehler: 'Typfehler, erst beheben'});
+function vorschau(o) {
+  fertigGebaut(o);
+  typen(); const aus = join('out', slugVon(o)); rmSync(aus, {recursive: true, force: true}); mkdirSync(aus, {recursive: true});
+  lauf('npx', ['remotion', 'render', 'src/index.ts', idVon(o), join(aus, 'vorschau.mp4'), '--scale=0.4', '--concurrency=4', '--gl=angle', '--log=error']);
+  lauf('ffmpeg', ['-v', 'error', '-y', '-i', join(aus, 'vorschau.mp4'), '-vf', 'fps=2.5,scale=216:384,tile=8x4', join(aus, 'bogen-%02d.png')]);
+  lauf('npx', ['remotion', 'still', 'src/index.ts', `${idVon(o)}-Cover`, join(aus, 'cover.png'), '--scale=0.5', '--gl=angle', '--log=error']);
+  console.log(`✓ ${aus}/vorschau.mp4 und Kontaktbögen (alle 0,4 s ein Bild). JETZT JEDEN BOGEN ANSEHEN:\n${readdirSync(aus).filter((x) => x.endsWith('.png')).map((x) => `  ${aus}/${x}`).join('\n')}\nCheckliste: docs/SHORTS-ANLEITUNG.md, Schritt 6`);
+}
+const fertigGebaut = (o) => existsSync(join(o, 'Short.tsx')) || ende('Short.tsx fehlt. Erst: bau');
+function rendern(o) {
+  fertigGebaut(o);
+  if (/PLATZHALTER/.test(lies(join(o, 'Short.tsx')))) ende('Short.tsx enthält noch PLATZHALTER');
+  typen(); const aus = join('out', slugVon(o)), roh = join(aus, 'roh.mp4'), ziel = join(o, 'export', `${slugVon(o)}.mp4`); mkdirSync(aus, {recursive: true});
+  lauf('npx', ['remotion', 'still', 'src/index.ts', `${idVon(o)}-Cover`, join(o, 'export/cover.png'), '--gl=angle', '--log=error']);
+  lauf('npx', ['remotion', 'render', 'src/index.ts', idVon(o), roh, '--concurrency=4', '--gl=angle', '--crf=17', '--log=error']);
+  const m = JSON.parse(/\{[^{}]*\}/g.exec(lauf('ffmpeg', ['-hide_banner', '-nostats', '-i', roh, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], {still: true}).stderr.split('[Parsed_loudnorm').pop())[0]);
+  lauf('ffmpeg', ['-v', 'error', '-y', '-i', roh, '-c:v', 'copy', '-af', `loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,aresample=48000`, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ziel]);
+  console.log(`✓ ${relative(REPO, ziel)} und cover.png`); return pruefen(o);
+}
+function pruefen(o) {
+  fertigGebaut(o);
+  const F = []; const p = (ok, t) => F.push([ok, t]); const slug = slugVon(o), mp4 = join(o, 'export', `${slug}.mp4`);
+  p(lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true, still: true}).status === 0, 'Skript ab 85 % und ohne MUSS-Fehler');
+  const q = lies(join(o, 'quellen.md')); p((q.match(/https?:\/\//g) ?? []).length >= 2 && (q.match(/^\|/gm) ?? []).length >= 5, 'quellen.md: mindestens 3 Aussagen und 2 Links');
+  p(existsSync(join(o, 'timing.json')) && existsSync(join('public/reels', slug, 'voiceover.wav')), 'Stimme und Wortzeiten');
+  if (existsSync(join(o, '_stimme/takes.json'))) { const tk = JSON.parse(lies(join(o, '_stimme/takes.json'))); p(tk.every((x) => x.text >= 0.92), `Stimme spricht den Skripttext (schlechtester Abschnitt ${Math.min(...tk.map((x) => x.text))})`); } else p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
+  const code = ['Short.tsx', 'Zeichnungen.tsx'].filter((x) => existsSync(join(o, x))).map((x) => lies(join(o, x))).join('\n');
+  p(!/PLATZHALTER/.test(code), 'keine PLATZHALTER im Code');
+  p(/<Beleg\b/.test(code), 'mindestens ein echter Beleg im Bild'); p((code.match(/<Quelle\b/g) ?? []).length >= 2, 'mindestens 2 Quellenangaben im Bild');
+  p((code.match(/<Szene\b/g) ?? []).length + (code.match(/React\.FC/g) ?? []).length >= 7, 'mindestens 6 eigene Szenen oder Motive');
+  p(existsSync(join(o, 'Zeichnungen.tsx')), 'Zeichnungen.tsx mit neuen Motiven für diesen Short');
+  const bilder = readdirSync(join('public/reels', slug)).filter((x) => /\.(jpe?g|png|webp|mp4)$/i.test(x) && !/^beleg/i.test(x)); p(!bilder.length, `keine KI-Bilder, Fotos oder Clips${bilder.length ? `: ${bilder.join(', ')}` : ''}`);
+  p(!/[\u{1F300}-\u{1FAFF}]/u.test(code), 'keine Emojis');
+  p(lies('THEMEN-REGISTER.md').includes(slug), 'Zeile in THEMEN-REGISTER.md'); p(lies('reels/STIL-REGISTER.md').includes(slug) || new RegExp(slug.split('-')[0], 'i').test(lies('reels/STIL-REGISTER.md')), 'Zeile in reels/STIL-REGISTER.md');
+  const up = existsSync(join(o, 'export/UPLOAD.md')) ? lies(join(o, 'export/UPLOAD.md')) : ''; p(/\*\*Titel[^\n]*\*\* \S/.test(up), 'UPLOAD.md ausgefüllt');
+  if (existsSync(mp4)) {
+    const s = JSON.parse(lauf('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], {still: true}).stdout), v = s.streams.find((x) => x.codec_type === 'video'), dauer = Number(s.format.duration);
+    p(v.width === 1080 && v.height === 1920 && v.r_frame_rate === '30/1', `1080×1920, 30 Bilder/s`); p(dauer >= 25 && dauer <= 65, `Länge ${dauer.toFixed(1)} s (25–65)`);
+    const e = lauf('ffmpeg', ['-nostats', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], {still: true}).stderr, I = Number(/I:\s+(-?[\d.]+) LUFS/g.exec(e.slice(e.lastIndexOf('Summary')))?.[1]), T = Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(e.slice(e.lastIndexOf('Summary')))?.[1]);
+    p(Math.abs(I + 16) <= 0.7 && T <= -1, `Lautheit ${I} LUFS, Spitze ${T} dB`);
+    const b = lauf('ffmpeg', ['-nostats', '-i', mp4, '-vf', 'blackdetect=d=0.15:pix_th=0.05', '-an', '-f', 'null', '-'], {still: true}).stderr; p(!/black_start/.test(b), 'keine schwarzen Bilder');
+    const neuer = statSync(mp4).mtimeMs >= statSync(join(o, 'Short.tsx')).mtimeMs; p(neuer, 'MP4 ist neuer als der Code');
+    lauf('zsh', ['scripts/kanal/pruefen.sh', mp4, join('out', slug, 'pruef')], {darf: true, still: true}); console.log(`Kontaktbögen zum Ansehen: out/${slug}/pruef/`);
+  } else p(false, 'MP4 in export/');
+  p(existsSync(join(o, 'export/cover.png')), 'cover.png');
+  console.log(''); F.forEach(([ok, x]) => console.log(`${ok ? '✓' : '✗'} ${x}`)); const n = F.filter((x) => !x[0]).length;
+  console.log(n ? `\n✗ ${n} offen` : '\n✓ Technisch fertig. Jetzt Kontaktbögen ansehen und den Short Arman zur Freigabe zeigen. Nicht veröffentlichen.'); process.exitCode = n ? 1 : 0;
+}
+function motive() { mkdirSync('docs/shorts', {recursive: true}); lauf('npx', ['remotion', 'still', 'src/index.ts', 'ShortsMotivkatalog', 'docs/shorts/motive.png', '--gl=angle', '--log=error']); console.log('✓ docs/shorts/motive.png'); }
+
+const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
+
+  umgebung                        prüft, ob alles installiert ist, und sagt, was fehlt
+  neu "Titel" --slug mein-thema   legt den Ordner an
+  skript   <slug>                 prüft das Skript (frei ab 85 %)
+  stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme
+  bau      <slug>                 legt Short.tsx mit echten Zeiten an und meldet den Short an
+  vorschau <slug>                 kleine Vorschau und Kontaktbögen
+  render   <slug>                 fertige MP4, Cover und Prüfung
+  pruefen  <slug>                 nur die Schlussprüfung
+  motive                          Motiv-Katalog neu zeichnen`;
+const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
+if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) mit[befehl](ordnerAus(rest[0])); else console.log(HILFE);

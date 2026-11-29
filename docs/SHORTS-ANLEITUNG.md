@@ -1,0 +1,101 @@
+# Shorts bauen: Anleitung für jeden Agenten (Claude, Codex, Antigravity, Gemini …)
+
+Diese Datei reicht, um einen FinanzNeo-Short von der Idee bis zur MP4 zu bauen. Für Shorts (9:16) gilt sie **vor** den älteren Reel-Regeln. Das heißt ausdrücklich: **kein** `reel:create`, **keine** Flow-Bilder, **kein** schwarzer Hintergrund, **kein** 3-Phasen-Ablauf, **kein** Animations-Seal. Jeder Agent darf hier selbst animieren. Langvideos (`youtube/`) laufen weiter nach ihren eigenen Regeln.
+
+**So startet Arman einen Agenten** (Ordner `/Users/arman/FinanzNeo-Claud` öffnen, dann einfügen):
+> Bau einen neuen FinanzNeo-Short. Lies zuerst `docs/SHORTS-ANLEITUNG.md` ganz und halte dich genau daran. Thema: … (oder: wähle selbst). Zeig mir am Ende MP4 und Cover, nichts veröffentlichen.
+
+Fehlt diese Datei oder `scripts/kanal/short.mjs`, bist du im falschen Ordner oder Branch (es gibt ältere Kopien des Repos, z. B. unter `Documents/ChatGPT/Finanzneo`). Dann anhalten und es sagen.
+
+Vorbilder zum Nachsehen, nie umbauen:
+- `reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen/` (von Arman freigegeben: „Ja, passt“)
+- `reels/2026-11-23_bis_2026-11-29/reel-04_tanken-12-uhr/` (gleicher Stil, neuere Motive)
+
+## Immer zuerst
+1. Arbeitsordner ist das Repo (`/Users/arman/FinanzNeo-Claud` → SSD). Ist er leer: `hdiutil attach -nobrowse /Volumes/T7/FinanzNeo-Arbeit.sparsebundle`.
+2. `git status` ansehen. **Nie auf `main`**, neuer Short = neuer Branch `reel/<datum>-<slug>`. Fremde Änderungen nicht anfassen.
+3. `node scripts/kanal/short.mjs umgebung`. Jedes ✗ zuerst lösen.
+4. Alles bleibt auf der SSD. Zwischendateien nach `out/` (nicht im Git).
+
+## Der Ablauf
+
+| # | Schritt | Befehl |
+|---|---|---|
+| 1 | Thema wählen, Register prüfen | `THEMEN-REGISTER.md`, `docs/KANAL-PLAN-2026-11-22.md` §6 |
+| 2 | Ordner anlegen | `node scripts/kanal/short.mjs neu "Titel" --slug mein-thema` |
+| 3 | Fakten, Skript | `… skript mein-thema` |
+| 4 | Stimme | `… stimme mein-thema` |
+| 5 | Szenen bauen | `… bau mein-thema`, dann `Short.tsx` und `Zeichnungen.tsx` |
+| 6 | Ansehen, verbessern | `… vorschau mein-thema` (mehrmals) |
+| 7 | Fertig rendern und prüfen | `… render mein-thema` |
+| 8 | Arman zeigen | MP4 und Cover nennen. **Nicht veröffentlichen, nicht mergen** |
+
+### Schritt 1: Thema
+Alltag, Geld, Überraschung. Es muss in Euro oder Zeit weh tun oder gut tun. Nichts wiederholen, was im Register steht. Zeile mit Status „in Arbeit“ eintragen.
+
+### Schritt 3: Fakten und Skript
+- **Jede Zahl braucht eine amtliche oder unabhängige Quelle**, am besten zwei. Link in `quellen.md`, Stand-Datum dazu. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
+- Zeitraum mitprüfen: Gilt die Regel heute noch? Gibt es neuere Werte? Unsicheres gehört als Einschränkung ins Bild oder fliegt raus.
+- Genau sein: Was das Bild zeigt (Uhrzeit, Betrag), muss zur Quelle passen. Durchschnitt heißt „im Schnitt“.
+- Skript nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md`: drei Sätze, fünf Hooks, Bauplan, Regiezeichen. Der Prüfer muss ≥ 85 % zeigen.
+- Keine Anlageberatung, keine Markennamen schlechtmachen.
+
+### Schritt 4: Stimme
+Immer die Kanalstimme. **Nie eine andere Stimme, Referenz oder Engine**, auch nicht als Notlösung. Danach die Abschnitte in der Ausgabe ansehen: `text` unter 0,95 heißt, ein Wort wurde falsch gesprochen. Dann Satz umformulieren oder `--take <Abschnitt>:<Take>`. Die Stimme braucht einen Mac mit Apple-Grafikchip. In einer Cloud-Sandbox geht sie nicht: Skript fertig machen, anhalten und Arman sagen, dass Schritt 4 lokal laufen muss.
+
+### Schritt 5: Szenen
+`bau` legt ein Gerüst an: eine Szene pro Skript-Abschnitt, mit echten Sprechzeiten. Jetzt alle `PLATZHALTER` ersetzen.
+
+- **Bausteine:** `src/shorts/kern.tsx` (Grund, Linie, Szene, Auf, Zahl, Titel, Untertitel, Quelle, Beleg, LinienChart, Klang, Tonspur). Nicht kopieren, importieren.
+- **Motive:** `src/shorts/motive.tsx`, Bilder in `docs/shorts/motive.png`. Wiederverwenden ist gut, aber **mindestens drei neue Motive** pro Short in `Zeichnungen.tsx`. Danach in `motive.tsx` und `Katalog.tsx` nachtragen und `… motive` laufen lassen.
+- **Neue Motive zeichnen:** SVG-Komponente, Nullpunkt Mitte unten, Kontur `F.k` mit 6 px, zwei Schattentöne, ein Glanzstrich, einzelne Teile beweglich über Props. Höchstens 730 px hoch und 1000 px breit. Grün = gut oder Bank, Rot = schlecht, Amber = Geld und Licht. Mindestens ein Motiv hat Augen und eine Stimmung.
+- **Zeitpunkte nur aus der Stimme:** `t(zeile, 'wortanfang')`, nie geschätzte Sekunden. Bewegung passiert auf dem Wort.
+- **Bewegung:** Gezeichnetes über `zweier(s)`, Schwung über `schwung`, Wege über `lauf`. Alle 1–2 Sekunden passiert etwas Sichtbares, das den Satz **erklärt**. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
+- **Beleg:** mindestens ein echter Ausschnitt (Gesetz, Behörde, Statistik) als `public/reels/<slug>/beleg-….png`, ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
+- **Chart:** echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet.
+- **Finale:** Rückgriff auf den Anfang, dann „Folge finanzneo für mehr.“
+- **Cover:** ein Motiv-Vergleich, 3–6 Wörter, eine Zahl. Muss ohne Ton verständlich sein.
+
+### Schritt 6: Ansehen (Pflicht)
+Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sagt das und gibt den Short als „ungeprüft“ ab.
+
+- [ ] Überlappt irgendwo etwas? Zahl, Titel, Motiv und Wort haben feste Zonen.
+- [ ] Ist die Bühne irgendwo länger als 0,5 s leer oder die Zahl-Zone länger als 1,2 s?
+- [ ] Versteht man jede Szene ohne Ton in einer Sekunde?
+- [ ] Genau ein Motiv (oder ein klarer Vergleich) und eine Zahl pro Moment?
+- [ ] Steht alles auf der Linie, nichts schwebt oder ist abgeschnitten?
+- [ ] Passt jede Zahl im Bild zur gesprochenen Zahl und zur Quelle?
+- [ ] Text: keine Tippfehler, Umlaute richtig, nichts ragt über den Rand.
+- [ ] Sieht es anders aus als die letzten fünf Shorts (`reels/STIL-REGISTER.md`)?
+
+### Schritt 7 und 8: Abgabe
+`render` bricht bei PLATZHALTERn ab und prüft am Ende Ton, Format, Quellen, Register und Verbotenes. Erst wenn alles ✓ ist: Register auf „fertig, wartet auf Freigabe“, Zeile in `reels/STIL-REGISTER.md`, `export/UPLOAD.md` ausfüllen, Arman die MP4 nennen. In der Meldung ehrlich sagen, was nicht geprüft wurde. Commit und Push nur, wenn Arman es sagt: Das Repo ist öffentlich.
+
+## Was Arman nicht will (gelernt, nicht diskutieren)
+- den weißen Langvideo-Stil „schlicht“ (`docs/LANGVIDEO-STIL.md`) im Short: am 27.11.2026 getestet, Arman findet für Shorts den Mix-2D-Stil besser. Schlicht nur für Langvideos
+- KI-Bilder, echte Fotos, Emojis, 3D-Emoji-Look, App-UI mit Karten und Pillen („KI-Slop“)
+- überlappende Teile, zu viel Text gleichzeitig, kleine Schrift, leere Flächen
+- Vorlagen-Gefühl: Kein Video darf wie das vorige aussehen. Fester Kern ja, aber neue Motive, neuer Hintergrund, eigene Animationen
+- federndes Aufploppen ohne Sinn, reine Ein- und Ausblendungen als „Animation“
+- Belege so herangezoomt, dass man den Satz nicht ganz lesen kann
+- Untertitel zu weit unten (App-Leisten verdecken sie)
+- andere Stimmen, zu schnelles Sprechen in Langvideos, Vorlese-Leier
+- Avatar oder Sprecherfigur
+- Dateien auf dem Mac-Speicher statt auf der SSD
+
+Was er mag: dunkelgrüne Bühne mit Neon-Linie, selbst gezeichnete 2D-Motive mit Humor (Motte in der Geldbörse, schlafendes Geldbündel), eine große Zahl im Takt, echte Belege, klare Geschichte.
+
+## Grenzen
+- `package.json`, `package-lock.json`, `AGENTS.md`, `CLAUDE.md`, `src/brand/`, `scripts/lib/` und Validatoren sind geschützt: nicht ändern. Ein Short braucht dort nichts.
+- `src/shorts/kern.tsx` ändert alle künftigen Shorts. Nur ergänzen, nie bestehende Zonen oder Werte ändern, und danach einen vorhandenen Short testweise rendern.
+- Alte Shorts nicht anfassen.
+- Prüfungen nicht abschwächen, um ✓ zu bekommen.
+
+## Wenn etwas klemmt
+| Problem | Lösung |
+|---|---|
+| Stimme hängt, Mac swappt | Läuft parallel eine andere Stimme oder ein Render? `uptime`. Warten, Takes liegen im Zwischenspeicher und gehen nicht verloren |
+| Wort „…“ fehlt in Zeile | `t(zeile, 'anfang')`: klein, ohne Satzzeichen, Zeilennummer ab 0 ohne `#`-Zeilen |
+| Render startet nicht | `npx tsc --noEmit`, dann `npx remotion compositions src/index.ts` |
+| Sandbox verweigert Grafikchip oder `TMPDIR` | `stimme`, `vorschau`, `render` außerhalb der Sandbox erlauben |
+| SSD weg | siehe „Immer zuerst“, Punkt 1 |

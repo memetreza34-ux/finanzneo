@@ -2,7 +2,7 @@
 
 Von Arman freigegeben am 24.11.2026 (Muster und ganzer Short). Formel: **Bildwelt Finanzbär + Animation finanz.lehre + Mischung Hood Informatik**, als eigener Stil. Die Fassung vom 21.11. (hell) liegt in `_archiv/`.
 
-Vorlage zum Kopieren: `reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen/` (`ShortGirokonto.tsx`, `Zeichnungen.tsx`).
+Bauen: `docs/SHORTS-ANLEITUNG.md` (Bausteine in `src/shorts/`, Befehl `scripts/kanal/short.mjs`). Maßstab: `reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen/` (`ShortGirokonto.tsx`, `Zeichnungen.tsx`).
 
 ## Der Kern (immer gleich)
 
@@ -15,11 +15,12 @@ Vorlage zum Kopieren: `reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen/
 | Pro Moment | genau ein Motiv (oder ein klarer Vergleich) und eine Zahl |
 | Titel | zwei Zeilen, zweite grün hinterlegt, wechselt pro Kapitel |
 | Wort | 1–3 Wörter im Takt, Schlüsselwörter grün bzw. rot |
-| Bewegung | Motive auf Zweiern (15 Bilder/s), Schwung mit kurzem Überschießen; Kamera flüssig; Szene fährt rechts rein, links raus (Ausfahrt zuerst, dann Einfahrt) |
+| Bewegung | **seit 29.11.2026 „glatt“:** alles mit 30 Bildern/s (vorher Motive auf Zweiern, wirkte für Arman „hängend“), Schwung mit kurzem Überschießen; Szene gleitet rechts rein (0,55 s, höchstens ~220 px pro Bild) und links raus (0,3 s), Ausfahrt zuerst, dann Einfahrt. Schalter `BEWEGUNG.glatt` in `src/shorts/kern.tsx` |
 | Echtheit | mindestens ein echter deutscher Beleg (ganz lesbar, Marker) und ein echter Daten-Chart, Quelle klein unten, `quellen.md` |
 | Aufbau | Hook mit Widerspruch → „Aber was hat es damit auf sich?“ → Mechanismus → Zahl → Einordnung („Abzocke? Nicht ganz.“) → was du tun kannst → Rückgriff auf den Anfang |
 | Humor | mindestens eine lebendige Figur aus dem Thema (Motte, schlafendes Bündel, laufendes Bündel) |
-| Stimme | Kanalstimme 160 × `atempo=1.16`, Pausen gekürzt; vor Pointen 0,4 s und danach etwa 1 s Pause einsetzen |
+| Skript und Stimme | `docs/FINANZNEO-SKRIPT-UND-STIMME.md`: `skript_pruefen.py` ab 85 %, dann `scripts/kanal/stimme.py` (Kanalstimme normal, von Arman am 25.11.2026 freigegeben). Pausen per Regie `\|` und `\|\|` |
+| Musik | `musikPegel()` aus `src/shorts/ton.ts`: leise unter Sprache, lauter in Pausen |
 
 ## Pro Video neu
 Motive, Kapitel-Titel, Chart und mindestens zwei eigene Animationen. Kein Video gleich; Eintrag in `reels/STIL-REGISTER.md`.

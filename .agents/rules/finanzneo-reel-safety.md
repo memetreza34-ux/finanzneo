@@ -1,5 +1,7 @@
 # FinanzNeo — Antigravity Safety Rules
 
+> **Not for Shorts.** For every new 9:16 Short follow `.agents/rules/finanzneo-shorts.md` and `docs/SHORTS-ANLEITUNG.md` instead. This file covers the older scene-index reel system only.
+
 These rules apply to Google Antigravity in this workspace. `CLAUDE.md` is the highest project authority; this file may only be stricter.
 
 ## Repository safety

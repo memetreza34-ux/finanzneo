@@ -27,7 +27,7 @@ Kern bleibt gleich (Figur, Papier, Wort-Anzeige, Kopfzeile). **Pro Video neu:** 
 ## 3. Ablauf pro Short (Claude allein, ~1–2 h)
 1. Frage wählen (Liste unten), Quelle finden, Zahlen in `quellen.md`.
 2. Skript ~100 Wörter, eine Zeile = ein Bild-Takt.
-3. Stimme: `npm run youtube:stimme -- <reel>/_stimme` → `scripts/kanal/zeiten.py` → `scripts/kanal/pausen_kuerzen.py`.
+3. Skript prüfen und Stimme erzeugen nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md` (seit 25.11.2026: `skript_pruefen.py`, dann `scripts/kanal/stimme.py`).
 4. Bilder: Figurenblatt als Referenz, `flow_generate` (Bild, 9:16, upscaled), jedes Bild ansehen, Fehler neu.
 5. Remotion-Datei aus der Vorlage `reels/2026-11-23_bis_2026-11-29/reel-01_kino-popcorn/KinoPopcorn.tsx`, Schnittplan an Wortzeiten.
 6. Render, mastern auf −16 LUFS, `scripts/kanal/pruefen.sh` (Lautheit, Stille, schwarze Bilder, Standbild-Anteil, Kontaktbögen) und selbst ansehen.

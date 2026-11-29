@@ -18,8 +18,10 @@
 | 2 | 2026-10-17 | YouTube | 0-%-Finanzierung: Wann sie wirklich gratis ist – und wann sie teuer wird | Kredit / Verbraucher | Neu | in Arbeit | youtube/2026-10-17_null-prozent-finanzierung |
 | 3 | 2026-10-23 | YouTube | Altersvorsorgedepot 2027 | Rente / Gesetz | Neu | in Arbeit | youtube/2026-10-23_altersvorsorgedepot |
 | 4 | 2026-11-07 | YouTube | Freistellungsauftrag: 1.000 € steuerfrei | Steuern / Sparen | Test | in Arbeit | youtube/2026-11-07_testclip-freistellungsauftrag |
-| 5 | 2026-11-08 | YouTube | Girokonto-Gebühren: teurer, obwohl du nie zugestimmt hast | Banken / Verbraucher | Neu | in Arbeit | youtube/2026-11-08_girokonto-gebuehren |
+| 5 | 2026-11-08 | YouTube | Girokonto-Gebühren: teurer, obwohl du nie zugestimmt hast | Banken / Verbraucher | Neu | Langvideo fertig, freigegeben 26.11.2026 (nicht veröffentlicht, Frist 31.12.) | youtube/2026-11-26_girokonto-schlicht |
 | 6 | 2026-11-11 | Reel | Konto teurer? Hol dir dein Geld zurück | Banken / Verbraucher | Kurzfassung von Nr. 5 | in Arbeit | reels/2026-11-09_bis_2026-11-15/mittwoch/reel-01_girokonto-gebuehren |
 | 7 | 2026-11-20 | Reel | Ab Januar: 14,60 € Mindestlohn und 633 € Minijob | Gehalt / Gesetz | Neu | in Arbeit | reels/2026-11-16_bis_2026-11-22/reel-02_mindestlohn-2027 |
 | 8 | 2026-11-22 | Reel | Deutschlandticket: 66,80 € ab Januar – jetzt rechnet eine Formel | Mobilität / Verbraucher | Neu | in Arbeit | reels/2026-11-16_bis_2026-11-22/reel-03_deutschlandticket-2027 |
 | 9 | 2026-11-24 | Reel | Wer verdient an deinem Girokonto? (0 % gegen 2,5 %) | Banken / Verbraucher | Neu | fertig, freigegeben (nicht veröffentlicht) | reels/2026-11-23_bis_2026-11-29/reel-03_girokonto-zinsen |
+| 10 | 2026-11-25 | Reel | Wann ist Tanken am teuersten? (12-Uhr-Regel, +15 Cent) | Konsum / Gesetz | Neu | fertig, wartet auf Freigabe | reels/2026-11-23_bis_2026-11-29/reel-04_tanken-12-uhr |
+| 11 | 2026-11-29 | Reel | Geschenk umtauschen? Im Laden kein Recht darauf | Konsum / Verbraucherrecht | Neu | fertig, freigegeben 29.11.2026 (nicht veröffentlicht; Start Anfang Dezember) | reels/2026-11-23_bis_2026-11-29/reel-05_umtausch-laden |

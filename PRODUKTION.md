@@ -4,6 +4,8 @@
 Deutschsprachiger Finanzkanal für **16:9-Longform-Videos (1920×1080, 30 fps)** und **9:16-Reels (1080×1920, 30 fps)**.
 Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und keine Freigabestopps mehr**. Der Agent führt jedes Video in **einem einzigen, durchgehenden Autopilot-Durchlauf** von der Themenwahl bis zur fertigen MP4-Datei komplett autonom aus und trifft alle kreativen und technischen Entscheidungen (Thema, Bildwelt, Referenzen, Cover-Auswahl, Bild-Nachbesserung, Schnitt) selbstständig.
 
+> **Shorts (9:16):** eigener Ablauf in [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md), gilt dort vor diesem Dokument (keine Flow-Bilder, eigene Stimm- und Render-Befehle).
+
 ---
 
 ## Die verbindliche 7-Schritte-Chronologie (1 durchgehender Lauf)
@@ -23,7 +25,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
 ### 3. Geklonte Master-Stimme zuerst (`npm run youtube:stimme`)
 - Der Agent erzeugt **vor** der Bildproduktion das finale Voiceover über die lokale Qwen3-TTS-Engine mit der kalibrierten FinanzNeo-Kanalstimme:
   - **Longform:** `npm run youtube:stimme -- youtube/<Projekt>` → `4-audio-hier-rein/voiceover.wav`.
-  - **Reels:** dieselbe Kanalstimme → `02-audio/voiceover.wav`. Einen eigenen Befehl dafür gibt es noch nicht (offener Punkt).
+  - **Reels:** dieselbe Kanalstimme → `02-audio/voiceover.wav`. Für Shorts: `node scripts/kanal/short.mjs stimme <slug>`.
 - Danach liefert Whisper die echten Wortzeiten; Schnitte und Untertitel richten sich nur nach ihnen.
 - Dadurch steht die exakte Sekundendauer jedes einzelnen Satzes und jedes Beats vor dem Schnitt unverrückbar fest.
 

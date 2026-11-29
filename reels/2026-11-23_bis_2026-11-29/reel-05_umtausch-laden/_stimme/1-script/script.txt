@@ -1,0 +1,36 @@
+# Geschenk umtauschen? Im Laden kein Recht darauf
+# Drei Sätze: 1. Er verliert fünfzig Euro für ein Geschenk, das im Schrank liegt oder nur als Gutschein zurückkommt.
+#  2. Er glaubt, Umtausch sei ein Recht. Im Laden ist es Kulanz.  3. Er lässt sich den Umtausch beim Kauf auf den Bon schreiben.
+# Hooks: 1 Preisschild „Fünfzig Euro für einen Pulli, den du nicht zurückgeben darfst.“
+#  2 Widerspruch „Online darfst du alles zurückschicken. Im Laden nebenan nichts.“
+#  3 Falsche Sicherheit „Du hast den Bon? Schön. Hilft dir nur nicht.“
+#  4 Uhr läuft „Vierzehn Tage. Danach gehört das Geschenk dir. Für immer.“
+#  5 Ertappt „Du glaubst, du darfst Geschenke umtauschen. Darfst du nicht.“
+# Gewählt: 1 und 2 zusammen.
+
+Fünfzig Euro für deinen neuen Pulli. | Er passt nicht.
+Online schickst du ihn einfach zurück.
+Aber im Laden nebenan? || Kein Recht darauf.
+
+Aber was hat es damit auf sich?
+
+Online hast du | vierzehn Tage Widerrufsrecht.
+Denn beim Bestellen konntest du die Ware vorher weder anfassen noch anprobieren.
+Im Laden schon. | Deshalb gilt dort: gekauft ist gekauft. Fest wie ein Handschlag.
+
+Und kein Monat bringt dem Handel so viel Umsatz wie der Dezember.
+Dein Pulli ist also nicht allein. || Er hat Freunde im Schrank.
+
+Abzocke? Nicht ganz.
+Viele Läden tauschen trotzdem um. Freiwillig.
+Aber dann bestimmen sie die Regeln, also wie lange und für welche Ware. | Manchmal gibt es nur einen Gutschein statt Geld.
+
+Ist der Pulli kaputt, sieht das anders aus.
+Dann hast du | zwei Jahre Gewährleistung. | Auch im Laden.
+
+Deshalb: | Frag schon beim Kauf nach dem Umtausch.
+Lass es dir auf den Kassenzettel schreiben.
+Und online gilt: | vierzehn Tage ab dem Tag, an dem das Paket kommt.
+
+Sonst bleibt der Pulli im Schrank. || Und mit ihm deine fünfzig Euro.
+Folge finanzneo für mehr.

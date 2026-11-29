@@ -1,0 +1,201 @@
+"""FinanzNeo-Shorts-Stimme v2: Skript → voiceover.wav + timing.json in einem Lauf. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md
+Aufruf (TTS-Umgebung):  HF_HOME=~/finanzneo-tts/hf HF_HUB_OFFLINE=1 ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme.py <reel>/_stimme [--takes 3] [--ohne-klang] [--nur-messen]
+
+Gleiche Kanalstimme wie bisher (youtube/_kanal/stimme/), aber anders geführt:
+- ein Sinnabschnitt (bis zur Leerzeile) wird am Stück gesprochen, nicht jeder Satz einzeln → kein gleicher Bogen pro Satz
+- mehrere Takes je Abschnitt; gewählt wird nach Messwerten (Text stimmt, Melodie, Tempo, keine Hänger)
+- Regie im Skript:  |  kurze Pause · ||  Pause vor der Pointe · Zeile = Bildtakt · Leerzeile = neuer Abschnitt
+- Klangkette: Entdröhnen, Klarheit, De-Esser, Kompressor, −16 LUFS / −1,5 dBTP"""
+import argparse, difflib, importlib.util, json, re, subprocess, sys, zlib
+from pathlib import Path
+import numpy as np, soundfile as sf
+
+HIER = Path(__file__).resolve().parent; REPO = HIER.parent.parent; KANAL = REPO / 'youtube/_kanal/stimme'
+def modul(pfad, name):
+    s = importlib.util.spec_from_file_location(name, pfad); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+YT = modul(REPO / 'scripts/youtube-stimme.py', 'yt_stimme'); MESS = modul(HIER / 'stimme_messen.py', 'stimme_messen')
+SR = 24000
+PAUSE = {'|': 0.34, '||': 0.8, '|||': 1.4}; ABSCHNITT_PAUSE = 0.5
+ATEM = 0.2             # so lang bleiben Pausen, die die Stimme selbst macht; länger nur per Regie
+ZIEL_WPM = 185          # fertiges Voiceover mit Pausen; der freigegebene Girokonto-Short liegt bei 195
+LAGE_HZ = 118           # Stimmlage der Kanalstimme (Referenz 121 Hz, freigegebener Short 113 Hz)
+TEMPO = (1.0, 1.16)     # ein Faktor für das ganze Skript, sonst gehen schnelle und langsame Stellen verloren; mehr hört man
+KLANG_WEICH = ('highpass=f=70,equalizer=f=220:t=q:w=1.1:g=-1.5,equalizer=f=3000:t=q:w=1.0:g=1.8,treble=f=8500:g=0.8,'
+              'deesser=i=0.3:m=0.5:f=0.5,acompressor=threshold=-22dB:ratio=2:attack=18:release=220:makeup=1.4')   # Standard seit 29.11.2026
+KLANG = ('highpass=f=70,equalizer=f=220:t=q:w=1.1:g=-2,equalizer=f=3200:t=q:w=0.9:g=3.2,treble=f=8500:g=1.2,'
+         'deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=2.4:attack=8:release=140:makeup=1.6')
+RAUM = [0.0]          # Pegel des Raumrauschens; Pausen werden damit gefüllt statt mit digitaler Stille
+def atem_ziel(d):
+    """Standard (flüssig): eigene Pause der Stimme nur stauchen, nicht gleichmachen (0,31 s → 0,27 s, 0,53 s → 0,38 s, höchstens 0,42 s)"""
+    return min(d, 0.1 + 0.45 * d, 0.36)
+IM_SATZ = 0.05          # so lang bleibt eine Pause der Stimme mitten im Satz (ohne Satzzeichen und ohne Regie)
+def raum(n):
+    """Leises Raumrauschen statt harter Stille, damit Pausen wie in einer Aufnahme klingen"""
+    if n <= 0 or RAUM[0] <= 0: return np.zeros(max(0, n))
+    w = np.random.default_rng(n).standard_normal(n + 64); w = np.convolve(w, np.ones(24) / 24, 'same')[32:32 + n]
+    return (w / (np.sqrt(np.mean(w ** 2)) + 1e-9) * RAUM[0]).astype(np.float64)
+def raumpegel(x):
+    fr = int(.05 * SR); r = [np.sqrt(np.mean(x[i:i + fr] ** 2)) for i in range(0, len(x) - fr, fr)]
+    return float(np.percentile(r, 8)) if r else 0.0
+norm = lambda x: re.sub(r'[^a-zäöüß0-9]', '', x.lower())
+
+def lies_skript(p):
+    """→ Abschnitte: [[(wort, zeile, pause_danach)]], Zeilen zählen durch"""
+    ab, zeile = [], 0
+    for block in re.split(r'\n\s*\n', p.read_text(encoding='utf-8').strip()):
+        ws = []
+        for z in block.splitlines():
+            z = z.strip()
+            if not z or z.startswith('#') or re.fullmatch(r'\[.*\]', z): continue
+            neu = False
+            for tok in z.split():
+                if tok in PAUSE:
+                    if ws: ws[-1][2] = max(ws[-1][2], PAUSE[tok])
+                else: ws.append([tok, zeile, 0.0]); neu = True
+            zeile += neu
+        if ws: ab.append(ws)
+    return ab
+
+def whisper(dateien, ziel):
+    if not dateien: return
+    r = subprocess.run(['whisper', *map(str, dateien), '--model', 'small', '--language', 'de', '--word_timestamps', 'True', '--output_format', 'json', '--fp16', 'False', '--output_dir', str(ziel)], capture_output=True, text=True)
+    if r.returncode: sys.exit('✗ Whisper: ' + r.stderr[-300:])
+
+def woerter_aus(js):
+    return [w for seg in json.load(open(js))['segments'] for w in seg.get('words', [])]
+
+def zu_wort(x):
+    x = x.strip()
+    m = re.fullmatch(r'(\d[\d.]*)\D*', x)
+    return norm(YT.sprechtext(m.group(1), {})) if m else norm(x)
+
+def bewerte(wav, js, soll):
+    x = MESS.lade(str(wav)); L = len(x) / MESS.SR; ws = woerter_aus(js)
+    r = difflib.SequenceMatcher(None, [norm(s) for s in soll], [zu_wort(w['word']) for w in ws]).ratio()
+    S = [s for s in MESS.stille(x) if s[0] > .05 and s[1] < L - .05]; pausen = [b - a for a, b in S]
+    rate = len(soll) / max(.5, L - sum(p for p in pausen if p > .12)) * 60
+    an, en = [], []
+    for a, b in MESS.saetze(x):
+        f = MESS.grundton(x[int(a * MESS.SR):int(b * MESS.SR)]); u = f[f > 0]
+        if len(u) >= 12: u = MESS.ht(u); k = max(3, len(u) // 4); an.append(u[:k].mean()); en.append(u[-k:].mean())
+    f = MESS.grundton(x); u = MESS.ht(f[f > 0]); umf = np.percentile(u, 95) - np.percentile(u, 5) if len(u) > 20 else 0
+    fall = np.mean([e < a - 1 for a, e in zip(an, en)]) if an else 1
+    p = 6 * min(1, max(0, (r - .8) / .2)) + 1.6 * (1 - fall) + .22 * min(6, np.std(en) if en else 0) + 1.2 * np.exp(-((umf - 14) / 4) ** 2) + 1.2 * np.exp(-((rate - 195) / 35) ** 2)
+    hz = float(np.median(f[f > 0])) if (f > 0).any() else LAGE_HZ; lage = 12 * np.log2(hz / LAGE_HZ)
+    p -= .9 * max(0, abs(lage) - 1)      # alle Abschnitte auf derselben Stimmlage, sonst klingt es nach zwei Sprechern
+    p -= 2.5 * max(0, (max(pausen) if pausen else 0) - .95)
+    stocker = sum(1 for v, w in zip(ws, ws[1:]) if w['start'] - v['end'] > .14 and not re.search(r'[.,?!:;]$', v['word'].strip()))
+    p -= 1.4 * stocker   # Pause mitten im Satz = Hänger (Arman 29.11.2026)
+    return dict(punkte=round(float(p), 2), stocker=stocker, text=round(r, 3), wpm=round(rate), hz=round(hz), fall=round(float(fall), 2), umfang=round(float(umf), 1), sek=round(L, 1))
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('ordner'); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--nachlegen', type=int, default=2, help='weitere Takes, wo keiner überzeugt'); ap.add_argument('--temperatur', type=float, default=0.9)
+    ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, default=ZIEL_WPM, help='Zieltempo mit Pausen: Short 185, Langvideo 165'); ap.add_argument('--natuerlich', action='store_true', help='Langvideo: eigene Pausen der Stimme bleiben, keine harte Stille, | wird ignoriert'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
+    ap.add_argument('--hart', action='store_true', help='alte Führung bis 29.11.2026: alle eigenen Pausen auf 0,2 s, harte Schnitte, Stille, härterer Klang')
+    global ATEM, ABSCHNITT_PAUSE
+    a = ap.parse_args()
+    a.fluessig = not (a.hart or a.natuerlich)   # Standard seit 29.11.2026 (Armans Hörprobe: „B als Standard“)
+    if a.fluessig: PAUSE.update({'|': 0.0, '||': 0.6, '|||': 1.1}); ABSCHNITT_PAUSE = 0.38   # | klang wie Stocken (29.11.2026)
+    if a.natuerlich: PAUSE.update({'|': 0.0, '||': 0.55, '|||': 1.0}); ATEM, ABSCHNITT_PAUSE = 0.45, 0.65
+    ordner = Path(a.ordner).resolve(); skript = ordner / '1-script/script.txt'; cache = ordner / '_takes'; cache.mkdir(exist_ok=True)
+    ab = lies_skript(skript); st = json.loads((KANAL / 'stimme.json').read_text()); ers = json.loads((KANAL / 'aussprache.json').read_text())['ersetzungen']
+    plan = []
+    for ws in ab:
+        text = YT.sprechtext(' '.join(w for w, _, _ in ws), ers); plan.append((ws, text, zlib.crc32(f"{st['id']}|v2|{a.temperatur}|{text}".encode()), []))
+    modell = None
+    def erzeuge(auswahl, n):   # Takes auf n Stück auffüllen, dann Whisper über alle neuen
+        nonlocal modell
+        for i in auswahl:
+            _, text, kr, fs = plan[i]; fs[:] = [cache / f'{kr:08x}-{k}.wav' for k in range(n)]
+            for k, f in enumerate(fs):
+                if f.exists(): continue
+                import mlx.core as mx
+                if modell is None:
+                    from mlx_audio.tts.utils import load_model
+                    mx.set_cache_limit(128 * 1024 * 1024); modell = load_model(st['engine']['modell'])
+                mx.random.seed((kr + k) & 0xffffffff)
+                r = list(modell.generate(text=text, ref_audio=str(KANAL / st['referenz']['datei']), ref_text=st['referenz']['text'], language='german', temperature=a.temperatur))
+                sf.write(f, YT.beschneide(np.concatenate([np.array(x.audio) for x in r]).astype(np.float32), modell.sample_rate), modell.sample_rate); mx.clear_cache(); print('  Take', i, k, flush=True)
+        whisper([f for i in auswahl for f in plan[i][3] if not f.with_suffix('.json').exists()], cache)
+    note = lambda i: [bewerte(f, f.with_suffix('.json'), plan[i][1].split()) for f in plan[i][3]]
+    erzeuge(range(len(plan)), a.takes)
+    schwach = []   # Abschnitte, bei denen kein Take überzeugt, bekommen zwei weitere
+    for i in range(len(plan)):
+        b = max(note(i), key=lambda q: q['punkte'])
+        if b['text'] < .95 or b.get('stocker', 0) > 0 or abs(12 * np.log2(b['hz'] / LAGE_HZ)) > 1.8 or (b['fall'] > .75 and len(plan[i][1].split()) > 8): schwach.append(i)
+    if schwach and a.nachlegen: print('Nachlegen für Abschnitt', schwach, flush=True); erzeuge(schwach, a.takes + a.nachlegen)
+    hand = dict(map(int, t.split(':')) for t in a.take)
+    teile, worte, pos, protokoll, fertig = [], [], 0.0, [], []
+    for i, (ws, text, kr, fs) in enumerate(plan):
+        B = note(i)
+        k = hand.get(i, max(range(len(B)), key=lambda q: B[q]['punkte'])); b = B[k]
+        print(f"Abschnitt {i}: Take {k} {b}" + ('  ⚠ Text prüfen' if b['text'] < .92 else ''), flush=True)
+        x, sr0 = sf.read(fs[k]); tempo = 1.0
+        if sr0 != SR: sys.exit(f'✗ Take mit {sr0} Hz statt {SR}')
+        L = len(x) / SR
+        # Wortzeiten: Whisper-Zeiten auf Skriptwörter legen, Lücken verteilen
+        ww = woerter_aus(fs[k].with_suffix('.json')); A = [norm(w) for w, _, _ in ws]; W = [zu_wort(w['word']) for w in ww]; z = [None] * len(ws)
+        for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, W, autojunk=False).get_opcodes():
+            if op == 'equal':
+                for q in range(i2 - i1): z[i1 + q] = [ww[j1 + q]['start'] / tempo, ww[j1 + q]['end'] / tempo]
+            elif op == 'replace':
+                s0, e0 = ww[j1]['start'] / tempo, ww[j2 - 1]['end'] / tempo; g = np.cumsum([0] + [len(x_) + 1 for x_ in A[i1:i2]]) / max(1, sum(len(x_) + 1 for x_ in A[i1:i2]))
+                for q in range(i2 - i1): z[i1 + q] = [s0 + (e0 - s0) * g[q], s0 + (e0 - s0) * g[q + 1]]
+        for q in range(len(z)):
+            if z[q] is None: v = z[q - 1][1] if q and z[q - 1] else 0.0; z[q] = [v, v + .12]
+        st16 = MESS.stille(MESS.resample_poly(x, 2, 3), mind=.07)
+        for q in range(len(z)):   # Wort nach einer Pause beginnt dort, wo die Stimme wieder einsetzt
+            for s0, s1 in st16:
+                if s0 - .12 < z[q][0] < s1 + .02 and z[q][1] > s1: z[q][0] = s1 - .02
+            if q and z[q - 1][1] > z[q][0]: z[q - 1][1] = z[q][0]
+        # Eigene Pausen der Stimme auf ATEM kürzen (aus der Mitte der Stille)
+        def ziel_pause(s0, s1):
+            for q in range(len(z) - 1):   # liegt die Stille zwischen zwei Wörtern eines Satzes?
+                if z[q][1] - .12 <= s0 + .05 and z[q + 1][0] >= s1 - .12 and not re.search(r'[.,?!:;]$', ws[q][0]) and not ws[q][2]: return min(s1 - s0, IM_SATZ)
+            return atem_ziel(s1 - s0)
+        if a.fluessig: weg = [((s0 + s1) / 2 - (s1 - s0 - ziel_pause(s0, s1)) / 2, (s0 + s1) / 2 + (s1 - s0 - ziel_pause(s0, s1)) / 2) for s0, s1 in st16 if s1 - s0 - ziel_pause(s0, s1) > .03 and s0 > .03 and s1 < L - .03]
+        else: weg = [((s0 + s1) / 2 - (s1 - s0 - ATEM) / 2, (s0 + s1) / 2 + (s1 - s0 - ATEM) / 2) for s0, s1 in st16 if s1 - s0 > ATEM + .03 and s0 > .03 and s1 < L - .03]
+        weich = a.natuerlich or a.fluessig
+        f = int((.025 if a.fluessig else .02 if a.natuerlich else .006) * SR); out, p0 = [], 0
+        if weich: RAUM[0] = max(RAUM[0] * 0.7 + raumpegel(x) * 0.3, raumpegel(x) * 0.5)
+        for s0, s1 in weg: out.append(x[p0:int(s0 * SR)]); p0 = int(s1 * SR)
+        out.append(x[p0:]); y = out[0]
+        for o in out[1:]: g = np.linspace(0, 1, f); y = np.concatenate([y[:-f], y[-f:] * (1 - g) + o[:f] * g, o[f:]])
+        neu = lambda q: q - sum(max(0, min(s1, q) - s0) + (f / SR if q >= s1 else 0) for s0, s1 in weg if q > s0)
+        fertig.append((ws, y, [[neu(v0), neu(v1)] for v0, v1 in z])); protokoll.append(dict(abschnitt=i, take=k, **b, alle=B))
+    # Pass 2: ein Tempo für alles, dann Regie-Pausen an der leisesten Stelle einsetzen
+    anzahl = sum(len(ws) for ws, _, _ in fertig); sprech = sum(len(y) for _, y, _ in fertig) / SR
+    regie = sum(max(0, pw - (0.25 if a.fluessig else ATEM)) for ws, _, _ in fertig for _, _, pw in ws[:-1]) + sum(max(ABSCHNITT_PAUSE, ws[-1][2]) for ws, _, _ in fertig[:-1])
+    tempo = float(np.clip(sprech / max(1, anzahl / a.wpm * 60 - regie), 0.94 if a.wpm < 175 else TEMPO[0], TEMPO[1])); print(f'Tempo-Faktor {tempo:.3f} · Sprache {sprech:.1f} s · Regie-Pausen {regie:.1f} s')
+    for i, (ws, y, z) in enumerate(fertig):
+        tmp, tmp2 = cache / '_a.wav', cache / '_b.wav'; sf.write(tmp, y, SR)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-af', f'atempo={tempo:.4f}', str(tmp2)], check=True)
+        x, _ = sf.read(tmp2); tmp.unlink(); tmp2.unlink(); L = len(x) / SR; z = [[v0 / tempo, v1 / tempo] for v0, v1 in z]
+        st16 = MESS.stille(MESS.resample_poly(x, 2, 3), mind=.05); schnitte = []
+        for q, (w, zl, pw) in enumerate(ws[:-1]):
+            if not pw: continue
+            lo, hi = max(0, z[q][1] - .1), min(L, z[q + 1][0] + .06); da = max([s1 - s0 for s0, s1 in st16 if s1 > lo and s0 < hi] or [0])
+            if pw - da < .05: continue
+            g = np.arange(lo, hi, .004); n = int(.01 * SR); t0 = float(min(g, key=lambda v: (x[max(0, int(v * SR) - n):int(v * SR) + n] ** 2).mean())); schnitte.append((t0, pw - da, q))
+        out, p0, f = [], 0, int((.025 if a.fluessig else .02 if a.natuerlich else .006) * SR); x = x.copy()
+        for t0, d, q in schnitte:
+            c = int(t0 * SR); seg = x[p0:c].copy(); n = min(f, len(seg)); seg[-n:] *= np.linspace(1, 0, n); out += [seg, raum(int(d * SR)) if (a.natuerlich or a.fluessig) else np.zeros(int(d * SR))]; x[c:c + f] *= np.linspace(0, 1, len(x[c:c + f])); p0 = c
+            for r in range(q + 1, len(z)): z[r] = [z[r][0] + d, z[r][1] + d]
+        out.append(x[p0:]); x = np.concatenate(out)
+        if i:
+            d = max(ABSCHNITT_PAUSE, fertig[i - 1][0][-1][2]); teile.append(raum(int(d * SR)) if (a.natuerlich or a.fluessig) else np.zeros(int(d * SR))); pos += d
+        worte += [dict(w=w, s=round(pos + zz[0], 3), e=round(pos + zz[1], 3), zeile=zl) for (w, zl, _), zz in zip(ws, z)]
+        teile.append(x); pos += len(x) / SR
+    roh = ordner / 'voiceover-roh.wav'; sf.write(roh, np.concatenate(teile), SR); ziel = ordner / 'voiceover.wav'
+    vor = '' if a.ohne_klang else (KLANG_WEICH if a.fluessig else KLANG) + ','
+    e1 = YT.ffmpeg('-i', str(roh), '-af', f'{vor}loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-').stderr; j = json.loads(re.findall(r'\{[^{}]*\}', e1)[-1])
+    r = YT.ffmpeg('-i', str(roh), '-af', f"{vor}loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", '-ar', '48000', '-ac', '1', str(ziel))
+    if r.returncode: sys.exit(r.stderr[-400:])
+    n = max(w['zeile'] for w in worte) + 1
+    zeilen = [dict(s=min(w['s'] for w in worte if w['zeile'] == q), e=max(w['e'] for w in worte if w['zeile'] == q)) for q in range(n)]
+    json.dump(dict(worte=worte, zeilen=zeilen, ende=max(w['e'] for w in worte)), open(ordner.parent / 'timing.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(protokoll, open(ordner / 'takes.json', 'w'), ensure_ascii=False, indent=1)
+    print(f'✓ {ziel} · {pos:.1f} s · {len(worte) / pos * 60:.0f} Wörter/Min mit Pausen · timing.json geschrieben'); print()
+    subprocess.run([sys.executable, str(HIER / 'stimme_messen.py'), str(ziel), str(ordner.parent / 'timing.json')])
+
+if __name__ == '__main__': main()

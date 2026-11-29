@@ -82,3 +82,9 @@
 - Beleg von gesetze-im-internet.de: `BELEG_BREITE=400` bricht den Text zu schmal um; 640 nehmen und auf den Textblock zuschneiden.
 - Kanalstimme für Reels läuft mit `FINANZNEO_TTS_HOME=/Volumes/FinanzNeo-Arbeit/finanzneo-tts npm run youtube:stimme -- <reel>/05-projektdateien/stimme` (Symlink ~/finanzneo-tts zeigt auf nicht eingebundenes Laufwerk).
 
+## 2026-11-25 · Skript und Stimme für Shorts (Arman: „allgemein diese 2 Bereiche verbessern“)
+- Befund: Jeder Satz einzeln erzeugt → 79–95 % der Sätze gleicher Melodiebogen, gleichmäßige Pausen, 1–2 dB dumpfer als die Referenz, bis zu 21 % künstlich beschleunigt.
+- Neu: `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, `scripts/kanal/skript_pruefen.py`, `stimme.py`, `stimme_messen.py`, `src/shorts/ton.ts`.
+- Arman nach Hörprobe (normal / tiefer / heller): „Nr. 2, normal“. Kanalstimme, Referenz und Engine unverändert; nur Führung und Klang sind neu. Langvideos unverändert.
+- `pausen_kuerzen.py`: 12 ms Drift pro Schnitt behoben.
+- Bekannt, bleibt so (Arman 25.11.2026: „Nein, lassen“): Im Tank-Short steht „12:05 +15 Cent“ (Cover) und 12:04 im Hook; laut amtlicher Kurve sind es da rund 12 Cent, 15 Cent erst gegen 12:15.
