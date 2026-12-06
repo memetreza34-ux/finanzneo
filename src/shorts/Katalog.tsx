@@ -44,10 +44,45 @@ const liste: [string, string, number, React.ReactNode][] = [
   ['Kalender', 'tag blatt monat rot · 320×400', 0.6, <M.Kalender key="a" tag={14} />],
   ['Gutschein', 't · 420×220', 0.6, <M.Gutschein key="a" t={T} />],
   ['Handy', 't tipp · 300×540', 0.45, <M.Handy key="a" t={T} tipp={1} />],
+  ['Brief', 't betrag laune blick duese lauf zu · 260×230', 0.75, <M.Brief key="a" t={T} duese={1} />],
+  ['Bus', 't briefe rad schlaf anzeige laune rot · 880×520', 0.42, <M.Bus key="a" t={T} briefe={6} />],
+  ['Stoppuhr', 'sek farbe · 340×420', 0.6, <M.Stoppuhr key="a" sek={7} />],
+  ['Angel', 't haken schwing text · Haken von oben', 0.6, <M.Angel key="a" t={T} haken={-200} />],
+  ['Puzzle', 'zu passt name iban · 640×330', 0.55, <M.Puzzle key="a" zu={1} passt />],
+  ['WarnHandy', 't tipp wackel auf · 340×600', 0.45, <M.WarnHandy key="a" t={T} />],
+  ['Woche', 'zeig schlaf aktiv · 920×120', 0.5, <M.Woche key="a" zeig={1} schlaf={1} />],
+  ['Etikett', 't alt neu strich blase rabatt uvp klein … · 520×470', 0.5, <M.Etikett key="a" t={T} neu="29 €" alt="59 €" strich={1} rabattK={1} />],
+  ['Pumpe', 'druck schlauch · 220×520', 0.55, <M.Pumpe key="a" druck={0.3} />],
+  ['Elefant', 't laune ruessel denk denkK geh · 640×480', 0.4, <M.Elefant key="a" t={T} denk="29 €" denkK={1} />],
+  ['Gericht', 'schlag t · 640×560 (+ Hammer links)', 0.36, <M.Gericht key="a" t={T} schlag={0.5} />],
+  ['Lupe', 'glanz · 300×480', 0.55, <M.Lupe key="a" />],
+  ['Mauszeiger', 'klick · 190×290', 0.8, <M.Mauszeiger key="a" klick={0.4} />],
+  ['Plastikflasche', 't laune blick schloss wackel · 150×400', 0.7, <M.Plastikflasche key="a" t={T} schloss={1} />],
+  ['Bierflasche', 't laune blick schein · 140×440', 0.65, <M.Bierflasche key="a" t={T} schein={1} />],
+  ['Pfandautomat', 't anzeige farbe schluck bon bonText netz · 440×660', 0.42, <M.Pfandautomat key="a" t={T} anzeige="0,25 €" bon={0.8} bonText="0,25 €" netz={1} />],
+  ['Bierkasten', 'flaschen · 380×300', 0.65, <M.Bierkasten key="a" />],
+  ['Muelltonne', 'voll deckel · 280×400', 0.6, <M.Muelltonne key="a" />],
+  ['Brauerei', 't schild dach · 420×480', 0.55, <M.Brauerei key="a" t={T} schild="8 ct" />],
+  ['Geldautomat', 'anzeige hand geld knopfA/B aus · 380×640', 0.42, <M.Geldautomat key="a" t={T} anzeige={'Gebühr\n4,95 €'} hand={0.5} geld={1} />],
+  ['KartenHeld', 'geh kreuz arm scheine tuete sprung · 300×330', 0.6, <M.KartenHeld key="a" t={T} scheine={1} arm={0.6} />],
+  ['Geldtransporter', 't tuer licht · 590×280', 0.42, <M.Geldtransporter key="a" t={T} />],
+  ['RastWC', 't tuer dreh muenze · 420×470', 0.5, <M.RastWC key="a" t={T} />],
+  ['Schein', 'wert · 120×60 (Mitte)', 1.2, <g key="a" transform="translate(0 -60)"><M.Schein /></g>],
+  ['Sporttasche', 'laune staub muede geh sprung rente hantel · 440×390', 0.55, <M.Sporttasche key="a" t={T} staub={0.6} hantel={1} />],
+  ['Studio', 'laune schild licht tuer gier · 560×660', 0.4, <M.Studio key="a" t={T} gier={1} />],
+  ['Kette', 'x1 y1 x2 y2 n durchhang rot riss', 0.6, <M.Kette key="a" x1={-220} y1={-200} x2={220} y2={-200} n={7} durchhang={70} />],
+  ['Laptop', 'druck popup verbot fertig · 640×440', 0.42, <M.Laptop key="a" t={T} popup={1} verbot={1} />],
+  ['Vertrag', 'unterschrift stempel stempelText · 320×420', 0.6, <M.Vertrag key="a" unterschrift={1} stempel={1} stempelText="NEU" stempelFarbe="#14A866" />],
+  ['Karton', 'laune schreck offen geist huepf etikett · 380×300', 0.6, <M.Karton key="a" t={T} offen={0.8} />],
+  ['Haustuer', 'auf licht schild nummer · 500×640', 0.42, <M.Haustuer key="a" t={T} schild="ja" />],
+  ['Lieferwagen', 'rad tuer licht wackel auftrag · 660×380', 0.4, <M.Lieferwagen key="a" t={T} tuer={1} auftrag={1} />],
+  ['Shop', 'laune tor schreck geliefert · 600×540', 0.42, <M.Shop key="a" t={T} tor={1} />],
+  ['PaketHandy', 'art schritt frage senden · 280×520', 0.5, <M.PaketHandy key="a" t={T} schritt={3} frage={1} />],
+  ['RisikoSack', 'wackel farbe · 200×236', 0.9, <M.RisikoSack key="a" t={T} />],
 ];
 export const ShortsMotivkatalog: React.FC = () => (
   <AbsoluteFill style={{background: '#0A2419'}}>
-    <svg width={1960} height={3050}>
+    <svg width={1960} height={5140}>
       {liste.map(([name, props, g, motiv], i) => {
         const x = 175 + (i % 6) * 320, y = 330 + Math.floor(i / 6) * 420;
         return <g key={name}><path d={`M${x - 145} ${y}h290`} stroke={FARBE.neon} strokeWidth={4} /><g transform={`translate(${x} ${y}) scale(${g})`}>{motiv}</g>

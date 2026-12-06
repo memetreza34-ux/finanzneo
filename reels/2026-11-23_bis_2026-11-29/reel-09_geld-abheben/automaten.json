@@ -1,0 +1,13 @@
+{
+  "titel": "Geldautomaten in Deutschland",
+  "einheit": "Stück, Stand Halbjahresende",
+  "quelle": "Deutsche Bundesbank, Zahlungsverkehrsstatistik (22.07.2026), Tab. 2, Geldausgabeautomaten im Inland",
+  "werte": [
+    { "zeit": "2023 H1", "wert": 52042 },
+    { "zeit": "2023 H2", "wert": 51318 },
+    { "zeit": "2024 H1", "wert": 50741 },
+    { "zeit": "2024 H2", "wert": 49704 },
+    { "zeit": "2025 H1", "wert": 48922 },
+    { "zeit": "2025 H2", "wert": 48055 }
+  ]
+}

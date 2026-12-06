@@ -1,0 +1,10 @@
+{
+  "titel": "Mitglieder in Fitness- und Gesundheitsanlagen in Deutschland (Mio., Stichtag 31.12.)",
+  "quelle": "DSSV/Deloitte/DHfPG, Eckdaten der deutschen Fitnesswirtschaft 2025 und 2026; dssv.de/deutsche-fitnesswirtschaft",
+  "werte": [
+    {"jahr": 2022, "wert": 10.3, "hinweis": "abgeleitet: 2023 = 11,3 Mio. (+1,0 Mio. ggü. Vorjahr), DSSV"},
+    {"jahr": 2023, "wert": 11.3},
+    {"jahr": 2024, "wert": 11.71},
+    {"jahr": 2025, "wert": 12.36}
+  ]
+}

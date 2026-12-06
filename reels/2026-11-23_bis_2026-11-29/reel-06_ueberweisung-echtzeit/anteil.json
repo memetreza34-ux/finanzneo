@@ -1,0 +1,55 @@
+{
+ "quelle": "EZB Data Portal, Datensatz PCT, Deutschland, gesendete Überweisungen, elektronisch ausgelöst (PCT.H.DE.W0.1.2000._T.CTS_SEPAI._X._Z.N.PN / …CTS_ALL…), Mio. Stück; 2025-S2 vorläufig",
+ "stand": "2026-11-29",
+ "gegenprobe": "Bundesbank PM 22.07.2026: Anteil 2024 4,9 %, 2025 9,4 % (Jahreswerte, passt: 4,85 % / 9,42 %)",
+ "werte": [
+  {
+   "halbjahr": "2022-S1",
+   "echtzeit_mio": 83.144862,
+   "alle_mio": 3187.515965,
+   "anteil": 2.61
+  },
+  {
+   "halbjahr": "2022-S2",
+   "echtzeit_mio": 96.843841,
+   "alle_mio": 3268.033576,
+   "anteil": 2.96
+  },
+  {
+   "halbjahr": "2023-S1",
+   "echtzeit_mio": 115.813056,
+   "alle_mio": 3261.698256,
+   "anteil": 3.55
+  },
+  {
+   "halbjahr": "2023-S2",
+   "echtzeit_mio": 131.17024,
+   "alle_mio": 3329.431704,
+   "anteil": 3.94
+  },
+  {
+   "halbjahr": "2024-S1",
+   "echtzeit_mio": 150.760552,
+   "alle_mio": 3409.417469,
+   "anteil": 4.42
+  },
+  {
+   "halbjahr": "2024-S2",
+   "echtzeit_mio": 186.052301,
+   "alle_mio": 3528.516667,
+   "anteil": 5.27
+  },
+  {
+   "halbjahr": "2025-S1",
+   "echtzeit_mio": 281.334479,
+   "alle_mio": 3547.675475,
+   "anteil": 7.93
+  },
+  {
+   "halbjahr": "2025-S2",
+   "echtzeit_mio": 398.369227,
+   "alle_mio": 3669.143148,
+   "anteil": 10.86
+  }
+ ]
+}

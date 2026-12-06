@@ -1,0 +1,257 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+import {FONT} from '../../../../src/brand/fonts';
+import Z from './timing.json';
+
+// MUSTER „Hood-Informatik-Erzählweise für Finanzen“ (22.11.2026): feste Gastgeber-Figur vor eigenem Set,
+// echte Belege (BGB, EU-Verordnung) ploppen auf, danach dunkles Neon-Schaubild, gelbe Wort-Gruppen-Untertitel.
+// Fakten: ./quellen.md
+
+export const FPS = 30;
+const P = 'reels/muster-hood/';
+const img = (n: string) => staticFile(`${P}${n}`);
+const snd = (n: string) => staticFile(`kanal/klang/${n}.wav`);
+
+const NACHT = '#0A1330';
+const GOLD = '#F5C542';
+const NEON = '#3FE0C5';
+const ROT = '#FF4D5E';
+const WEISS = '#F3F6FF';
+
+type Wort = {w: string; s: number; e: number; zeile: number};
+const WORTE = Z.worte as Wort[];
+const ZEILEN = Z.zeilen as {s: number; e: number}[];
+export const MUSTER_HOOD_FRAMES = Math.ceil((Z.ende + 0.8) * FPS);
+
+const t = (zeile: number, beginn?: string): number => {
+  if (!beginn) return ZEILEN[zeile].s;
+  const w = WORTE.find((x) => x.zeile === zeile && x.w.toLowerCase().replace(/[^a-zäöüß0-9]/g, '').startsWith(beginn.toLowerCase()));
+  if (!w) throw new Error(`Wort „${beginn}“ in Zeile ${zeile} fehlt`);
+  return w.s;
+};
+const klemm = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
+const feder = (s: number, t0: number, d = 11, st = 230) => spring({frame: Math.round((s - t0) * FPS), fps: FPS, config: {damping: d, stiffness: st, mass: 0.5}});
+
+// ─── Set: Nachtblau, Perspektiv-Gitter in Türkis, goldener Horizont, Kurslinie am Horizont ─────────────────
+const Set: React.FC<{s: number}> = ({s}) => {
+  const lauf = (s * 60) % 80;
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(180deg, #050A1C 0%, ${NACHT} 52%, #1A1240 100%)`, overflow: 'hidden'}}>
+      <svg width="1080" height="1920" style={{position: 'absolute', inset: 0}}>
+        <defs>
+          <linearGradient id="hz" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={GOLD} stopOpacity="0" /><stop offset="1" stopColor={GOLD} stopOpacity="0.45" /></linearGradient>
+          <linearGradient id="boden" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={NEON} stopOpacity="0.05" /><stop offset="1" stopColor={NEON} stopOpacity="0.55" /></linearGradient>
+        </defs>
+        <rect x="0" y="880" width="1080" height="140" fill="url(#hz)" />
+        {/* Kurslinie als Skyline */}
+        <polyline points="0,1000 90,960 160,985 250,900 330,935 420,860 500,890 600,800 690,850 780,770 870,820 960,740 1080,700" fill="none" stroke={GOLD} strokeOpacity="0.55" strokeWidth="4" />
+        {/* Längslinien zum Fluchtpunkt */}
+        {Array.from({length: 23}, (_, i) => -1100 + i * 150).map((x) => (
+          <line key={x} x1={540} y1={1020} x2={540 + x * 1.6} y2={1920} stroke="url(#boden)" strokeWidth="2" />
+        ))}
+        {/* Querlinien laufen auf die Kamera zu */}
+        {Array.from({length: 12}, (_, i) => {
+          const z = (i * 80 + lauf) / 960;
+          const y = 1020 + Math.pow(z, 2.2) * 900;
+          return <line key={i} x1={0} y1={y} x2={1080} y2={y} stroke={NEON} strokeOpacity={0.1 + z * 0.5} strokeWidth={1 + z * 2} />;
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ─── Gastgeber: freigestellte Figur, atmet leicht, Kamera-Ruck bei Schlüsselmomenten ───────────────────────
+const Gastgeber: React.FC<{s: number; pose: string; ruck: number[]}> = ({s, pose, ruck}) => {
+  const atem = 1 + Math.sin(s * 2.2) * 0.006;
+  const r = ruck.reduce((a, t0) => a + (s >= t0 && s < t0 + 0.3 ? 0.06 * Math.sin(((s - t0) / 0.3) * Math.PI) : 0), 0);
+  return (
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end'}}>
+      <Img src={img(`${pose}.png`)} style={{width: 900, scale: String(atem + r), transformOrigin: '50% 100%', translate: `0 ${40 + Math.sin(s * 1.4) * 4}px`}} />
+    </AbsoluteFill>
+  );
+};
+
+// Karte, die auf die Figur „klebt“ (schräg, mit Schatten), poppt rein
+const Karte: React.FC<{s: number; ab: number; bis: number; top: number; dreh?: number; breite?: number; children: React.ReactNode}> = ({s, ab, bis, top, dreh = -2, breite = 940, children}) => {
+  if (s < ab || s > bis + 0.25) return null;
+  const k = feder(s, ab);
+  const raus = interpolate(s, [bis, bis + 0.2], [0, 1], klemm);
+  return (
+    <div style={{position: 'absolute', top, left: (1080 - breite) / 2, width: breite, rotate: `${dreh + (1 - k) * 8}deg`, scale: String(interpolate(k, [0, 1], [0.5, 1]) * (1 - raus * 0.3)),
+      opacity: Math.min(1, k * 2) * (1 - raus), filter: 'drop-shadow(0 24px 40px rgba(0,0,0,0.55))'}}>
+      {children}
+    </div>
+  );
+};
+
+// Banking-App-Karte (eigener Nachbau, keine echte Bank)
+const AppKarte: React.FC<{s: number; titel: string; status: React.ReactNode; farbe: string}> = ({titel, status, farbe}) => (
+  <div style={{background: '#FFFFFF', borderRadius: 34, padding: '30px 38px', fontFamily: FONT.body, color: '#0B1220'}}>
+    <div style={{fontSize: 28, fontWeight: 700, color: '#6B7385'}}>{titel}</div>
+    <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 6}}>
+      <div style={{fontSize: 44, fontWeight: 800}}>an Lisa M.</div>
+      <div style={{fontSize: 64, fontWeight: 900}}>250,00 €</div>
+    </div>
+    <div style={{marginTop: 18, padding: '14px 20px', borderRadius: 18, background: `${farbe}22`, color: farbe, fontSize: 36, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 14}}>{status}</div>
+  </div>
+);
+
+const Uhr: React.FC<{s: number; farbe: string; fertig: number}> = ({farbe, fertig}) => (
+  <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke={farbe} strokeOpacity="0.25" strokeWidth="6" />
+    <circle cx="24" cy="24" r="20" fill="none" stroke={farbe} strokeWidth="6" strokeDasharray={`${125.6 * fertig} 200`} transform="rotate(-90 24 24)" strokeLinecap="round" /></svg>
+);
+
+// Beleg: echter Screenshot, Marker läuft über den Satz, Quelle darunter
+const Beleg: React.FC<{s: number; ab: number; bild: string; quelle: string; marker: {x: number; y: number; w: number; h: number}[]}> = ({s, ab, bild, quelle, marker}) => {
+  const m = interpolate(s - ab, [0.25, 0.25 + 0.35 * marker.length], [0, marker.length], klemm);
+  return (
+    <div style={{background: '#EEF1F6', borderRadius: 22, padding: 18, border: `5px solid ${GOLD}`}}>
+      <div style={{position: 'relative'}}>
+        <Img src={img(bild)} style={{width: '100%', display: 'block', borderRadius: 8}} />
+        {marker.map((r, i) => (
+          <div key={i} style={{position: 'absolute', left: `${r.x * 100}%`, top: `${r.y * 100}%`, height: `${r.h * 100}%`, width: `${r.w * 100 * Math.max(0, Math.min(1, m - i))}%`,
+            background: 'rgba(255,210,63,0.6)', mixBlendMode: 'multiply', borderRadius: 4}} />
+        ))}
+      </div>
+      <div style={{fontFamily: FONT.body, fontWeight: 800, fontSize: 28, color: '#3A4255', marginTop: 10}}>{quelle}</div>
+    </div>
+  );
+};
+
+// ─── Schaubild: dunkles Neon-UI, baut sich auf ─────────────────────────────────────────────────────────────
+const Kasten: React.FC<{x: number; y: number; w: number; h: number; s: number; ab: number; titel: string; farbe?: string; children?: React.ReactNode}> = ({x, y, w, h, s, ab, titel, farbe = NEON, children}) => {
+  if (s < ab) return null;
+  const k = feder(s, ab, 13);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, border: `3px solid ${farbe}`, borderRadius: 26, background: 'rgba(10,19,48,0.85)',
+      boxShadow: `0 0 28px ${farbe}55, inset 0 0 22px ${farbe}22`, scale: String(interpolate(k, [0, 1], [0.7, 1])), opacity: Math.min(1, k * 2), fontFamily: FONT.body}}>
+      <div style={{position: 'absolute', top: -26, left: 24, background: NACHT, padding: '0 12px', color: farbe, fontWeight: 800, fontSize: 34}}>{titel}</div>
+      {children}
+    </div>
+  );
+};
+
+const Schaubild: React.FC<{s: number}> = ({s}) => {
+  const a = t(5);
+  const sammelt = t(6);
+  const auftraege = [0, 1, 2, 3, 4, 5];
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, #12204A 0%, ${NACHT} 70%)`}}>
+      <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, opacity: 0.25}}>
+        {Array.from({length: 28}, (_, i) => <line key={`h${i}`} x1="0" x2="1080" y1={i * 70} y2={i * 70} stroke={NEON} strokeOpacity="0.25" />)}
+        {Array.from({length: 16}, (_, i) => <line key={`v${i}`} y1="0" y2="1920" x1={i * 70} x2={i * 70} stroke={NEON} strokeOpacity="0.25" />)}
+      </svg>
+      <Kasten x={250} y={250} w={580} h={200} s={s} ab={a} titel="Du">
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: WEISS, fontSize: 70, fontWeight: 900}}>250 € senden</div>
+      </Kasten>
+      {s >= t(5, 'normalen') && (
+        <svg width="1080" height="1920" style={{position: 'absolute', inset: 0}}>
+          <line x1="540" y1="450" x2="540" y2={450 + 160 * feder(s, t(5, 'normalen'), 14)} stroke={NEON} strokeWidth="5" strokeDasharray="14 12" strokeDashoffset={-s * 60} />
+        </svg>
+      )}
+      <Kasten x={130} y={640} w={820} h={640} s={s} ab={t(5, 'normalen')} titel="Deine Bank" farbe={GOLD}>
+        {/* Sammelkorb */}
+        <div style={{position: 'absolute', left: 60, right: 60, bottom: 50, height: 340, border: `3px dashed ${GOLD}`, borderRadius: 22}}>
+          {s >= sammelt - 0.6 && auftraege.map((i) => {
+            const ki = feder(s, sammelt - 0.6 + i * 0.12, 12, 260);
+            return <div key={i} style={{position: 'absolute', left: 30 + (i % 3) * 225, bottom: 24 + Math.floor(i / 3) * 150 + (1 - ki) * 600, width: 190, height: 120, borderRadius: 14,
+              background: WEISS, opacity: Math.min(1, ki * 2), rotate: `${(i % 2 ? 6 : -5)}deg`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT.body, fontWeight: 900, fontSize: 38, color: NACHT}}>{['250 €', '19 €', '1.200 €', '75 €', '9,99 €', '640 €'][i]}</div>;
+          })}
+        </div>
+        {s >= t(5, 'nicht') && (
+          <div style={{position: 'absolute', left: 0, right: 0, top: 60, textAlign: 'center', color: ROT, fontFamily: FONT.title, fontSize: 120, scale: String(feder(s, t(5, 'nicht'), 8))}}>NICHT SOFORT</div>
+        )}
+      </Kasten>
+    </AbsoluteFill>
+  );
+};
+
+// ─── Untertitel: Wortgruppen, gelb mit schwarzem Rand ─────────────────────────────────────────────────────
+const GRUPPEN = (() => {
+  const g: Wort[][] = [];
+  let cur: Wort[] = [];
+  WORTE.forEach((w, i) => {
+    cur.push(w);
+    const satzende = /[.?!:]$/.test(w.w);
+    const pause = WORTE[i + 1] && WORTE[i + 1].s - w.e > 0.25;
+    if (cur.length >= 4 || satzende || pause) { g.push(cur); cur = []; }
+  });
+  if (cur.length) g.push(cur);
+  return g;
+})();
+const Untertitel: React.FC<{s: number}> = ({s}) => {
+  const g = [...GRUPPEN].reverse().find((x) => s >= x[0].s - 0.02);
+  if (!g || s > g[g.length - 1].e + 0.3) return null;
+  const sichtbar = g.filter((w) => s >= w.s - 0.02);
+  return (
+    <div style={{position: 'absolute', top: 1330, left: 60, right: 60, textAlign: 'center', fontFamily: FONT.title, fontSize: 104, lineHeight: 1.02, color: '#FFD23F',
+      WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 #000', letterSpacing: 1}}>
+      {sichtbar.map((w, i) => {
+        const k = feder(s, w.s, 12, 380);
+        return <span key={i} style={{display: 'inline-block', margin: '0 16px', scale: String(interpolate(k, [0, 1], [1.12, 1])), opacity: Math.min(1, k * 3)}}>{w.w.replace(/[,]/g, '').toUpperCase()}</span>;
+      })}
+    </div>
+  );
+};
+
+// Begrüßung: eigener FinanzNeo-Knopf mit Klick
+const Begruessung: React.FC<{s: number; ab: number}> = ({s, ab}) => {
+  if (s < ab || s > t(5) + 0.1) return null;
+  const k = feder(s, ab, 10);
+  const klick = s > ab + 0.55 ? 1 : 0;
+  return (
+    <div style={{position: 'absolute', top: 360, left: 0, right: 0, display: 'flex', justifyContent: 'center', scale: String(k)}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18, background: klick ? '#2A2F3E' : GOLD, color: klick ? WEISS : NACHT, fontFamily: FONT.body, fontWeight: 900, fontSize: 54,
+        padding: '22px 44px', borderRadius: 60, boxShadow: '0 14px 0 rgba(0,0,0,0.5)', scale: String(s > ab + 0.5 && s < ab + 0.65 ? 0.92 : 1)}}>
+        <span style={{fontFamily: FONT.title, fontSize: 64, letterSpacing: 2}}>FINANZNEO</span>{klick ? '✓ Abonniert' : 'Abonnieren'}
+      </div>
+    </div>
+  );
+};
+
+const BGB_MARKER = [{x: 0.605, y: 0.21, w: 0.36, h: 0.16}, {x: 0.02, y: 0.375, w: 0.92, h: 0.16}, {x: 0.02, y: 0.54, w: 0.15, h: 0.16}];
+
+export const MusterHoodStil: React.FC = () => {
+  const s = useCurrentFrame() / FPS;
+  const imSchaubild = s >= t(5);
+  const pose = s >= t(3) && s < t(4) ? 'figur-denkt' : s >= t(4) ? 'figur-zeigt' : 'figur';
+  const g = [
+    {t: t(0, 'überweisung'), n: 'pop', v: 0.5}, {t: t(0, 'geschäftstag'), n: 'pop', v: 0.45},
+    {t: t(1, 'echtzeit'), n: 'pop', v: 0.5}, {t: t(1, 'zehn') + 0.9, n: 'ding', v: 0.45},
+    {t: t(2, 'kosten'), n: 'pop', v: 0.5}, {t: t(3), n: 'whoosh', v: 0.35}, {t: t(4, 'finanzneo') + 0.15, n: 'tick', v: 0.8},
+    {t: t(5) - 0.1, n: 'whoosh', v: 0.4}, {t: t(5, 'nicht'), n: 'stempel', v: 0.6}, {t: t(6) - 0.6, n: 'pop', v: 0.35},
+  ];
+  return (
+    <AbsoluteFill style={{background: NACHT}}>
+      {!imSchaubild && (
+        <>
+          <Set s={s} />
+          <Gastgeber s={s} pose={pose} ruck={[t(3), t(4)]} />
+          <Karte s={s} ab={t(0, 'überweisung')} bis={t(1) - 0.05} top={150}>
+            <AppKarte s={s} titel="Überweisung" farbe="#D97706" status={<><Uhr s={s} farbe="#D97706" fertig={0.35} />Wird bearbeitet · Ankunft: nächster Geschäftstag</>} />
+          </Karte>
+          <Karte s={s} ab={t(0, 'geschäftstag')} bis={t(1) - 0.05} top={440} dreh={1.5} breite={1000}>
+            <Beleg s={s} ab={t(0, 'geschäftstag')} bild="beleg-bgb.png" quelle="§ 675s Abs. 1 BGB" marker={BGB_MARKER} />
+          </Karte>
+          <Karte s={s} ab={t(1, 'echtzeit')} bis={t(2) - 0.05} top={180} dreh={2}>
+            <AppKarte s={s} titel="Echtzeitüberweisung" farbe="#059669" status={(() => { const f = interpolate(s, [t(1, 'zehn'), t(1, 'zehn') + 0.9], [0, 1], klemm); return <><Uhr s={s} farbe="#059669" fertig={f} />{f < 1 ? `${(10 - f * 10).toFixed(0)} s …` : '✓ Angekommen'}</>; })()} />
+          </Karte>
+          <Karte s={s} ab={t(2, 'kosten')} bis={t(3) - 0.05} top={150} dreh={-2} breite={980}>
+            <Beleg s={s} ab={t(2, 'kosten')} bild="beleg-eu.png" quelle="EU-Verordnung 2024/886, Art. 5b" marker={EU_MARKER} />
+          </Karte>
+          <Begruessung s={s} ab={t(4, 'finanzneo') - 0.25} />
+        </>
+      )}
+      {imSchaubild && <Schaubild s={s} />}
+      <Untertitel s={s} />
+      <Audio src={img('voiceover.wav')} />
+      <Audio src={snd('musik')} volume={0.07} />
+      {g.map((x, i) => (
+        <Sequence key={i} from={Math.max(0, Math.round(x.t * FPS))} durationInFrames={30}><Audio src={snd(x.n)} volume={x.v} /></Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// „dürfen nicht höher sein als die Entgelte … anderer Überweisungen der entsprechenden Art erhebt“ (Bild 800×345)
+const EU_MARKER = [{x: 0.566, y: 0.44, w: 0.41, h: 0.105}, {x: 0.026, y: 0.553, w: 0.948, h: 0.105}, {x: 0.026, y: 0.664, w: 0.948, h: 0.105}, {x: 0.026, y: 0.776, w: 0.155, h: 0.1}];

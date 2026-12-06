@@ -17,7 +17,7 @@ Bauen: `docs/SHORTS-ANLEITUNG.md` (Bausteine in `src/shorts/`, Befehl `scripts/k
 | Wort | 1–3 Wörter im Takt, Schlüsselwörter grün bzw. rot |
 | Bewegung | **seit 29.11.2026 „glatt“:** alles mit 30 Bildern/s (vorher Motive auf Zweiern, wirkte für Arman „hängend“), Schwung mit kurzem Überschießen; Szene gleitet rechts rein (0,55 s, höchstens ~220 px pro Bild) und links raus (0,3 s), Ausfahrt zuerst, dann Einfahrt. Schalter `BEWEGUNG.glatt` in `src/shorts/kern.tsx` |
 | Echtheit | mindestens ein echter deutscher Beleg (ganz lesbar, Marker) und ein echter Daten-Chart, Quelle klein unten, `quellen.md` |
-| Aufbau | Hook mit Widerspruch → „Aber was hat es damit auf sich?“ → Mechanismus → Zahl → Einordnung („Abzocke? Nicht ganz.“) → was du tun kannst → Rückgriff auf den Anfang |
+| Aufbau | seit 29.11.2026 ein roter Faden in vier Bögen: Frage (mit „Aber was hat es damit auf sich?“) → Warum, als kleine Geschichte → was das für dich heißt → Antwort auf die Anfangsfrage. Fließend erzählen, keine Stationen abhaken, Details ins Bild statt in den Text (`docs/FINANZNEO-SKRIPT-UND-STIMME.md`) |
 | Humor | mindestens eine lebendige Figur aus dem Thema (Motte, schlafendes Bündel, laufendes Bündel) |
 | Skript und Stimme | `docs/FINANZNEO-SKRIPT-UND-STIMME.md`: `skript_pruefen.py` ab 85 %, dann `scripts/kanal/stimme.py` (Kanalstimme normal, von Arman am 25.11.2026 freigegeben). Pausen per Regie `\|` und `\|\|` |
 | Musik | `musikPegel()` aus `src/shorts/ton.ts`: leise unter Sprache, lauter in Pausen |

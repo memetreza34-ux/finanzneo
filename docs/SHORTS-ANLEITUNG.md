@@ -37,7 +37,7 @@ Alltag, Geld, Überraschung. Es muss in Euro oder Zeit weh tun oder gut tun. Nic
 - **Jede Zahl braucht eine amtliche oder unabhängige Quelle**, am besten zwei. Link in `quellen.md`, Stand-Datum dazu. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
 - Zeitraum mitprüfen: Gilt die Regel heute noch? Gibt es neuere Werte? Unsicheres gehört als Einschränkung ins Bild oder fliegt raus.
 - Genau sein: Was das Bild zeigt (Uhrzeit, Betrag), muss zur Quelle passen. Durchschnitt heißt „im Schnitt“.
-- Skript nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md`: drei Sätze, fünf Hooks, Bauplan, Regiezeichen. Der Prüfer muss ≥ 85 % zeigen.
+- Skript nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md` (seit 29.11.2026 „Faden statt Stakkato“): zuerst `# Thema:` (das Wort fällt im ersten Satz), `# Regel:` (der eine Satz, den die Stimme wörtlich sagt) und `# Faden:` (ein Satz, Frage und Antwort), dann fünf Hooks und vier Bögen. Erzählen statt aufzählen, ein Beispiel läuft durch, jeder Abschnitt knüpft an den vorigen an. Präzise und direkt nach Vorbild-Messung (06.12.2026): Satz 1 nennt die Sache, dann eine Kette aus Ursache und Folge (ein Schritt pro Satz, bis 8 Zahlen), Wendepunkte ansagen („Jetzt kommt der Haken“), Metaphern nur im Bild. Vor dem Prüfer der Nur-hören-Test. Laut vorlesen. Der Prüfer muss ≥ 85 % zeigen.
 - Keine Anlageberatung, keine Markennamen schlechtmachen.
 
 ### Schritt 4: Stimme

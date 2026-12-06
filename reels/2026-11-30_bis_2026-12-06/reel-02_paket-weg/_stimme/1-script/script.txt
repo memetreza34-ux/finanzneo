@@ -1,0 +1,31 @@
+# Paket weg: Wer zahlt?
+# Thema: Paket weg
+# Regel: Kaufst du online bei einem Händler, trägt der Händler das Risiko, bis das Paket bei dir ankommt, und muss neu liefern oder dir das Geld zurückgeben.
+# Faden: Dein Paket ist weg, wer zahlt? Der Händler, denn er trägt das Risiko, bis das Paket wirklich bei dir ankommt.
+# Beispiel läuft durch: Kopfhörer für achtzig Euro, vom Zusteller ohne Erlaubnis vor die Haustür gestellt.
+# Hooks: 1) Dein Paket ist weg, aber in der Sendungsverfolgung steht „zugestellt“. 2) Paket weg? Dann ist nicht dein Geld weg. 3) Wer zahlt, wenn dein Paket vor der Tür verschwindet? 4) Achtzig Euro bezahlt, und vor der Tür liegt nichts. 5) Der Paketdienst arbeitet nicht für dich.
+
+Dein Paket ist weg, aber in der Sendungsverfolgung steht „zugestellt“.
+Musst du jetzt dem Paketdienst hinterherlaufen, oder ist dein Geld einfach weg?
+
+Aber was hat es damit auf sich?
+
+Nimm ein Beispiel: Du bestellst Kopfhörer für achtzig Euro bei einem Online-Shop.
+Der Shop gibt das Paket an den Paketdienst, und der Zusteller stellt es vor deine Haustür, obwohl du das nie erlaubt hast.
+Als du heimkommst, ist es weg.
+
+Genau dafür gibt es eine klare Regel im Gesetz.
+Kaufst du online bei einem Händler, trägt der Händler das Risiko, bis das Paket bei dir ankommt.
+Der Paketdienst arbeitet nämlich für den Shop, nicht für dich.
+
+Das heißt für deine Kopfhörer: Der Händler muss noch einmal liefern oder dir die achtzig Euro zurückgeben.
+Mit dem Paketdienst musst du dich nicht herumschlagen, das ist Sache des Shops.
+
+Jetzt kommt der Haken: Hast du dem Paketdienst erlaubt, Pakete vor der Tür abzulegen, gilt dein Paket dort als zugestellt.
+Wird es danach gestohlen, ist das dein Risiko.
+Und kaufst du von privat, trägst meist du das Risiko, sobald das Paket verschickt ist.
+
+Also: Ist dein Paket weg, schreib dem Shop, nicht dem Paketdienst, und verlange neue Kopfhörer oder dein Geld zurück.
+Für dich ist das Paket weg. || Für den Händler ist es noch gar nicht geliefert.
+
+Folge finanzneo für mehr.

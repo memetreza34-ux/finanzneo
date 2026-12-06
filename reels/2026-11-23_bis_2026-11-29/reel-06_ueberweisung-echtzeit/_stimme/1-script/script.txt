@@ -1,0 +1,37 @@
+# Überweisung: 1 Tag oder 10 Sekunden?
+# Neufassung von reel-02 im Mix-2D-Stil (29.11.2026)
+# Drei Sätze: 1. Er wartet übers Wochenende auf sein Geld, oder er verliert es in zehn Sekunden an Betrüger.
+#  2. Er glaubt, Echtzeit kostet extra und die normale Überweisung ist einfach langsam. In Wahrheit sammelt die Bank, und Echtzeit darf nicht mehr kosten.
+#  3. Er nimmt Echtzeit, wenn es eilt, und klickt die Namens-Warnung nie weg.
+# Hooks: 1 Uhr läuft „Du überweist Freitagabend fünfzig Euro. Ankommen? Oft erst am Montag.“
+#  2 Gleich und doch anders „Gleiche Bank, gleicher Betrag. Einmal drei Tage, einmal zehn Sekunden.“
+#  3 Dumme Frage „Warum braucht eine Überweisung einen ganzen Tag, wenn eine E-Mail eine Sekunde braucht?“
+#  4 Falsche Sicherheit „Du denkst, Echtzeit kostet extra. Darf sie gar nicht.“
+#  5 Kleine Ursache „Ein Häkchen. Und dein Geld ist in zehn Sekunden da.“
+# Gewählt: 1, dann 2 als Rätsel.
+
+Du überweist Freitagabend fünfzig Euro. || Ankommen? Oft erst am Montag.
+Mit Echtzeit wären sie in zehn Sekunden da.
+Und teurer darf das nicht sein.
+
+Aber was hat es damit auf sich?
+
+Deine Bank schickt eine normale Überweisung nicht sofort los. Sie sammelt.
+Das ist wie ein Bus, der nur nach Fahrplan fährt.
+Verrechnet wird mehrmals am Tag, aber nur an Bankarbeitstagen.
+Am Wochenende hat der Bus frei. Deine Bank auch.
+
+Echtzeit hat keinen Fahrplan.
+Jeder Auftrag fährt sofort allein los. Rund um die Uhr, auch am Sonntag.
+Seit Oktober letzten Jahres müssen alle Banken im Euroraum das anbieten.
+Deshalb ist schon jede zehnte Überweisung Echtzeit.
+
+Klingt perfekt? Nicht ganz.
+Was in zehn Sekunden weg ist, holst du kaum zurück. Genau darauf hoffen Betrüger.
+
+Deshalb prüft deine Bank jetzt, ob Name und IBAN zusammenpassen.
+Passt es nicht, bekommst du eine Warnung. || Klick sie nie einfach weg.
+
+Also: Eilt es, nimm Echtzeit. Und prüf vorher den Namen.
+Dann sind deine fünfzig Euro nicht erst am Montag da. || Sondern jetzt.
+Folge finanzneo für mehr.

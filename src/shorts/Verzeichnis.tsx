@@ -4,17 +4,29 @@ import {ShortsMotivkatalog} from './Katalog';
 // Wird von `node scripts/kanal/short.mjs bau` ergänzt. Nicht von Hand umsortieren.
 // <importe>
 import {Short as UmtauschLaden, Cover as UmtauschLadenCover, FRAMES as UmtauschLadenFrames} from '../../reels/2026-11-23_bis_2026-11-29/reel-05_umtausch-laden/Short';
+import {Short as UeberweisungEchtzeit, Cover as UeberweisungEchtzeitCover, FRAMES as UeberweisungEchtzeitFrames} from '../../reels/2026-11-23_bis_2026-11-29/reel-06_ueberweisung-echtzeit/Short';
+import {Short as Streichpreis30Tage, Cover as Streichpreis30TageCover, FRAMES as Streichpreis30TageFrames} from '../../reels/2026-11-23_bis_2026-11-29/reel-07_streichpreis-30-tage/Short';
+import {Short as Pfand258, Cover as Pfand258Cover, FRAMES as Pfand258Frames} from '../../reels/2026-11-23_bis_2026-11-29/reel-08_pfand-25-8/Short';
+import {Short as GeldAbheben, Cover as GeldAbhebenCover, FRAMES as GeldAbhebenFrames} from '../../reels/2026-11-23_bis_2026-11-29/reel-09_geld-abheben/Short';
+import {Short as FitnessstudioKuendigen, Cover as FitnessstudioKuendigenCover, FRAMES as FitnessstudioKuendigenFrames} from '../../reels/2026-11-30_bis_2026-12-06/reel-01_fitnessstudio-kuendigen/Short';
+import {Short as PaketWeg, Cover as PaketWegCover, FRAMES as PaketWegFrames} from '../../reels/2026-11-30_bis_2026-12-06/reel-02_paket-weg/Short';
 // </importe>
 
 type Eintrag = {id: string; video: React.FC; cover: React.FC; frames: number};
 export const SHORTS: Eintrag[] = [
   // <liste>
   {id: 'Short-umtausch-laden', video: UmtauschLaden, cover: UmtauschLadenCover, frames: UmtauschLadenFrames},
+  {id: 'Short-ueberweisung-echtzeit', video: UeberweisungEchtzeit, cover: UeberweisungEchtzeitCover, frames: UeberweisungEchtzeitFrames},
+  {id: 'Short-streichpreis-30-tage', video: Streichpreis30Tage, cover: Streichpreis30TageCover, frames: Streichpreis30TageFrames},
+  {id: 'Short-pfand-25-8', video: Pfand258, cover: Pfand258Cover, frames: Pfand258Frames},
+  {id: 'Short-geld-abheben', video: GeldAbheben, cover: GeldAbhebenCover, frames: GeldAbhebenFrames},
+  {id: 'Short-fitnessstudio-kuendigen', video: FitnessstudioKuendigen, cover: FitnessstudioKuendigenCover, frames: FitnessstudioKuendigenFrames},
+  {id: 'Short-paket-weg', video: PaketWeg, cover: PaketWegCover, frames: PaketWegFrames},
   // </liste>
 ];
 export const ShortsCompositions: React.FC = () => (
   <>
-    <Still id="ShortsMotivkatalog" component={ShortsMotivkatalog} width={1960} height={3050} />
+    <Still id="ShortsMotivkatalog" component={ShortsMotivkatalog} width={1960} height={5140} />
     {SHORTS.map((x) => (
       <React.Fragment key={x.id}>
         <Composition id={x.id} component={x.video} durationInFrames={x.frames} fps={30} width={1080} height={1920} />

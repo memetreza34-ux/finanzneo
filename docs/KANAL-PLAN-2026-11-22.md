@@ -29,7 +29,7 @@ Kern bleibt gleich (Figur, Papier, Wort-Anzeige, Kopfzeile). **Pro Video neu:** 
 2. Skript ~100 Wörter, eine Zeile = ein Bild-Takt.
 3. Skript prüfen und Stimme erzeugen nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md` (seit 25.11.2026: `skript_pruefen.py`, dann `scripts/kanal/stimme.py`).
 4. Bilder: Figurenblatt als Referenz, `flow_generate` (Bild, 9:16, upscaled), jedes Bild ansehen, Fehler neu.
-5. Remotion-Datei aus der Vorlage `reels/2026-11-23_bis_2026-11-29/reel-01_kino-popcorn/KinoPopcorn.tsx`, Schnittplan an Wortzeiten.
+5. Remotion-Datei aus der Vorlage `reels/2026-11-23_bis_2026-11-29/_alt-muster-und-tests/reel-01_kino-popcorn/KinoPopcorn.tsx`, Schnittplan an Wortzeiten.
 6. Render, mastern auf −16 LUFS, `scripts/kanal/pruefen.sh` (Lautheit, Stille, schwarze Bilder, Standbild-Anteil, Kontaktbögen) und selbst ansehen.
 7. Cover = Standbild aus Video-Bild 0 bzw. Cover-Komposition, Titel als Frage.
 

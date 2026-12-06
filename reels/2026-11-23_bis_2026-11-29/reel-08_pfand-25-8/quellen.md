@@ -1,0 +1,16 @@
+# Quellen – Short „Pfand: 25 Cent oder 8 Cent?“ (Stand 2026-11-29)
+
+| Aussage | Beleg |
+|---|---|
+| Einwegpfand mindestens 25 Cent, gesetzlich | § 46 Abs. 1 VerpackDG (Verpackungsrecht-Durchführungsgesetz, ersetzt das VerpackG): „ein Pfand in Höhe von mindestens 0,25 Euro einschließlich Umsatzsteuer je Verpackung“ https://www.gesetze-im-internet.de/verpackdg/__46.html (abgerufen 29.11.2026) · Verbraucherzentrale „Mehrweg oder Einweg“ (Stand 21.04.2026): „auf Einwegverpackungen immer 25 Cent“ https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/abfall/mehrweg-oder-einweg-unterschiede-und-regeln-beim-pfand-11504 |
+| Pflichtpfand eingeführt, um Müll zu verringern und Mehrweg zu stärken | bpb, „10 Jahre Dosenpfand“ (Pfandpflicht seit 01.01.2003, Ziel: Abfälle reduzieren, Mehrweganteil erhöhen) https://www.bpb.de/kurz-knapp/hintergrund-aktuell/152198/10-jahre-dosenpfand/ |
+| Bierflasche (Mehrweg Glas) 8 Cent, nicht gesetzlich, Absprache der Branche | Verbraucherzentrale (s. o.): „Bei Bier-Mehrwegflaschen sind es nur 8 Cent“; Pfandhöhe Mehrweg = „zivilrechtliche Vereinbarungen“, Verpackungsgesetz gilt dafür nicht |
+| 8 Cent stammen aus der Euro-Umstellung (15 Pfennig) und wurden seither nicht erhöht | t-online, „Brauereien fordern doppeltes Pfand für Bierflaschen“ (Verband Private Brauereien: Höhe ergab sich bei der Euro-Umrechnung aus 15 Pfennig) https://www.t-online.de/leben/aktuelles/id_86323902/mangelnder-ruecklauf-brauereien-fordern-doppeltes-pfand-fuer-bierflaschen.html · getraenke-news.de, „Streit um höheres Mehrwegpfand“ (Erhöhung 2026 weiter nur diskutiert) https://getraenke-news.de/streit-um-hoheres-mehrwegpfand/ |
+| Ziel: 70 % der Getränke in Mehrweg | § 44 VerpackDG „Ziel ist es, einen Anteil … von mindestens 70 Prozent zu erreichen.“ https://www.gesetze-im-internet.de/verpackdg/__44.html |
+| Erreicht: knapp die Hälfte davon (2024: 34,5 %) | Umweltbundesamt, „Mehrwegquote bei Getränken verfehlt gesetzliches Ziel“ (08.07.2026): 2024 34,5 % aller Getränke in Mehrweg https://www.umweltbundesamt.de/themen/mehrwegquote-bei-getraenken-verfehlt-gesetzliches-0 · UBA Texte 100/2026 https://www.umweltbundesamt.de/publikationen/bundesweite-erhebung-von-daten-verbrauch-von-4 · 2023: 34,3 % (UBA Texte 116/2025), 2022: 33,5 % (UBA Texte 03/2025). Daten in `mehrweg.json` |
+| Einwegflasche: Rücknahme im Laden, der dieselbe Materialart verkauft, egal wo gekauft; unter 200 m² nur eigene Marken | § 46 Abs. 2 VerpackDG |
+| Mehrweg: keine Rücknahmepflicht, die meisten Läden nehmen eigene Marken trotzdem | Verbraucherzentrale (s. o.): „Händler müssen Sie nicht zurücknehmen“ / „In der Praxis erstatten die meisten Geschäfte das Pfand jedoch auch für Mehrwegflaschen ihrer Marken“ |
+
+**Einschränkungen:** „Plastikflasche“ steht im Short für Einweg-Kunststoffflaschen (es gibt auch Mehrweg-PET mit meist 15 Cent, im Bild als „Einweg“ gekennzeichnet). „Größerer Supermarkt“ = Verkaufsfläche ab 200 m². UBA-Methode ab Berichtsjahr 2022 über alle Getränkesegmente; ältere Werte (nur pfandpflichtige Getränke, rund 43 %) sind nicht vergleichbar und werden nicht gezeigt.
+
+Alle Motive selbst gezeichnet (`Zeichnungen.tsx`), keine KI-Bilder. Einziges fremdes Bild: Ausschnitt aus gesetze-im-internet.de (amtlicher Text). Stimme: FinanzNeo-Kanalstimme (KI). Keine Anlageberatung.

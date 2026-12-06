@@ -8,7 +8,7 @@
 | **Langvideo 16:9** | **schlicht**: weiß, Wörter, Zahlen, Fluent-2D-Bilder, keine Gesichter | diese Datei |
 | **Short 9:16** | **Mix-2D**: dunkelgrün, Neon-Linie, selbst gezeichnete Figuren mit Humor | `docs/SHORTS-ANLEITUNG.md` |
 
-Nicht mischen. Der schlichte Stil wurde am 27.11.2026 als Short getestet (`reels/2026-11-23_bis_2026-11-29/muster-schlicht-short/`): Arman findet für Shorts den alten Mix-2D-Stil besser. Figuren und Gesichter gehören nie ins Langvideo.
+Nicht mischen. Der schlichte Stil wurde am 27.11.2026 als Short getestet (`reels/2026-11-23_bis_2026-11-29/_alt-muster-und-tests/muster-schlicht-short/`): Arman findet für Shorts den alten Mix-2D-Stil besser. Figuren und Gesichter gehören nie ins Langvideo.
 
 ## Grundsatz
 Sehr einfach wie Finanzbär, aber mit guter Bewegung. **Keine Figuren, keine Gesichter, keine Landschaft.**

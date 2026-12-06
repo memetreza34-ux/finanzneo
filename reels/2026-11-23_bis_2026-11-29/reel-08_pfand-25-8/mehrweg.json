@@ -1,0 +1,5 @@
+{
+  "quelle": "Umweltbundesamt, Bundesweite Erhebung von Daten zum Verbrauch von Getränken in Mehrweggetränkeverpackungen (Texte 03/2025, 116/2025, 100/2026); Anteil aller Getränke in Mehrweg, Methode ab Berichtsjahr 2022",
+  "ziel_prozent": 70,
+  "werte": [{"jahr": 2022, "prozent": 33.5}, {"jahr": 2023, "prozent": 34.3}, {"jahr": 2024, "prozent": 34.5}]
+}

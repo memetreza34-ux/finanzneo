@@ -1,0 +1,514 @@
+[
+ {
+  "abschnitt": 0,
+  "take": 3,
+  "punkte": 9.67,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 185,
+  "hz": 128,
+  "fall": 0.25,
+  "umfang": 14.5,
+  "sek": 8.9,
+  "alle": [
+   {
+    "punkte": 9.43,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 223,
+    "hz": 118,
+    "fall": 0.25,
+    "umfang": 12.7,
+    "sek": 7.5
+   },
+   {
+    "punkte": 6.53,
+    "stocker": 0,
+    "text": 0.955,
+    "wpm": 226,
+    "hz": 132,
+    "fall": 0.6,
+    "umfang": 14.6,
+    "sek": 8.1
+   },
+   {
+    "punkte": 8.71,
+    "stocker": 0,
+    "text": 0.955,
+    "wpm": 212,
+    "hz": 115,
+    "fall": 0.25,
+    "umfang": 12.5,
+    "sek": 7.9
+   },
+   {
+    "punkte": 9.67,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 185,
+    "hz": 128,
+    "fall": 0.25,
+    "umfang": 14.5,
+    "sek": 8.9
+   },
+   {
+    "punkte": 7.37,
+    "stocker": 0,
+    "text": 0.955,
+    "wpm": 214,
+    "hz": 110,
+    "fall": 0.33,
+    "umfang": 10.6,
+    "sek": 8.0
+   }
+  ]
+ },
+ {
+  "abschnitt": 1,
+  "take": 3,
+  "punkte": 7.7,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 280,
+  "hz": 113,
+  "fall": 0.0,
+  "umfang": 7.6,
+  "sek": 1.5,
+  "alle": [
+   {
+    "punkte": 7.08,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 304,
+    "hz": 103,
+    "fall": 0.0,
+    "umfang": 10.9,
+    "sek": 1.4
+   },
+   {
+    "punkte": 5.26,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 296,
+    "hz": 150,
+    "fall": 0.0,
+    "umfang": 10.0,
+    "sek": 1.4
+   },
+   {
+    "punkte": 4.53,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 323,
+    "hz": 162,
+    "fall": 0.0,
+    "umfang": 12.0,
+    "sek": 1.3
+   },
+   {
+    "punkte": 7.7,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 280,
+    "hz": 113,
+    "fall": 0.0,
+    "umfang": 7.6,
+    "sek": 1.5
+   },
+   {
+    "punkte": 6.37,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 269,
+    "hz": 125,
+    "fall": 1.0,
+    "umfang": 9.6,
+    "sek": 1.6
+   }
+  ]
+ },
+ {
+  "abschnitt": 2,
+  "take": 3,
+  "punkte": 8.16,
+  "stocker": 0,
+  "text": 0.963,
+  "wpm": 241,
+  "hz": 125,
+  "fall": 0.33,
+  "umfang": 14.9,
+  "sek": 12.3,
+  "alle": [
+   {
+    "punkte": 7.32,
+    "stocker": 0,
+    "text": 0.938,
+    "wpm": 233,
+    "hz": 124,
+    "fall": 0.5,
+    "umfang": 15.4,
+    "sek": 12.9
+   },
+   {
+    "punkte": 6.48,
+    "stocker": 0,
+    "text": 0.914,
+    "wpm": 257,
+    "hz": 115,
+    "fall": 0.5,
+    "umfang": 15.8,
+    "sek": 12.1
+   },
+   {
+    "punkte": 6.29,
+    "stocker": 0,
+    "text": 0.938,
+    "wpm": 255,
+    "hz": 130,
+    "fall": 0.5,
+    "umfang": 15.9,
+    "sek": 12.3
+   },
+   {
+    "punkte": 8.16,
+    "stocker": 0,
+    "text": 0.963,
+    "wpm": 241,
+    "hz": 125,
+    "fall": 0.33,
+    "umfang": 14.9,
+    "sek": 12.3
+   },
+   {
+    "punkte": 7.95,
+    "stocker": 0,
+    "text": 0.963,
+    "wpm": 258,
+    "hz": 113,
+    "fall": 0.6,
+    "umfang": 14.6,
+    "sek": 12.5
+   }
+  ]
+ },
+ {
+  "abschnitt": 3,
+  "take": 1,
+  "punkte": 9.68,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 228,
+  "hz": 119,
+  "fall": 0.5,
+  "umfang": 14.7,
+  "sek": 11.7,
+  "alle": [
+   {
+    "punkte": 8.49,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 242,
+    "hz": 114,
+    "fall": 0.8,
+    "umfang": 14.5,
+    "sek": 11.1
+   },
+   {
+    "punkte": 9.68,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 228,
+    "hz": 119,
+    "fall": 0.5,
+    "umfang": 14.7,
+    "sek": 11.7
+   },
+   {
+    "punkte": 7.63,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 239,
+    "hz": 131,
+    "fall": 0.8,
+    "umfang": 14.1,
+    "sek": 11.5
+   },
+   {
+    "punkte": 8.27,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 232,
+    "hz": 126,
+    "fall": 0.8,
+    "umfang": 13.7,
+    "sek": 11.6
+   },
+   {
+    "punkte": 6.8,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 245,
+    "hz": 131,
+    "fall": 1.0,
+    "umfang": 14.9,
+    "sek": 10.9
+   }
+  ]
+ },
+ {
+  "abschnitt": 4,
+  "take": 4,
+  "punkte": 8.88,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 245,
+  "hz": 120,
+  "fall": 0.67,
+  "umfang": 13.9,
+  "sek": 9.3,
+  "alle": [
+   {
+    "punkte": 8.64,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 232,
+    "hz": 111,
+    "fall": 0.67,
+    "umfang": 11.9,
+    "sek": 9.3
+   },
+   {
+    "punkte": 8.36,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 222,
+    "hz": 132,
+    "fall": 0.75,
+    "umfang": 14.0,
+    "sek": 9.4
+   },
+   {
+    "punkte": 7.42,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 229,
+    "hz": 134,
+    "fall": 0.75,
+    "umfang": 14.8,
+    "sek": 9.5
+   },
+   {
+    "punkte": 7.2,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 247,
+    "hz": 142,
+    "fall": 0.5,
+    "umfang": 15.0,
+    "sek": 9.2
+   },
+   {
+    "punkte": 8.88,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 245,
+    "hz": 120,
+    "fall": 0.67,
+    "umfang": 13.9,
+    "sek": 9.3
+   }
+  ]
+ },
+ {
+  "abschnitt": 5,
+  "take": 2,
+  "punkte": 9.28,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 218,
+  "hz": 124,
+  "fall": 0.5,
+  "umfang": 13.6,
+  "sek": 14.6,
+  "alle": [
+   {
+    "punkte": 6.81,
+    "stocker": 0,
+    "text": 0.953,
+    "wpm": 248,
+    "hz": 128,
+    "fall": 0.71,
+    "umfang": 13.1,
+    "sek": 13.0
+   },
+   {
+    "punkte": 7.51,
+    "stocker": 0,
+    "text": 0.977,
+    "wpm": 239,
+    "hz": 136,
+    "fall": 0.33,
+    "umfang": 14.7,
+    "sek": 14.7
+   },
+   {
+    "punkte": 9.28,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 218,
+    "hz": 124,
+    "fall": 0.5,
+    "umfang": 13.6,
+    "sek": 14.6
+   },
+   {
+    "punkte": 8.55,
+    "stocker": 0,
+    "text": 0.977,
+    "wpm": 226,
+    "hz": 113,
+    "fall": 0.5,
+    "umfang": 12.9,
+    "sek": 13.7
+   },
+   {
+    "punkte": 8.23,
+    "stocker": 0,
+    "text": 0.977,
+    "wpm": 227,
+    "hz": 118,
+    "fall": 0.57,
+    "umfang": 13.3,
+    "sek": 14.2
+   }
+  ]
+ },
+ {
+  "abschnitt": 6,
+  "take": 1,
+  "punkte": 9.29,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 248,
+  "hz": 119,
+  "fall": 0.17,
+  "umfang": 13.1,
+  "sek": 10.9,
+  "alle": [
+   {
+    "punkte": 7.99,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 261,
+    "hz": 139,
+    "fall": 0.29,
+    "umfang": 14.9,
+    "sek": 11.7
+   },
+   {
+    "punkte": 9.29,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 248,
+    "hz": 119,
+    "fall": 0.17,
+    "umfang": 13.1,
+    "sek": 10.9
+   },
+   {
+    "punkte": 3.0,
+    "stocker": 0,
+    "text": 0.853,
+    "wpm": 265,
+    "hz": 136,
+    "fall": 0.67,
+    "umfang": 16.0,
+    "sek": 11.6
+   },
+   {
+    "punkte": 5.14,
+    "stocker": 0,
+    "text": 0.882,
+    "wpm": 262,
+    "hz": 127,
+    "fall": 0.5,
+    "umfang": 16.7,
+    "sek": 11.7
+   },
+   {
+    "punkte": 6.67,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 279,
+    "hz": 144,
+    "fall": 0.29,
+    "umfang": 15.3,
+    "sek": 10.5
+   }
+  ]
+ },
+ {
+  "abschnitt": 7,
+  "take": 3,
+  "punkte": 7.66,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 161,
+  "hz": 116,
+  "fall": 1.0,
+  "umfang": 13.6,
+  "sek": 1.6,
+  "alle": [
+   {
+    "punkte": 7.32,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 149,
+    "hz": 117,
+    "fall": 1.0,
+    "umfang": 12.9,
+    "sek": 1.6
+   },
+   {
+    "punkte": 1.83,
+    "stocker": 0,
+    "text": 0.75,
+    "wpm": 169,
+    "hz": 111,
+    "fall": 1.0,
+    "umfang": 14.6,
+    "sek": 1.4
+   },
+   {
+    "punkte": 5.51,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 178,
+    "hz": 101,
+    "fall": 1.0,
+    "umfang": 6.8,
+    "sek": 1.4
+   },
+   {
+    "punkte": 7.66,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 161,
+    "hz": 116,
+    "fall": 1.0,
+    "umfang": 13.6,
+    "sek": 1.6
+   },
+   {
+    "punkte": 0.17,
+    "stocker": 0,
+    "text": 0.75,
+    "wpm": 173,
+    "hz": 102,
+    "fall": 1.0,
+    "umfang": 11.3,
+    "sek": 1.4
+   }
+  ]
+ }
+]
