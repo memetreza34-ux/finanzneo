@@ -197,5 +197,6 @@ export type KlangName = 'tick' | 'pop' | 'whoosh' | 'ding' | 'minus' | 'stempel'
 /** Geräusch auf ein Bild-Ereignis. Lautstärken: tick 0,16–0,22 · pop/whoosh 0,22–0,30 · ding 0,30–0,40 · stempel 0,45–0,50 */
 export const Klang: React.FC<{ab: number; n: KlangName; v?: number}> = ({ab, n, v = 0.3}) => <Sequence from={Math.max(0, Math.round(ab * FPS))} durationInFrames={90} layout="none"><Audio src={staticFile(`kanal/klang/${n}.wav`)} volume={v} /></Sequence>;
 /** Stimme plus Musik, die unter der Sprache leiser wird. ordner = reels/<slug> unter public/ */
-export const Tonspur: React.FC<{ordner: string; worte: Wort[]}> = ({ordner, worte}) => <><Audio src={staticFile(`${ordner}/voiceover.wav`)} /><Audio src={staticFile('kanal/klang/musik.wav')} loop volume={(f) => musikPegel(f / FPS, worte)} /></>;
+// musik: eigene Datei pro Short (scripts/kanal/musik.py), sonst die Kanal-Unterlage; pegel hebt die Musik an (1 = normal)
+export const Tonspur: React.FC<{ordner: string; worte: Wort[]; musik?: string; pegel?: number}> = ({ordner, worte, musik, pegel = 1}) => <><Audio src={staticFile(`${ordner}/voiceover.wav`)} /><Audio src={staticFile(musik ?? 'kanal/klang/musik.wav')} loop volume={(f) => musikPegel(f / FPS, worte) * pegel} /></>;
 export const useSekunde = () => useCurrentFrame() / FPS;

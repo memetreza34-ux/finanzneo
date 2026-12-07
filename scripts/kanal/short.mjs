@@ -54,12 +54,13 @@ function neu() {
   if (branch() === 'main') ende(`Nie auf main arbeiten. Erst: git switch -c reel/${new Date().toISOString().slice(0, 10)}-${slug}`);
   // Eine Woche = 7 Clips (Arman, 07.12.2026): neue Shorts kommen in den letzten Wochenordner, bis er 7 hat; dann beginnt automatisch der nächste.
   const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  const d = new Date();
   const tag = (t, n) => { const x = new Date(`${t}T12:00:00`); x.setDate(x.getDate() + n); return x; };
   const wochen = readdirSync('reels').filter((x) => /^\d{4}-\d\d-\d\d_bis_\d{4}-\d\d-\d\d$/.test(x)).sort();
   const clips = (w) => readdirSync(join('reels', w)).filter((x) => /^reel-\d+_/.test(x)).length;
   let woche = wochen.length && clips(wochen.at(-1)) < 7 ? join('reels', wochen.at(-1)) : null;
   if (!woche) {
-    const d = new Date(), mo = new Date(d); mo.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    const mo = new Date(d); mo.setDate(d.getDate() - ((d.getDay() + 6) % 7));
     const nach = wochen.length ? tag(wochen.at(-1).slice(-10), 1) : mo, start = nach > mo ? nach : mo;
     woche = join('reels', `${iso(start)}_bis_${iso(tag(iso(start), 6))}`); console.log(`Neuer Wochenordner (der letzte hat 7 Clips): ${woche}`);
   }

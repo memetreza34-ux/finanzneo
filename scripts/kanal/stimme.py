@@ -71,7 +71,8 @@ def zu_wort(x):
 
 def bewerte(wav, js, soll):
     x = MESS.lade(str(wav)); L = len(x) / MESS.SR; ws = woerter_aus(js)
-    r = difflib.SequenceMatcher(None, [norm(s) for s in soll], [zu_wort(w['word']) for w in ws]).ratio()
+    # Bindestrich-Wörter getrennt vergleichen: Whisper schreibt „MSCI-World-ETF“ als „MSCI World ETF“ (07.12.2026)
+    r = difflib.SequenceMatcher(None, [norm(t) for s in soll for t in s.split('-') if norm(t)], [zu_wort(w['word']) for w in ws]).ratio()
     S = [s for s in MESS.stille(x) if s[0] > .05 and s[1] < L - .05]; pausen = [b - a for a, b in S]
     rate = len(soll) / max(.5, L - sum(p for p in pausen if p > .12)) * 60
     an, en = [], []

@@ -11,6 +11,7 @@ import {Short as GeldAbheben, Cover as GeldAbhebenCover, FRAMES as GeldAbhebenFr
 import {Short as FitnessstudioKuendigen, Cover as FitnessstudioKuendigenCover, FRAMES as FitnessstudioKuendigenFrames} from '../../reels/2026-12-07_bis_2026-12-13/reel-03_fitnessstudio-kuendigen/Short';
 import {Short as PaketWeg, Cover as PaketWegCover, FRAMES as PaketWegFrames} from '../../reels/2026-12-07_bis_2026-12-13/reel-02_paket-weg/Short';
 import {Short as Steuer2022, Cover as Steuer2022Cover, FRAMES as Steuer2022Frames} from '../../reels/2026-12-07_bis_2026-12-13/reel-01_steuer-2022/Short';
+import {Short as EtfNvidia, Cover as EtfNvidiaCover, FRAMES as EtfNvidiaFrames} from '../../reels/2026-12-07_bis_2026-12-13/reel-04_etf-nvidia/Short';
 // </importe>
 
 type Eintrag = {id: string; video: React.FC; cover: React.FC; frames: number};
@@ -24,6 +25,7 @@ export const SHORTS: Eintrag[] = [
   {id: 'Short-fitnessstudio-kuendigen', video: FitnessstudioKuendigen, cover: FitnessstudioKuendigenCover, frames: FitnessstudioKuendigenFrames},
   {id: 'Short-paket-weg', video: PaketWeg, cover: PaketWegCover, frames: PaketWegFrames},
   {id: 'Short-steuer-2022', video: Steuer2022, cover: Steuer2022Cover, frames: Steuer2022Frames},
+  {id: 'Short-etf-nvidia', video: EtfNvidia, cover: EtfNvidiaCover, frames: EtfNvidiaFrames},
   // </liste>
 ];
 export const ShortsCompositions: React.FC = () => (

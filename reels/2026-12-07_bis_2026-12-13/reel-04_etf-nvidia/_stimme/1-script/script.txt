@@ -1,0 +1,30 @@
+# Nvidia fällt, dein ETF fällt mit: Warum?
+# Thema: MSCI-World-ETF
+# Regel: Ein MSCI-World-ETF gewichtet jede Firma nach ihrem Börsenwert, deshalb bewegen wenige große Firmen den ganzen ETF.
+# Faden: Warum fällt dein MSCI-World-ETF, wenn vor allem Nvidia fällt? Weil große Firmen nach Börsenwert viel mehr Gewicht haben.
+# Beispiel: tausend Euro im MSCI-World-ETF; Zahlen aus dem MSCI-Factsheet vom 30.11.2026 (Nvidia 4,04 %, Top 10 26,40 %, USA 72,85 %), Nvidia-Kurs 239 $ am 06.10. → 126 $ am 20.11. ins Bild.
+
+Nvidia hat fast die Hälfte verloren, und dein MSCI-World-ETF spürt das.
+Seit Oktober ist die Aktie von zweihundertneununddreißig auf rund hundertsechsundzwanzig Dollar gefallen.
+Dabei stecken in so einem ETF über tausend Firmen.
+Wie kann da eine einzige Firma den ganzen ETF runterziehen?
+
+Die Antwort liegt darin, wie der MSCI-World-ETF gebaut ist.
+Ein MSCI-World-ETF gewichtet jede Firma nach ihrem Börsenwert, deshalb bewegen wenige große Firmen den ganzen ETF.
+Börsenwert heißt: was alle Aktien einer Firma zusammen kosten.
+Je größer die Firma, desto mehr von deinem Geld steckt in ihr.
+
+Nimm tausend Euro in einem MSCI-World-ETF.
+Davon stecken rund vierzig Euro in Nvidia.
+In den zehn größten Firmen zusammen stecken zweihundertvierundsechzig Euro.
+Und fast drei Viertel deines Geldes liegen in Firmen aus den USA.
+
+Fällt Nvidia um zehn Prozent, verliert dein ETF allein dadurch rund vier Euro.
+Bei den meisten anderen Firmen im ETF wären es nur ein paar Cent.
+
+Jetzt kommt der Haken: Dein ETF ist breit gestreut, aber nicht gleich verteilt.
+Fallen die großen Firmen zusammen, fällt der ganze ETF mit, egal wie es den kleinen geht.
+
+Also: Schau ins Factsheet deines ETFs, dort stehen die zehn größten Firmen mit ihrem Anteil.
+Dann weißt du, wovon dein Geld wirklich abhängt.
+Folge finanzneo für mehr.

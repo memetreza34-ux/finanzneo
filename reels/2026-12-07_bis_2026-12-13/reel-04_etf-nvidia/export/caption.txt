@@ -1,0 +1,15 @@
+Nvidia hat seit Oktober fast die Hälfte verloren. Warum spürt das dein MSCI-World-ETF, obwohl über 1.000 Firmen drin sind?
+
+Ein MSCI-World-ETF gewichtet jede Firma nach ihrem Börsenwert. Börsenwert heißt: was alle Aktien einer Firma zusammen kosten. Je größer die Firma, desto mehr von deinem Geld steckt in ihr.
+Von 1.000 Euro im MSCI World stecken rund 40 Euro in Nvidia (4,04 %) und 264 Euro in den zehn größten Firmen (26,40 %). Rund 73 % liegen in Firmen aus den USA.
+Fällt Nvidia um 10 %, verliert dein ETF allein dadurch rund 4 Euro. Bei einer Firma mit Durchschnittsgewicht (0,08 %) wären es 8 Cent.
+Dein ETF ist breit gestreut, aber nicht gleich verteilt. Im Factsheet deines ETFs stehen die zehn größten Firmen mit ihrem Anteil.
+
+Quellen:
+MSCI World Index Factsheet, Stand 30.11.2026: https://www.msci.com/documents/10199/255599/msci-world-index.pdf
+Nvidia-Schlusskurse in US-Dollar: 239,24 am 06.10.2026, 125,53 am 20.11.2026 (Yahoo Finance)
+t3n, 22.11.2026: https://t3n.de/news/nvidia-verliert-haelfte-seines-boersenwerts-1774720/
+
+Stimme: KI-erzeugt. Keine Anlageberatung.
+
+#finanzen #shorts #etf #msciworld #nvidia
