@@ -17,7 +17,7 @@ YT = modul(REPO / 'scripts/youtube-stimme.py', 'yt_stimme'); MESS = modul(HIER /
 SR = 24000
 PAUSE = {'|': 0.34, '||': 0.8, '|||': 1.4}; ABSCHNITT_PAUSE = 0.5
 ATEM = 0.2             # so lang bleiben Pausen, die die Stimme selbst macht; länger nur per Regie
-ZIEL_WPM = 185          # fertiges Voiceover mit Pausen; der freigegebene Girokonto-Short liegt bei 195
+ZIEL_WPM = 175          # fertiges Voiceover mit Pausen; seit 07.12.2026 (Armans Hörprobe „Nummer 1“: natürliche Pausen, 175 W/min), vorher 185
 LAGE_HZ = 118           # Stimmlage der Kanalstimme (Referenz 121 Hz, freigegebener Short 113 Hz)
 TEMPO = (1.0, 1.16)     # ein Faktor für das ganze Skript, sonst gehen schnelle und langsame Stellen verloren; mehr hört man
 KLANG_WEICH = ('highpass=f=70,equalizer=f=220:t=q:w=1.1:g=-1.5,equalizer=f=3000:t=q:w=1.0:g=1.8,treble=f=8500:g=0.8,'
@@ -90,11 +90,11 @@ def bewerte(wav, js, soll):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ordner'); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--nachlegen', type=int, default=2, help='weitere Takes, wo keiner überzeugt'); ap.add_argument('--temperatur', type=float, default=0.9)
-    ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, default=ZIEL_WPM, help='Zieltempo mit Pausen: Short 185, Langvideo 165'); ap.add_argument('--natuerlich', action='store_true', help='Langvideo: eigene Pausen der Stimme bleiben, keine harte Stille, | wird ignoriert'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
+    ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, default=ZIEL_WPM, help='Zieltempo mit Pausen: Short 175, Langvideo 165'); ap.add_argument('--natuerlich', action='store_true', help='eigene Pausen der Stimme bleiben, keine harte Stille, | wird ignoriert (Standard seit 07.12.2026)'); ap.add_argument('--fluessig', action='store_true', help='Führung 29.11.–06.12.2026: eigene Pausen gestaucht (klang Arman gehetzt)'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
     ap.add_argument('--hart', action='store_true', help='alte Führung bis 29.11.2026: alle eigenen Pausen auf 0,2 s, harte Schnitte, Stille, härterer Klang')
     global ATEM, ABSCHNITT_PAUSE
     a = ap.parse_args()
-    a.fluessig = not (a.hart or a.natuerlich)   # Standard seit 29.11.2026 (Armans Hörprobe: „B als Standard“)
+    a.natuerlich = not (a.hart or a.fluessig)   # Standard seit 07.12.2026: Arman fand die gestauchten Pausen gehetzt, wählte „Nummer 1“ (natürlich, 175 W/min)
     if a.fluessig: PAUSE.update({'|': 0.0, '||': 0.6, '|||': 1.1}); ABSCHNITT_PAUSE = 0.38   # | klang wie Stocken (29.11.2026)
     if a.natuerlich: PAUSE.update({'|': 0.0, '||': 0.55, '|||': 1.0}); ATEM, ABSCHNITT_PAUSE = 0.45, 0.65
     ordner = Path(a.ordner).resolve(); skript = ordner / '1-script/script.txt'; cache = ordner / '_takes'; cache.mkdir(exist_ok=True)

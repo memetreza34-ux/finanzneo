@@ -10,3 +10,4 @@ export {PL, GL, Plastikflasche, Bierflasche, Pfandautomat, Bierkasten, Muelltonn
 export {A, Schein, KartenHeld, Geldautomat, Geldtransporter, RastWC, Bankenstrasse} from '../../reels/2026-11-23_bis_2026-11-29/reel-09_geld-abheben/Zeichnungen';
 export {S, ST, Sporttasche, Studio, Kette, Vertrag, Laptop, Richterhammer, Liegestuhl, Hantel, Fitnessmeile} from '../../reels/2026-11-30_bis_2026-12-06/reel-01_fitnessstudio-kuendigen/Zeichnungen';
 export {KA, SH, WG, Karton, Kopfhoerer, Haustuer, Lieferwagen, Shop, RisikoSack, PaketHandy, Greifhand, Hecke, Adventsgasse} from '../../reels/2026-11-30_bis_2026-12-06/reel-02_paket-weg/Zeichnungen';
+export {FO, AM, AG, Formular, Finanzamt, Buero, Briefkasten, SteuerLaptop, Feuerwerk, Silvesterstadt} from '../../reels/2026-12-07_bis_2026-12-13/reel-01_steuer-2022/Zeichnungen';

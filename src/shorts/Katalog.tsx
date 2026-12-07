@@ -79,10 +79,15 @@ const liste: [string, string, number, React.ReactNode][] = [
   ['Shop', 'laune tor schreck geliefert · 600×540', 0.42, <M.Shop key="a" t={T} tor={1} />],
   ['PaketHandy', 'art schritt frage senden · 280×520', 0.5, <M.PaketHandy key="a" t={T} schritt={3} frage={1} />],
   ['RisikoSack', 'wackel farbe · 200×236', 0.9, <M.RisikoSack key="a" t={T} />],
+  ['Formular', 'jahr laune staub haken huepf schreck · 300×420', 0.6, <M.Formular key="a" t={T} haken={0.7} />],
+  ['Finanzamt', 'laune geld gitter tuer schreck · 680×600', 0.4, <M.Finanzamt key="a" t={T} geld={0.8} tuer={1} />],
+  ['Buero', 'laune blick frage · 380×640', 0.42, <M.Buero key="a" t={T} frage={1} />],
+  ['Briefkasten', 'einwurf schrift · 220×380', 0.62, <M.Briefkasten key="a" t={T} />],
+  ['SteuerLaptop', 'titel knopf fortschritt fertig uhr · 580×400', 0.45, <M.SteuerLaptop key="a" t={T} fortschritt={0.6} uhr="23:59" />],
 ];
 export const ShortsMotivkatalog: React.FC = () => (
   <AbsoluteFill style={{background: '#0A2419'}}>
-    <svg width={1960} height={5140}>
+    <svg width={1960} height={5500}>
       {liste.map(([name, props, g, motiv], i) => {
         const x = 175 + (i % 6) * 320, y = 330 + Math.floor(i / 6) * 420;
         return <g key={name}><path d={`M${x - 145} ${y}h290`} stroke={FARBE.neon} strokeWidth={4} /><g transform={`translate(${x} ${y}) scale(${g})`}>{motiv}</g>

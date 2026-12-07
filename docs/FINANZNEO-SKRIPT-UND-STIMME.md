@@ -144,6 +144,8 @@ Die Kanalstimme bleibt dieselbe (`youtube/_kanal/stimme/`), **normale Lage um 11
 
 **Seit 29.11.2026 „flüssig“** (Armans Hörprobe A/B: „B als Standard“). Vorher schnitt das Werkzeug jede eigene Pause der Stimme auf genau 0,2 s, mit harten 6-ms-Schnitten und digitaler Stille dazwischen. Das klang gehackt und gleich getaktet. Jetzt werden lange Pausen nur gestaucht (0,3 s → 0,27 s, 0,5 s → 0,38 s, höchstens 0,42 s), Übergänge sind weich (25 ms) und Pausen sind mit leisem Raumklang gefüllt. Die alte Führung gibt es nur noch mit `--hart`.
 
+**Seit 07.12.2026 „natürlich“, 175 Wörter/Min** (Armans Hörprobe beim Steuer-Short: „Nummer 1“). Die gestauchten Pausen klangen gehetzt: Gemessen lagen die Pausen im Mittel bei 0,18 s, bei der Original-Google-Stimme bei 0,73 s, und die längste Pause bei 0,43 s statt 1,0 s. Jetzt bleiben die eigenen Pausen der Stimme erhalten (bis 0,45 s, Abschnitte 0,65 s, `||` 0,55 s), und das Zieltempo liegt bei 175 statt 185 Wörtern/Min. Arman fand 165 zu langsam. Die Führung vom 29.11. gibt es noch mit `--fluessig`. Getestete Alternativen waren VoxCPM2 und Chatterbox (Umgebung `/Volumes/FinanzNeo-Arbeit/tts2/`). Arman blieb beim bisherigen Nachbau.
+
 **Nachbesserung am selben Tag** (Arman: „die Stimme hängt irgendwie“). Gemessen: Die KI-Stimme stockt manchmal mitten im Satz („Online … schickst“, 0,27 s). Jetzt gilt: Pausen mitten im Satz (ohne Satzzeichen davor) werden auf 0,05 s gekürzt, Satzpausen höchstens 0,36 s, `|` wird ignoriert. Bei der Take-Auswahl kostet jeder Stocker Punkte, Abschnitte mit Stocker bekommen Nachlege-Takes. Empfehlung: `--takes 5`.
 
 ## Regie im Skript
@@ -160,7 +162,7 @@ Ein Abschnitt hat 2–4 Sätze. **Nie einen einzelnen Satz zum Abschnitt machen*
 ```bash
 HF_HOME=~/finanzneo-tts/hf HF_HUB_OFFLINE=1 ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme.py <reel>/_stimme --takes 3
 ```
-Spricht jeden Abschnitt am Stück in drei Takes, prüft den Text mit Whisper, wählt nach Messwerten (Text, Melodie, Tempo, gleiche Stimmlage um 118 Hz), legt bei schwachen Abschnitten selbst zwei Takes nach, setzt die Regie-Pausen, staucht die eigenen Pausen der Stimme (statt sie gleichzumachen), füllt Pausen mit Raumklang, bringt das Ganze mit einem einzigen Faktor (höchstens 1,16) auf 185 Wörter/Min, legt die Klangkette darüber und schreibt `voiceover.wav` und `timing.json`. Es ersetzt die alten Einzelschritte (stimme, atempo, Whisper, zeiten, pausen). Einen Take von Hand wählen: `--take 3:1`. Alte, harte Führung: `--hart`.
+Spricht jeden Abschnitt am Stück in drei Takes, prüft den Text mit Whisper, wählt nach Messwerten (Text, Melodie, Tempo, gleiche Stimmlage um 118 Hz), legt bei schwachen Abschnitten selbst zwei Takes nach, setzt die Regie-Pausen, lässt die eigenen Pausen der Stimme stehen (seit 07.12.2026; mit `--fluessig` werden sie gestaucht), füllt Pausen mit Raumklang, bringt das Ganze mit einem einzigen Faktor (höchstens 1,16) auf 175 Wörter/Min (seit 07.12.2026, vorher 185), legt die Klangkette darüber und schreibt `voiceover.wav` und `timing.json`. Es ersetzt die alten Einzelschritte (stimme, atempo, Whisper, zeiten, pausen). Einen Take von Hand wählen: `--take 3:1`. Alte, harte Führung: `--hart`.
 
 ## Messen
 ```bash
