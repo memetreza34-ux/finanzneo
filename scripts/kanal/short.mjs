@@ -52,16 +52,27 @@ function neu() {
   const titel = rest[0], slug = flagge('slug');
   if (!titel || titel.startsWith('--') || !/^[a-z0-9-]{3,40}$/.test(String(slug))) ende('Aufruf: neu "Titel" --slug klein-mit-bindestrich');
   if (branch() === 'main') ende(`Nie auf main arbeiten. Erst: git switch -c reel/${new Date().toISOString().slice(0, 10)}-${slug}`);
-  const d = new Date(), mo = new Date(d); mo.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const so = new Date(mo); so.setDate(mo.getDate() + 6);
+  // Eine Woche = 7 Clips (Arman, 07.12.2026): neue Shorts kommen in den letzten Wochenordner, bis er 7 hat; dann beginnt automatisch der nächste.
   const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
-  const woche = join('reels', `${iso(mo)}_bis_${iso(so)}`); mkdirSync(woche, {recursive: true});
+  const tag = (t, n) => { const x = new Date(`${t}T12:00:00`); x.setDate(x.getDate() + n); return x; };
+  const wochen = readdirSync('reels').filter((x) => /^\d{4}-\d\d-\d\d_bis_\d{4}-\d\d-\d\d$/.test(x)).sort();
+  const clips = (w) => readdirSync(join('reels', w)).filter((x) => /^reel-\d+_/.test(x)).length;
+  let woche = wochen.length && clips(wochen.at(-1)) < 7 ? join('reels', wochen.at(-1)) : null;
+  if (!woche) {
+    const d = new Date(), mo = new Date(d); mo.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    const nach = wochen.length ? tag(wochen.at(-1).slice(-10), 1) : mo, start = nach > mo ? nach : mo;
+    woche = join('reels', `${iso(start)}_bis_${iso(tag(iso(start), 6))}`); console.log(`Neuer Wochenordner (der letzte hat 7 Clips): ${woche}`);
+  }
+  mkdirSync(woche, {recursive: true});
   if (readdirSync(woche).some((x) => x.endsWith(`_${slug}`))) ende(`„${slug}“ gibt es diese Woche schon`);
   const nr = Math.max(0, ...readdirSync(woche).map((x) => Number(/^reel-(\d+)_/.exec(x)?.[1] ?? 0))) + 1, o = join(woche, `reel-${String(nr).padStart(2, '0')}_${slug}`);
   for (const x of ['_stimme/1-script', 'export']) mkdirSync(join(o, x), {recursive: true});
   mkdirSync(join('public/reels', slug), {recursive: true});
   writeFileSync(join(o, '_stimme/1-script/script.txt'), `# ${titel}\n# Thema: (das Wort, um das es geht, z. B. Fitnessstudio-Vertrag. Fällt in den ersten 3 Sätzen und danach noch mindestens 1×)\n# Regel: (der EINE Satz, den der Zuschauer wörtlich wissen muss: wer, ab wann, wie viel. Die Stimme sagt ihn mit diesen Wörtern)\n# Präzise und direkt: Satz 1 nennt die Sache, eine Kette aus Ursache und Folge, Metaphern und Figuren nur im Bild\n# Faden: (EIN Satz: Frage und Antwort des ganzen Shorts. Jeder Satz unten muss diese Antwort weiterbringen)\n# Fließend erzählen, ein Beispiel läuft durch, jeder Abschnitt knüpft an den vorigen an, Zahlen als Kette (eine pro Satz, höchstens 8), Nebendetails ins Bild\n# Leerzeile = neuer Abschnitt (2–4 Sätze) · Zeile = Bildtakt · || Pause vor der Pointe (höchstens 4)\n# Zahlen ausschreiben (fünfzehn Cent). Zeilen mit # werden nicht gesprochen. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md\n\n`);
   writeFileSync(join(o, 'quellen.md'), `# Quellen – Short „${titel}“ (Stand ${iso(d)})\n\n| Aussage | Beleg |\n|---|---|\n\nAlle Motive selbst gezeichnet, keine KI-Bilder. Klänge: eigener Klangbaukasten. Stimme: FinanzNeo-Kanalstimme (KI).\nKeine Anlageberatung.\n`);
-  writeFileSync(join(o, 'export/UPLOAD.md'), `# Upload – „${titel}“\n\n**Titel (YouTube Shorts):** \n\n**Beschreibung:**\n\n\nQuellen:\n• \n\nStimme: KI-erzeugt. Keine Anlageberatung.\n\n**Hashtags:** #finanzen #shorts\n\n**Instagram/TikTok:** \n\n**Cover:** cover.png\n`);
+  // Arman, 07.12.2026: Texte zum Posten 1:1 kopierbar, ohne Markdown und ohne Beschriftungen (Publer: caption.txt ins Textfeld, titel.txt ins Titelfeld)
+  writeFileSync(join(o, 'export/titel.txt'), 'PLATZHALTER Titel für YouTube Shorts, höchstens 100 Zeichen\n');
+  writeFileSync(join(o, 'export/caption.txt'), 'PLATZHALTER Hook-Satz\n\nPLATZHALTER Beschreibung in ganzen Sätzen.\n\nQuellen:\nPLATZHALTER Name: https://…\n\nStimme: KI-erzeugt. Keine Anlageberatung.\n\n#finanzen #shorts\n');
   console.log(`✓ ${o}\n\nJetzt:\n1. THEMEN-REGISTER.md prüfen und Zeile eintragen (Status „in Arbeit“)\n2. ${o}/_stimme/1-script/script.txt schreiben, quellen.md füllen\n3. node scripts/kanal/short.mjs skript ${slug}`);
 }
 
@@ -172,7 +183,9 @@ function pruefen(o) {
   const bilder = readdirSync(join('public/reels', slug)).filter((x) => /\.(jpe?g|png|webp|mp4)$/i.test(x) && !/^beleg/i.test(x)); p(!bilder.length, `keine KI-Bilder, Fotos oder Clips${bilder.length ? `: ${bilder.join(', ')}` : ''}`);
   p(!/[\u{1F300}-\u{1FAFF}]/u.test(code), 'keine Emojis');
   p(lies('THEMEN-REGISTER.md').includes(slug), 'Zeile in THEMEN-REGISTER.md'); p(lies('reels/STIL-REGISTER.md').includes(slug) || new RegExp(slug.split('-')[0], 'i').test(lies('reels/STIL-REGISTER.md')), 'Zeile in reels/STIL-REGISTER.md');
-  const up = existsSync(join(o, 'export/UPLOAD.md')) ? lies(join(o, 'export/UPLOAD.md')) : ''; p(/\*\*Titel[^\n]*\*\* \S/.test(up), 'UPLOAD.md ausgefüllt');
+  const cap = existsSync(join(o, 'export/caption.txt')) ? lies(join(o, 'export/caption.txt')) : '', tit = existsSync(join(o, 'export/titel.txt')) ? lies(join(o, 'export/titel.txt')).trim() : '';
+  p(cap.length > 80 && !/PLATZHALTER|\*\*|^#+ |^[•*-] /m.test(cap) && cap.length <= 2200 && /#\S/.test(cap), `caption.txt fertig zum Kopieren (ohne Markdown, ${cap.length}/2200 Zeichen, mit Hashtags)`);
+  p(tit.length > 5 && tit.length <= 100 && !/PLATZHALTER|\*\*/.test(tit) && !tit.includes('\n'), `titel.txt eine Zeile, höchstens 100 Zeichen (${tit.length})`);
   if (existsSync(mp4)) {
     const s = JSON.parse(lauf('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], {still: true}).stdout), v = s.streams.find((x) => x.codec_type === 'video'), dauer = Number(s.format.duration);
     p(v.width === 1080 && v.height === 1920 && v.r_frame_rate === '30/1', `1080×1920, 30 Bilder/s`); p(dauer >= 25 && dauer <= 80, `Länge ${dauer.toFixed(1)} s (25–80)`);

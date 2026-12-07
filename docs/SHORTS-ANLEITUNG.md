@@ -30,6 +30,8 @@ Vorbilder zum Nachsehen, nie umbauen:
 | 7 | Fertig rendern und prüfen | `… render mein-thema` |
 | 8 | Arman zeigen | MP4 und Cover nennen. **Nicht veröffentlichen, nicht mergen** |
 
+**Wochenordner: Eine Woche hat 7 Clips** (Arman, 07.12.2026). `neu` legt den Short in den letzten Ordner `reels/<Start>_bis_<Ende>/`, bis dort 7 Clips liegen (`reel-01` bis `reel-07`, in der Reihenfolge zum Posten). Danach beginnt `neu` von selbst den nächsten Ordner. Ein Wochenordner ist also eine Posting-Woche, nicht die Kalenderwoche, in der gebaut wurde.
+
 ### Schritt 1: Thema
 Alltag, Geld, Überraschung. Es muss in Euro oder Zeit weh tun oder gut tun. Nichts wiederholen, was im Register steht. Zeile mit Status „in Arbeit“ eintragen.
 
@@ -69,7 +71,7 @@ Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sag
 - [ ] Sieht es anders aus als die letzten fünf Shorts (`reels/STIL-REGISTER.md`)?
 
 ### Schritt 7 und 8: Abgabe
-`render` bricht bei PLATZHALTERn ab und prüft am Ende Ton, Format, Quellen, Register und Verbotenes. Erst wenn alles ✓ ist: Register auf „fertig, wartet auf Freigabe“, Zeile in `reels/STIL-REGISTER.md`, `export/UPLOAD.md` ausfüllen, Arman die MP4 nennen. In der Meldung ehrlich sagen, was nicht geprüft wurde. Commit und Push nur, wenn Arman es sagt: Das Repo ist öffentlich.
+`render` bricht bei PLATZHALTERn ab und prüft am Ende Ton, Format, Quellen, Register und Verbotenes. Erst wenn alles ✓ ist: Register auf „fertig, wartet auf Freigabe“, Zeile in `reels/STIL-REGISTER.md`, `export/caption.txt` und `export/titel.txt` ausfüllen, Arman die MP4 nennen. In der Meldung ehrlich sagen, was nicht geprüft wurde. Commit und Push nur, wenn Arman es sagt: Das Repo ist öffentlich.
 
 ## Was Arman nicht will (gelernt, nicht diskutieren)
 - den weißen Langvideo-Stil „schlicht“ (`docs/LANGVIDEO-STIL.md`) im Short: am 27.11.2026 getestet, Arman findet für Shorts den Mix-2D-Stil besser. Schlicht nur für Langvideos

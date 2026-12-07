@@ -8,8 +8,8 @@ import {Short as UeberweisungEchtzeit, Cover as UeberweisungEchtzeitCover, FRAME
 import {Short as Streichpreis30Tage, Cover as Streichpreis30TageCover, FRAMES as Streichpreis30TageFrames} from '../../reels/2026-11-23_bis_2026-11-29/reel-07_streichpreis-30-tage/Short';
 import {Short as Pfand258, Cover as Pfand258Cover, FRAMES as Pfand258Frames} from '../../reels/2026-11-23_bis_2026-11-29/reel-08_pfand-25-8/Short';
 import {Short as GeldAbheben, Cover as GeldAbhebenCover, FRAMES as GeldAbhebenFrames} from '../../reels/2026-11-23_bis_2026-11-29/reel-09_geld-abheben/Short';
-import {Short as FitnessstudioKuendigen, Cover as FitnessstudioKuendigenCover, FRAMES as FitnessstudioKuendigenFrames} from '../../reels/2026-11-30_bis_2026-12-06/reel-01_fitnessstudio-kuendigen/Short';
-import {Short as PaketWeg, Cover as PaketWegCover, FRAMES as PaketWegFrames} from '../../reels/2026-11-30_bis_2026-12-06/reel-02_paket-weg/Short';
+import {Short as FitnessstudioKuendigen, Cover as FitnessstudioKuendigenCover, FRAMES as FitnessstudioKuendigenFrames} from '../../reels/2026-12-07_bis_2026-12-13/reel-03_fitnessstudio-kuendigen/Short';
+import {Short as PaketWeg, Cover as PaketWegCover, FRAMES as PaketWegFrames} from '../../reels/2026-12-07_bis_2026-12-13/reel-02_paket-weg/Short';
 import {Short as Steuer2022, Cover as Steuer2022Cover, FRAMES as Steuer2022Frames} from '../../reels/2026-12-07_bis_2026-12-13/reel-01_steuer-2022/Short';
 // </importe>
 
