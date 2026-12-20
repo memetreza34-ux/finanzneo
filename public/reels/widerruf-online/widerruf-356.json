@@ -1,0 +1,28 @@
+{
+  "bild": "arsenal/belege/widerruf-356.png",
+  "seitenverh": 2.038216560509554,
+  "marker": [
+    {
+      "x": 0.7140625,
+      "y": 0.8248407643312102,
+      "w": 0.0921875,
+      "h": 0.050955414012738856
+    },
+    {
+      "x": 0.4859375,
+      "y": 0.8662420382165605,
+      "w": 0.4109375,
+      "h": 0.050955414012738856
+    },
+    {
+      "x": 0.4859375,
+      "y": 0.9076433121019108,
+      "w": 0.0546875,
+      "h": 0.050955414012738856
+    }
+  ],
+  "quelle": "§ 356 BGB",
+  "url": "https://www.gesetze-im-internet.de/bgb/__356.html",
+  "satz": "sobald der Verbraucher oder ein vom Verbraucher benannter Dritter",
+  "abgerufenAm": "2026-12-20"
+}

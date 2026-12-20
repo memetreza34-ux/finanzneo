@@ -1,0 +1,22 @@
+{
+  "bild": "arsenal/belege/dispo-504a.png",
+  "seitenverh": 4.444444444444445,
+  "marker": [
+    {
+      "x": 0.671875,
+      "y": 0.6180555555555556,
+      "w": 0.2265625,
+      "h": 0.1111111111111111
+    },
+    {
+      "x": 0.3546875,
+      "y": 0.7083333333333334,
+      "w": 0.24375,
+      "h": 0.1111111111111111
+    }
+  ],
+  "quelle": "§ 504a BGB",
+  "url": "https://www.gesetze-im-internet.de/bgb/__504a.html",
+  "satz": "ununterbrochen über einen Zeitraum von sechs Monaten",
+  "abgerufenAm": "2026-12-20"
+}

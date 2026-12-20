@@ -1,0 +1,22 @@
+{
+  "bild": "arsenal/belege/zinseszins-bpb.png",
+  "seitenverh": 4.571428571428571,
+  "marker": [
+    {
+      "x": 0.6140625,
+      "y": 0.6357142857142857,
+      "w": 0.24375,
+      "h": 0.16428571428571428
+    },
+    {
+      "x": 0.05,
+      "y": 0.8357142857142857,
+      "w": 0.30625,
+      "h": 0.16428571428571428
+    }
+  ],
+  "quelle": "bpb, Lexikon der Wirtschaft",
+  "url": "https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/21272/zinseszins/",
+  "satz": "So wird der Zins als Kapitalzuwachs verzinst.",
+  "abgerufenAm": "2026-12-20"
+}

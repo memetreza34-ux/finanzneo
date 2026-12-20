@@ -42,7 +42,7 @@ def kick():
 def hat(d=0.05): return hp(rng.standard_normal(int(SR * d)), 7000) * np.exp(-tt(d) * 70)
 def klatsch():
     d = 0.18; n = hp(tp(rng.standard_normal(int(SR * d)), 3500), 900); e = np.exp(-tt(d) * 30)
-    for k in (0.0, 0.011, 0.022): e[int(SR * k):] += np.exp(-tt(d - k) * 120)[:len(e) - int(SR * k)] * 0.6
+    for k in (0.0, 0.011, 0.022): m = len(e) - int(SR * k); e[int(SR * k):] += np.exp(-np.arange(m) / SR * 120) * 0.6  # Länge exakt, sonst Rundungsfehler bei „hell“ (20.12.2026)
     return n * e
 
 takte = int(np.ceil(a.sekunden / takt)); pump = np.ones(N)

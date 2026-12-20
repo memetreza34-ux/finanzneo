@@ -11,3 +11,10 @@ export {A, Schein, KartenHeld, Geldautomat, Geldtransporter, RastWC, Bankenstras
 export {S, ST, Sporttasche, Studio, Kette, Vertrag, Laptop, Richterhammer, Liegestuhl, Hantel, Fitnessmeile} from '../../reels/2026-12-07_bis_2026-12-13/reel-03_fitnessstudio-kuendigen/Zeichnungen';
 export {KA, SH, WG, Karton, Kopfhoerer, Haustuer, Lieferwagen, Shop, RisikoSack, PaketHandy, Greifhand, Hecke, Adventsgasse} from '../../reels/2026-12-07_bis_2026-12-13/reel-02_paket-weg/Zeichnungen';
 export {FO, AM, AG, Formular, Finanzamt, Buero, Briefkasten, SteuerLaptop, Feuerwerk, Silvesterstadt} from '../../reels/2026-12-07_bis_2026-12-13/reel-01_steuer-2022/Zeichnungen';
+export {IN, Gesicht, Hunderter, Einkaufswagen, Ballon, Oeltank, Steckdose, Rolltreppe, Klemmbrett, Wochenmarkt} from '../../reels/2026-12-21_bis_2026-12-27/reel-01_inflation/Zeichnungen';
+export {DI, Konto, Taxameter, Sessel, Muenzturm, DispoUhr, Beratung, Zinsviertel} from '../../reels/2026-12-21_bis_2026-12-27/reel-02_dispozins/Zeichnungen';
+export {BG, Geldkoffer, Schlagbaum, Gebrauchtwagen, Kartenterminal, Sternkreis, Meldeakte, Autohof} from '../../reels/2026-12-21_bis_2026-12-27/reel-03_bargeld-obergrenze/Zeichnungen';
+export {ZZ, Goldi, Muenzfamilie, Schneeball, Sanduhr, Jahressaeulen, Winterhang} from '../../reels/2026-12-21_bis_2026-12-27/reel-04_zinseszins/Zeichnungen';
+export {GU, Gutschi, Schublade, Tanne, Zeitstrahl, Schlange, Stube} from '../../reels/2026-12-21_bis_2026-12-27/reel-05_gutschein-3-jahre/Zeichnungen';
+export {WR, Widerrufsknopf, ShopFenster, Porto, Geldboerse, Paketzentrum} from '../../reels/2026-12-21_bis_2026-12-27/reel-06_widerruf-online/Zeichnungen';
+export {HO, Zuhause, Strichliste, Balkenpaar, Buecher, Siedlung} from '../../reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale/Zeichnungen';

@@ -1,0 +1,22 @@
+{
+  "bild": "arsenal/belege/bargeld-art80.png",
+  "seitenverh": 5.818181818181818,
+  "marker": [
+    {
+      "x": 0.7609375,
+      "y": -0.00909090909090909,
+      "w": 0.21875,
+      "h": 0.18181818181818182
+    },
+    {
+      "x": 0.0203125,
+      "y": 0.2,
+      "w": 0.2671875,
+      "h": 0.18181818181818182
+    }
+  ],
+  "quelle": "Verordnung (EU) 2024/1624, Art. 80",
+  "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1624",
+  "satz": "dürfen Barzahlungen nur in Höhe von maximal",
+  "abgerufenAm": "2026-12-20"
+}

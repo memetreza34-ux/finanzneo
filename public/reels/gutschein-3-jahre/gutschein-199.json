@@ -1,0 +1,22 @@
+{
+  "bild": "arsenal/belege/gutschein-199.png",
+  "seitenverh": 4.383561643835616,
+  "marker": [
+    {
+      "x": 0.6890625,
+      "y": 0.4041095890410959,
+      "w": 0.1765625,
+      "h": 0.1095890410958904
+    },
+    {
+      "x": 0.3546875,
+      "y": 0.4931506849315068,
+      "w": 0.0609375,
+      "h": 0.1095890410958904
+    }
+  ],
+  "quelle": "§ 199 BGB",
+  "url": "https://www.gesetze-im-internet.de/bgb/__199.html",
+  "satz": "mit dem Schluss des Jahres",
+  "abgerufenAm": "2026-12-20"
+}

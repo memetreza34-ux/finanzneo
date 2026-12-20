@@ -84,10 +84,47 @@ const liste: [string, string, number, React.ReactNode][] = [
   ['Buero', 'laune blick frage · 380×640', 0.42, <M.Buero key="a" t={T} frage={1} />],
   ['Briefkasten', 'einwurf schrift · 220×380', 0.62, <M.Briefkasten key="a" t={T} />],
   ['SteuerLaptop', 'titel knopf fortschritt fertig uhr · 580×400', 0.45, <M.SteuerLaptop key="a" t={T} fortschritt={0.6} uhr="23:59" />],
+  ['Hunderter', 't kauf laune schreck wert schritt · 260×420', 0.6, <M.Hunderter key="a" t={T} kauf={0.8} />],
+  ['Einkaufswagen', 't n etikett etikettFarbe wackel namen · 520×420', 0.45, <M.Einkaufswagen key="a" t={T} n={5} etikett="102,60 €" />],
+  ['Ballon', 't gross text farbe · Mitte unten', 0.5, <M.Ballon key="a" t={T} gross={0.7} text="Preise" />],
+  ['Oeltank', 't heiss · 420×400', 0.5, <M.Oeltank key="a" t={T} heiss={1} />],
+  ['Steckdose', 't laune · 300×360', 0.6, <M.Steckdose key="a" t={T} laune={0.8} />],
+  ['Rolltreppe', 't tempo p text · 700×520', 0.38, <M.Rolltreppe key="a" t={T} />],
+  ['Klemmbrett', 'haken 0–5 · 340×460', 0.55, <M.Klemmbrett key="a" haken={3} />],
+  ['Konto', 't stand minus laune schreck schwitz sitzt · 300×420', 0.55, <M.Konto key="a" t={T} stand="−1.000 €" minus />],
+  ['Taxameter', 't zaehler laeuft zeile · 280×380', 0.55, <M.Taxameter key="a" t={T} zaehler="109,90 €" />],
+  ['Sessel', 'wipp children · 520×420', 0.42, <M.Sessel key="a" />],
+  ['Muenzturm', 'n farbe text zeige · 150 breit', 0.6, <M.Muenzturm key="a" n={8} text="11 %" />],
+  ['DispoUhr', 'voll monat · 460×330', 0.48, <M.DispoUhr key="a" voll={0.85} monat={6} />],
+  ['Beratung', 't text blase · 440×500', 0.45, <M.Beratung key="a" t={T} />],
+  ['Geldkoffer', 't packs offen laune schreck text · 360×400', 0.55, <M.Geldkoffer key="a" t={T} packs={6} offen={0.5} />],
+  ['Schlagbaum', 't zu schild · 600×420', 0.4, <g key="a" transform="translate(40 0)"><M.Schlagbaum t={T} zu={1} /></g>],
+  ['Gebrauchtwagen', 't preis huepf laune · 560×300', 0.48, <M.Gebrauchtwagen key="a" t={T} />],
+  ['Kartenterminal', 'betrag bezahlt · 180×300', 0.75, <M.Kartenterminal key="a" bezahlt={1} />],
+  ['Sternkreis', 't p text · Durchmesser 380', 0.55, <M.Sternkreis key="a" t={T} text="2027" />],
+  ['Meldeakte', 'stempel text · 240×330', 0.7, <M.Meldeakte key="a" stempel={1} />],
+  ['Goldi', 't r text laune schreck huepf rot · 2r', 0.7, <M.Goldi key="a" t={T} text="250 €" />],
+  ['Muenzfamilie', 't stufe 0–3 laune · 560×520', 0.4, <M.Muenzfamilie key="a" t={T} stufe={3.2} />],
+  ['Schneeball', 't gross spur text · bis 500', 0.45, <M.Schneeball key="a" t={T} gross={0.6} spur={0.3} />],
+  ['Sanduhr', 'p dreh · 220×360', 0.65, <M.Sanduhr key="a" p={0.4} />],
+  ['Jahressaeulen', 'n zeige mit · 760 breit', 0.35, <M.Jahressaeulen key="a" n={20} zeige={1} />],
+  ['Gutschi', 't wert datum laune schreck grau · 380×330', 0.6, <M.Gutschi key="a" t={T} datum="bis 2029" />],
+  ['Schublade', 'auf staub children · 520×420', 0.45, <M.Schublade key="a" auf={0.6} staub={1} />],
+  ['Tanne', 't leuchten · 400×620', 0.42, <M.Tanne key="a" t={T} />],
+  ['Zeitstrahl', 'p markiert · 860×300', 0.32, <M.Zeitstrahl key="a" p={1} markiert={3} />],
+  ['Schlange', 't n zeige · 760×300', 0.35, <M.Schlange key="a" t={T} />],
+  ['Widerrufsknopf', 'druck fertig text · 540×260', 0.5, <M.Widerrufsknopf key="a" fertig={1} />],
+  ['ShopFenster', 't maus knopf gedrueckt · 680×520', 0.38, <M.ShopFenster key="a" t={T} maus={1} />],
+  ['Porto', 'betrag wer · 220×260', 0.75, <M.Porto key="a" />],
+  ['Geldboerse', 't voll fliegt · 300×300', 0.7, <M.Geldboerse key="a" t={T} voll={1} />],
+  ['Zuhause', 't licht laune schild huepf · 480×520', 0.5, <M.Zuhause key="a" t={T} schild="+6 €" />],
+  ['Strichliste', 'n text · 580×420', 0.42, <M.Strichliste key="a" n={23} text="23 Tage" />],
+  ['Balkenpaar', 'links rechts max textL textR drauf · 600 breit', 0.4, <M.Balkenpaar key="a" links={600} rechts={1230} drauf={500} textL="1.100 €" textR="1.230 €" />],
+  ['Buecher', 'n · 260 breit', 0.8, <M.Buecher key="a" n={3} />],
 ];
 export const ShortsMotivkatalog: React.FC = () => (
   <AbsoluteFill style={{background: '#0A2419'}}>
-    <svg width={1960} height={5500}>
+    <svg width={1960} height={8000}>
       {liste.map(([name, props, g, motiv], i) => {
         const x = 175 + (i % 6) * 320, y = 330 + Math.floor(i / 6) * 420;
         return <g key={name}><path d={`M${x - 145} ${y}h290`} stroke={FARBE.neon} strokeWidth={4} /><g transform={`translate(${x} ${y}) scale(${g})`}>{motiv}</g>

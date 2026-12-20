@@ -1,0 +1,16 @@
+{
+  "bild": "arsenal/belege/inflation-destatis.png",
+  "seitenverh": 3.950617283950617,
+  "marker": [
+    {
+      "x": 0.55625,
+      "y": 0.5493827160493827,
+      "w": 0.3625,
+      "h": 0.12962962962962962
+    }
+  ],
+  "quelle": "Statistisches Bundesamt, PM 429 vom 10.12.2026",
+  "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_429_611.html",
+  "satz": "lag im November 2026 bei +2,6 %",
+  "abgerufenAm": "2026-12-20"
+}

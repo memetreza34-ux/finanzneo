@@ -12,6 +12,13 @@ import {Short as FitnessstudioKuendigen, Cover as FitnessstudioKuendigenCover, F
 import {Short as PaketWeg, Cover as PaketWegCover, FRAMES as PaketWegFrames} from '../../reels/2026-12-07_bis_2026-12-13/reel-02_paket-weg/Short';
 import {Short as Steuer2022, Cover as Steuer2022Cover, FRAMES as Steuer2022Frames} from '../../reels/2026-12-07_bis_2026-12-13/reel-01_steuer-2022/Short';
 import {Short as EtfNvidia, Cover as EtfNvidiaCover, FRAMES as EtfNvidiaFrames} from '../../reels/2026-12-07_bis_2026-12-13/reel-04_etf-nvidia/Short';
+import {Short as Inflation, Cover as InflationCover, FRAMES as InflationFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-01_inflation/Short';
+import {Short as Dispozins, Cover as DispozinsCover, FRAMES as DispozinsFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-02_dispozins/Short';
+import {Short as BargeldObergrenze, Cover as BargeldObergrenzeCover, FRAMES as BargeldObergrenzeFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-03_bargeld-obergrenze/Short';
+import {Short as Zinseszins, Cover as ZinseszinsCover, FRAMES as ZinseszinsFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-04_zinseszins/Short';
+import {Short as Gutschein3Jahre, Cover as Gutschein3JahreCover, FRAMES as Gutschein3JahreFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-05_gutschein-3-jahre/Short';
+import {Short as WiderrufOnline, Cover as WiderrufOnlineCover, FRAMES as WiderrufOnlineFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-06_widerruf-online/Short';
+import {Short as HomeofficePauschale, Cover as HomeofficePauschaleCover, FRAMES as HomeofficePauschaleFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale/Short';
 // </importe>
 
 type Eintrag = {id: string; video: React.FC; cover: React.FC; frames: number};
@@ -26,11 +33,18 @@ export const SHORTS: Eintrag[] = [
   {id: 'Short-paket-weg', video: PaketWeg, cover: PaketWegCover, frames: PaketWegFrames},
   {id: 'Short-steuer-2022', video: Steuer2022, cover: Steuer2022Cover, frames: Steuer2022Frames},
   {id: 'Short-etf-nvidia', video: EtfNvidia, cover: EtfNvidiaCover, frames: EtfNvidiaFrames},
+  {id: 'Short-inflation', video: Inflation, cover: InflationCover, frames: InflationFrames},
+  {id: 'Short-dispozins', video: Dispozins, cover: DispozinsCover, frames: DispozinsFrames},
+  {id: 'Short-bargeld-obergrenze', video: BargeldObergrenze, cover: BargeldObergrenzeCover, frames: BargeldObergrenzeFrames},
+  {id: 'Short-zinseszins', video: Zinseszins, cover: ZinseszinsCover, frames: ZinseszinsFrames},
+  {id: 'Short-gutschein-3-jahre', video: Gutschein3Jahre, cover: Gutschein3JahreCover, frames: Gutschein3JahreFrames},
+  {id: 'Short-widerruf-online', video: WiderrufOnline, cover: WiderrufOnlineCover, frames: WiderrufOnlineFrames},
+  {id: 'Short-homeoffice-pauschale', video: HomeofficePauschale, cover: HomeofficePauschaleCover, frames: HomeofficePauschaleFrames},
   // </liste>
 ];
 export const ShortsCompositions: React.FC = () => (
   <>
-    <Still id="ShortsMotivkatalog" component={ShortsMotivkatalog} width={1960} height={5500} />
+    <Still id="ShortsMotivkatalog" component={ShortsMotivkatalog} width={1960} height={8000} />
     {SHORTS.map((x) => (
       <React.Fragment key={x.id}>
         <Composition id={x.id} component={x.video} durationInFrames={x.frames} fps={30} width={1080} height={1920} />
