@@ -40,7 +40,7 @@ Seit 06.12.2026 sind bis 80 s erlaubt (Arman: „Ja, bis 80 s“), damit die Ket
 
 | Bogen | Aufgabe | Beispiel Streichpreis |
 |---|---|---|
-| 1 Frage | was auf dem Spiel steht, mit „du“, endet mit der Faden-Frage. Danach der Kanalsatz „Aber was hat es damit auf sich?“ | „Minus fünfzig Prozent, liest du auf dem Schild. Nur: fünfzig Prozent wovon?“ |
+| 1 Frage | was auf dem Spiel steht, mit „du“, endet mit der Faden-Frage. Danach der Kanalsatz „Aber was hat es damit auf sich?“ (seit 21.12.2026 höchstens zweimal pro Woche, siehe „Abwechslung statt Schablone“) | „Minus fünfzig Prozent, liest du auf dem Schild. Nur: fünfzig Prozent wovon?“ |
 | 2 Warum | wie es dazu kommt, als kleine Geschichte mit dem durchlaufenden Beispiel | „Früher war das leicht: Der Shop zieht den Preis kurz hoch und streicht ihn eine Woche später groß durch.“ |
 | 3 Was das für dich heißt | die Regel oder der Haken, direkt an dem Beispiel gezeigt, mit der einen Zahl und dem Alltagsvergleich | „Das heißt für dein Schild: Der Shop muss sich an die neunundzwanzig Euro erinnern, wie ein Elefant, der nichts vergisst.“ |
 | 4 Antwort | was du tust, in einem oder zwei Sätzen, und die Antwort auf die Frage vom Anfang | „Dann weißt du, wovon die fünfzig Prozent abgehen. Und wovon nicht.“ |
@@ -132,11 +132,69 @@ Das Bild darf dabei die Sporttasche, die Kette und den Liegestuhl zeigen. Die St
 ## Ablauf
 1. `# Thema:`, Faden-Satz, fünf Hooks, vier Bögen → `1-script/script.txt`
 2. **Laut vorlesen.** Wo du vor jedem Satz neu Luft holst, ist es zu abgehackt. Wo du beim Lesen nicht weißt, warum jetzt dieser Satz kommt, fehlt der Staffelstab. Wo man ein Bild deuten muss, um die Regel zu verstehen, fehlt der direkte Satz.
-3. `python3 scripts/kanal/skript_pruefen.py <script.txt>`: frei ab 85 % und ohne ✗ bei MUSS
+3. `python3 scripts/kanal/skript_pruefen.py <script.txt>`: frei ab 85 % und ohne ✗ bei MUSS. Danach für die ganze Woche `python3 scripts/kanal/skript_woche.py reels/<wochenordner>`: ohne ✗ (seit 21.12.2026)
 4. Jede Aussage mit Quelle in `quellen.md`
 5. Erst dann Stimme. Ein gutes Skript ist billiger als zehn Renderläufe.
 
 Der Prüfer misst Handwerk, Faden, Thema und Regel, aber nicht, ob die Geschichte packt und ob man sie ohne Bild versteht. Das entscheiden das laute Lesen und der Nur-hören-Test. **Ein hoher Prüfwert ist kein Beweis für ein gutes Skript.** Erst den Nur-hören-Test machen, dann den Prüfer.
+
+## Abwechslung statt Schablone (seit 21.12.2026)
+Arman nach der Woche 21.–27.12.: Die Skripte gefallen ihm nicht, sie müssen besser werden. Gemessen mit dem neuen `scripts/kanal/skript_woche.py`: Alle 7 Skripte folgen derselben Schablone. Der Einzel-Prüfer gab trotzdem 91–100 %, weil er jedes Skript allein ansieht und genau diese Schablone belohnt.
+
+| | Woche 21.–27.12. | Vorbilder (16 Shorts) |
+|---|---|---|
+| „Jetzt kommt der Haken“ | 7 von 7 | 1 von 16 |
+| „Folge finanzneo für mehr.“ | 7 von 7 | jeder Schluss anders |
+| „Nimm …“ als Beispiel | 6 von 7 | eine Person handelt (Finanzkopf, Autofahrer Max) |
+| „Aber was …?“ als 3. Satz | 5 von 7 | Satz 1 ist schon die Frage |
+| Regel-Satz | immer Satz 4, 15–22 Wörter, klingt nach Gesetz | kurz, im Beispiel versteckt |
+| stärkste Überraschung (Haken) | erst bei 40–70 % | oft im ersten Satz |
+| Hook | Meldung („Die Inflation lag im November bei …“) | Rätsel oder Widerspruch („Warum kostet ein Döner fast 8 Euro?“) |
+
+**Die neuen Regeln:**
+1. **Die Überraschung kommt nach vorn.** Satz 1 ist das Erstaunlichste am Thema, als Rätsel, Widerspruch oder Preisschild, nicht als Nachricht. Ist der Haken das Erstaunlichste, steht er vorn (Widerruf: „Paket allein reicht nicht“, Homeoffice: „Hundert Tage bringen oft keinen Cent“).
+2. **Ein Mensch handelt.** Das Beispiel ist eine kleine Szene mit Namen (Lena, Max, Ben) oder mit „du“, nicht „Nimm einen …“. Die Regel wird an dieser Person gezeigt, danach gilt sie für „dich“.
+3. **Regel kurz, nicht doppelt.** Höchstens 16 Wörter, sonst in zwei Sätze teilen. Hook und Regel dürfen nicht dasselbe sagen.
+4. **Formeln wechseln.** „Jetzt kommt der Haken“, „Also:“, „Nimm …“, „Aber was …?“ und „Folge finanzneo für mehr.“ höchstens zweimal pro Woche. Andere Wendungen: „Und genau das vergessen viele“, „Der Trick dabei:“, „Nur eine Sache stimmt nicht“, „Bis hierhin klingt das gut“, „Das Gemeine daran:“.
+5. **Bauplan frei.** Die vier Bögen bleiben, aber die Reihenfolge wechselt: Haken zuerst, Rechnung zuerst, Irrtum zuerst, Geschichte zuerst. Die Regel steht nicht jede Woche als Satz 4.
+6. **Spiegel-Schluss statt „Also:“.** Zwei kurze Sätze, die auf den Anfang zeigen („Erst klicken, dann kleben.“). Der Folge-Satz hat jedes Mal einen eigenen Grund („damit du keine Frist verpasst“).
+7. **Wochen-Check vor der Stimme:** `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` muss ohne ✗ sein. Erst dann `skript_pruefen.py` für jedes Skript.
+
+**Hooks der Woche, alt und neu:**
+
+| Short | alt | neu |
+|---|---|---|
+| Inflation | Die Inflation lag im November bei zwei Komma sechs Prozent. | Die Inflation liegt bei zwei Komma sechs Prozent. Dein Heizöl kostet trotzdem fast siebzig Prozent mehr. |
+| Dispozins | Der Dispozins liegt bei den Banken im Schnitt bei rund elf Prozent. | Tausend Euro Minus kosten dich im Jahr rund hundertzehn Euro Dispozins. |
+| Bargeld | Ab Juli 2027 gilt in der ganzen EU eine Bargeld-Obergrenze. | Zwölftausend Euro bar für ein Auto? Ab Juli 2027 sagt der Händler nein, der Nachbar nicht. |
+| Zinseszins | Warum wächst dein Geld mit den Jahren immer schneller? | Dieselben zehntausend Euro bringen im ersten Jahr zweihundertfünfzig Euro Zinsen und im dreißigsten über fünfhundert. |
+| Gutschein | Ein Gutschein ist eins der beliebtesten Geschenke unterm Weihnachtsbaum. | Auf dem Gutschein steht ein Jahr. Gelten muss er oft drei. |
+| Widerruf | Für online gekaufte Geschenke hast du ein Widerrufsrecht. | Du schickst ein Online-Geschenk einfach zurück? Nach dem Widerrufsrecht ist das noch gar kein Widerruf. |
+| Homeoffice | Die Homeoffice-Pauschale bringt dir sechs Euro pro Tag in der Steuererklärung. | Hundert Tage Homeoffice bringen dir oft keinen Cent Steuern zurück. |
+
+**Vorher und nachher, ganzes Skript (Widerruf, 21.12.2026, nicht produziert):** Haken vorn, Lena handelt, Regel an ihrem Pulli gezeigt, Spiegel-Schluss. Einzel-Prüfer 100 %.
+
+> Du schickst ein Online-Geschenk einfach zurück?
+> Nach dem Widerrufsrecht ist das noch gar kein Widerruf.
+>
+> Genau das passiert ständig: Lena hat ihrem Bruder online einen Pulli bestellt, und am zehnten Dezember klingelt der Paketbote.
+> Der Pulli ist zu klein, also klebt sie das Paket wieder zu.
+>
+> Dabei gilt beim Widerrufsrecht: Online gekaufte Ware kannst du vierzehn Tage lang widerrufen, ab dem Tag, an dem sie ankommt.
+> Für Lenas Pulli endet die Frist also an Heiligabend.
+> Einen Grund musst du nicht nennen, aber du musst es dem Shop sagen.
+>
+> Und genau das vergessen viele, denn ein Paket ohne Erklärung zählt nach dem Gesetz nicht.
+> Deshalb muss jeder Onlineshop inzwischen einen Knopf haben, auf dem Vertrag widerrufen steht.
+> Ein Klick, und Lena hat ihren Widerruf schwarz auf weiß.
+>
+> Dann muss der Shop dir das Geld innerhalb von vierzehn Tagen zurückzahlen.
+> Warten darf er nur, bis der Pulli wieder bei ihm ist oder du den Beleg von der Post zeigst.
+> Das Porto zahlst du nur, wenn der Shop dich vorher darauf hingewiesen hat.
+>
+> Und wer erst nach den Feiertagen daran denkt, ist oft schon zu spät.
+> Also erst klicken, dann kleben, und Lenas Geld kommt zurück.
+> Folge finanzneo, damit du keine Frist verpasst.
 
 # Teil 2: Stimme
 

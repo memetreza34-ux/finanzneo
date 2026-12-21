@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
 import {ShortsMotivkatalog} from './Katalog';
+import {ShortsWelten, WELT_KATALOG} from './WeltKatalog';
 // Wird von `node scripts/kanal/short.mjs bau` ergänzt. Nicht von Hand umsortieren.
 // <importe>
 import {Short as UmtauschLaden, Cover as UmtauschLadenCover, FRAMES as UmtauschLadenFrames} from '../../reels/2026-11-23_bis_2026-11-29/reel-05_umtausch-laden/Short';
@@ -45,6 +46,7 @@ export const SHORTS: Eintrag[] = [
 export const ShortsCompositions: React.FC = () => (
   <>
     <Still id="ShortsMotivkatalog" component={ShortsMotivkatalog} width={1960} height={8000} />
+    <Still id="ShortsWelten" component={ShortsWelten} width={WELT_KATALOG.breite} height={WELT_KATALOG.hoehe} />
     {SHORTS.map((x) => (
       <React.Fragment key={x.id}>
         <Composition id={x.id} component={x.video} durationInFrames={x.frames} fps={30} width={1080} height={1920} />
