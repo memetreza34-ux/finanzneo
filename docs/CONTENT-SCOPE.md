@@ -15,6 +15,12 @@ Skript, Sprecherstimme, Bild, Motion Graphics, Schnitt, Geräusche und Musik gem
 - **Shorts** zeigen früh, welche Frage sich das Anschauen lohnt. Eine konkrete Veränderung im Bild macht die Antwort nachvollziehbar. Beim Prüfen markieren, wo Zuschauer wegen Leerlauf, Wiederholung oder Überforderung weiterswipen könnten.
 - **Lange YouTube-Videos** entwickeln eine Frage über mehrere Erkenntnisse. Jedes Kapitel bringt eine neue Einsicht und wählt dafür eine passende Darstellung. Einfache Gestaltung lässt Raum für anspruchsvolle Animation.
 
+**Gestaltungsfreiheit für die Weiterentwicklung (Arman, 22.12.2026)**
+
+Arman mag die bisherige Bildwelt und ist für einen vollständigen Stilwechsel offen. In Phase 09 und 08 eine vielseitige gemeinsame Bildwelt gegen mehrere themenspezifische Welten prüfen. Ähnlichkeit zum alten Stil, Smileys, Figuren oder deren Verzicht sind keine Auswahlkriterien. Entscheidend ist, wie klar, spannend und präzise sich ein Thema in Short und Langvideo vermitteln lässt. Finanzfluss und weitere Creator auch für die Themenbreite heranziehen.
+
+Die Entwürfe an unterschiedlichen Aufgaben vergleichen – einen Aktienkurs erklären, einen Fachbegriff sichtbar machen, einen Finanzskandal anhand von Belegen rekonstruieren und eine aktuelle Entwicklung einordnen. Erst danach entscheiden, was einheitlich bleibt und was je Thema wechselt. Bestehende Produktionen bleiben erhalten.
+
 Die bisherigen Girokonto-Beispiele und die Vorbilder aus den beiden Stil-Dokumenten sind Ausgangspunkte. Weitere passende Referenzen sind willkommen. Bei der Analyse konkrete Stellen, ihre Wirkung und eine eigene Umsetzung für FinanzNeo festhalten. Beobachtungen am Original von Vermutungen über Zuschauerbindung trennen.
 
 ## Kanalversprechen
@@ -100,7 +106,7 @@ Wiedererkennbare Merkmale, keine Pflichtliste. Was zum Thema nicht passt, fällt
 4. **Fair im Urteil:** Der Grund der anderen Seite und die Grenze der Aussage kommen vor.
 5. **Farbe bedeutet Geld:** Grün heißt Gewinn oder Zufluss, Rot heißt Verlust oder null, der Marker heißt „hier steht es“. Die Farben gibt es in beiden Baukästen schon. Genaue Regeln folgen in Phase 09.
 
-**Bleibt verschieden:** Short ist Mix 2D mit Neon-Linie, Figuren und Humor. Langvideo ist schlicht, ohne Figuren und Gesichter (Arman, 26. und 27.11.2026). Tempo, Länge, Layout und Dramaturgie regelt jedes Format selbst.
+**Bisher freigegebener Stand, für neue Entwürfe offen.** Short ist Mix 2D mit Neon-Linie, Figuren und Humor. Langvideo ist schlicht, ohne Figuren und Gesichter (Arman, 26. und 27.11.2026). Tempo, Länge, Layout und Dramaturgie regelt jedes Format selbst.
 
 ## Kreative Freiheit
 
