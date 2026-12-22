@@ -177,7 +177,7 @@ test('Deutsche Schreibweisen ergeben dieselbe Zahl', () => {
 });
 test('Grenzen der Erkennung sind bekannt', () => {
   assert.deepEqual(findeZahlen('die Hälfte, das Vierfache, doppelt so viel'), []);
-  assert.equal(findeZahlen('−80 €')[0].wert, 80); // Vorzeichen wird nicht verglichen
+  assert.equal(findeZahlen('−80 €')[0].wert, -80); // seit Phase 07a mit Vorzeichen
 });
 test('Runden: rund, über, knapp', () => {
   const v = (t: string, w: number) => vergleiche(findeZahlen(t)[0], w);

@@ -22,8 +22,8 @@ Arman trägt nichts ein. Der Agent legt ihm in der Abgabe höchstens drei offene
 ### Q1 · Stelle: Titel           Link, Art, Stand (Veröffentlichung), Gelesen (Datum)
 ### A1 · Typ · Status            Status: offen, geprüft, verworfen
 Die Aussage in einem Satz.
-- Wert: 2,50 € im Monat          mehrere mit ; trennen, in Formeln A1.1, A1.2
-- Größe: Umsatz                  wenn Verwechslung droht: Umsatz, EBITDA, EBIT, Gewinn, Brutto, Netto, Durchschnitt, Median, Nominal, Real
+- Wert: 2,50 € im Monat          mehrere mit ; trennen, in Formeln A1.1, A1.2. Mit Vorzeichen (−21 Mio. €) und Grenze (über 100 €), wenn die Quelle sie nennt
+- Größe: Umsatz                  wenn Verwechslung droht: Umsatz, EBITDA, EBIT, Gewinn, Verlust, Brutto, Netto, Durchschnitt, Median, Nominal, Real
 - Quelle: Q1, § 10 Abs. 1        immer mit Fundstelle
 - Zitat: „…“                     kurz, mit der Zahl; Englisches mit (englisch) davor
 - Gilt: Deutschland, 2025        Ort, Zeitraum, bei Gesetzen der Rechtsstand
@@ -36,6 +36,15 @@ Die Aussage in einem Satz.
 
 Nur eintragen, was die Aussage braucht. **Kern** ist jede Zahl und jede Behauptung, ohne die das Video falsch wäre. Erzählung, Bilder und Übergänge brauchen keinen Beleg.
 Formeln: `+ - * / ^`, `veraenderung(alt, neu)`, `anteil(teil, ganzes)`, `punkte(alt, neu)`, `zinsen(k, p, n)`, `zinseszins(k, p, n)`, `real(nominal, inflation)`.
+
+## Vorzeichen und Grenzwörter
+
+- **Minus zählt.** „21 Mio. €“ und „−21 Mio. €“ sind verschiedene Zahlen. Strich zwischen zwei Zahlen, in Wörtern oder mit Leerzeichen davor und danach gilt nicht als Minus.
+- **„21 Mio. € Verlust“** gegen einen Beleg „−21 Mio. €“ gibt einen Hinweis, keinen Haken: Ein Mensch entscheidet, ob beides dasselbe meint. Dasselbe gilt für Rabatt, Rückgang und Kontostand im Minus. Ohne solches Wort stoppt es.
+- **Grenzwörter sind streng.** Bei genau 100 sind „über“, „unter“, „knapp“ und „fast 100“ falsch, „rund“, „mindestens“, „höchstens“ und „bis zu 100“ richtig. „Knapp“, „fast“ und „knapp über“ reichen 5 % weit.
+- **Wahr kann täuschen.** „Über 100“ bei 500 stimmt, führt aber in die Irre. Ab 20 % Abstand stoppt es, bis die Aussage mit `Skript:` zugeordnet ist, danach bleibt ein Hinweis. Die 20 % sind eine redaktionelle Grenze.
+- **Die Quelle gibt vor.** Steht dort „über 100“, darf im Video nicht „100“ stehen, und umgekehrt. Lässt das Video ein „höchstens“ oder „rund“ der Quelle weg, kommt ein Hinweis.
+- „Kredit über 1.000 €“ und „über drei Jahre“ haben zwei Bedeutungen und geben einen Hinweis.
 
 ## Aussagetypen
 
@@ -69,7 +78,7 @@ Reihenfolge: Gesetz, Behörde, Bundesbank, EZB, Statistikamt, Geschäftsbericht,
 | Regel oder Zahl mit Einheit ohne geprüfte Aussage | starker Satz ohne Zuordnung |
 | Quelle oder Fundstelle fehlt, Nummer doppelt | nur Medien, nur Unternehmen oder Verband |
 | Rechnung ergibt etwas anderes, Annahme fehlt | gerundet ohne „rund“ |
-| falsche Einheit, Größenordnung, Größe, Ort, Jahr oder Takt | Zeitangaben und Beschriftungen an Motiven ohne Beleg |
+| falsches Vorzeichen, falsche Grenze, Einheit, Größenordnung, Größe, Ort, Jahr oder Takt | Zeitangaben und Beschriftungen an Motiven ohne Beleg |
 | Unbestätigtes, Offenes, Prognose oder Entwurf als Tatsache | veränderliche Angabe vor über 30 Tagen gelesen |
 | große Zahl, Titel oder Caption weicht ab | Einschränkung im Video erkennbar? |
 | Sichtprüfung fehlt oder ist veraltet | Zahl nicht auf der verlinkten Seite (`--links`) |
@@ -87,13 +96,16 @@ Ein Hinweis stoppt, wenn die ehrliche Antwort „Der Zuschauer würde etwas Fals
 - [ ] Steht „Beispiel“ oder „Rechnung“ dabei, wo wir rechnen?
 - [ ] Sieht etwas Gezeichnetes aus wie ein echtes Dokument? Dann umbauen oder kennzeichnen
 
-Danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`. Der Eintrag gilt nur für diesen Stand von Skript und Bildcode. Wer nichts ansehen kann, trägt nichts ein.
+Danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`. Der Eintrag gilt für das Skript und alle Dateien, die das Bild bestimmen: Szenen, importierte Bauteile und Daten, genannte Grafiken und Schriften. Ändert sich eine davon, verfällt er. Wer nichts ansehen kann, trägt nichts ein.
+
+Nicht erfasst sind npm-Pakete, Dateinamen, die erst beim Rendern entstehen, die Eintragung in `src/root` und ob die MP4 aus diesem Stand stammt. `short.mjs pruefen` vergleicht dafür die Änderungszeiten, bei Langvideos ist das Handarbeit.
 
 ## Was das Werkzeug nicht sieht
 
 - Fehler, die in Wert, Zitat und Skript gleich sind. Nur `--links` kann das bemerken, und nur bei lesbaren Webseiten, nicht bei PDF
-- „die Hälfte“, „das Vierfache“, „doppelt“, Vorzeichen (plus oder minus), Ordnungszahlen
-- Zahlen, die erst beim Rendern entstehen, und alle Größenverhältnisse
+- „die Hälfte“, „das Vierfache“, „doppelt“, Ordnungszahlen
+- ob „steigt“ oder „fällt“ stimmt: Ein klarer Widerspruch zur Aussage gibt einen Hinweis, mehr nicht
+- Zahlen, die erst beim Rendern entstehen oder in Datendateien stehen, und alle Größenverhältnisse
 - eine richtige Zahl am falschen Satz, wenn Einheit und Größe zufällig passen
 - falsche Ursache, weggelassener Gegenbefund, irreführende Betonung
 

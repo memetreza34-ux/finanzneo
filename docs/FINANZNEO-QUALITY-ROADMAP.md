@@ -102,9 +102,17 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 
 ## Phase 07 — Faktenprüfung und Quellen
 
-**Status: KORREKTUR OFFEN – Phase 07a**
+**Status: 07a UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
 
-22.12.2026 · Review zu `430a3586`. Isolierter Node-Test von `zahlen.mjs` bestätigt zwei Fehler. +21 und −21 Millionen werden gleichgesetzt. „über“, „unter“ und „knapp 100“ akzeptieren exakt 100. Vor Phase 05 Vorzeichen und strikte Grenzen einschließlich Zitatvergleich und Rechnung korrigieren, Regressionstests ergänzen. Sichtprüfung erfasst nur ausgewählte Dateien. T06 bei Fraport belassen, T14 Hochrechnung nur im konkreten Beispiel. Keine Produktion.
+**07a, Korrektur nach dem Review `b716bf7b` (22.12.2026).** Beide gemeldeten Fehler und die Lücke im Zitatvergleich sind bestätigt und behoben:
+- Das Vorzeichen ging schon beim Lesen verloren, `vergleiche()` rechnete zusätzlich mit Beträgen. Jetzt zählt es in Skript, Bild, Zitat, Rechnung und Posting-Texten.
+- Die Gleichheitsprüfung lief vor „über“, „unter“ und „knapp“. Jetzt wird geprüft, ob alles, was der Beleg zulässt, auch die Aussage zulässt. Das ist nicht umkehrbar.
+- Der Zitatvergleich in beide Richtungen ist entfernt.
+- Die Sichtprüfung erfasst alle importierten Szenen, Bauteile, Daten und genannten Grafiken (`scripts/kanal/sichtstand.mjs`).
+- Zusätzlich gefunden: Zähler zeigte gerundet etwas anderes als geprüft, Zahlenbereiche verloren ein Ende, Prozent von negativen Ausgangswerten, Monatslaufzeit mit Jahreszins, 2,55 galt als 2,5.
+- Nachweis: `tests/fakten-vergleich.test.ts`, 23 Testgruppen, alle an der alten Version fehlgeschlagen. Dazu kam ein Test aus der Probe mit einem echten Short. Gesamt 234 von 234 Tests, Lint, Typecheck und alle 14 Einzelprüfungen grün, Urteil über 22 alte Shorts unverändert.
+
+Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert werden. T06 bleibt bei Fraport. Die 42 % bei T14 nur als offenes, belegtes Rechenbeispiel, Zins und Gebühr getrennt. Keine Produktion.
 
 **Festgestellte Probleme**
 - `short.mjs pruefen` zählte nur Links und Tabellenzeilen. Falsche Zahl, falsches Jahr, falsche Quelle oder andere Zahl im Bild fielen nicht auf.
@@ -122,7 +130,7 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 
 **Offene Fragen und Risiken**
 - Ein Fehler, der in Wert, Zitat und Skript gleich ist, bleibt unbemerkt. `geprüft` und die Sichtprüfung sind Selbstauskünfte des Agenten.
-- Größenverhältnisse, Vorzeichen, Brüche in Worten und PDF-Inhalte sind Handarbeit.
+- Größenverhältnisse, Brüche in Worten, Datendateien und PDF-Inhalte sind Handarbeit.
 - Bei Langvideos stoppt nur die Stimme automatisch, der letzte Lauf vor der Abgabe ist eine Regel im Ablauf.
 - Das Format ist an künstlichen Daten und einem alten Short erprobt, noch nicht an einer neuen Produktion.
 

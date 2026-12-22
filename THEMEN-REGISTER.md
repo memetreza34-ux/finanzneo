@@ -205,7 +205,7 @@ Quellen gelesen und Karten korrigiert am 22.12.2026. Es sind Themenkarten, keine
 **Kernaussage:** Beim Pfandkredit haftet nur das Pfand, deshalb wird dein Einkommen nicht geprüft.
 **Warum stark:** Der Rollentausch ist sofort ein Bild. Die Verordnung liefert Preis, Frist und den überraschenden Schluss: Nicht abgeholter Überschuss geht nach Jahren an das Land.
 **Belege:** `recherche/T14.md` (elf Aussagen, Verordnung vollständig gelesen)
-**Gegencheck:** Klingt schnell wie Werbung. Der Preis muss gleich stark vorkommen: 100 € kosten höchstens 3,50 € im Monat, einfach hochgerechnet 42 % im Jahr. Nicht direkt neben T16 zeigen, beide enden beim Staat.
+**Gegencheck:** Klingt schnell wie Werbung. Der Preis muss gleich stark vorkommen: 100 € kosten höchstens 3,50 € im Monat, einfach hochgerechnet 42 % im Jahr (12 € Zins, 30 € Gebühr). Die 42 % nur in diesem offenen Rechenbeispiel, Zins und Gebühr getrennt. Nicht direkt neben T16 zeigen, beide enden beim Staat.
 **Offen:** Wie viele Pfänder abgeholt werden („90 %“) ist unbestätigt. Über 300 € hängt die Gebühr vom Pfandhaus ab.
 
 ### T21 Strom, den man loswerden muss

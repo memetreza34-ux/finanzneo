@@ -149,7 +149,7 @@ function pruefen(o) {
   fertigGebaut(o);
   const F = [], H = []; const p = (ok, t) => F.push([ok, t]), hinweis = (ok, t) => { if (!ok) H.push(t); }; const slug = slugVon(o), mp4 = join(o, 'export', `${slug}.mp4`);
   p(lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true, still: true}).status === 0, 'Skript ohne MUSS-Fehler');
-  const e = ausOrdner(o, {bild: true}), q = e.quellen, fakten = pruefe(e);
+  const e = ausOrdner(o, {bild: true}), q = e.quellen, fakten = pruefe(e), bildDateien = e.alt ? [join(o, 'Short.tsx')] : e.dateien;
   if (e.alt && !/^## Kernaussagen/m.test(q)) p((q.match(/https?:\/\//g) ?? []).length >= 2 && (q.match(/^\|/gm) ?? []).length >= 5, 'quellen.md: mindestens 3 Aussagen und 2 Links (altes Format, Inhalt nicht geprüft)');
   else { p(!fakten.fehler.length, `Fakten ohne Widerspruch (sagt nichts über die Wahrheit der Quellen)${fakten.fehler.map((x) => `\n    ✗ ${x}`).join('')}`); fakten.hinweise.forEach((x) => hinweis(false, `Fakten: ${x}`)); }
   p(existsSync(join(o, 'timing.json')) && existsSync(join('public/reels', slug, 'voiceover.wav')), 'Stimme und Wortzeiten');
@@ -172,7 +172,7 @@ function pruefen(o) {
     const e = lauf('ffmpeg', ['-nostats', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], {still: true}).stderr, I = Number(/I:\s+(-?[\d.]+) LUFS/g.exec(e.slice(e.lastIndexOf('Summary')))?.[1]), T = Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(e.slice(e.lastIndexOf('Summary')))?.[1]);
     p(Math.abs(I + 16) <= 0.7 && T <= -1, `Lautheit ${I} LUFS, Spitze ${T} dB`);
     const b = lauf('ffmpeg', ['-nostats', '-i', mp4, '-vf', 'blackdetect=d=0.15:pix_th=0.05', '-an', '-f', 'null', '-'], {still: true}).stderr; p(!/black_start/.test(b), 'keine schwarzen Bilder');
-    const neuer = statSync(mp4).mtimeMs >= statSync(join(o, 'Short.tsx')).mtimeMs; p(neuer, 'MP4 ist neuer als der Code');
+    const spaeter = bildDateien.filter((x) => statSync(x).mtimeMs > statSync(mp4).mtimeMs); p(!spaeter.length, `MP4 ist neuer als der Code${spaeter.length ? ` (danach geändert: ${spaeter.map((x) => relative(REPO, x)).join(', ')})` : ''}`);
     lauf('zsh', ['scripts/kanal/pruefen.sh', mp4, join('out', slug, 'pruef')], {darf: true, still: true}); console.log(`Kontaktbögen zum Ansehen: out/${slug}/pruef/`);
   } else p(false, 'MP4 in export/');
   p(existsSync(join(o, 'export/cover.png')), 'cover.png');
