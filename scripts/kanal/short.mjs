@@ -6,6 +6,7 @@ import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSy
 import {homedir} from 'node:os';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {geruest, pruefeWelt} from './geruest.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 process.chdir(REPO);
@@ -77,10 +78,21 @@ function neu() {
   console.log(`✓ ${o}\n\nJetzt:\n1. THEMEN-REGISTER.md prüfen und Zeile eintragen (Status „in Arbeit“)\n2. ${o}/_stimme/1-script/script.txt schreiben, quellen.md füllen\n3. node scripts/kanal/short.mjs skript ${slug}`);
 }
 
+// Vergleich mit den anderen Shorts der Woche. Kreative Hinweise: sichtbar, aber kein Stopp (PRODUKTION.md, Regelart C).
+function wochenblick(o, werkzeuge = ['skript_woche.py', 'welt_woche.py']) {
+  const woche = relative(REPO, dirname(o));
+  for (const w of werkzeuge) {
+    const r = lauf('python3', [`scripts/kanal/${w}`, woche], {darf: true, still: true});
+    if (r.stdout) console.log(`\n── Wochenblick (${w}) ──\n${r.stdout.trim()}`);
+    else if (!/Mindestens zwei Skripte/.test(r.stderr ?? '')) console.log(`\n⚠ Wochenblick ${w} lief nicht: ${(r.stderr ?? '').trim().slice(-200)}`);
+  }
+}
+
 function skript(o) { return lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}).status === 0; }
 
 function stimme(o) {
   if (!flagge('trotzdem')) { const r = lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}); if (r.status !== 0) ende('Skript noch nicht freigabereif. Erst verbessern.'); }
+  wochenblick(o, ['skript_woche.py']);
   const h = tts(); if (!h) ende('Kanalstimme nicht gefunden → node scripts/kanal/short.mjs umgebung. Keine andere Stimme benutzen.');
   const args = [join(REPO, 'scripts/kanal/stimme.py'), join(o, '_stimme'), '--takes', String(flagge('takes') ?? 5)];
   rest.forEach((x, i) => { if (x === '--take') args.push('--take', rest[i + 1]); });
@@ -94,55 +106,11 @@ function bau(o) {
   if (!existsSync(join(o, 'timing.json'))) ende('timing.json fehlt. Erst: stimme');
   if (existsSync(datei) && !flagge('neu')) console.log('Short.tsx gibt es schon, bleibt unverändert.');
   else {
-    const ab = abschnitte(o), rel = (p) => relative(o, join(REPO, p)).replaceAll('\\', '/');
-    const szenen = ab.map((a, i) => `  s${i}: ${i === 0 ? '0' : `t(${a[0].nr}) - 0.2`}, // ${a.map((z) => `[${z.nr}] ${z.text}`).join(' ')}`).join('\n');
-    const teile = ab.map((a, i) => `      {/* Abschnitt ${i}: ${a.map((z) => z.text).join(' ').replaceAll('*/', '')} */}\n      <Szene s={s} ab={M.s${i}} bis={${i + 1 < ab.length ? `M.s${i + 1}` : '99'}}>{/* PLATZHALTER: eigenes Motiv, das genau diesen Abschnitt zeigt */}<Auf s={s} ab={M.s${i} + 0.3}><g transform="translate(0 -170)"><Muenze r={150} dreh={Math.cos(zweier(s) * 3)} /></g></Auf></Szene>`).join('\n');
-    const zahlen = ab.map((a, i) => `      <Zahl s={s} ab={M.s${i} + ${i === 0 ? '0' : '0.35'}} bis={${i + 1 < ab.length ? `M.s${i + 1}` : '99'}} text="${i + 1}" unter="PLATZHALTER" farbe={FARBE.neon} />`).join('\n');
-    writeFileSync(datei, `import React from 'react';
-import {AbsoluteFill} from 'remotion';
-import Z from './timing.json';
-import {Auf, BODEN, FARBE, Grund, Kapitel, Klang, Linie, Quelle, Szene, Timing, Titel, Tonspur, Untertitel, useSekunde, Zahl, Zeichen, zeiten, zweier} from '${rel('src/shorts/kern')}';
-import {Muenze} from '${rel('src/shorts/motive')}';
-
-// SHORT „${slug}“. Bauanleitung: docs/SHORTS-ANLEITUNG.md · Motive: docs/shorts/motive.png · Fakten: ./quellen.md
-// Eigene Motive kommen in ./Zeichnungen.tsx. Alles mit PLATZHALTER muss ersetzt werden, sonst schlägt „pruefen“ fehl.
-const {t, frames} = zeiten(Z as Timing);
-export const FRAMES = frames;
-
-// Alle Zeitpunkte an einer Stelle: t(zeile) oder t(zeile, 'wortanfang')
-const M = {
-${szenen}
-};
-const ABSCHNITTE = [${ab.slice(1).map((_, i) => `M.s${i + 1}`).join(', ')}];
-const KAPITEL: Kapitel[] = [{ab: -1, a: 'PLATZHALTER', b: 'Kapitel-Titel'}];
-const GRUEN: string[] = [], ROT: string[] = []; // Schlüsselwörter klein geschrieben
-const ERSATZ: Record<string, string> = {}; // {fünfzehn: '15'}
-
-export const Short: React.FC = () => {
-  const s = useSekunde();
-  return (
-    <AbsoluteFill style={{background: FARBE.nacht}}>
-      <Grund s={s} art="stadt" abschnitte={ABSCHNITTE} />
-${teile}
-      <Linie s={s} />
-${zahlen}
-      <Quelle s={s} ab={0.4} bis={3} text="Quelle: PLATZHALTER" />
-      <Titel s={s} kapitel={KAPITEL} /><Untertitel s={s} worte={Z.worte} gruen={GRUEN} rot={ROT} ersatz={ERSATZ} /><Zeichen s={s} />
-      <Tonspur ordner="reels/${slug}" worte={Z.worte} />
-      {ABSCHNITTE.map((a) => <Klang key={a} ab={a} n="whoosh" v={0.22} />)}
-    </AbsoluteFill>
-  );
-};
-
-export const Cover: React.FC = () => (
-  <AbsoluteFill style={{background: FARBE.nacht}}>
-    <Grund s={3} />
-    <svg width={1080} height={1920} style={{position: 'absolute'}}><g transform={\`translate(540 \${BODEN - 200})\`}><Muenze r={190} /></g><path d={\`M0 \${BODEN}H1080\`} stroke={FARBE.neon} strokeWidth={11} /></svg>
-    <div style={{position: 'absolute', left: 70, right: 40, top: 240, fontFamily: 'Inter', fontWeight: 900, fontSize: 122, lineHeight: 1.06, letterSpacing: '-0.045em', color: FARBE.weiss}}>PLATZHALTER</div>
-  </AbsoluteFill>
-);
-`);
-    console.log(`✓ ${relative(REPO, datei)} mit ${ab.length} Szenen angelegt`);
+    const ort = flagge('ort'), zeit = flagge('zeit'), fehlt = pruefeWelt(ort, zeit);
+    if (fehlt) { wochenblick(o, ['welt_woche.py']); ende(`Erst entscheiden, wo und wann der Short spielt (passend zur Geschichte).\n  ${fehlt}\n  Beispiel: bau ${slug} --ort kueche --zeit abend`); }
+    const ab = abschnitte(o), shorts = relative(o, join(REPO, 'src/shorts')).replaceAll('\\', '/');
+    writeFileSync(datei, geruest({slug, abschnitte: ab, shorts, ort, zeit}));
+    console.log(`✓ ${relative(REPO, datei)} mit ${ab.length} Sinnabschnitten angelegt. Nur Zeiten und Text, die Bildideen fehlen noch`);
   }
   const v = 'src/shorts/Verzeichnis.tsx'; let t = lies(v); const imp = `import {Short as ${P}, Cover as ${P}Cover, FRAMES as ${P}Frames} from '${relative('src/shorts', join(relative(REPO, o), 'Short')).replaceAll('\\', '/')}';`;
   if (!t.includes(imp)) { t = t.replace('// </importe>', `${imp}\n// </importe>`).replace('  // </liste>', `  {id: '${idVon(o)}', video: ${P}, cover: ${P}Cover, frames: ${P}Frames},\n  // </liste>`); writeFileSync(v, t); console.log(`✓ als ${idVon(o)} eingetragen`); }
@@ -171,15 +139,16 @@ function rendern(o) {
 }
 function pruefen(o) {
   fertigGebaut(o);
-  const F = []; const p = (ok, t) => F.push([ok, t]); const slug = slugVon(o), mp4 = join(o, 'export', `${slug}.mp4`);
-  p(lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true, still: true}).status === 0, 'Skript ab 85 % und ohne MUSS-Fehler');
+  const F = [], H = []; const p = (ok, t) => F.push([ok, t]), hinweis = (ok, t) => { if (!ok) H.push(t); }; const slug = slugVon(o), mp4 = join(o, 'export', `${slug}.mp4`);
+  p(lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true, still: true}).status === 0, 'Skript ohne MUSS-Fehler');
   const q = lies(join(o, 'quellen.md')); p((q.match(/https?:\/\//g) ?? []).length >= 2 && (q.match(/^\|/gm) ?? []).length >= 5, 'quellen.md: mindestens 3 Aussagen und 2 Links');
   p(existsSync(join(o, 'timing.json')) && existsSync(join('public/reels', slug, 'voiceover.wav')), 'Stimme und Wortzeiten');
   if (existsSync(join(o, '_stimme/takes.json'))) { const tk = JSON.parse(lies(join(o, '_stimme/takes.json'))); p(tk.every((x) => x.text >= 0.92), `Stimme spricht den Skripttext (schlechtester Abschnitt ${Math.min(...tk.map((x) => x.text))})`); } else p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
   const code = ['Short.tsx', 'Zeichnungen.tsx'].filter((x) => existsSync(join(o, x))).map((x) => lies(join(o, x))).join('\n');
   p(!/PLATZHALTER/.test(code), 'keine PLATZHALTER im Code');
   p(/<Beleg\b/.test(code), 'mindestens ein echter Beleg im Bild'); p((code.match(/<Quelle\b/g) ?? []).length >= 2, 'mindestens 2 Quellenangaben im Bild');
-  p((code.match(/<Szene\b/g) ?? []).length + (code.match(/React\.FC/g) ?? []).length >= 7, 'mindestens 6 eigene Szenen oder Motive');
+  hinweis(!/<Grund\b[^>]*art="stadt"/.test(code), 'Hintergrund ist die alte Nachtstadt (<Grund art="stadt">). Passt ein Ort aus <Welt> besser zur Geschichte?');
+  hinweis(/FIGUREN\.|<Mensch\b/.test(code), 'Kein Mensch im Bild. Absicht?');
   p(existsSync(join(o, 'Zeichnungen.tsx')), 'Zeichnungen.tsx mit neuen Motiven für diesen Short');
   const bilder = readdirSync(join('public/reels', slug)).filter((x) => /\.(jpe?g|png|webp|mp4)$/i.test(x) && !/^beleg/i.test(x)); p(!bilder.length, `keine KI-Bilder, Fotos oder Clips${bilder.length ? `: ${bilder.join(', ')}` : ''}`);
   p(!/[\u{1F300}-\u{1FAFF}]/u.test(code), 'keine Emojis');
@@ -198,6 +167,8 @@ function pruefen(o) {
   } else p(false, 'MP4 in export/');
   p(existsSync(join(o, 'export/cover.png')), 'cover.png');
   console.log(''); F.forEach(([ok, x]) => console.log(`${ok ? '✓' : '✗'} ${x}`)); const n = F.filter((x) => !x[0]).length;
+  if (H.length) console.log(`\nHinweise (kreativ, kein Stopp):\n${H.map((x) => `⚠ ${x}`).join('\n')}`);
+  wochenblick(o);
   console.log(n ? `\n✗ ${n} offen` : '\n✓ Technisch fertig. Jetzt Kontaktbögen ansehen und den Short Arman zur Freigabe zeigen. Nicht veröffentlichen.'); process.exitCode = n ? 1 : 0;
 }
 function motive() { mkdirSync('docs/shorts', {recursive: true}); lauf('npx', ['remotion', 'still', 'src/index.ts', 'ShortsMotivkatalog', 'docs/shorts/motive.png', '--gl=angle', '--log=error']); console.log('✓ docs/shorts/motive.png'); }
@@ -206,9 +177,9 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
 
   umgebung                        prüft, ob alles installiert ist, und sagt, was fehlt
   neu "Titel" --slug mein-thema   legt den Ordner an
-  skript   <slug>                 prüft das Skript (frei ab 85 %)
+  skript   <slug>                 prüft das Skript (✗ bei MUSS stoppt, Rest sind Hinweise)
   stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme
-  bau      <slug>                 legt Short.tsx mit echten Zeiten an und meldet den Short an
+  bau      <slug> --ort kueche --zeit abend   legt Short.tsx mit echten Zeiten an und meldet den Short an (--ort eigen für eigenen Hintergrund)
   vorschau <slug>                 kleine Vorschau und Kontaktbögen
   render   <slug>                 fertige MP4, Cover und Prüfung
   pruefen  <slug>                 nur die Schlussprüfung

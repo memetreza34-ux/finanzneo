@@ -140,7 +140,7 @@ const Drinnen: React.FC<{ort: Ort; s: number; k: number; L: Licht; zeit: Zeit}> 
     {ort === 'supermarkt' && <g transform={`translate(${x0} 0)`}>
       <Kachel breite={4200} schritt={360} seed="sl">{() => <g><rect x={40} y={430} width={260} height={16} rx={8} fill={ton(L.lampe, 0.3)} opacity={0.85} /><rect x={20} y={440} width={300} height={140} fill={ton(L.lampe, 0.5)} opacity={0.06} /></g>}</Kachel>
       <Kachel breite={4200} schritt={1100} seed="ss">{(i, r) => <g transform={`translate(${200 + r('x') * 300} 520)`}><path d="M0 -60 V0 M200 -60 V0" stroke={d} strokeWidth={4} /><rect x={-40} y={0} width={280} height={70} rx={12} fill={['#C9553F', '#3F8A5A', '#D8A93A'][i % 3]} /><text x={100} y={48} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={38} fill="white">{['ANGEBOT', 'OBST', 'BROT'][i % 3]}</text></g>}</Kachel>
-      <Kachel breite={4200} schritt={520} seed="sr">{(i, r) => <g transform="translate(0 660)">
+      <Kachel breite={4200} schritt={520} seed="sr">{(i) => <g transform="translate(0 660)">
         <rect x={0} y={0} width={500} height={BODEN - 660} fill={d} />
         {[0, 1, 2, 3].map((z) => <g key={z} transform={`translate(0 ${z * 165})`}><rect x={0} y={140} width={500} height={18} fill={hh} />{new Array(9).fill(0).map((_, c) => { const hb = 70 + random(`p${i}${z}${c}`) * 60; return <rect key={c} x={10 + c * 54} y={140 - hb} width={46} height={hb} rx={6} fill={interpolateColors(random(`f${i}${z}${c}`), [0, 0.2, 0.4, 0.6, 0.8, 1], ['#E05B4B', '#F2C14E', '#4FB07A', '#4C8FD6', '#B36FD0', '#F08A3C'])} opacity={zeit === 'nacht' ? 0.55 : 0.75} />; })}</g>)}
         <rect x={500} y={0} width={20} height={BODEN - 660} fill={ton(d, -0.3)} />

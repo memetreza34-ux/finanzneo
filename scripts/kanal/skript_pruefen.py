@@ -1,6 +1,6 @@
 """Skript-Prüfer für FinanzNeo-Shorts. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md
-Aufruf: python3 scripts/kanal/skript_pruefen.py <script.txt>   (Exit 1, wenn ein Muss fehlt)
-Prüft Handwerk und roten Faden (seit 29.11.2026: fließend statt Stakkato; seit 06.12.2026: Thema und Regel werden direkt gesagt, nach Vorbild-Messung). Ob die Idee stark ist und die Fakten stimmen, prüft der Mensch bzw. quellen.md."""
+Aufruf: python3 scripts/kanal/skript_pruefen.py <script.txt>   (Exit 1 nur bei ✗ unter MUSS)
+Prüft Handwerk und roten Faden (seit 29.11.2026: fließend statt Stakkato; seit 06.12.2026: Thema und Regel werden direkt gesagt, nach Vorbild-Messung). Seit 22.12.2026 stoppt nur noch MUSS; Form-Fragen (Hook, du, Fachwort) sind Hinweise, weil die Punktzahl gegen Armans Urteil lief. Ob die Idee stark ist und die Fakten stimmen, prüft der Mensch bzw. quellen.md."""
 import re, sys, statistics as st
 
 roh = open(sys.argv[1], encoding='utf-8').read()
@@ -22,7 +22,7 @@ DU = {'du', 'dir', 'dich', 'dein', 'deine', 'deinem', 'deinen', 'deiner', 'deins
 JARGON = ['marge', 'quartal', 'liquidität', 'rendite', 'volatil', 'thesaurier', 'portfolio', 'diversifi', 'emittent', 'basispunkt', 'bonität', 'spread', 'allokation', 'fazilität', 'nominal', 'inflationsbereinig', 'vorabpauschale', 'dividendenrendite', 'annuität']
 FUELL = ['eigentlich', 'grundsätzlich', 'quasi', 'sozusagen', 'im grunde', 'letztendlich', 'tatsächlich', 'in der regel', 'gewissermaßen', 'des weiteren', 'darüber hinaus']
 VERBOTEN = [r'in diesem video', r'heute zeige ich', r'wusstest du', r'hallo und', r'willkommen zu', r'bleib dran', r'das erfährst du', r'es ist wichtig zu', r'zusammenfassend', r'die antwort wird dich']
-DREHUNG = r'\b(aber|nur:|doch|trotzdem|dafür|deshalb|also|denn|statt|und danach|jetzt kommt|das problem|der haken)\b'
+DREHUNG = r'\b(aber|nur:|doch|trotzdem|dafür|deshalb|also|denn|statt|und danach|das problem)\b'  # „Jetzt kommt der Haken“ zählt nicht: Formel, siehe skript_woche.py
 muss, rat = [], []
 ok = lambda b, t, ziel: ziel.append(('✓' if b else '✗', t))
 
@@ -36,15 +36,15 @@ ok(bool(tw) and sum(nennt(s) for s in saetze) >= 2, f'Thema mindestens 2× gesag
 rw = {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{5,}', regel)} - {'nicht', 'nach', 'immer', 'diese', 'deine', 'werde', 'wurde', 'haben', 'einem', 'einen', 'einer'}
 gesagt = {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{5,}', flach)}
 ok(len(rw) >= 4 and len(rw & gesagt) >= 0.75 * len(rw), f'Regel wörtlich gesagt: Wörter aus „# Regel:“ fallen in der Stimme ({len(rw & gesagt)}/{len(rw)}{"; fehlt: " + ", ".join(sorted(rw - gesagt)[:4]) if rw - gesagt else ""})', muss)
-ok(laengen[0] <= 12, f'erster Satz höchstens 12 Wörter ({laengen[0]})', muss)
-ok(bool(set(re.findall(r'\w+', hook)) & DU), 'Zuschauer steckt in den ersten zwei Sätzen (du/dein …)', muss)
-ok(bool(re.search(ZAHL, hook)) or '?' in hook, 'Hook hat eine Zahl oder eine Frage', muss)
+ok(laengen[0] <= 12, f'erster Satz höchstens 12 Wörter ({laengen[0]})', rat)
+ok(bool(set(re.findall(r'\w+', hook)) & DU), 'Zuschauer steckt in den ersten zwei Sätzen (du/dein …) oder ein Mensch handelt', rat)
+ok(bool(re.search(ZAHL, hook)) or '?' in hook, 'Hook hat eine Zahl oder eine Frage', rat)
 ok(not any(re.search(v, flach.lower()) for v in VERBOTEN), 'keine Ankündigungs- oder Floskelsätze', muss)
 ok(90 <= n <= 240, f'90–240 Wörter, also höchstens etwa 80 s ({n})', muss)  # seit 06.12.2026 bis 80 s (Arman)
 ok(max(laengen) <= 22, f'kein Satz über 22 Wörter (längster {max(laengen)}: „{saetze[laengen.index(max(laengen))][:50]}…“)', muss)
-ok(flach.count('?') >= 1, f'mindestens eine Frage ({flach.count("?")})', muss)
+ok(flach.count('?') >= 1, f'mindestens eine Frage ({flach.count("?")})', rat)
 fremd = [j for j in JARGON if j in flach.lower()]
-ok(not fremd, f'kein Fachwort ohne Alltagswort ({", ".join(fremd) or "keins"})', muss)
+ok(not fremd, f'Fachwort sofort in Alltagswörtern erklärt? ({", ".join(fremd) or "keins gefunden"})', rat)
 zahlen = sorted({x for x in klein if re.search(r'\d', x) or re.match(ZAHLWORT, x) or x == 'null'})
 ok(len(zahlen) <= 8, f'höchstens 8 verschiedene Zahlen, alle aus der einen Kette ({len(zahlen)}: {", ".join(zahlen)})', muss)
 
@@ -102,8 +102,8 @@ ok(bool(fw) and traeger >= 0.6 * len(abschnitte), f'Faden zieht sich durch: Fade
 bild = len(re.findall(r'\b(wie ein|wie eine|stell dir|als ob|als würde|wie bei)\b|\bwie [A-ZÄÖÜ]\w+', flach))
 ok(bild <= 2, f'Vergleiche sparsam, nur zusätzlich zum klaren Satz ({bild}, höchstens 2)', rat)
 
-p = sum(1 for z, _ in muss if z == '✓') * 2 + sum(1 for z, _ in rat if z == '✓'); ges = len(muss) * 2 + len(rat)
 print(f'Skript-Prüfung: {n} Wörter · {len(saetze)} Sätze · etwa {n / 185 * 60:.0f} s bei 185 Wörtern/Min mit Pausen\n\nMUSS'); [print(' ', z, t) for z, t in muss]
-print('\nSOLL'); [print(' ', z, t) for z, t in rat]
-print(f'\n{p}/{ges} Punkte ({100 * p / ges:.0f} %) · freigabereif ab 85 % und ohne ✗ bei MUSS')
-sys.exit(0 if all(z == '✓' for z, _ in muss) and p / ges >= 0.85 else 1)
+print('\nHINWEISE (Denkanstöße, dürfen mit Grund stehen bleiben)'); [print(' ', '✓' if z == '✓' else '⚠', t) for z, t in rat]
+offen, denk = sum(z != '✓' for z, _ in muss), sum(z != '✓' for z, _ in rat)
+print(f"\n{'✓ kein MUSS offen' if not offen else f'✗ {offen} MUSS offen'} · {denk} Hinweise. Das sagt nichts darüber, ob die Geschichte packt: Nur-hören-Test machen.")
+sys.exit(1 if offen else 0)

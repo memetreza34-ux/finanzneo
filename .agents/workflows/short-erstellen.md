@@ -10,7 +10,7 @@ description: Neuen FinanzNeo-Short im Stil „Mix 2D“ bauen, von Thema und Skr
 4. `node scripts/kanal/short.mjs neu "<Titel>" --slug <slug>`, Register eintragen, Fakten recherchieren, `quellen.md` und Skript schreiben
 5. `node scripts/kanal/short.mjs skript <slug>` bis frei
 6. `node scripts/kanal/short.mjs stimme <slug>`
-7. `node scripts/kanal/short.mjs bau <slug>`, dann Motive und Szenen bauen
+7. `node scripts/kanal/short.mjs bau <slug> --ort <ort> --zeit <zeit>`, dann pro Abschnitt die sichtbare Veränderung festlegen, erst danach Motive und Szenen bauen
 8. `node scripts/kanal/short.mjs vorschau <slug>`, alle Kontaktbögen ansehen, verbessern, wiederholen
 9. `node scripts/kanal/short.mjs render <slug>` bis alles ✓
 10. Arman MP4 und Cover nennen. Nicht veröffentlichen.

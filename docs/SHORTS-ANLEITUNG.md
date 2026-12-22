@@ -1,6 +1,6 @@
 # Shorts bauen: Anleitung für jeden Agenten (Claude, Codex, Antigravity, Gemini …)
 
-Diese Datei reicht, um einen FinanzNeo-Short von der Idee bis zur MP4 zu bauen. Für Shorts (9:16) gilt sie **vor** den älteren Reel-Regeln. Das heißt ausdrücklich: **kein** `reel:create`, **keine** Flow-Bilder, **kein** schwarzer Hintergrund, **kein** 3-Phasen-Ablauf, **kein** Animations-Seal. Jeder Agent darf hier selbst animieren. Langvideos (`youtube/`) laufen weiter nach ihren eigenen Regeln.
+Diese Datei reicht, um einen FinanzNeo-Short von der Idee bis zur MP4 zu bauen. Rangfolge und Regelarten stehen in `PRODUKTION.md`. Das alte Reel-System gilt hier nicht: **kein** `reel:create`, **keine** Flow-Bilder, **kein** Pure-Black-Hintergrund, **kein** 3-Phasen-Ablauf, **kein** Animations-Seal. Jeder Agent darf hier selbst animieren. Langvideos: `docs/LANGVIDEO-STIL.md`.
 
 **So startet Arman einen Agenten** (Ordner `/Users/arman/FinanzNeo-Claud` öffnen, dann einfügen):
 > Bau einen neuen FinanzNeo-Short. Lies zuerst `docs/SHORTS-ANLEITUNG.md` ganz und halte dich genau daran. Thema: … (oder: wähle selbst). Zeig mir am Ende MP4 und Cover, nichts veröffentlichen.
@@ -25,7 +25,7 @@ Vorbilder zum Nachsehen, nie umbauen:
 | 2 | Ordner anlegen | `node scripts/kanal/short.mjs neu "Titel" --slug mein-thema` |
 | 3 | Fakten, Skript | `… skript mein-thema` |
 | 4 | Stimme | `… stimme mein-thema` |
-| 5 | Szenen bauen | `… bau mein-thema`, dann `Short.tsx` und `Zeichnungen.tsx` |
+| 5 | Szenen bauen | `… bau mein-thema --ort kueche --zeit abend`, dann `Short.tsx` und `Zeichnungen.tsx` |
 | 6 | Ansehen, verbessern | `… vorschau mein-thema` (mehrmals) |
 | 7 | Fertig rendern und prüfen | `… render mein-thema` |
 | 8 | Arman zeigen | MP4 und Cover nennen. **Nicht veröffentlichen, nicht mergen** |
@@ -39,24 +39,26 @@ Alltag, Geld, Überraschung. Es muss in Euro oder Zeit weh tun oder gut tun. Nic
 - **Jede Zahl braucht eine amtliche oder unabhängige Quelle**, am besten zwei. Link in `quellen.md`, Stand-Datum dazu. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
 - Zeitraum mitprüfen: Gilt die Regel heute noch? Gibt es neuere Werte? Unsicheres gehört als Einschränkung ins Bild oder fliegt raus.
 - Genau sein: Was das Bild zeigt (Uhrzeit, Betrag), muss zur Quelle passen. Durchschnitt heißt „im Schnitt“.
-- Skript nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md` (seit 29.11.2026 „Faden statt Stakkato“): zuerst `# Thema:` (das Wort fällt im ersten Satz), `# Regel:` (der eine Satz, den die Stimme wörtlich sagt) und `# Faden:` (ein Satz, Frage und Antwort), dann fünf Hooks und vier Bögen. Erzählen statt aufzählen, ein Beispiel läuft durch, jeder Abschnitt knüpft an den vorigen an. Präzise und direkt nach Vorbild-Messung (06.12.2026): Satz 1 nennt die Sache, dann eine Kette aus Ursache und Folge (ein Schritt pro Satz, bis 8 Zahlen), Wendepunkte ansagen, Metaphern nur im Bild. Seit 21.12.2026 „Abwechslung statt Schablone“: die Überraschung in Satz 1, ein Mensch handelt im Beispiel, Regel höchstens 16 Wörter, Spiegel-Schluss, Formeln wie „Jetzt kommt der Haken“ höchstens zweimal pro Woche. Vor dem Prüfer der Nur-hören-Test. Laut vorlesen. Der Prüfer muss ≥ 85 % zeigen, danach `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` ohne ✗.
+- Skript nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md` (seit 29.11.2026 „Faden statt Stakkato“): zuerst `# Thema:` (das Wort fällt im ersten Satz), `# Regel:` (der eine Satz, den die Stimme wörtlich sagt) und `# Faden:` (ein Satz, Frage und Antwort), dann fünf Hooks und vier Bögen. Erzählen statt aufzählen, ein Beispiel läuft durch, jeder Abschnitt knüpft an den vorigen an. Präzise und direkt nach Vorbild-Messung (06.12.2026): Satz 1 nennt die Sache, dann eine Kette aus Ursache und Folge (ein Schritt pro Satz, bis 8 Zahlen), Wendepunkte ansagen, Metaphern nur im Bild. Seit 21.12.2026 „Abwechslung statt Schablone“: die Überraschung in Satz 1, ein Mensch handelt im Beispiel, Regel höchstens 16 Wörter, Spiegel-Schluss, Formeln wie „Jetzt kommt der Haken“ höchstens zweimal pro Woche. Zuerst der Nur-hören-Test, laut vorlesen. Dann der Prüfer: ✗ bei MUSS stoppt, Hinweise sind Denkanstöße und dürfen mit Grund stehen bleiben. Der Wochenvergleich (`skript_woche.py`) läuft bei `stimme` und `pruefen` mit.
 - Keine Anlageberatung, keine Markennamen schlechtmachen.
 
 ### Schritt 4: Stimme
 Immer die Kanalstimme. **Nie eine andere Stimme, Referenz oder Engine**, auch nicht als Notlösung. Danach die Abschnitte in der Ausgabe ansehen: `text` unter 0,95 heißt, ein Wort wurde falsch gesprochen. Dann Satz umformulieren oder `--take <Abschnitt>:<Take>`. Die Stimme braucht einen Mac mit Apple-Grafikchip. In einer Cloud-Sandbox geht sie nicht: Skript fertig machen, anhalten und Arman sagen, dass Schritt 4 lokal laufen muss.
 
 ### Schritt 5: Szenen
-`bau` legt ein Gerüst an: eine Szene pro Skript-Abschnitt, mit echten Sprechzeiten. Jetzt alle `PLATZHALTER` ersetzen.
+Zuerst entscheiden, **wo und wann der Short spielt**: `bau <slug> --ort kueche --zeit abend` (oder `--ort eigen` für einen selbst gezeichneten Hintergrund). Ohne Angabe zeigt `bau`, was in dieser Woche noch frei ist. Das Gerüst enthält nur Zeiten und den gesprochenen Text je Abschnitt, bewusst **keine** Beispielmotive, Zahlen oder Klänge.
 
-- **Bausteine:** `src/shorts/kern.tsx` (Grund, Linie, Szene, Auf, Zahl, Titel, Untertitel, Quelle, Beleg, LinienChart, Klang, Tonspur). Nicht kopieren, importieren.
-- **Seit 21.12.2026 zusätzlich:** `src/shorts/welt.tsx` (`<Welt ort zeit wetter>` statt `<Grund>`), `src/shorts/figuren.tsx` (`<Mensch {...FIGUREN.name}>`) und `src/shorts/bewegung.tsx` (Kamera, Schwenk, Springtext, Flugbahn, Objekt3D). Regeln in `docs/FINANZNEO-SHORTS-STIL.md`, Abschnitt „Welten und Bewegung“. Vor dem Rendern `python3 scripts/kanal/welt_woche.py reels/<wochenordner>` ohne ✗.
-- **Motive:** `src/shorts/motive.tsx`, Bilder in `docs/shorts/motive.png`. Wiederverwenden ist gut, aber **mindestens drei neue Motive** pro Short in `Zeichnungen.tsx`. Danach in `motive.tsx` und `Katalog.tsx` nachtragen und `… motive` laufen lassen.
+Vor dem Zeichnen pro Abschnitt den Platzhalter „Sichtbare Veränderung“ beantworten: Was ist am Ende dieses Satzes anders zu sehen als am Anfang? Erst dann Motiv und Bewegung wählen. Abschnitte sind Sinnabschnitte, keine Schnittvorgabe: Szenen dürfen zusammengelegt oder geteilt werden.
+
+- **Bausteine:** `src/shorts/kern.tsx` (Linie, Szene, Auf, Zahl, Titel, Untertitel, Quelle, Beleg, LinienChart, Klang, Tonspur; `Grund` nur noch als leere Fläche für eigene Hintergründe). Nicht kopieren, importieren.
+- **Orte, Menschen, Bewegung:** `src/shorts/welt.tsx` (`<Welt ort zeit wetter>`), `src/shorts/figuren.tsx` (`<Mensch {...FIGUREN.name}>`) und `src/shorts/bewegung.tsx` (Kamera, Schwenk, Springtext, Flugbahn, Objekt3D). Regeln in `docs/FINANZNEO-SHORTS-STIL.md`, Abschnitt „Welten und Bewegung“.
+- **Motive:** `src/shorts/motive.tsx`, Bilder in `docs/shorts/motive.png`. Wiederverwenden ist gut, aber jeder Short bekommt **eigene neue Motive** in `Zeichnungen.tsx` (Richtwert drei). Danach in `motive.tsx` und `Katalog.tsx` nachtragen und `… motive` laufen lassen.
 - **Neue Motive zeichnen:** SVG-Komponente, Nullpunkt Mitte unten, Kontur `F.k` mit 6 px, zwei Schattentöne, ein Glanzstrich, einzelne Teile beweglich über Props. Höchstens 730 px hoch und 1000 px breit. Grün = gut oder Bank, Rot = schlecht, Amber = Geld und Licht. Mindestens ein Motiv hat Augen und eine Stimmung.
 - **Zeitpunkte nur aus der Stimme:** `t(zeile, 'wortanfang')`, nie geschätzte Sekunden. Bewegung passiert auf dem Wort.
-- **Bewegung:** Gezeichnetes über `zweier(s)`, Schwung über `schwung`, Wege über `lauf`. Alle 1–2 Sekunden passiert etwas Sichtbares, das den Satz **erklärt**. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
+- **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Alle 1–2 Sekunden passiert etwas Sichtbares, das den Satz **erklärt**. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
 - **Beleg:** mindestens ein echter Ausschnitt (Gesetz, Behörde, Statistik) als `public/reels/<slug>/beleg-….png`, ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
 - **Chart:** echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet.
-- **Finale:** Rückgriff auf den Anfang, dann „Folge finanzneo für mehr.“
+- **Finale:** Spiegel-Schluss, der auf den Anfang zeigt. Ein Folge-Satz nur mit eigenem Grund („damit du keine Frist verpasst“).
 - **Cover:** ein Motiv-Vergleich, 3–6 Wörter, eine Zahl. Muss ohne Ton verständlich sein.
 
 ### Schritt 6: Ansehen (Pflicht)
@@ -86,7 +88,7 @@ Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sag
 - Avatar oder Sprecherfigur
 - Dateien auf dem Mac-Speicher statt auf der SSD
 
-Was er mag: dunkelgrüne Bühne mit Neon-Linie, selbst gezeichnete 2D-Motive mit Humor (Motte in der Geldbörse, schlafendes Geldbündel), eine große Zahl im Takt, echte Belege, klare Geschichte.
+Was er mag: Neon-Linie als Erkennungszeichen, wechselnde Orte und Menschen, selbst gezeichnete 2D-Motive mit Humor (Motte in der Geldbörse, schlafendes Geldbündel), eine große Zahl im Takt, echte Belege, klare Geschichte.
 
 ## Grenzen
 - `package.json`, `package-lock.json`, `AGENTS.md`, `CLAUDE.md`, `src/brand/`, `scripts/lib/` und Validatoren sind geschützt: nicht ändern. Ein Short braucht dort nichts.

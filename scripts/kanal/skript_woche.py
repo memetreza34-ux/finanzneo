@@ -63,9 +63,10 @@ def main(args):
     print(f"\nBAUPLAN\n  {'✓' if ok else '✗'} Regel steht nicht in jedem Skript an derselben Stelle (gleiche Stelle: {gleich} von {len(sk)})")
     anf = [re.findall(r'\w+', s['saetze'][0].lower())[:2] for s in sk]
     art = ['Frage' if s['saetze'][0].endswith('?') else 'Aussage' for s in sk]
-    print(f"  {'✓' if art.count('Aussage') <= len(sk) - 2 else '✗'} Hooks wechseln die Form: {art.count('Frage')} Fragen, {art.count('Aussage')} Aussagen")
-    fehler += art.count('Aussage') > len(sk) - 2
-    print(f"\n{'Abwechslungsreich.' if not fehler else f'{fehler} ✗: Die Woche klingt nach Schablone. Erst umschreiben, dann Stimme.'}")
+    form_ok = len(sk) < 4 or art.count('Aussage') <= len(sk) - 2  # bei 2–3 Skripten sagt die Mischung noch nichts
+    print(f"  {'✓' if form_ok else '✗'} Hooks wechseln die Form: {art.count('Frage')} Fragen, {art.count('Aussage')} Aussagen")
+    fehler += not form_ok
+    print(f"\n{'Abwechslungsreich.' if not fehler else f'{fehler} ✗: Die Woche klingt nach Schablone. Umschreiben oder bewusst begründen.'}")
     sys.exit(1 if fehler else 0)
 
 

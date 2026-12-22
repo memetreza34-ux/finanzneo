@@ -53,7 +53,7 @@ Fünf Hooks schreiben, den stärksten nehmen. Gute Muster: Preisschild („Vierz
 ## Regeln für Sätze
 - **Du** etwa alle 40 Wörter. Nie „man“, nie „Verbraucher“.
 - **Verben statt Hauptwörter:** „Der Preis springt“ statt „Es erfolgt eine Preisanhebung“.
-- **Kein Fachwort.** Marge heißt „was hängen bleibt“.
+- **Kein Fachwort ohne Erklärung.** Nötiges Fachwort nennen und sofort in Alltagswörtern erklären („Marge, also was hängen bleibt“), sonst weglassen.
 - **Ein Vergleich aus dem Alltag** ist erlaubt, aber nur zusätzlich zum klaren Satz (siehe „Präzise und direkt“).
 - **Ein trockener Nebensatz mit Humor**, nie auf Kosten des Zuschauers.
 - **Ehrlich bleiben**, aber knapp: Durchschnitt heißt „im Schnitt“. Was unsicher ist, fliegt raus, statt mit drei Einschränkungen gesprochen zu werden.
@@ -132,11 +132,13 @@ Das Bild darf dabei die Sporttasche, die Kette und den Liegestuhl zeigen. Die St
 ## Ablauf
 1. `# Thema:`, Faden-Satz, fünf Hooks, vier Bögen → `1-script/script.txt`
 2. **Laut vorlesen.** Wo du vor jedem Satz neu Luft holst, ist es zu abgehackt. Wo du beim Lesen nicht weißt, warum jetzt dieser Satz kommt, fehlt der Staffelstab. Wo man ein Bild deuten muss, um die Regel zu verstehen, fehlt der direkte Satz.
-3. `python3 scripts/kanal/skript_pruefen.py <script.txt>`: frei ab 85 % und ohne ✗ bei MUSS. Danach für die ganze Woche `python3 scripts/kanal/skript_woche.py reels/<wochenordner>`: ohne ✗ (seit 21.12.2026)
+3. `python3 scripts/kanal/skript_pruefen.py <script.txt>`: ✗ bei MUSS stoppt, Hinweise mit Verstand lesen. Dann die Woche vergleichen: `python3 scripts/kanal/skript_woche.py reels/<wochenordner>`
 4. Jede Aussage mit Quelle in `quellen.md`
 5. Erst dann Stimme. Ein gutes Skript ist billiger als zehn Renderläufe.
 
 Der Prüfer misst Handwerk, Faden, Thema und Regel, aber nicht, ob die Geschichte packt und ob man sie ohne Bild versteht. Das entscheiden das laute Lesen und der Nur-hören-Test. **Ein hoher Prüfwert ist kein Beweis für ein gutes Skript.** Erst den Nur-hören-Test machen, dann den Prüfer.
+
+**Warum es seit 22.12.2026 keine Prozent-Hürde mehr gibt:** Nachgemessen lief die Punktzahl gegen Armans Urteil. Das freigegebene Vorbild Girokonto-Zinsen bekam 70 %, die Woche 21.–27.12., die ihm nicht gefiel, 96–98 %. Drei der sieben Hooks, die unten als besser empfohlen werden, scheiterten an MUSS-Regeln (kein „du“ in den ersten zwei Sätzen, erster Satz über 12 Wörter). MUSS ist jetzt nur noch, was Arman ausdrücklich verlangt hat oder was sich eindeutig messen lässt: Faden, Thema, Regel, Länge, keine Floskeln, höchstens 22 Wörter pro Satz, höchstens acht Zahlen. Hook-Form, „du“, Fragezeichen und Fachwörter sind Hinweise.
 
 ## Abwechslung statt Schablone (seit 21.12.2026)
 Arman nach der Woche 21.–27.12.: Die Skripte gefallen ihm nicht, sie müssen besser werden. Gemessen mit dem neuen `scripts/kanal/skript_woche.py`: Alle 7 Skripte folgen derselben Schablone. Der Einzel-Prüfer gab trotzdem 91–100 %, weil er jedes Skript allein ansieht und genau diese Schablone belohnt.
@@ -158,7 +160,7 @@ Arman nach der Woche 21.–27.12.: Die Skripte gefallen ihm nicht, sie müssen b
 4. **Formeln wechseln.** „Jetzt kommt der Haken“, „Also:“, „Nimm …“, „Aber was …?“ und „Folge finanzneo für mehr.“ höchstens zweimal pro Woche. Andere Wendungen: „Und genau das vergessen viele“, „Der Trick dabei:“, „Nur eine Sache stimmt nicht“, „Bis hierhin klingt das gut“, „Das Gemeine daran:“.
 5. **Bauplan frei.** Die vier Bögen bleiben, aber die Reihenfolge wechselt: Haken zuerst, Rechnung zuerst, Irrtum zuerst, Geschichte zuerst. Die Regel steht nicht jede Woche als Satz 4.
 6. **Spiegel-Schluss statt „Also:“.** Zwei kurze Sätze, die auf den Anfang zeigen („Erst klicken, dann kleben.“). Der Folge-Satz hat jedes Mal einen eigenen Grund („damit du keine Frist verpasst“).
-7. **Wochen-Check vor der Stimme:** `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` muss ohne ✗ sein. Erst dann `skript_pruefen.py` für jedes Skript.
+7. **Wochen-Check vor der Stimme:** `python3 scripts/kanal/skript_woche.py reels/<wochenordner>`. Jedes ✗ umschreiben oder bewusst begründen. `short.mjs stimme` zeigt das Ergebnis von selbst.
 
 **Hooks der Woche, alt und neu:**
 

@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {test} from 'node:test';
+
+const REGELN = readFileSync('docs/FINANZNEO-SKRIPT-UND-STIMME.md', 'utf8');
+const pruefe = (skript: string) => {
+  const d = mkdtempSync(join(tmpdir(), 'skript-'));
+  try { const p = join(d, 's.txt'); writeFileSync(p, skript); const r = spawnSync('python3', ['scripts/kanal/skript_pruefen.py', p], {encoding: 'utf8'}); return {code: r.status, aus: r.stdout + r.stderr}; } finally { rmSync(d, {recursive: true, force: true}); }
+};
+const KOPF = '# Thema: Widerrufsrecht\n# Regel: Online gekaufte Ware kannst du vierzehn Tage lang widerrufen, ab dem Tag der Ankunft.\n# Faden: Reicht es, ein Online-Geschenk zurückzuschicken? Nein, du musst dem Shop den Widerruf ausdrücklich erklären.\n';
+const REST = `Beim Widerrufsrecht gilt eine klare Regel: Online gekaufte Ware kannst du vierzehn Tage lang widerrufen, ab dem Tag der Ankunft.
+Lena hat ihrem Bruder einen Pulli bestellt, und am zehnten Dezember klingelt der Paketbote.
+
+Der Pulli ist zu klein, also klebt sie das Paket wieder zu und bringt es zur Post.
+Aber ein Paket ohne Erklärung zählt nach dem Gesetz nicht.
+
+Deshalb muss jeder Onlineshop einen Knopf haben, auf dem Vertrag widerrufen steht.
+Ein Klick, und Lena hat ihren Widerruf schwarz auf weiß.
+
+Danach muss der Shop ihr das Geld zurückzahlen, sobald der Pulli wieder bei ihm ist.
+Das Widerrufsrecht hilft also nur, wenn man es auch ausspricht.`;
+
+// Die Hook-Tabelle im Regelwerk empfiehlt genau diese Sätze. Der Prüfer darf seine eigenen Vorbilder nicht sperren.
+const hooks = REGELN.slice(REGELN.indexOf('**Hooks der Woche, alt und neu:**')).split('\n').filter((z) => /^\| [A-ZÄÖÜ][^|]+\|[^|]+\|[^|]+\|$/.test(z) && !z.startsWith('| Short')).map((z) => z.split('|')[3].trim()).slice(0, 7);
+
+test('alle im Regelwerk empfohlenen Hooks sind ohne MUSS-Fehler möglich', () => {
+  assert.equal(hooks.length, 7);
+  for (const h of hooks) { const r = pruefe(`${KOPF}\n${h}\n\n${REST}\n`); assert.equal(r.code, 0, `${h}\n${r.aus}`); }
+});
+
+test('klare Fehler stoppen weiterhin', () => {
+  const gut = `${KOPF}\n${hooks[5]}\n\n${REST}\n`;
+  assert.equal(pruefe(gut).code, 0);
+  assert.equal(pruefe(gut.replace(/# Regel:.*\n/, '')).code, 1, 'Regel fehlt');
+  assert.equal(pruefe(gut.replace(/# Faden:.*\n/, '')).code, 1, 'Faden fehlt');
+  assert.equal(pruefe(gut.replace(/# Thema:.*\n/, '')).code, 1, 'Thema fehlt');
+  assert.equal(pruefe(`${gut}\nWusstest du das schon?`).code, 1, 'Floskel');
+  assert.equal(pruefe(`${KOPF}\n${hooks[5]}\n`).code, 1, 'zu kurz');
+  assert.equal(pruefe(`${gut}\n${'und noch ein Wort '.repeat(8)}.`).code, 1, 'Satz zu lang');
+});
+
+test('Fachwort ist ein Hinweis, keine Sperre', () => {
+  const r = pruefe(`${KOPF}\n${hooks[5]}\n\n${REST}\nDie Rendite, also was übrig bleibt, ändert sich dadurch nicht.\n`);
+  assert.equal(r.code, 0, r.aus);
+  assert.match(r.aus, /⚠ Fachwort sofort.*rendite/);
+});
