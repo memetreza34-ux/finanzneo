@@ -4,6 +4,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {pruefe} from './fakten.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const FORMATE = ['Short', 'Langvideo'], STATUS = /^(Idee|vorrecherchiert|verworfen|in Produktion \(Nr\. \d+\))$/;
@@ -35,7 +36,8 @@ export const aehnliche = (titel, text, weitere = []) => {
   return alle.map((a) => ({wo: a.wo, titel: a.titel, gemeinsam: [...suche].filter((w) => staemme(a.wort).has(w) || eng(a.wort).includes(w))})).filter((a) => a.gemeinsam.length).sort((a, b) => b.gemeinsam.length - a.gemeinsam.length);
 };
 
-export const formfehler = (text) => {
+// beleg(id) liefert den Text von recherche/<id>.md, falls es ihn gibt
+export const formfehler = (text, beleg = () => '') => {
   const d = lesen(text), f = [];
   if (!d.register.length) f.push('Tabelle „## Register“ nicht gefunden');
   if (!d.ideen.length) f.push('Tabellen unter „## Ideenvorrat“ nicht gefunden');
@@ -46,11 +48,14 @@ export const formfehler = (text) => {
     else if (!STATUS.test(i.status)) f.push(`${i.id}: Status „${i.status}“ unbekannt`);
     const nr = /Nr\. (\d+)/.exec(i.status ?? '')?.[1];
     if (nr && !d.register.some((r) => r.nr === Number(nr))) f.push(`${i.id}: Registerzeile Nr. ${nr} fehlt`);
-    if (i.status === 'vorrecherchiert' && new Set(d.karten[i.id]?.match(/https?:\/\/[^\s)]+/g) ?? []).size < 2) f.push(`${i.id}: vorrecherchiert, aber keine Karte mit mindestens zwei Links`);
+    if (i.status === 'vorrecherchiert' && (!d.karten[i.id] || new Set(`${d.karten[i.id]}\n${beleg(i.id)}`.match(/https?:\/\/[^\s)]+/g) ?? []).size < 2)) f.push(`${i.id}: vorrecherchiert, aber keine Karte mit mindestens zwei Links (in der Karte oder in recherche/${i.id}.md)`);
+    if (beleg(i.id)) for (const x of pruefe({quellen: beleg(i.id), karte: true}).fehler) f.push(`recherche/${i.id}.md: ${x}`);
   }
   for (const id of Object.keys(d.karten)) if (!d.ideen.some((i) => i.id === id)) f.push(`Karte ${id} hat keine Zeile im Ideenvorrat`);
   return f;
 };
+
+export const belegDatei = (id) => { const p = join(REPO, 'recherche', `${id}.md`); return existsSync(p) ? readFileSync(p, 'utf8') : ''; };
 
 function uebersicht(text) {
   const d = lesen(text), einsortiert = d.welten.flatMap((w) => w.nummern), zaehl = (l, k) => FORMATE.map((x) => `${x} ${l.filter((i) => i[k] === x).length}`).join(', ');
@@ -68,6 +73,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const t = aehnliche(titel, text, alt).slice(0, 8);
     console.log(t.length ? t.map((x) => `${x.wo}: ${x.titel}  (gemeinsam: ${x.gemeinsam.join(', ')})`).join('\n') : 'Keine gemeinsamen Wörter gefunden.');
     console.log('\nNur ein Wortvergleich: Gleiche Themen mit anderen Wörtern findet er nicht. Register und Vorrat trotzdem kurz durchsehen.');
-  } else if (befehl === 'pruefen') { const f = formfehler(text); console.log(f.length ? f.map((x) => `✗ ${x}`).join('\n') : '✓ Register und Vorrat sind formal in Ordnung (keine Aussage über die Qualität der Themen)'); process.exit(f.length ? 1 : 0); }
+  } else if (befehl === 'pruefen') { const f = formfehler(text, belegDatei); console.log(f.length ? f.map((x) => `✗ ${x}`).join('\n') : '✓ Register und Vorrat sind formal in Ordnung (keine Aussage über die Qualität der Themen)'); process.exit(f.length ? 1 : 0); }
   else { console.log('Aufruf: node scripts/kanal/themen.mjs uebersicht | aehnlich "Titel" | pruefen'); process.exit(1); }
 }

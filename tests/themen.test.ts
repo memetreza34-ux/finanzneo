@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 // @ts-expect-error reines JS-Modul ohne Typen
-import {aehnliche, formfehler, imRegister, lesen} from '../scripts/kanal/themen.mjs';
+import {aehnliche, belegDatei, formfehler, imRegister, lesen} from '../scripts/kanal/themen.mjs';
 
 const zeile = (id: string, status: string, format = 'Short') => `| ${id} | Titel ${id} | Frage? | Sicht | Bild | ${format} | mittel | Gesetz | ${status} |`;
 const datei = (ideen: string[], karten = '') => `# Register
@@ -34,7 +34,7 @@ ${karten}
 
 test('Das echte Themen-Register ist formal in Ordnung und vollständig einsortiert', () => {
   const text = readFileSync('THEMEN-REGISTER.md', 'utf8'), d = lesen(text);
-  assert.deepEqual(formfehler(text), []);
+  assert.deepEqual(formfehler(text, belegDatei), []);
   assert.equal(d.welten.length, 6);
   const nummern = d.welten.flatMap((w: {nummern: number[]}) => w.nummern);
   assert.equal(new Set(nummern).size, nummern.length, 'eine Nummer steht in zwei Themenwelten');

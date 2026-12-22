@@ -36,7 +36,7 @@ Vorbilder zum Nachsehen, nie umbauen:
 Idee aus dem Vorrat in `THEMEN-REGISTER.md` nehmen oder über einen der Fundwege dort suchen. Danach Themenprüfung, Bildprobe und Vorrecherche, alle in derselben Datei. Trägt das Thema mehr als eine Ursache, ist es eher ein Langvideo. Nichts wiederholen, was im Register steht. Zeile mit Status „in Arbeit“ eintragen.
 
 ### Schritt 3: Fakten und Skript
-- **Jede Zahl braucht eine amtliche oder unabhängige Quelle**, am besten zwei. Link in `quellen.md`, Stand-Datum dazu. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
+- **Jede Zahl und jede entscheidende Behauptung braucht einen Beleg mit Fundstelle** in `quellen.md`. Form, Aussagetypen und Quellenwahl: `docs/FAKTEN.md`. Eine zuständige Quelle reicht, bei Strittigem eine zweite. Liegt eine Vorrecherche vor: `neu … --idee T14`. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
 - Zeitraum mitprüfen: Gilt die Regel heute noch? Gibt es neuere Werte? Unsicheres gehört als Einschränkung ins Bild oder fliegt raus.
 - Genau sein: Was das Bild zeigt (Uhrzeit, Betrag), muss zur Quelle passen. Durchschnitt heißt „im Schnitt“.
 - Skript nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md` (seit 29.11.2026 „Faden statt Stakkato“): zuerst `# Thema:` (das Wort fällt im ersten Satz), `# Regel:` (der eine Satz, den die Stimme wörtlich sagt) und `# Faden:` (ein Satz, Frage und Antwort), dann fünf Hooks und vier Bögen. Erzählen statt aufzählen, ein Beispiel läuft durch, jeder Abschnitt knüpft an den vorigen an. Präzise und direkt nach Vorbild-Messung (06.12.2026): Satz 1 nennt die Sache, dann eine Kette aus Ursache und Folge (ein Schritt pro Satz, bis 8 Zahlen), Wendepunkte ansagen, Metaphern nur im Bild. Seit 21.12.2026 „Abwechslung statt Schablone“: die Überraschung in Satz 1, ein Mensch handelt im Beispiel, Regel höchstens 16 Wörter, Spiegel-Schluss, Formeln wie „Jetzt kommt der Haken“ höchstens zweimal pro Woche. Zuerst der Nur-hören-Test, laut vorlesen. Dann der Prüfer: ✗ bei MUSS stoppt, Hinweise sind Denkanstöße und dürfen mit Grund stehen bleiben. Der Wochenvergleich (`skript_woche.py`) läuft bei `stimme` und `pruefen` mit.
@@ -69,7 +69,7 @@ Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sag
 - [ ] Versteht man jede Szene ohne Ton in einer Sekunde?
 - [ ] Genau ein Motiv (oder ein klarer Vergleich) und eine Zahl pro Moment?
 - [ ] Steht alles auf der Linie, nichts schwebt oder ist abgeschnitten?
-- [ ] Passt jede Zahl im Bild zur gesprochenen Zahl und zur Quelle?
+- [ ] Stimmt das Bild mit den Zahlen überein? Die sieben Punkte „Sichtprüfung“ in `docs/FAKTEN.md`, danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`
 - [ ] Text: keine Tippfehler, Umlaute richtig, nichts ragt über den Rand.
 - [ ] Sieht es anders aus als die letzten fünf Shorts (`reels/STIL-REGISTER.md`)?
 

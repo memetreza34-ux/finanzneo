@@ -36,7 +36,7 @@ Richtwerte aus C (zum Beispiel Wörter im ersten Satz, Prüfpunkte, Zahl der Mot
 ## Gilt immer
 
 - **Ein durchgehender Lauf:** Der Agent arbeitet von Recherche bis MP4 selbstständig und zeigt Arman das Ergebnis. **Vorher fragen** bei: Veröffentlichen, Merge, Force-Push, Löschen, Kosten über dem Flow-Budget.
-- **Fakten:** Jede Zahl hat eine amtliche oder unabhängige Quelle mit Stand-Datum in `quellen.md`. Keine Zahl aus dem Gedächtnis.
+- **Fakten:** Jede Zahl und jede entscheidende Behauptung hat einen Beleg mit Fundstelle in `quellen.md`, nach `docs/FAKTEN.md`. Keine Zahl aus dem Gedächtnis. Ein grüner Prüfer beweist keine Wahrheit.
 - **Stimme:** nur die Kanalstimme aus `youtube/_kanal/stimme/`. Schnitte und Untertitel folgen den echten Wortzeiten.
 - **Kanalidentität und Themen:** Versprechen, Ton, Themenwelten und Umfang in `docs/CONTENT-SCOPE.md` (Versprechen von Arman bestätigt, der Rest von Teil 1 ist Arbeitsgrundlage, keine Pflicht). Vor jedem Video `THEMEN-REGISTER.md` prüfen und eintragen.
 - **Rückschau:** Erkenntnisse nach jedem Video in `VERBESSERUNGEN.md` und als Änderung in der passenden Quelle.

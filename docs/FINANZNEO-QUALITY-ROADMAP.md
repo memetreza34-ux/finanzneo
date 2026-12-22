@@ -100,6 +100,32 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 
 **Commit:** `4e3dff50` auf `improvement/finanzneo-quality-v4`
 
+## Phase 07 — Faktenprüfung und Quellen
+
+**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+
+**Festgestellte Probleme**
+- `short.mjs pruefen` zählte nur Links und Tabellenzeilen. Falsche Zahl, falsches Jahr, falsche Quelle oder andere Zahl im Bild fielen nicht auf.
+- Langvideos hatten gar keine Faktenprüfung, nur eine Textregel.
+- Die Prüfung kam nach dem Rendern, also nach Stimme und Bild.
+- Eigene Karten aus Phase 03 waren an vier Stellen ungenau: T21 (Vergütung fällt weg heißt nicht, dass abgeschaltet wird; kleine Anlagen erst mit Smart Meter), T06 (Segment „Ausland“ enthält Dienste in Frankfurt; „bereinigt“ nicht erklärt), T16 (Ausschlagen geht nur in einer Frist), T14 (Rechnung aufs Jahr fehlte, „keine Rolle“ war Verbandsaussage).
+
+**Umgesetzte Lösungen**
+- `docs/FAKTEN.md`: Belegform, zehn Aussagetypen, Quellenwahl, Fehler und Hinweise, Sichtprüfung, Grenzen. Eine zuständige Quelle reicht, keine pauschale Zwei-Quellen-Pflicht.
+- `scripts/kanal/fakten.mjs` und `zahlen.mjs`: gleichen Belege mit Skript, großen Zahlen, Titeln und Posting-Texten ab, lesen deutsche Zahlen auch als Wort, rechnen nach. `--links` sucht die Zahl auf der verlinkten Seite.
+- Eingebaut vor der Stimme (`stimme.py`, Shorts und Langvideos) und in `short.mjs skript` und `pruefen`. Langvideos: Aufruf im Ablauf von `docs/LANGVIDEO-STIL.md`.
+- `recherche/`: Belege der fünf Favoriten im selben Format, `short.mjs neu … --idee T14` übernimmt sie.
+
+**Prüfergebnisse:** 210 von 210 Tests (26 neu, darunter alle 13 Negativfälle mit künstlichen Daten), Lint, Typecheck und alle 14 Einzelprüfungen grün. Probe mit einem alten Short in einer Kopie: keine Fehlalarme bei harten Fehlern, dafür ein bisher unbemerkter Satz ohne Beleg. Alte Videos bleiben unverändert und werden weiter nach der alten Regel beurteilt.
+
+**Offene Fragen und Risiken**
+- Ein Fehler, der in Wert, Zitat und Skript gleich ist, bleibt unbemerkt. `geprüft` und die Sichtprüfung sind Selbstauskünfte des Agenten.
+- Größenverhältnisse, Vorzeichen, Brüche in Worten und PDF-Inhalte sind Handarbeit.
+- Bei Langvideos stoppt nur die Stimme automatisch, der letzte Lauf vor der Abgabe ist eine Regel im Ablauf.
+- Das Format ist an künstlichen Daten und einem alten Short erprobt, noch nicht an einer neuen Produktion.
+
+**Commit:** siehe Verlauf von `improvement/finanzneo-quality-v4`
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -112,7 +138,7 @@ Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser R
 - Nach 08, 11 und 14 je eine kostenlose lokale Standbild-Reihe, kein Video.
 - Übernommen für spätere Phasen: Bildplan vor dem Code (08), Urteilssammlung von Arman (19), Stummtest (08, 19), Blindvergleich von Varianten (09, 19).
 
-## Phasen 04 bis 22
+## Restliche Phasen
 
 Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine Entscheidungen. Lösungen, Prüfergebnisse und Commit werden beim Bearbeiten als eigener Abschnitt wie oben ergänzt.
 
@@ -121,7 +147,6 @@ Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine
 | 04 | Skriptsystem | Regelwerk besteht aus Schichten vom 25.11., 29.11., 06.12. und 21.12.; Zusammenfassen steht aus | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
 | 05 | Storytelling und Dramaturgie | Vier Bögen als Bauplan, Regel-Satz stand in 7 von 7 Skripten an derselben Stelle | wie 04 |
 | 06 | Hooks und Zuschauerbindung | keine Zuschauerdaten zu Shorts im Repo, Hook-Regeln beruhen auf 16 Vorbildern | wie 04 |
-| 07 | Faktenprüfung und Quellen | geprüft wird nur die Zahl der Links, nicht ob Skriptzahl und Quelle zusammenpassen | `quellen.md`, `scripts/kanal/short.mjs` |
 | 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach | `scripts/kanal/geruest.mjs` |
 | 09 | Designsystem und Markenidentität | Marke hängt an der Neon-Linie und an Zonen; Langvideo und Short teilen kaum Merkmale | `src/shorts/kern.tsx`, `src/langvideo/schlicht.tsx` |
 | 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt | `src/shorts/bewegung.tsx` |

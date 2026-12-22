@@ -36,11 +36,11 @@ Ergebnis: `_stimme/voiceover.wav` und `youtube/<projekt>/timing.json` (Wortzeite
 
 ## Ablauf
 0. SSD eingehängt? Sonst `hdiutil attach -nobrowse /Volumes/T7/FinanzNeo-Arbeit.sparsebundle`. Nie auf `main`, neuer Branch `youtube/<datum>-<slug>`. Alles bleibt auf der SSD.
-1. Thema: Themenprüfung, Bildprobe, Formatwahl und Vorrecherche nach `THEMEN-REGISTER.md`. Ein Langvideo braucht Ursachen, die aufeinander aufbauen, sonst wird es ein Short. Fakten: jede Zahl mit amtlicher oder unabhängiger Quelle und Stand-Datum in `youtube/<projekt>/quellen.md`. Keine Zahl aus dem Gedächtnis.
+1. Thema: Themenprüfung, Bildprobe, Formatwahl und Vorrecherche nach `THEMEN-REGISTER.md`. Ein Langvideo braucht Ursachen, die aufeinander aufbauen, sonst wird es ein Short. Fakten: Belege nach `docs/FAKTEN.md` in `youtube/<projekt>/quellen.md` (aus `recherche/Txx.md` kopieren oder neu anlegen). Keine Zahl aus dem Gedächtnis.
 2. Skript `youtube/<projekt>/_stimme/1-script/script.txt`: eine Zeile = ein Bildtakt, Leerzeile = Sinnabschnitt, `||` = Pause vor Pointe, „Kapitel eins: …“ als eigene Zeile.
-3. Stimme (siehe oben), währenddessen Folien bauen.
+3. Stimme (siehe oben), währenddessen Folien bauen. `stimme.py` prüft zuerst die Fakten und spricht nicht, solange ein harter Fehler offen ist.
 4. `youtube/<projekt>/Video.tsx`: Zeiten nur aus `timing.json`, nie geschätzt. Je Zeile eine Folie oder ein Schritt in einer Folie; jede Folie zeigt sofort etwas (nie leere Fläche). In `src/root/YouTubeCompositions.tsx` als 1920×1080, 30 fps eintragen.
-5. Vorschau: Standbilder mit `--scale=0.25`, Kontaktbogen wirklich als Bild ansehen. Dann voller Render mit `TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp npx remotion render …` nach `youtube/<projekt>/export/`, danach `scripts/kanal/pruefen.sh <video.mp4> out/<projekt>-pruefung`.
+5. Vorschau: Standbilder mit `--scale=0.25`, Kontaktbogen wirklich als Bild ansehen. Dann voller Render mit `TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp npx remotion render …` nach `youtube/<projekt>/export/`, danach `scripts/kanal/pruefen.sh <video.mp4> out/<projekt>-pruefung`. Zum Schluss `node scripts/kanal/fakten.mjs youtube/<projekt> --bild --links` und die Sichtprüfung aus `docs/FAKTEN.md`. Ohne ✓ keine Abgabe.
 6. Thumbnail dunkel mit 2D-Bildern, 3–4 Wörter, eine Zahl (`Cover.tsx`).
 7. Arman MP4 und Thumbnail zeigen. Nicht veröffentlichen, nicht mergen; Commit und Push nur, wenn Arman es sagt (Repo ist öffentlich).
 

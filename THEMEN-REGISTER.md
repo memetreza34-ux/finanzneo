@@ -114,22 +114,13 @@ Ein Langvideo ist kein gestreckter Short und keine Liste von Fakten. Grundlagen 
 
 ### Vorrecherche
 
-Ziel: wissen, ob das Thema trägt. Die Kontrolle jeder einzelnen Skriptzahl kommt später bei der Faktenprüfung (Phase 07).
+Ziel: wissen, ob das Thema trägt. Form der Belege, Aussagetypen und Quellenwahl stehen in `docs/FAKTEN.md`.
 
 1. Kernaussage in einem Satz aufschreiben.
 2. Die Stelle suchen, die es wissen muss: Gesetz, Behörde, Geschäftsbericht, Statistik, Studie. Medien helfen beim Finden und bei Fällen, Verbraucherzentralen bei Folgen für den Alltag, Archive bei Geschichte.
 3. **Seite öffnen und lesen.** Ein Suchergebnis ist keine Quelle.
 4. Nach dem Gegenbeispiel suchen: Wer widerspricht, wann stimmt es nicht, welche andere Kennzahl erzählt etwas anderes?
-5. Ergebnis als Karte festhalten (Muster unten) und jede Aussage kennzeichnen:
-
-| Kennzeichen | Bedeutung |
-|---|---|
-| **Tatsache** | steht in der gelesenen Quelle |
-| **Rechnung** | von uns gerechnet, Rechenweg dabei |
-| **Vermutung** | plausible Ursache, noch ohne Beleg |
-| **Meinung** | Bewertung mit Absender |
-| **Unbestätigt** | nur Medienbericht, Schätzung oder Suchergebnis |
-| **Veraltet schnell** | gilt nur mit Stand-Datum, vor Produktion neu prüfen (Zusatz) |
+5. Belege in `recherche/Txx.md` eintragen (Muster: `recherche/T14.md`), dazu eine kurze Karte wie unten. `node scripts/kanal/fakten.mjs recherche/Txx.md --links` prüft Form, Rechnung und ob die Zahl auf der Seite steht.
 
 Vermutungen und Unbestätigtes kommen nicht als Tatsache ins Skript. Trägt keine erreichbare Quelle die Kernaussage, wird das Thema umgebaut oder zurückgestellt.
 
@@ -151,7 +142,7 @@ Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status:
 
 | ID | Arbeitstitel | Zuschauerfrage | Perspektive | Bildidee | Format | Aufwand | Quellenarten | Status |
 |---|---|---|---|---|---|---|---|---|
-| T06 | Wovon lebt ein Flughafen? | Verdient ein Flughafen am Fliegen? | Jedes Geschäft im Haus hat eine andere Kasse | Flughafen im Querschnitt; das Licht wandert von der Startbahn durch Läden und Parkhaus bis ins Ausland | Langvideo | mittel | Geschäftsbericht, Investorenunterlagen | vorrecherchiert |
+| T06 | Womit verdient ein Flughafen Geld? Das Beispiel Fraport | Verdient ein Flughafen am Fliegen? | Jedes Geschäft im Haus hat eine andere Kasse | Flughafen im Querschnitt; das Licht wandert von der Startbahn durch Läden und Parkhaus bis ins Ausland | Langvideo | mittel | Geschäftsbericht, Investorenunterlagen | vorrecherchiert |
 | T07 | Eine Fabrik, zwei Marken | Steckt im billigen Produkt dasselbe wie im teuren? | Wer fremde Verpackungen füllt, lastet die eigenen Maschinen aus | Ein Fließband teilt sich, gleiche Ware bekommt zwei Kleider; ein zweites Band zeigt den Unterschied | Short | hoch | Herstellerangaben, Warentests, Geschäftsberichte | Idee |
 | T08 | Der Burger und das Grundstück | Verdient eine Fast-Food-Kette an Burgern oder an Miete? | Die Zentrale kann Vermieterin ihrer eigenen Filialen sein | Die Filiale wird angehoben, darunter liegt der Mietvertrag | Langvideo | mittel | Börsenpflichtbericht, Firmengeschichte | Idee |
 | T09 | Wer versichert die Versicherung? | Wer zahlt, wenn ein Sturm für eine Versicherung zu groß ist? | Ein Risiko wird weiterverkauft, bis es klein genug ist | Schirm unter Schirm unter Schirm, der Regen verteilt sich | Langvideo | mittel | Geschäftsberichte, Aufsicht, Schadenstatistik | Idee |
@@ -199,83 +190,47 @@ Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status:
 
 ## Vorrecherche: fünf Favoriten
 
-Gelesen am 22.12.2026. Es sind Themenkarten, keine Skripte und keine abgeschlossene Faktenprüfung.
+Quellen gelesen und Karten korrigiert am 22.12.2026. Es sind Themenkarten, keine Skripte. Die Belege stehen nur in `recherche/` und wandern mit `short.mjs neu … --idee T14` ins Video.
 
 ### T16 Das Erbe, das keiner will
 
-**Kernaussage:** Jeder Erbe darf ausschlagen, nur der Staat als gesetzlicher Erbe nicht.
+**Kernaussage:** Jeder andere Erbe darf ausschlagen, aber nur kurze Zeit. Der Staat als gesetzlicher Erbe darf es nicht.
 **Warum stark:** Eine Regel mit einer einzigen Ausnahme, ein Gegenstand (Schlüsselbund) trägt alles, der Schluss ist nicht zu erraten.
-
-| Aussage | Art | Quelle |
-|---|---|---|
-| Gibt es keine Verwandten, Ehe- oder Lebenspartner, erbt das Land des letzten Wohnsitzes, sonst der Bund | Tatsache | [§ 1936 BGB](https://www.gesetze-im-internet.de/bgb/__1936.html) |
-| „Der Fiskus kann die ihm als gesetzlichem Erben angefallene Erbschaft nicht ausschlagen“ | Tatsache | [§ 1942 Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__1942.html) |
-| Hamburg: die meisten dieser Nachlässe sind überschuldet; gehaftet wird nur mit dem Nachlass | Tatsache | [Finanzbehörde Hamburg](https://www.hamburg.de/politik-und-verwaltung/behoerden/finanzbehoerde/themen/fiskalerbschaften-261940) |
-| Baden-Württemberg 2025: 1.080 Fälle, 13,5 Mio. € ohne Grundstücksverkäufe (2024: 6,7 Mio. €) | Tatsache laut Ministerium, über Medien; veraltet schnell | [Stuttgarter Zeitung](https://www.stuttgarter-zeitung.de/lokales/baden-wuerttemberg/baden-wuerttemberg-so-viele-millionen-erbt-das-land-78823737.html) |
-| Sachsen: im Schnitt 1.155 Fälle pro Jahr (2020 bis 2022), rund 11 % mit Immobilien; Februar 2025 waren 93 Immobilien verkaufsreif, 74 davon wurden nicht angeboten | Tatsache; das Ministerium widerspricht der Kritik | [Rechnungshof Sachsen](https://www.rechnungshof.sachsen.de/JB2025-B2_Fiskalerbschaften.pdf) |
-
-**Gegencheck:** „Der Staat kassiert“ wäre falsch, oft kommt ein überschuldeter Nachlass. Es gibt keine gelesene Bundeszahl, nur Länder. Kein Rechtsrat zum Ausschlagen.
+**Belege:** `recherche/T16.md` (zehn Aussagen, fünf Paragrafen gelesen)
+**Gegencheck:** „Der Staat kassiert“ wäre falsch, oft kommt ein überschuldeter Nachlass, und er haftet nur damit. Zahlen gibt es nur für einzelne Länder. Kein Rechtsrat zum Ausschlagen.
+**Offen:** Originalzahl des Finanzministeriums Baden-Württemberg, eine Zahl für ganz Deutschland.
 
 ### T14 Der Kredit, der dich nicht kennt
 
-**Kernaussage:** Beim Pfandkredit haftet nur das Pfand, deshalb spielt dein Einkommen keine Rolle.
-**Warum stark:** Der Rollentausch ist sofort ein Bild. Die Verordnung liefert Preis, Frist und den überraschenden Schluss: Nicht abgeholter Überschuss geht an den Staat.
-
-| Aussage | Art | Quelle |
-|---|---|---|
-| Der Pfandleiher darf sich nur aus dem Pfand befriedigen; Laufzeit mindestens drei Monate | Tatsache | [Pfandleiherverordnung § 5](https://www.gesetze-im-internet.de/pfandlv/BJNR000580961.html) |
-| Verwertung frühestens einen Monat nach Fälligkeit, sofern der Kunde nicht früher zustimmt | Tatsache | dieselbe, § 9 |
-| Höchstens 1 % Zins im Monat plus gestaffelte Gebühr, bei 100 € höchstens 2,50 €; über 300 € ist die Gebühr frei | Tatsache | dieselbe, § 10 und Anlage |
-| 100 € kosten damit höchstens 3,50 € im Monat, in drei Monaten 10,50 € (ohne Kosten einer Verwertung) | Rechnung: 1,00 + 2,50; mal 3 | aus § 10 und Anlage |
-| Nicht abgeholter Überschuss geht nach drei Jahren (ab Jahresende) an die Behörde und verfällt dem Land | Tatsache | dieselbe, §§ 5 und 11 |
-| Einkommen und Schufa spielen keine Rolle; Schmuck wird am häufigsten beliehen | Aussage des Verbands | [ZDFheute](https://www.zdfheute.de/ratgeber/pfandleihe-pfandleihhaus-pfandkredit-darlehen-100.html) |
-| Rund 90 % werden wieder abgeholt | Unbestätigt, nur Suchergebnis | – |
-
-**Gegencheck:** Klingt schnell wie Werbung. Der Preis muss gleich stark vorkommen: Aufs Jahr gerechnet ist das teuer. Nicht direkt neben T16 zeigen, beide enden beim Staat.
+**Kernaussage:** Beim Pfandkredit haftet nur das Pfand, deshalb wird dein Einkommen nicht geprüft.
+**Warum stark:** Der Rollentausch ist sofort ein Bild. Die Verordnung liefert Preis, Frist und den überraschenden Schluss: Nicht abgeholter Überschuss geht nach Jahren an das Land.
+**Belege:** `recherche/T14.md` (elf Aussagen, Verordnung vollständig gelesen)
+**Gegencheck:** Klingt schnell wie Werbung. Der Preis muss gleich stark vorkommen: 100 € kosten höchstens 3,50 € im Monat, einfach hochgerechnet 42 % im Jahr. Nicht direkt neben T16 zeigen, beide enden beim Staat.
+**Offen:** Wie viele Pfänder abgeholt werden („90 %“) ist unbestätigt. Über 300 € hängt die Gebühr vom Pfandhaus ab.
 
 ### T21 Strom, den man loswerden muss
 
 **Kernaussage:** Der Börsenpreis wird negativ, wenn zu viel Strom da ist und ein Teil der Anlagen trotzdem weiterläuft.
 **Warum stark:** Ein Preis unter null widerspricht allem, was man über Preise weiß, und Ware, die sofort weg muss, versteht jeder.
+**Belege:** `recherche/T21.md` (elf Aussagen, zwei Paragrafen gelesen)
+**Gegencheck:** Börsenpreis ist nicht Haushaltspreis: Nur etwa ein Drittel davon ist Einkauf und Vertrieb. Gefahr ist ein politischer Streit über Wind und Sonne, deshalb beide Ursachen nennen, starre Kraftwerke und starre Vergütung.
+**Offen:** Ob ein Haushalt mit dynamischem Tarif je Geld bekommt. Unabhängige Quelle für die Gründe der Kraftwerke, bisher nur ein Betreiber.
 
-| Aussage | Art | Quelle |
-|---|---|---|
-| 2025: negative Großhandelspreise in 573 von 8.760 Stunden (2024: 457 von 8.784); Jahresschnitt 89,32 €/MWh | Tatsache | [Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260105_Smard.html) |
-| Das sind rund 6,5 % der Stunden | Rechnung: 573 / 8.760 | – |
-| Gründe fürs Weiterlaufen: Mindestleistung, Regelenergie, Lieferverträge | Tatsache laut Versorger (eigenes Interesse) | [EnBW](https://www.enbw.com/unternehmen/themen/windkraft/negative-strompreise.html) |
-| Wer eine feste Einspeisevergütung bekommt, hat keinen Anreiz abzuschalten; für viele neue Solaranlagen entfällt sie seit 2025 bei negativen Preisen | Tatsache | [Umweltbundesamt, Climate Change 01/2026](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-01/01_2026_CC.pdf) |
-| Haushalte merken es nur mit dynamischem Tarif und Smart Meter | Tatsache laut Versorger | EnBW, wie oben |
+### T06 Womit verdient ein Flughafen Geld? Das Beispiel Fraport
 
-**Gegencheck:** Gefahr ist ein politischer Streit über Wind und Sonne. Beide Ursachen nennen, starre Kraftwerke und starre Vergütung. „Du bekommst Geld fürs Waschen“ ist nicht belegt, weil Netzentgelte und Abgaben bleiben; das muss vor einem Skript gelesen werden.
-
-### T06 Wovon lebt ein Flughafen?
-
-**Kernaussage:** Bei Fraport brachten Läden, Parken und Mieten 2025 beim bereinigten EBIT mehr als der Flugbetrieb in Frankfurt, und das Auslandsgeschäft mehr als beide einzeln.
+**Kernaussage:** Bei Fraport blieb 2025 von Läden, Parken und Mieten in Frankfurt als Betriebsergebnis (EBIT) etwas mehr übrig als vom Flugbetrieb. Das Segment „International Activities & Services“ brachte mehr als beide einzeln.
 **Warum stark:** Die Antwort dreht sich zweimal: nicht das Fliegen, aber auch nicht nur die Läden. Das trägt Kapitel, die aufeinander aufbauen.
-
-| Aussage | Art | Quelle |
-|---|---|---|
-| Bereinigtes EBIT 2025 in Mio. €: Flugbetrieb 264,1 · Läden und Immobilien 290,6 · Bodendienste −21,0 · Ausland 399,9 | Tatsache, veraltet schnell | [Fraport Visual Fact Book 2025, S. 94](https://www.fraport.com/content/dam/fraport-company/documents/investoren/termine-und-publikationen/visual-fact-book/Visual%20Fact%20Book%202025.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Visual%20Fact%20Book%202025.pdf) |
-| Rendite auf das eingesetzte Vermögen: Flugbetrieb 4,6 %, Läden und Immobilien 8,8 % | Tatsache | dieselbe |
-| Läden und Immobilien: 551 Mio. € Umsatz, 3,29 € Ladenerlös je Fluggast (6 Cent weniger als 2024) | Tatsache | [Fraport, Mitschrift zur Bilanz 2025](https://www.fraport.com/content/dam/fraport-company/documents/investoren/termine-und-publikationen/transcription/2025/Transcript%20FY%202025%20Results.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Transcript%20FY%202025%20Results.pdf) |
-| Nach EBITDA liegt der Flugbetrieb vorn: 422 gegen 386 Mio. € | Tatsache, **Gegenbeispiel** | dieselbe |
-| Konzernumsatz 4,2 Mrd. €, bereinigt um Bauleistungen | Tatsache | [Fraport-Mitteilung](https://www.presseportal.de/pm/31522/6236913) |
-
-**Gegencheck:** Die Aussage hängt an der Kennzahl. Das gehört ins Video, sonst ist es Rosinenpicken. Ein Flughafen ist nicht jeder Flughafen: Titel und Skript müssen Fraport nennen oder einen zweiten vergleichen. Ohne Flugbetrieb gäbe es keine Kunden für die Läden. Das neue Terminal 3 verändert die Zahlen ab 2026.
+**Belege:** `recherche/T06.md` (zwölf Aussagen, Segmenttabellen gelesen)
+**Gegencheck:** Die Aussage hängt an der Kennzahl. Beim EBITDA liegt der Flugbetrieb vorn (422 gegen 386 Mio. €), das gehört ins Video. Das dritte Segment ist nicht nur Ausland, auch IT und Gebäudetechnik in Frankfurt stecken darin. Ohne Flugbetrieb gäbe es keine Kunden für die Läden. Terminal 3 verändert die Zahlen ab 2026.
+**Offen:** Ob es bei anderen Flughäfen ähnlich ist. Dafür braucht es einen zweiten Geschäftsbericht.
 
 ### T12 Dein Kredit war vorher nicht da
 
-**Kernaussage:** Die Bank verleiht nicht einfach das Geld anderer Sparer. Mit der Gutschrift des Kredits entsteht neues Guthaben, mit der Tilgung verschwindet es.
+**Kernaussage:** Die Bank reicht nicht einfach das Geld anderer Sparer weiter. Mit der Gutschrift des Kredits entsteht neues Guthaben, mit der Tilgung verschwindet es.
 **Warum stark:** Widerlegt einen verbreiteten Irrtum mit der bestmöglichen Quelle. Entstehen und Verschwinden sind von sich aus Bewegung.
-
-| Aussage | Art | Quelle |
-|---|---|---|
-| Banken schaffen Buchgeld allein durch einen Buchungsvorgang; dass sie nur vorhandene Einlagen weiterreichen, nennt die Bundesbank einen weitverbreiteten Irrtum | Tatsache | [Bundesbank, Wie Geld entsteht](https://www.bundesbank.de/de/aufgaben/themen/wie-geld-entsteht-665288) |
-| Grenzen: Refinanzierung, Regulierung, Kreditnachfrage, eigenes Gewinnkalkül, Leitzins | Tatsache | dieselbe |
-| Tilgung von Bankkrediten vernichtet Buchgeld | Tatsache | [Bundesbank, Monatsbericht April 2017](https://www.bundesbank.de/resource/blob/614448/c0acb63e33120467bbb3615c63dc7e1a/mL/2017-04-%20%20%20geldschoepfungsprozess-data.pdf) |
-| Das ältere Lehrbuchmodell, der Geldmultiplikator, ist nicht als Ursache-Wirkungs-Kette zu verstehen | Tatsache | [Bundesbank, Fragen zur Geldschöpfung](https://www.bundesbank.de/de/service/schule-und-bildung/unterrichtsmaterialien/faq-zum-thema-geldschoepfung) |
-
-**Gegencheck:** „Geld aus dem Nichts“ ist Clickbait und lockt Verschwörungserzählungen an. Die Grenzen sind die halbe Geschichte, deshalb Langvideo. Unter den fünf ist das Thema am schwersten verständlich und braucht einen konkreten Kredit als Fall.
+**Belege:** `recherche/T12.md` (sieben Aussagen, Bundesbank und Bank of England)
+**Gegencheck:** „Geld aus dem Nichts“ ist Clickbait und lockt Verschwörungserzählungen an. Die Grenzen sind die halbe Geschichte, deshalb Langvideo. Verschwinden darf im Bild nur die Tilgung, nicht der Zins.
+**Offen:** Ein durchgerechneter Beispielkredit.
 
 ### Nicht unter den fünf
 

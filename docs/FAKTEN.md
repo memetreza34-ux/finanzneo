@@ -1,0 +1,100 @@
+# Fakten: von der Quelle bis zum Bild
+
+Gilt für Shorts und Langvideos. Eine Datei pro Video (`quellen.md`), ein Prüfer (`scripts/kanal/fakten.mjs`). Beispiele: `recherche/T14.md` (Gesetz und Rechnung), `recherche/T06.md` (Geschäftszahlen).
+
+**Ein ✓ heißt: kein Widerspruch gefunden. Es heißt nicht: wahr.** Das Werkzeug weiß nicht, ob eine Quelle recht hat, ob sie richtig verstanden wurde und ob etwas Wichtiges fehlt.
+
+## Ablauf
+
+| Schritt | Wer | Was |
+|---|---|---|
+| 1 Recherche | Agent | Quelle öffnen, lesen, Aussage in `recherche/Txx.md` oder `quellen.md` eintragen |
+| 2 Skript | Agent | `short.mjs neu … --idee T14` übernimmt die Belege. `short.mjs skript` zeigt Fakten und Handwerk zusammen |
+| 3 Stimme | Werkzeug | `stimme.py` spricht erst, wenn kein harter Fehler offen ist (Short und Langvideo) |
+| 4 Bild | Agent | `node scripts/kanal/fakten.mjs <ordner> --bild --links`, dann die Sichtprüfung unten |
+| 5 Freigabe | Arman | Video ansehen. Bei den Hinweisen „Einschränkung erkennbar?“ und „nicht geprüft“ selbst urteilen |
+
+Arman trägt nichts ein. Der Agent legt ihm in der Abgabe höchstens drei offene Punkte vor.
+
+## Was ein Beleg braucht
+
+```
+### Q1 · Stelle: Titel           Link, Art, Stand (Veröffentlichung), Gelesen (Datum)
+### A1 · Typ · Status            Status: offen, geprüft, verworfen
+Die Aussage in einem Satz.
+- Wert: 2,50 € im Monat          mehrere mit ; trennen, in Formeln A1.1, A1.2
+- Größe: Umsatz                  wenn Verwechslung droht: Umsatz, EBITDA, EBIT, Gewinn, Brutto, Netto, Durchschnitt, Median, Nominal, Real
+- Quelle: Q1, § 10 Abs. 1        immer mit Fundstelle
+- Zitat: „…“                     kurz, mit der Zahl; Englisches mit (englisch) davor
+- Gilt: Deutschland, 2025        Ort, Zeitraum, bei Gesetzen der Rechtsstand
+- Annahme: k = 100 €; n = 1 Jahr nur bei Rechnungen
+- Rechnung: zinsen(k, A3, n)     rechnet das Werkzeug nach
+- Grenze: …                      was die Aussage nicht hergibt
+- Gegenquelle: Q2, S. 1          wo es strittig ist
+- Skript: Regel                  „Regel“ oder ein Stück des Satzes; bei Zahlen nicht nötig
+```
+
+Nur eintragen, was die Aussage braucht. **Kern** ist jede Zahl und jede Behauptung, ohne die das Video falsch wäre. Erzählung, Bilder und Übergänge brauchen keinen Beleg.
+Formeln: `+ - * / ^`, `veraenderung(alt, neu)`, `anteil(teil, ganzes)`, `punkte(alt, neu)`, `zinsen(k, p, n)`, `zinseszins(k, p, n)`, `real(nominal, inflation)`.
+
+## Aussagetypen
+
+| Typ | Pflicht | Im Video |
+|---|---|---|
+| Tatsache | Quelle | normal sagen |
+| Historisch | Quelle, Gilt | Zeitraum nennen oder zeigen |
+| Aktuell (Zinsen, Preise, Förderung) | Quelle, Gilt mit Jahr | Stand im Bild, vor der Produktion neu lesen |
+| Gesetz | Paragraf, Gilt mit „in Kraft“, „beschlossen“, „Entwurf“ oder „außer Kraft“ | Entwurf und Beschlossenes mit „soll“ oder „ab …“ |
+| Rechnung | Wert, Rechnung | mit Annahme immer als Beispiel ankündigen |
+| Prognose | Quelle, Gilt | „erwartet“, „voraussichtlich“, mit Absender |
+| Einschätzung | Skript | als eigene Sicht erkennbar |
+| Hypothese | Skript | „könnte“, „vermutlich“ |
+| Vereinfachung | Quelle, Grenze | der Mechanismus muss stimmen, nur Details fehlen |
+| Unbestätigt | – | nicht verwenden |
+
+## Quellen wählen
+
+Reihenfolge: Gesetz, Behörde, Bundesbank, EZB, Statistikamt, Geschäftsbericht, Originalstudie. Danach Verbraucherzentrale und Warentest. Medien helfen beim Finden und bei Ereignissen.
+
+- **Eine zuständige Quelle reicht.** Eine zweite braucht es, wenn die Aussage strittig, wertend oder verallgemeinert ist.
+- Unternehmen sind die richtige Quelle für eigene Geschäftszahlen, nicht für ihr eigenes Lob.
+- Beim Lesen fragen: Steht die Zahl wirklich dort? Meint sie dasselbe (Ort, Jahr, Größe)? Gibt es den ausführlichen Bericht zur Pressemitteilung? Wer widerspricht?
+- Nie eine Quelle, Seite oder Zahl aus dem Gedächtnis eintragen. Nicht gelesen heißt `offen`.
+- Ein erreichbarer Link beweist nichts.
+
+## Was stoppt, was nur hinweist
+
+| Harter Fehler | Hinweis |
+|---|---|
+| Regel oder Zahl mit Einheit ohne geprüfte Aussage | starker Satz ohne Zuordnung |
+| Quelle oder Fundstelle fehlt, Nummer doppelt | nur Medien, nur Unternehmen oder Verband |
+| Rechnung ergibt etwas anderes, Annahme fehlt | gerundet ohne „rund“ |
+| falsche Einheit, Größenordnung, Größe, Ort, Jahr oder Takt | Zeitangaben und Beschriftungen an Motiven ohne Beleg |
+| Unbestätigtes, Offenes, Prognose oder Entwurf als Tatsache | veränderliche Angabe vor über 30 Tagen gelesen |
+| große Zahl, Titel oder Caption weicht ab | Einschränkung im Video erkennbar? |
+| Sichtprüfung fehlt oder ist veraltet | Zahl nicht auf der verlinkten Seite (`--links`) |
+
+Ausnahme mit Grund: `Zahlen ohne Beleg: 40 € (Kontostand im Bild, frei erfunden)`. Sie steht danach in jedem Bericht.
+Ein Hinweis stoppt, wenn die ehrliche Antwort „Der Zuschauer würde etwas Falsches glauben“ lautet. Das entscheidet ein Mensch oder der Agent, nicht das Werkzeug.
+
+## Sichtprüfung (zwei Minuten, Kontaktbogen)
+
+- [ ] Sind Balken, Stapel, Flächen und Münzen so groß wie ihre Zahlen? Doppelt so viel darf nicht viermal so groß aussehen
+- [ ] Beginnt die Achse bei null, oder ist der Ausschnitt beschriftet? Sind Jahre gleich weit auseinander?
+- [ ] Wird Gleiches verglichen: gleiche Größe, gleicher Zeitraum, gleiche Einheit?
+- [ ] Fließt das Geld vom Zahler zum Empfänger? Ist Einnahme von Gewinn unterscheidbar?
+- [ ] Steigt und fällt im Bild, was im Text steigt und fällt?
+- [ ] Steht „Beispiel“ oder „Rechnung“ dabei, wo wir rechnen?
+- [ ] Sieht etwas Gezeichnetes aus wie ein echtes Dokument? Dann umbauen oder kennzeichnen
+
+Danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`. Der Eintrag gilt nur für diesen Stand von Skript und Bildcode. Wer nichts ansehen kann, trägt nichts ein.
+
+## Was das Werkzeug nicht sieht
+
+- Fehler, die in Wert, Zitat und Skript gleich sind. Nur `--links` kann das bemerken, und nur bei lesbaren Webseiten, nicht bei PDF
+- „die Hälfte“, „das Vierfache“, „doppelt“, Vorzeichen (plus oder minus), Ordnungszahlen
+- Zahlen, die erst beim Rendern entstehen, und alle Größenverhältnisse
+- eine richtige Zahl am falschen Satz, wenn Einheit und Größe zufällig passen
+- falsche Ursache, weggelassener Gegenbefund, irreführende Betonung
+
+Videos bis zur Woche vom 21.12.2026 behalten ihr altes `quellen.md` und werden nicht nachgeprüft.

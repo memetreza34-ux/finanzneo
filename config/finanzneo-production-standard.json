@@ -71,7 +71,7 @@
       "pruefung": "npm run youtube:ready, youtube:render"
     }
   },
-  "gemeinsam": ["docs/CONTENT-SCOPE.md", "docs/REPOSITORY-SCHUTZ.md", "docs/REEL-REGRESSION-GUARD.md"],
+  "gemeinsam": ["docs/CONTENT-SCOPE.md", "docs/FAKTEN.md", "docs/REPOSITORY-SCHUTZ.md", "docs/REEL-REGRESSION-GUARD.md"],
   "steuerung": ["docs/FINANZNEO-QUALITY-ROADMAP.md"],
   "nachschlagen": [
     "docs/FACELESS-ANALYSE-2026-11-23.md",

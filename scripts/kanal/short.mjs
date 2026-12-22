@@ -7,7 +7,8 @@ import {homedir} from 'node:os';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {geruest, pruefeWelt} from './geruest.mjs';
-import {aehnliche, imRegister} from './themen.mjs';
+import {ausOrdner, bericht, pruefe, VORLAGE} from './fakten.mjs';
+import {aehnliche, belegDatei, imRegister} from './themen.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 process.chdir(REPO);
@@ -52,7 +53,8 @@ function umgebung() {
 
 function neu() {
   const titel = rest[0], slug = flagge('slug');
-  if (!titel || titel.startsWith('--') || !/^[a-z0-9-]{3,40}$/.test(String(slug))) ende('Aufruf: neu "Titel" --slug klein-mit-bindestrich');
+  if (!titel || titel.startsWith('--') || !/^[a-z0-9-]{3,40}$/.test(String(slug))) ende('Aufruf: neu "Titel" --slug klein-mit-bindestrich [--idee T14]');
+  const idee = flagge('idee'); if (idee && !belegDatei(String(idee))) ende(`recherche/${idee}.md gibt es nicht`);
   if (branch() === 'main') ende(`Nie auf main arbeiten. Erst: git switch -c reel/${new Date().toISOString().slice(0, 10)}-${slug}`);
   // Eine Woche = 7 Clips (Arman, 07.12.2026): neue Shorts kommen in den letzten Wochenordner, bis er 7 hat; dann beginnt automatisch der nächste.
   const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
@@ -72,7 +74,9 @@ function neu() {
   for (const x of ['_stimme/1-script', 'export']) mkdirSync(join(o, x), {recursive: true});
   mkdirSync(join('public/reels', slug), {recursive: true});
   writeFileSync(join(o, '_stimme/1-script/script.txt'), `# ${titel}\n# Thema: (das Wort, um das es geht, z. B. Fitnessstudio-Vertrag. Fällt in den ersten 3 Sätzen und danach noch mindestens 1×)\n# Regel: (der EINE Satz, den der Zuschauer wörtlich wissen muss: wer, ab wann, wie viel. Die Stimme sagt ihn mit diesen Wörtern)\n# Präzise und direkt: Satz 1 nennt die Sache, eine Kette aus Ursache und Folge, Metaphern und Figuren nur im Bild\n# Faden: (EIN Satz: Frage und Antwort des ganzen Shorts. Jeder Satz unten muss diese Antwort weiterbringen)\n# Fließend erzählen, ein Beispiel läuft durch, jeder Abschnitt knüpft an den vorigen an, Zahlen als Kette (eine pro Satz, höchstens 8), Nebendetails ins Bild\n# Leerzeile = neuer Abschnitt (2–4 Sätze) · Zeile = Bildtakt · || Pause vor der Pointe (höchstens 4)\n# Zahlen ausschreiben (fünfzehn Cent). Zeilen mit # werden nicht gesprochen. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md\n\n`);
-  writeFileSync(join(o, 'quellen.md'), `# Quellen – Short „${titel}“ (Stand ${iso(d)})\n\n| Aussage | Beleg |\n|---|---|\n\nAlle Motive selbst gezeichnet, keine KI-Bilder. Klänge: eigener Klangbaukasten. Stimme: FinanzNeo-Kanalstimme (KI).\nKeine Anlageberatung.\n`);
+  const RECHTE = '\nAlle Motive selbst gezeichnet, keine KI-Bilder. Klänge: eigener Klangbaukasten. Stimme: FinanzNeo-Kanalstimme (KI).\nKeine Anlageberatung.\n';
+  if (idee) console.log(`✓ Belege aus recherche/${idee}.md übernommen. Bei veränderlichen Angaben neu lesen, was nicht gebraucht wird, löschen`);
+  writeFileSync(join(o, 'quellen.md'), `${idee ? belegDatei(idee).replace(/^# .*$/m, `# Quellen – Short „${titel}“ (aus ${idee})`) : `# Quellen – Short „${titel}“ (Stand ${iso(d)})\n\nFormat und Regeln: \`docs/FAKTEN.md\`.\n\n${VORLAGE}`}${RECHTE}`);
   // Arman, 07.12.2026: Texte zum Posten 1:1 kopierbar, ohne Markdown und ohne Beschriftungen (Publer: caption.txt ins Textfeld, titel.txt ins Titelfeld)
   writeFileSync(join(o, 'export/titel.txt'), 'PLATZHALTER Titel für YouTube Shorts, höchstens 100 Zeichen\n');
   writeFileSync(join(o, 'export/caption.txt'), 'PLATZHALTER Hook-Satz\n\nPLATZHALTER Beschreibung in ganzen Sätzen.\n\nQuellen:\nPLATZHALTER Name: https://…\n\nStimme: KI-erzeugt. Keine Anlageberatung.\n\n#finanzen #shorts\n');
@@ -91,15 +95,16 @@ function wochenblick(o, werkzeuge = ['skript_woche.py', 'welt_woche.py']) {
   }
 }
 
-function skript(o) { return lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}).status === 0; }
+// Handwerk entscheidet über ✓, die Fakten stehen schon hier zum Mitlesen. Gestoppt wird vor der Stimme und in der Schlussprüfung.
+function skript(o) { console.log(`── Fakten ──\n${bericht(pruefe(ausOrdner(o)))}\n\n── Skript ──`); return lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}).status === 0; }
 
 function stimme(o) {
   if (!flagge('trotzdem')) { const r = lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}); if (r.status !== 0) ende('Skript noch nicht freigabereif. Erst verbessern.'); }
   wochenblick(o, ['skript_woche.py']);
   const h = tts(); if (!h) ende('Kanalstimme nicht gefunden → node scripts/kanal/short.mjs umgebung. Keine andere Stimme benutzen.');
-  const args = [join(REPO, 'scripts/kanal/stimme.py'), join(o, '_stimme'), '--takes', String(flagge('takes') ?? 5)];
+  const args = [join(REPO, 'scripts/kanal/stimme.py'), join(o, '_stimme'), '--takes', String(flagge('takes') ?? 5), ...(flagge('trotzdem') ? ['--ohne-fakten'] : [])];
   rest.forEach((x, i) => { if (x === '--take') args.push('--take', rest[i + 1]); });
-  lauf(join(h, '.venv/bin/python'), args, {env: {HF_HOME: join(h, 'hf'), HF_HUB_OFFLINE: '1'}, fehler: 'Stimme fehlgeschlagen. Grafikchip gesperrt oder Speicher voll? → umgebung'});
+  lauf(join(h, '.venv/bin/python'), args, {env: {HF_HOME: join(h, 'hf'), HF_HUB_OFFLINE: '1'}, fehler: 'Stimme fehlgeschlagen. Fakten offen (siehe oben), Grafikchip gesperrt oder Speicher voll? → umgebung'});
   const ziel = join('public/reels', slugVon(o)); mkdirSync(ziel, {recursive: true}); cpSync(join(o, '_stimme/voiceover.wav'), join(ziel, 'voiceover.wav'));
   console.log(`\n✓ Stimme liegt in ${ziel}/voiceover.wav, Wortzeiten in timing.json\nJetzt: node scripts/kanal/short.mjs bau ${slugVon(o)}`);
 }
@@ -144,7 +149,9 @@ function pruefen(o) {
   fertigGebaut(o);
   const F = [], H = []; const p = (ok, t) => F.push([ok, t]), hinweis = (ok, t) => { if (!ok) H.push(t); }; const slug = slugVon(o), mp4 = join(o, 'export', `${slug}.mp4`);
   p(lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true, still: true}).status === 0, 'Skript ohne MUSS-Fehler');
-  const q = lies(join(o, 'quellen.md')); p((q.match(/https?:\/\//g) ?? []).length >= 2 && (q.match(/^\|/gm) ?? []).length >= 5, 'quellen.md: mindestens 3 Aussagen und 2 Links');
+  const e = ausOrdner(o, {bild: true}), q = e.quellen, fakten = pruefe(e);
+  if (e.alt && !/^## Kernaussagen/m.test(q)) p((q.match(/https?:\/\//g) ?? []).length >= 2 && (q.match(/^\|/gm) ?? []).length >= 5, 'quellen.md: mindestens 3 Aussagen und 2 Links (altes Format, Inhalt nicht geprüft)');
+  else { p(!fakten.fehler.length, `Fakten ohne Widerspruch (sagt nichts über die Wahrheit der Quellen)${fakten.fehler.map((x) => `\n    ✗ ${x}`).join('')}`); fakten.hinweise.forEach((x) => hinweis(false, `Fakten: ${x}`)); }
   p(existsSync(join(o, 'timing.json')) && existsSync(join('public/reels', slug, 'voiceover.wav')), 'Stimme und Wortzeiten');
   if (existsSync(join(o, '_stimme/takes.json'))) { const tk = JSON.parse(lies(join(o, '_stimme/takes.json'))); p(tk.every((x) => x.text >= 0.92), `Stimme spricht den Skripttext (schlechtester Abschnitt ${Math.min(...tk.map((x) => x.text))})`); } else p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
   const code = ['Short.tsx', 'Zeichnungen.tsx'].filter((x) => existsSync(join(o, x))).map((x) => lies(join(o, x))).join('\n');
@@ -170,7 +177,7 @@ function pruefen(o) {
   } else p(false, 'MP4 in export/');
   p(existsSync(join(o, 'export/cover.png')), 'cover.png');
   console.log(''); F.forEach(([ok, x]) => console.log(`${ok ? '✓' : '✗'} ${x}`)); const n = F.filter((x) => !x[0]).length;
-  if (H.length) console.log(`\nHinweise (kreativ, kein Stopp):\n${H.map((x) => `⚠ ${x}`).join('\n')}`);
+  if (H.length) console.log(`\nHinweise (kein Stopp, aber lesen):\n${H.map((x) => `⚠ ${x}`).join('\n')}`);
   wochenblick(o);
   console.log(n ? `\n✗ ${n} offen` : '\n✓ Technisch fertig. Jetzt Kontaktbögen ansehen und den Short Arman zur Freigabe zeigen. Nicht veröffentlichen.'); process.exitCode = n ? 1 : 0;
 }
@@ -179,8 +186,8 @@ function motive() { mkdirSync('docs/shorts', {recursive: true}); lauf('npx', ['r
 const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
 
   umgebung                        prüft, ob alles installiert ist, und sagt, was fehlt
-  neu "Titel" --slug mein-thema   legt den Ordner an
-  skript   <slug>                 prüft das Skript (✗ bei MUSS stoppt, Rest sind Hinweise)
+  neu "Titel" --slug mein-thema [--idee T14]   legt den Ordner an, mit den Belegen aus recherche/T14.md
+  skript   <slug>                 prüft Skript und Fakten (✗ bei MUSS stoppt, Rest sind Hinweise)
   stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme
   bau      <slug> --ort kueche --zeit abend   legt Short.tsx mit echten Zeiten an und meldet den Short an (--ort eigen für eigenen Hintergrund)
   vorschau <slug>                 kleine Vorschau und Kontaktbögen
