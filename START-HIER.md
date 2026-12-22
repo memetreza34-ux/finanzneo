@@ -2,6 +2,10 @@
 
 > `CLAUDE.md` ist die höchste Regelquelle für Produktionsverantwortung und Agent-Verhalten.
 
+> **Neuer Short (9:16)?** Dann nur [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md) und `node scripts/kanal/short.mjs hilfe`. Alles Weitere auf dieser Seite betrifft das ältere Reel-System.
+>
+> **Neues Langvideo (16:9)?** Dann zuerst [`docs/LANGVIDEO-STIL.md`](docs/LANGVIDEO-STIL.md) (Stil „schlicht“, jeder Agent darf bauen). Stil nicht mischen: Shorts = Mix-2D, Langvideos = schlicht (Arman, 27.11.2026).
+
 ## Aktiver Produktionsstandard
 
 Welche Versionen aktuell zusammengehören, steht nur noch in:
@@ -40,7 +44,7 @@ PHASE 3 — konfigurierter Executor
 Assets integrieren + Animationen binden + Preflight + Render + QA + Export
 ```
 
-## Neuer Reel
+## Neues Reel im alten System (nur auf ausdrücklichen Auftrag)
 
 ```bash
 npm run reel:create -- --target reels/<Woche>/<Tag>/<Reel> --title "Titel"

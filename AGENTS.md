@@ -1,4 +1,18 @@
-# FinanzNeo — verbindlicher Schreibschutz für Agenten
+# FinanzNeo — Regeln für alle Agenten
+
+## Was soll gebaut werden?
+
+| Auftrag | Quelle |
+|---|---|
+| **Short, Reel, Kurzvideo (9:16)** | **`docs/SHORTS-ANLEITUNG.md`** mit `node scripts/kanal/short.mjs`. Gilt vor allen älteren Reel-Regeln. **Jeder Agent** (Claude, Codex, Antigravity, Gemini) darf Shorts komplett bauen, auch die Animation (Arman, 25.11.2026) |
+| **Langvideo (16:9)** | **`docs/LANGVIDEO-STIL.md`** (Stil „schlicht“: weiß, keine Gesichter). Gilt für neue Langvideos vor `PRODUKTION.md` und `youtube/PRODUKTIONSSTANDARD.md`. **Jeder Agent** darf neue Langvideos komplett bauen, auch die Animation (Arman, 27.11.2026) |
+| Alte Reels mit `scene-index.json` | `CLAUDE.md`, `reels/PRODUKTIONSSTANDARD.md`; nur auf ausdrücklichen Auftrag |
+
+**Stil nicht mischen** (Arman, 27.11.2026): Shorts immer im Mix-2D-Stil (dunkelgrün, Neon-Linie, gezeichnete Figuren), Langvideos immer im Stil „schlicht“ (weiß, keine Figuren, keine Gesichter).
+
+Nach dem Auftrag zuerst die Quelle ganz lesen, dann arbeiten. Mit Arman Deutsch, kurz und klar.
+
+# Verbindlicher Schreibschutz
 
 Diese Regeln gelten für jeden KI-Agenten und jede automatisierte Änderung in diesem Repository.
 
@@ -14,7 +28,9 @@ Ohne ausdrücklichen Auftrag des Nutzers dürfen folgende Bereiche nicht geände
 - Lockfiles und `package.json`
 - bestehende Reel-/YouTube-Projekte und Nutzerassets
 
-## Motion-Graphics-Zuständigkeit für neue Projekte
+## Motion-Graphics-Zuständigkeit für neue Langvideos und alte Reel-Projekte
+
+> Gilt nicht für Shorts nach `docs/SHORTS-ANLEITUNG.md` und nicht für neue Langvideos nach `docs/LANGVIDEO-STIL.md` (Arman, 27.11.2026).
 
 - **Claude Code Opus 5.5** ist der einzige kreative Implementierer produktiver Remotion-`animation.tsx` (YouTube + Reels); Agent-Konfiguration: `.claude/agents/finanzneo-motion-director.md`.
 - ChatGPT liefert Skript, geprüfte Zahlen, Visual Beats und präzise Motion-Briefs; Antigravity übernimmt nach Fertigstellung Integration, Rendering und technisches QA, ohne die Motion-Quelle zu ersetzen.
@@ -28,7 +44,7 @@ Ohne ausdrücklichen Auftrag des Nutzers dürfen folgende Bereiche nicht geände
 2. Nie direkt auf `main` arbeiten.
 3. Nur ausdrücklich beauftragte Dateien ändern.
 4. Keine Schutzprüfung abschwächen oder umgehen, nur um einen Lauf grün zu bekommen.
-5. Vor Abschluss `npm run validate` ausführen; bei Remotion-Änderungen zusätzlich `npm run build`.
+5. Vor Abschluss `npm run validate` ausführen; bei Remotion-Änderungen zusätzlich `npm run build`. Für Shorts ersetzt `node scripts/kanal/short.mjs render <slug>` beides.
 6. Löschungen, Force-Push, Merge und Shared-History-Änderungen nur nach ausdrücklicher Nutzerfreigabe.
 
 Absichtliche Änderungen an geschützten Kerndateien benötigen eine bewusste Einmalfreigabe beim Commit. Die Freigabe ist kein Ersatz für Tests und Nutzerauftrag.

@@ -3,6 +3,10 @@
 > **Arbeitsablauf:** [`PRODUKTION.md`](PRODUKTION.md) ist verbindlich – 1-Phasen-Autopilot mit Google Flow (Arman, 15.11.2026). Bei Widersprüchen gilt `PRODUKTION.md` vor dieser Datei. Diese Datei regelt Kanal, Format, Bildwelt, Layout, Technik und Gates.
 > Für **neu erzeugte Reels mit `futureProductionStandard.id = finanzneo-future-production-v3`** gelten zusätzlich die Future-V3-Regeln aus `docs/FUTURE-REEL-PRODUCTION-V3.md`; ältere Reels werden nicht rückwirkend migriert.
 
+> **Shorts (9:16, Stil „Mix 2D“):** Für neue Shorts gilt nur [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md) – vor allen Reel-Abschnitten dieser Datei. Jeder Agent darf sie bauen (Arman, 25.11.2026).
+>
+> **Langvideos (16:9, Stil „schlicht“):** Für neue Langvideos gilt zuerst [`docs/LANGVIDEO-STIL.md`](docs/LANGVIDEO-STIL.md) – vor Flow-Bildern, Bildmix-Vertrag und Motion-Seal. Jeder Agent darf sie bauen. Stil nicht mischen: Shorts = Mix-2D, Langvideos = schlicht (Arman, 27.11.2026).
+
 ## 1. Kanal und Format
 
 - Kanal: **FinanzNeo**
@@ -11,7 +15,7 @@
 - FinanzNeo ist **kein reiner Einsteigerkanal**. Er darf Grundlagen, fortgeschrittene Themen, aktuelle Finanz-News, Gesetzesänderungen, Rankings/Listicles, Fallbeispiele, Betrugsmaschen, Unternehmen, Banken, Börse, ETFs/Aktien/Krypto, Kredite, Steuern, Versicherungen, Immobilien, Gehalt, Rente, Sozialleistungen, Konsum, Inflation und wirtschaftliche Entwicklungen behandeln
 - Stil: auch komplexe Themen einfach, professionell und verständlich erklären; **die Sprache ist zugänglich, nicht die Themenauswahl eingeschränkt**
 - Reel-Plattformen: TikTok, Instagram Reels, Facebook Reels, Snapchat
-- YouTube: ausschließlich Longform unter `youtube/`; **keine YouTube Shorts**
+- YouTube-Ordner `youtube/`: ausschließlich Longform. Shorts (auch für YouTube Shorts) liegen unter `reels/`
 - YouTube zeigt Zahlen, Gesetze und Aussagen Dritter als **echte Quellen-Screenshots** (Visualtyp `beleg`, mind. 3 pro Video, Qualitätsregel V3): `docs/YOUTUBE-BELEG-SZENEN.md`
 - YouTube-Bildwelt (seit 30.10.2026): weiße Folien mit 3D-Icons (`folie`, Icon-Katalog `youtube:icons`), Metapher-Bilder als kostenlose Freehand-Doodles (`youtube:doodles`, KI-Sticker nur als Ausnahme) + Belege; Flow-Bilder (erzeugt vom Agenten über Flow MCP) höchstens 40 % der Sprechzeit, Ziel 10–15 % (Validator `youtube-quality`), max. 6 s ohne neue Information; Cover-Text setzt `youtube:cover` (max. 5 Wörter): `docs/YOUTUBE-BILDMIX-UND-COVER.md`
 - YouTube-Dramaturgie (Qualitätsregel V4, seit 08.11.2026, für neue Projekte): 1.600–2.200 Wörter bei 160 Wörtern/Min, Kapitelkarten, Zwischenfazit je Kapitel, durchlaufendes Rechenbeispiel, wiederkehrendes Leitbild, „Was das für dich heißt“ am Ende, Abo-Bitte und Hinweis erst nach dem ersten Inhaltskapitel: `docs/YOUTUBE-DRAMATURGIE-V4.md`
@@ -36,7 +40,7 @@ Verbindlich: `PRODUKTION.md` (7 Schritte in einem durchgehenden Lauf). Der Agent
 
 - **Immer vorher Arman fragen:** Flow-Videoclips über dem Budget aus §7, Veröffentlichen, alles aus §2 (Merge, Force-Push, Löschen von Branches/Reels).
 - **Stimme:** Longform mit `npm run youtube:stimme -- youtube/<Projekt>` (Qwen3-TTS, feste Kanalstimme aus `youtube/_kanal/stimme/`). Kein Agent wechselt Stimme, Referenz oder Engine eigenmächtig. Echte Wortzeiten kommen danach aus Whisper.
-- **Motion:** Produktive Remotion-Animationen schreibt Claude Code (Opus) selbst (`docs/MOTION-AUTHORSHIP-CLAUDE-OPUS.md`). Seal und Gates aus §12–13 bleiben Pflicht.
+- **Motion:** Produktive Remotion-Animationen für Langvideos schreibt Claude Code (Opus) selbst (`docs/MOTION-AUTHORSHIP-CLAUDE-OPUS.md`); bei Shorts jeder Agent. Seal und Gates aus §12–13 bleiben Pflicht.
 - **Rückschau:** Nach jedem Video Erkenntnisse in `VERBESSERUNGEN.md` (§1).
 
 ## 4. Reel-Struktur

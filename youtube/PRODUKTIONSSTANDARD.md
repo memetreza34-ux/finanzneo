@@ -1,5 +1,7 @@
 # FinanzNeo — YouTube-Longform-Produktionsstandard
 
+> **Neue Langvideos (Arman, 27.11.2026): zuerst `docs/LANGVIDEO-STIL.md`.** Dort steht der verbindliche Stil „schlicht“ mit Ablauf; er geht den Flow-Bildern, dem Bildmix-Vertrag und dem Motion-Seal unten vor, und jeder Agent darf ihn bauen. Diese Datei gilt nur noch für ältere Projekte.
+>
 > Bei Widersprüchen gilt `CLAUDE.md`. Für YouTube-Motion gilt zusätzlich `docs/YOUTUBE-MOTION-V3.md`. Für die Wahl zwischen Remotion, Bild+Remotion, SVG, Icons und Lottie gilt `docs/FINANZNEO-VISUAL-SELECTION-RULE.md`.
 
 ## Projektstruktur — einfach (Arman, 10.10.2026)
