@@ -8,7 +8,11 @@ Fortschrittsliste der gemeinsamen Verbesserung (Start 22.12.2026). **Keine Regel
 
 ## Phase 01 — Repository und Regelbereinigung
 
-**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+**Status: ABGENOMMEN**
+
+22.12.2026 · ChatGPT hat den Stand `5b767377` anhand des Dateivergleichs und ausgewählter Diffs, Regeln und Tests geprüft. Testlauf laut Claude, nicht unabhängig wiederholt. Kreative Wirkung offen. Wochenvielfalt als Hinweis behandeln. Die drei alten Bild-Timelines beschreiben das Altsystem.
+
+**Nächster Schritt** – Phase 02 in `docs/CONTENT-SCOPE.md` umsetzen. Gemeinsames Kanalversprechen an drei Themen testen, Short und Langvideo „schlicht“ gestalterisch eigenständig lassen. Keine Produktion.
 
 **Festgestellte Probleme**
 - Vier Produktionssysteme nebeneinander, mehrere Dateien nannten sich gleichzeitig höchste Quelle. Der als aktiv markierte Standard zeigte auf eine Bildwelt, deren Datei es nicht mehr gibt.
