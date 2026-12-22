@@ -31,7 +31,7 @@ Die Aussage in einem Satz.
 - Rechnung: zinsen(k, A3, n)     rechnet das Werkzeug nach
 - Grenze: …                      was die Aussage nicht hergibt
 - Gegenquelle: Q2, S. 1          wo es strittig ist
-- Skript: Regel                  „Regel“ oder ein Stück des Satzes; bei Zahlen nicht nötig
+- Skript: Kernaussage; <Satzstück>  die Kernaussage aus dem Skriptkopf (früher „Regel“, gilt weiter) und das Stück des Satzes, der sie im Video sagt; bei Zahlen nicht nötig
 ```
 
 Nur eintragen, was die Aussage braucht. **Kern** ist jede Zahl und jede Behauptung, ohne die das Video falsch wäre. Erzählung, Bilder und Übergänge brauchen keinen Beleg.
@@ -75,7 +75,7 @@ Reihenfolge: Gesetz, Behörde, Bundesbank, EZB, Statistikamt, Geschäftsbericht,
 
 | Harter Fehler | Hinweis |
 |---|---|
-| Regel oder Zahl mit Einheit ohne geprüfte Aussage | starker Satz ohne Zuordnung |
+| Kernaussage oder Zahl mit Einheit ohne geprüfte Aussage | starker Satz ohne Zuordnung |
 | Quelle oder Fundstelle fehlt, Nummer doppelt | nur Medien, nur Unternehmen oder Verband |
 | Rechnung ergibt etwas anderes, Annahme fehlt | gerundet ohne „rund“ |
 | falsches Vorzeichen, falsche Grenze, Einheit, Größenordnung, Größe, Ort, Jahr oder Takt | Zeitangaben und Beschriftungen an Motiven ohne Beleg |

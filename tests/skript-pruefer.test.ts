@@ -34,12 +34,24 @@ test('alle im Regelwerk empfohlenen Hooks sind ohne MUSS-Fehler möglich', () =>
 test('klare Fehler stoppen weiterhin', () => {
   const gut = `${KOPF}\n${hooks[5]}\n\n${REST}\n`;
   assert.equal(pruefe(gut).code, 0);
-  assert.equal(pruefe(gut.replace(/# Regel:.*\n/, '')).code, 1, 'Regel fehlt');
+  assert.equal(pruefe(gut.replace(/# Regel:.*\n/, '')).code, 1, 'Kernaussage fehlt');
   assert.equal(pruefe(gut.replace(/# Faden:.*\n/, '')).code, 1, 'Faden fehlt');
   assert.equal(pruefe(gut.replace(/# Thema:.*\n/, '')).code, 1, 'Thema fehlt');
   assert.equal(pruefe(`${gut}\nWusstest du das schon?`).code, 1, 'Floskel');
   assert.equal(pruefe(`${KOPF}\n${hooks[5]}\n`).code, 1, 'zu kurz');
   assert.equal(pruefe(`${gut}\n${'und noch ein Wort '.repeat(8)}.`).code, 1, 'Satz zu lang');
+});
+
+test('Kernaussage muss im Kopf stehen, aber nicht wortgleich gesprochen werden', () => {
+  const frei = `${KOPF.replace('# Regel:', '# Kernaussage:')}\n${hooks[5]}\n\n${REST.replace('gilt eine klare Regel: Online gekaufte Ware kannst du vierzehn Tage lang widerrufen, ab dem Tag der Ankunft.', 'hast du ab der Lieferung zwei Wochen, um es dir anders zu überlegen.')}\n`;
+  const r = pruefe(frei);
+  assert.equal(r.code, 0, r.aus);
+  assert.match(r.aus, /⚠ Kommt die Kernaussage an.*nicht gesagt/, 'fehlende Wörter bleiben als Hinweis sichtbar');
+});
+
+test('Dramaturgie wird nicht vorgeschrieben: keine Frage, kein Spiegelschluss, kein Wendewort nötig', () => {
+  const r = pruefe(`${KOPF}\n${hooks[5]}\n\n${REST}\n`);
+  assert.doesNotMatch(r.aus, /mindestens eine Frage|Schluss greift|mindestens 3 Wendungen|Zahl oder eine Frage/);
 });
 
 test('Fachwort ist ein Hinweis, keine Sperre', () => {

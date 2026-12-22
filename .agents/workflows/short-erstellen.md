@@ -4,7 +4,7 @@ description: Neuen FinanzNeo-Short im Stil „Mix 2D“ bauen, von Thema und Skr
 
 # Short erstellen
 
-1. `docs/SHORTS-ANLEITUNG.md`, `docs/FINANZNEO-SHORTS-STIL.md` und `docs/FINANZNEO-SKRIPT-UND-STIMME.md` lesen, `docs/shorts/motive.png` ansehen.
+1. `docs/SHORTS-ANLEITUNG.md`, `docs/STORYTELLING.md`, `docs/FINANZNEO-SHORTS-STIL.md` und `docs/FINANZNEO-SKRIPT-UND-STIMME.md` lesen, `docs/shorts/motive.png` ansehen.
 2. `git switch -c reel/<datum>-<slug>`
 3. `node scripts/kanal/short.mjs umgebung`
 4. `node scripts/kanal/short.mjs neu "<Titel>" --slug <slug>`, Register eintragen, Fakten nach `docs/FAKTEN.md` recherchieren, `quellen.md` und Skript schreiben

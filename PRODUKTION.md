@@ -6,8 +6,8 @@ Die eine Seite, die sagt, **was gilt und wo es steht**. Kreative Regeln stehen n
 
 | Auftrag | Quelle | Werkzeug |
 |---|---|---|
-| **Short 9:16** (Reels, TikTok, YouTube Shorts) | `docs/SHORTS-ANLEITUNG.md`, dazu `docs/FINANZNEO-SHORTS-STIL.md` und `docs/FINANZNEO-SKRIPT-UND-STIMME.md` | `node scripts/kanal/short.mjs` |
-| **Langvideo 16:9** | `docs/LANGVIDEO-STIL.md` | `src/langvideo/schlicht.tsx`, `scripts/kanal/stimme.py` |
+| **Short 9:16** (Reels, TikTok, YouTube Shorts) | `docs/SHORTS-ANLEITUNG.md`, dazu `docs/STORYTELLING.md`, `docs/FINANZNEO-SHORTS-STIL.md` und `docs/FINANZNEO-SKRIPT-UND-STIMME.md` | `node scripts/kanal/short.mjs` |
+| **Langvideo 16:9** | `docs/LANGVIDEO-STIL.md`, dazu `docs/STORYTELLING.md` | `src/langvideo/schlicht.tsx`, `scripts/kanal/stimme.py` |
 | Altes Reel mit `scene-index.json` | `reels/PRODUKTIONSSTANDARD.md` (Altsystem) | `reel:*` |
 | Altes Langvideo aus `youtube:create` | `youtube/PRODUKTIONSSTANDARD.md` (Altsystem) | `youtube:*` |
 

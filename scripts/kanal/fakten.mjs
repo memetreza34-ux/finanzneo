@@ -55,11 +55,11 @@ export const lesen = (text) => {
 
 const werteAus = (t) => String(t ?? '').split(';').map((x) => x.trim()).filter(Boolean).flatMap((x) => { const zz = findeZahlen(x), z = zz[0]; return !z ? [{roh: x, fehlt: true}] : (z.bereich && zz[1]?.bereich ? zz.slice(0, 2) : [z]).map((y) => ({...y, takt: takt(x)})); });
 
-/** Sätze des gesprochenen Skripts, mit Abschnittsnummer; dazu die Regel aus dem Kopf */
+/** Sätze des gesprochenen Skripts, mit Abschnittsnummer; dazu die Kernaussage aus dem Kopf (früher „Regel“) */
 export const skriptSaetze = (script) => {
   const saetze = [];
   script.trim().split(/\n\s*\n/).forEach((b, a) => { for (const z of b.split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#') && !/^\[.*\]$/.test(x))) for (const s of z.replace(/\|+/g, ' ').replace(/\s+/g, ' ').trim().split(/(?<=[a-zäöüß)“][.?!])\s+(?=[„A-ZÄÖÜ])/)) saetze.push({abschnitt: a, text: s, wo: 'Skript', hart: true}); });
-  return {saetze, regel: /^#\s*Regel:\s*(.+)$/m.exec(script)?.[1]?.trim() ?? ''};
+  return {saetze, regel: /^#\s*(?:Kernaussage|Regel):\s*(.+)$/m.exec(script)?.[1]?.trim() ?? ''};
 };
 
 /** Sichtbare Texte im Bildcode. Große Zahlen und Titel zählen hart, Beschriftungen an Motiven sind Hinweise. */
@@ -162,11 +162,13 @@ export const pruefe = ({quellen: text, script = '', code, stand = '', luecken = 
   // 3. Skript, Bild und Posting-Texte gegen die Aussagen
   const {saetze, regel} = skriptSaetze(script), klein = (t) => t.toLowerCase().replace(/[„“"‚‘]/g, '').replace(/\s+/g, ' ').trim();
   for (const b of d.belege) for (const s of String(b.felder.Skript ?? '').split(';').map(klein).filter(Boolean)) {
-    const treffer = s === 'regel' ? saetze.filter((x) => klein(x.text).includes(klein(regel).replace(/\.$/, ''))) : saetze.filter((x) => klein(x.text).includes(s));
-    if (s === 'regel' && regel) b.regel = true; else if (!treffer.length) F(`${b.id}: „${s}“ steht nicht (mehr) im Skript`);
+    const kern = s === 'regel' || s === 'kernaussage', treffer = kern ? saetze.filter((x) => klein(x.text).includes(klein(regel).replace(/\.$/, ''))) : saetze.filter((x) => klein(x.text).includes(s));
+    if (kern && regel) b.regel = true; else if (!treffer.length) F(`${b.id}: „${s}“ steht nicht (mehr) im Skript`);
     treffer.forEach((x) => { b.saetze.add(x); x.belegt = true; });
   }
-  if (regel && !d.belege.some((b) => b.regel && b.status === 'geprüft' && b.typ !== 'Unbestätigt')) F('Die Regel des Skripts hat keinen geprüften Beleg („- Skript: Regel“ bei der passenden Aussage)');
+  if (regel && !d.belege.some((b) => b.regel && b.status === 'geprüft' && b.typ !== 'Unbestätigt')) F('Die Kernaussage des Skripts hat keinen geprüften Beleg („- Skript: Kernaussage“ bei der passenden Aussage)');
+  // Die Kernaussage darf frei formuliert sein. Dann soll aber feststehen, welcher Satz sie sagt.
+  else if (regel && !d.belege.some((b) => b.regel && b.saetze.size)) H('Kernaussage: Welcher Satz sagt sie? Stück des Satzes ergänzen: „- Skript: Kernaussage; <Satzstück>“. Stehen alle Bedingungen mit drin?');
   const frei = d.ohne.map((x) => ({roh: x, z: findeZahlen(x)[0], grund: /\(([^)]{3,})\)/.exec(x)?.[1]}));
   for (const x of frei) { if (!x.z || !x.grund) F(`Zahlen ohne Beleg: „${x.roh}“ braucht Zahl und Grund in Klammern`); else H(`ohne Beleg erlaubt: ${x.roh}`); }
 
@@ -291,7 +293,7 @@ Die Aussage in einem Satz.
 - Quelle: Q1, Seite oder Abschnitt
 - Zitat:
 - Gilt: Deutschland, Jahr
-- Skript: Regel
+- Skript: Kernaussage
 
 ## Freigabe
 

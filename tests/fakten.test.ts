@@ -133,11 +133,21 @@ test('13 unbestätigte Aussage mit falscher Freigabe', () => {
 
 // ─── Weitere Regeln ───
 test('Regel ohne Beleg, Zahl ohne Beleg und Ausnahme mit Grund', () => {
-  hart({quellen: tausche('- Skript: Regel\n', '')}, /Die Regel des Skripts hat keinen geprüften Beleg/);
+  hart({quellen: tausche('- Skript: Regel\n', '')}, /Die Kernaussage des Skripts hat keinen geprüften Beleg/);
   const mehr = `${SCRIPT}\nDarin stecken neunhundert Euro.\n`;
   hart({script: mehr}, /neunhundert Euro: keine Aussage/);
   weich({script: mehr, quellen: tausche('Beleg: –', 'Beleg: 900 € (Requisite im Bild)')}, /ohne Beleg erlaubt: 900 €/);
   hart({script: mehr, quellen: tausche('Beleg: –', 'Beleg: 900 €')}, /braucht Zahl und Grund/);
+});
+test('Kernaussage frei gesprochen: Beleg bleibt Pflicht, der Satz wird erfragt', () => {
+  const frei = SCRIPT.replace('# Regel:', '# Kernaussage:').replace('\nDer Musterzins in Bayern liegt bei vier Prozent.\n', '\nIn Bayern zahlst du gerade vier Prozent Musterzins.\n');
+  const kern = tausche('- Skript: Regel', '- Skript: Kernaussage');
+  weich({script: frei, quellen: kern}, /Welcher Satz sagt sie/);
+  const mitSatz = lauf({script: frei, quellen: tausche('- Skript: Regel', '- Skript: Kernaussage; In Bayern zahlst du')});
+  assert.deepEqual(mitSatz.fehler, []);
+  assert.ok(!mitSatz.hinweise.some((h) => /Welcher Satz/.test(h)));
+  hart({script: frei, quellen: tausche('- Skript: Regel\n', '')}, /keinen geprüften Beleg/);
+  hart({script: frei, quellen: tausche('- Skript: Regel', '- Skript: Kernaussage; Satz den es nicht gibt')}, /steht nicht \(mehr\) im Skript/);
 });
 test('Gesetzentwurf klingt wie geltendes Recht', () => {
   const g = tausche('## Freigabe', '### A5 · Gesetz · geprüft\nDie Musterpflicht kommt.\n- Quelle: Q1, § 3\n- Gilt: Deutschland, Entwurf\n- Skript: Die Musterpflicht\n\n## Freigabe');

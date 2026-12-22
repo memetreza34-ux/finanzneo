@@ -78,7 +78,7 @@ Sechs Regale zum Planen und Abwechseln, keine Grenze und keine Quote. Psychologi
 - **Genau:** rechnet vor, statt zu behaupten. „Im Schnitt“ heißt im Schnitt.
 - **Fair:** nennt auch den guten Grund der anderen Seite. Kritisch ja, Feindbild nein.
 - **Trocken:** Humor kommt aus der Sache, nie auf Kosten des Zuschauers.
-- **Direkt:** sagt Thema und Regel wörtlich (Arman, 06.12.2026). Metaphern gehören ins Bild.
+- **Direkt:** nennt das Thema früh und sagt die Hauptsache klar (Arman, 06.12.2026). Metaphern gehören ins Bild.
 
 | Statt | Lieber | Warum |
 |---|---|---|

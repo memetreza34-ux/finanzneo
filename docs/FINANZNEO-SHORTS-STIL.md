@@ -17,7 +17,7 @@ Bauen: `docs/SHORTS-ANLEITUNG.md` (Bausteine in `src/shorts/`, Befehl `scripts/k
 | Wort | 1–3 Wörter im Takt, Schlüsselwörter grün bzw. rot |
 | Bewegung | **seit 29.11.2026 „glatt“:** alles mit 30 Bildern/s (vorher Motive auf Zweiern, wirkte für Arman „hängend“), Schwung mit kurzem Überschießen; Szene gleitet rechts rein (0,55 s, höchstens ~220 px pro Bild) und links raus (0,3 s), Ausfahrt zuerst, dann Einfahrt. Schalter `BEWEGUNG.glatt` in `src/shorts/kern.tsx` |
 | Echtheit | mindestens ein echter deutscher Beleg (ganz lesbar, Marker) und ein echter Daten-Chart, Quelle klein unten, `quellen.md` |
-| Aufbau | seit 29.11.2026 ein roter Faden in vier Bögen: Frage → Warum, als kleine Geschichte → was das für dich heißt → Antwort auf die Anfangsfrage. Fließend erzählen, keine Stationen abhaken, Details ins Bild statt in den Text (`docs/FINANZNEO-SKRIPT-UND-STIMME.md`) |
+| Aufbau | frei, je nach Geschichte (`docs/STORYTELLING.md`). Fließend erzählt, ein roter Faden, Nebendetails ins Bild statt in den Text (`docs/FINANZNEO-SKRIPT-UND-STIMME.md`) |
 | Humor | mindestens eine lebendige Figur aus dem Thema (Motte, schlafendes Bündel, laufendes Bündel) |
 | Skript und Stimme | `docs/FINANZNEO-SKRIPT-UND-STIMME.md`: `skript_pruefen.py` ohne MUSS-Fehler, dann `scripts/kanal/stimme.py` (Kanalstimme normal, von Arman am 25.11.2026 freigegeben). Pausen per Regie `\|` und `\|\|` |
 | Musik | `musikPegel()` aus `src/shorts/ton.ts`: leise unter Sprache, lauter in Pausen |
@@ -28,7 +28,7 @@ Arman am 21.12.2026: Die Richtung mit echten Motion Graphics ist gut, aber als M
 | Baustein | Datei | Regel |
 |---|---|---|
 | `<Welt ort zeit wetter>` statt `<Grund>` | `src/shorts/welt.tsx` | Es gibt 10 Orte: stadt, huegel, strand, park, bahnhof, berge, kueche, buero, wohnzimmer, supermarkt. Dazu kommen 4 Zeiten (morgen, tag, abend, nacht) und Regen oder Schnee. Der Ort passt zur Geschichte, zum Beispiel Küche für die Paketannahme, Bahnhof für Pendeln und Supermarkt für Preise. Oben bleibt es dunkel genug für weiße Schrift. |
-| `<Mensch {...FIGUREN.lena} pose>` | `src/shorts/figuren.tsx` | Es gibt 10 Menschen: Lena, Max, Aylin, Ben, Oma Hilde, Tom, Yusuf, Mia, Opa Karl und Sophie, dazu einen Hund. Mögliche Posen sind gehen, winken, jubeln, denken, schreck, zeigen, halten, stehen und traurig. Die Hauptfigur ist ein Mensch mit Namen und passt zum Skript („ein Mensch handelt“). Gegenstände mit Gesicht spielen daneben weiter mit. |
+| `<Mensch {...FIGUREN.lena} pose>` | `src/shorts/figuren.tsx` | Es gibt 10 Menschen: Lena, Max, Aylin, Ben, Oma Hilde, Tom, Yusuf, Mia, Opa Karl und Sophie, dazu einen Hund. Mögliche Posen sind gehen, winken, jubeln, denken, schreck, zeigen, halten, stehen und traurig. Spielt ein Mensch die Hauptrolle, passt er zum Skript. Trägt ein Gegenstand oder ein Betrag die Geschichte, ist er die Hauptfigur. Gegenstände mit Gesicht spielen daneben weiter mit. |
 | Bewegung | `src/shorts/bewegung.tsx` | Diese Bausteine stehen bereit: `kamera()` für eine Fahrt mit Zoom, `<Schwenk>` als Reißschwenk statt Schnitt, `<Springtext>` für Buchstaben mit Feder, `<Flugbahn>` für Scheine und Münzen im Bogen, `<Funken>`, `<Wegflug>`, `<Konfetti>` und `<Objekt3D>` (paket, muenze, karte, tresor, wuerfel). |
 
 **Abwechslung in der Woche (Ziel; Ausnahmen mit Grund in `reels/STIL-REGISTER.md`):**
@@ -47,7 +47,7 @@ Prüfung: `python3 scripts/kanal/welt_woche.py reels/<wochenordner>`. Sie zeigt 
 Neue Orte und Figuren ergänzt man in `welt.tsx` und `figuren.tsx`. Die Liste in `welt_woche.py` wird dabei mitgeführt.
 
 ## Pro Video neu
-Welt (Ort, Zeit, Wetter), Hauptfigur (Mensch mit Namen), Motive, Kapitel-Titel, Chart und mindestens zwei eigene Animationen. Kein Video gleich; Eintrag in `reels/STIL-REGISTER.md`.
+Welt (Ort, Zeit, Wetter), Hauptfigur (Mensch, Gegenstand oder Betrag), Motive, Kapitel-Titel, Chart und mindestens zwei eigene Animationen. Kein Video gleich; Eintrag in `reels/STIL-REGISTER.md`.
 
 ## Prüfung
 - [ ] Kontaktbogen alle 0,4 s: überlappt irgendwo etwas, ist irgendwo die Bühne länger als 0,5 s leer?

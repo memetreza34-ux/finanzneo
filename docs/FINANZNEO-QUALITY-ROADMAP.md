@@ -138,6 +138,34 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 
 **Commit:** `ae8e65fd` auf `improvement/finanzneo-quality-v4`
 
+## Phase 05 — Storytelling und Dramaturgie
+
+**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+
+22.12.2026 · Zu beurteilen sind die Texte: `docs/STORYTELLING-WERKSTATT-2026-12-22.md`, Teil 4 (15 Konzepte) und Teil 5 (vier Abschnitte in je drei neuen Fassungen).
+
+**Festgestellte Probleme**
+- Zuerst stand die Regel fest, dann wurde eine Geschichte darum gebaut. Bei den freigegebenen Shorts war zuerst die Lage da.
+- Das eigene Regelwerk hat die Schablone vorgegeben: vier Bögen, Regelsatz wortgleich, Wendepunkte ansagen, Spiegelschluss.
+- Bild, Schrift und Stimme sagen oft dasselbe, statt sich zu ergänzen.
+- Langvideos sind meist nummerierte Listen. Das freigegebene Girokonto-Video vertagt in Kapitel 1 sein eigenes Versprechen.
+
+**Umgesetzte Lösungen**
+- `docs/STORYTELLING.md`: neun Erzählformen (aus 18 Vorschlägen zusammengelegt), Schlüsse für Shorts, sechs Baupläne für Langvideos, Spannung ohne Clickbait, Sprache und Bild planen. Auswahlhilfe, keine Pflicht.
+- `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, Teil 1 neu gefasst, überholte Vorgaben gelöscht. Teil 2 (Stimme) bis auf einen Halbsatz unverändert.
+- `# Kernaussage:` ersetzt `# Regel:`. Sie muss im Kopf stehen und belegt sein, gesprochen wird frei. Alte Skripte bleiben gültig.
+- `skript_pruefen.py` verlangt keine Frage, kein Wendewort, keine Zahl im Hook und keinen Spiegelschluss mehr. `skript_woche.py` stellt Anfänge und Schlüsse untereinander. `fakten.mjs` fragt nach, welcher Satz die Kernaussage sagt.
+
+**Prüfergebnisse:** 237 von 237 Tests (3 neu), Lint, Typecheck und alle 14 Einzelprüfungen grün. Skript-Prüfer über 35 alte Skripte: 10 ohne MUSS-Fehler, vorher wie nachher. Das prüft nur die Technik, nicht die Qualität der Texte.
+
+**Offene Fragen und Risiken**
+- Kein Vorbild wurde mit Ton oder in Bewegung gesehen, nur Untertitel und Vorschaubilder.
+- Zehn von 15 Konzeptanfängen haben denselben Takt aus drei Sätzen. „Du bist dran“ ist die wahrscheinlichste nächste Schablone.
+- Sagt eine frei gesprochene Kernaussage eine Bedingung nicht mit, gibt es nur einen Hinweis. Das muss ein Mensch lesen.
+- Ob die Texte besser wirken, kann erst Arman und später die Testproduktion zeigen.
+
+**Commit:** siehe `git log` auf `improvement/finanzneo-quality-v4`
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -156,8 +184,7 @@ Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine
 
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
-| 04 | Skriptsystem | Regelwerk besteht aus Schichten vom 25.11., 29.11., 06.12. und 21.12.; Zusammenfassen steht aus | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
-| 05 | Storytelling und Dramaturgie | Vier Bögen als Bauplan, Regel-Satz stand in 7 von 7 Skripten an derselben Stelle | wie 04 |
+| 04 | Skriptsystem | Skriptteil in Phase 05 neu gefasst, Stimmteil hat weiter Schichten; Humor steckt nur in einzelnen Wörtern | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
 | 06 | Hooks und Zuschauerbindung | keine Zuschauerdaten zu Shorts im Repo, Hook-Regeln beruhen auf 16 Vorbildern | wie 04 |
 | 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach | `scripts/kanal/geruest.mjs` |
 | 09 | Designsystem und Markenidentität | Marke hängt an der Neon-Linie und an Zonen; Langvideo und Short teilen kaum Merkmale | `src/shorts/kern.tsx`, `src/langvideo/schlicht.tsx` |
@@ -167,7 +194,7 @@ Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine
 | 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
-| 16 | Longform-Dramaturgie | alte V4-Regeln gelten nur fürs Altsystem, für „schlicht“ gibt es keine | `docs/LANGVIDEO-STIL.md` |
+| 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
 | 18 | Vermeidung von Wiederholungen | Wochenvergleich für Skript und Welt vorhanden, Vergleich über mehrere Wochen fehlt | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Kreative und technische Qualitätskontrolle | keine automatische Prüfung für Langvideos; CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |

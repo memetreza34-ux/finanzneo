@@ -39,7 +39,8 @@ Idee aus dem Vorrat in `THEMEN-REGISTER.md` nehmen oder über einen der Fundwege
 - **Jede Zahl und jede entscheidende Behauptung braucht einen Beleg mit Fundstelle** in `quellen.md`. Form, Aussagetypen und Quellenwahl: `docs/FAKTEN.md`. Eine zuständige Quelle reicht, bei Strittigem eine zweite. Liegt eine Vorrecherche vor: `neu … --idee T14`. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
 - Zeitraum mitprüfen: Gilt die Regel heute noch? Gibt es neuere Werte? Unsicheres gehört als Einschränkung ins Bild oder fliegt raus.
 - Genau sein: Was das Bild zeigt (Uhrzeit, Betrag), muss zur Quelle passen. Durchschnitt heißt „im Schnitt“.
-- Skript nach `docs/FINANZNEO-SKRIPT-UND-STIMME.md` (seit 29.11.2026 „Faden statt Stakkato“): zuerst `# Thema:` (das Wort fällt im ersten Satz), `# Regel:` (der eine Satz, den die Stimme wörtlich sagt) und `# Faden:` (ein Satz, Frage und Antwort), dann fünf Hooks und vier Bögen. Erzählen statt aufzählen, ein Beispiel läuft durch, jeder Abschnitt knüpft an den vorigen an. Präzise und direkt nach Vorbild-Messung (06.12.2026): Satz 1 nennt die Sache, dann eine Kette aus Ursache und Folge (ein Schritt pro Satz, bis 8 Zahlen), Wendepunkte ansagen, Metaphern nur im Bild. Seit 21.12.2026 „Abwechslung statt Schablone“: die Überraschung in Satz 1, ein Mensch handelt im Beispiel, Regel höchstens 16 Wörter, Spiegel-Schluss, Formeln wie „Jetzt kommt der Haken“ höchstens zweimal pro Woche. Zuerst der Nur-hören-Test, laut vorlesen. Dann der Prüfer: ✗ bei MUSS stoppt, Hinweise sind Denkanstöße und dürfen mit Grund stehen bleiben. Der Wochenvergleich (`skript_woche.py`) läuft bei `stimme` und `pruefen` mit.
+- **Geschichte:** `docs/STORYTELLING.md`. Worauf wartet der Zuschauer? Zwei verschiedene Ansätze anreißen, den stärkeren nehmen. Kein fester Bauplan.
+- **Skript:** `docs/FINANZNEO-SKRIPT-UND-STIMME.md`. Kopf mit `# Thema:`, `# Faden:` und `# Kernaussage:`. Die Kernaussage muss im Video klar ankommen und belegt sein, aber nicht wortgleich gesprochen werden. Laut vorlesen, Nur-hören-Test, dann der Prüfer: ✗ bei MUSS stoppt, Hinweise dürfen mit Grund stehen bleiben. Der Wochenvergleich (`skript_woche.py`) läuft bei `stimme` und `pruefen` mit.
 - Keine Anlageberatung, keine Markennamen schlechtmachen.
 
 ### Schritt 4: Stimme
@@ -48,7 +49,7 @@ Immer die Kanalstimme. **Nie eine andere Stimme, Referenz oder Engine**, auch ni
 ### Schritt 5: Szenen
 Zuerst entscheiden, **wo und wann der Short spielt**: `bau <slug> --ort kueche --zeit abend` (oder `--ort eigen` für einen selbst gezeichneten Hintergrund). Ohne Angabe zeigt `bau`, was in dieser Woche noch frei ist. Das Gerüst enthält nur Zeiten und den gesprochenen Text je Abschnitt, bewusst **keine** Beispielmotive, Zahlen oder Klänge.
 
-Vor dem Zeichnen pro Abschnitt den Platzhalter „Sichtbare Veränderung“ beantworten: Was ist am Ende dieses Satzes anders zu sehen als am Anfang? Erst dann Motiv und Bewegung wählen. Abschnitte sind Sinnabschnitte, keine Schnittvorgabe: Szenen dürfen zusammengelegt oder geteilt werden.
+Vor dem Zeichnen pro Abschnitt den Platzhalter „Sichtbare Veränderung“ beantworten: Was ist am Ende dieses Satzes anders zu sehen als am Anfang? Erst dann Motiv und Bewegung wählen. Abschnitte sind Sinnabschnitte, keine Schnittvorgabe: Szenen dürfen zusammengelegt oder geteilt werden. An den zwei oder drei Stellen, an denen der Zuschauer etwas versteht, zusätzlich „Sprache und Bild zusammen planen“ aus `docs/STORYTELLING.md`: Bild, Schrift und Stimme sagen nicht dreimal dasselbe.
 
 - **Bausteine:** `src/shorts/kern.tsx` (Linie, Szene, Auf, Zahl, Titel, Untertitel, Quelle, Beleg, LinienChart, Klang, Tonspur; `Grund` nur noch als leere Fläche für eigene Hintergründe). Nicht kopieren, importieren.
 - **Orte, Menschen, Bewegung:** `src/shorts/welt.tsx` (`<Welt ort zeit wetter>`), `src/shorts/figuren.tsx` (`<Mensch {...FIGUREN.name}>`) und `src/shorts/bewegung.tsx` (Kamera, Schwenk, Springtext, Flugbahn, Objekt3D). Regeln in `docs/FINANZNEO-SHORTS-STIL.md`, Abschnitt „Welten und Bewegung“.
@@ -58,7 +59,7 @@ Vor dem Zeichnen pro Abschnitt den Platzhalter „Sichtbare Veränderung“ bean
 - **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Alle 1–2 Sekunden passiert etwas Sichtbares, das den Satz **erklärt**. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
 - **Beleg:** mindestens ein echter Ausschnitt (Gesetz, Behörde, Statistik) als `public/reels/<slug>/beleg-….png`, ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
 - **Chart:** echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet.
-- **Finale:** Spiegel-Schluss, der auf den Anfang zeigt. Ein Folge-Satz nur mit eigenem Grund („damit du keine Frist verpasst“).
+- **Finale:** löst ein, was der Anfang geöffnet hat (Möglichkeiten in `docs/STORYTELLING.md`, „Im Short“). Ein Folge-Satz ist keine Pflicht, und wenn, dann mit eigenem Grund.
 - **Cover:** ein Motiv-Vergleich, 3–6 Wörter, eine Zahl. Muss ohne Ton verständlich sein.
 
 ### Schritt 6: Ansehen (Pflicht)
