@@ -102,7 +102,9 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 
 ## Phase 07 — Faktenprüfung und Quellen
 
-**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+**Status: KORREKTUR OFFEN – Phase 07a**
+
+22.12.2026 · Review zu `430a3586`. Isolierter Node-Test von `zahlen.mjs` bestätigt zwei Fehler. +21 und −21 Millionen werden gleichgesetzt. „über“, „unter“ und „knapp 100“ akzeptieren exakt 100. Vor Phase 05 Vorzeichen und strikte Grenzen einschließlich Zitatvergleich und Rechnung korrigieren, Regressionstests ergänzen. Sichtprüfung erfasst nur ausgewählte Dateien. T06 bei Fraport belassen, T14 Hochrechnung nur im konkreten Beispiel. Keine Produktion.
 
 **Festgestellte Probleme**
 - `short.mjs pruefen` zählte nur Links und Tabellenzeilen. Falsche Zahl, falsches Jahr, falsche Quelle oder andere Zahl im Bild fielen nicht auf.
