@@ -34,7 +34,7 @@ Fortschrittsliste der gemeinsamen Verbesserung (Start 22.12.2026). **Keine Regel
 - Welche der Wochen-Regeln (Ort, Tageszeit, Figur) soll Arman als fest behalten, welche als Ziel?
 - Rund 30 alte offene Pull Requests und sieben Preview-Workflows an einem alten Branch: aufräumen nur mit Armans Freigabe.
 
-**Commit:** COMMITSHA
+**Commit:** `5d253209`, `0543bba6`, `f45d58c8` auf `improvement/finanzneo-quality-v4`
 
 ## Phasen 02 bis 22
 
