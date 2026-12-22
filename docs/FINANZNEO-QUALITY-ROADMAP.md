@@ -202,6 +202,35 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 
 **Commit:** siehe `git log` auf `improvement/finanzneo-quality-v4`
 
+## Phase 04 — Skriptsystem
+
+**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+
+22.12.2026 · Zu beurteilen sind die Texte in `docs/SKRIPT-WERKSTATT-2026-12-22.md`: 16 Textproben, acht Humorpaare, zwei Longform-Konzepte mit Übergängen und vier Vergleiche mit freigegebenen Videos.
+
+**Festgestellte Probleme**
+- Die Grenzen von 22 Wörtern und acht Zahlen trennen freigegebene und ungeliebte Skripte nicht.
+- Der Prüfer belohnte zwei Gewohnheiten, die künstlich klingen: ein „du“ alle 40 Wörter und „Aber/Also“ am Abschnittsanfang.
+- Eine verlorene Voraussetzung ging in einer Liste fehlender Wortstämme unter.
+- Langvideo-Skripte wurden an Short-Längen gemessen, der Ablauf dafür nannte keine Skriptprüfung.
+- Einstieg und Ablauf standen mehrfach, dazu ein überholter Messblock und der Hinweis auf das abgeschaffte `|`.
+
+**Umgesetzte Lösungen**
+- `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, Teil 1 neu: acht Schritte, Methodenwahl, Erklärhilfen, Tonalität, Humor. Die Shorts-Anleitung und der Langvideo-Ablauf verweisen nur noch darauf.
+- `scripts/kanal/skript_pruefen.py`: Stopp erst über 30 Wörtern und über 12 Zahlen, darunter Hinweise. Eigener Modus für Langvideos, alte Formate werden benannt, Tempo 175 bzw. 160 Wörter je Minute.
+- `scripts/kanal/voraussetzungen.py` (neu): listet Bedingungen, Grenzen, Fristen und Zahlen der Kernaussage einzeln und zeigt, was im Text nicht wiederzufinden ist. Hinweis, kein Stopp.
+- `scripts/kanal/skript_woche.py`: zwei weitere Formeln.
+
+**Prüfergebnisse:** 246 von 246 Tests (7 neu), Lint, Typecheck und alle 14 Einzelprüfungen grün, Themenregister ohne Fehler. 35 alte Skripte laufen weiter durch den Prüfer, wie vorher 10 ohne MUSS-Fehler. Das prüft die Technik, nicht die Qualität der Texte.
+
+**Offene Fragen und Risiken**
+- Kein Text wurde gehört. Urteile stammen von derselben Stelle wie die Texte.
+- Die Prüfung der Voraussetzungen vergleicht Wörter. Fehlt eine Bedingung schon in der Kernaussage, bleibt sie unsichtbar, und ein ✓ beweist nichts.
+- Fakten vor einer Produktion: Neustartkosten eines Kraftwerks, FlowTex-Strafurteil, amtliche Quelle zum Dividendenabschlag, Verbraucherseite bei negativen Strompreisen.
+- Grenzen von 30 Wörtern und 12 Zahlen sind redaktionell gesetzt.
+
+**Commit:** siehe `git log` auf `improvement/finanzneo-quality-v4`
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -220,8 +249,7 @@ Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine
 
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
-| 04 | Skriptsystem | Skriptteil in Phase 05 neu gefasst, Stimmteil hat weiter Schichten; Humor steckt nur in einzelnen Wörtern; Frage wird oft nach einer Auskunft angehängt; Zwei-Satz-Pointe mit „nicht/keiner“ droht als neue Schablone; Einstieg steht jetzt in drei Dateien | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
-| 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach | `scripts/kanal/geruest.mjs` |
+| 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
 | 09 | Designsystem und Markenidentität | Marke hängt an der Neon-Linie und an Zonen; Langvideo und Short teilen kaum Merkmale | `src/shorts/kern.tsx`, `src/langvideo/schlicht.tsx` |
 | 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt | `src/shorts/bewegung.tsx` |
 | 11 | Individuelle Animationen und Metaphern | kein Kriterium, wann eine Metapher trägt | `docs/FINANZNEO-SHORTS-STIL.md` |
@@ -229,10 +257,10 @@ Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine
 | 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
-| 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
+| 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
-| 18 | Vermeidung von Wiederholungen | Wochenvergleich für Skript und Welt vorhanden, Vergleich über mehrere Wochen fehlt | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
-| 19 | Kreative und technische Qualitätskontrolle | keine automatische Prüfung für Langvideos; CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
+| 18 | Vermeidung von Wiederholungen | Wochenvergleich für Skript und Welt vorhanden, Vergleich über mehrere Wochen fehlt; neue Kandidaten: trockener Nachsatz, Beispielperson mit Denkfehler | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
+| 19 | Kreative und technische Qualitätskontrolle | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung | – | alle |
 | 21 | Erste gemeinsame Testproduktion | nur nach Armans Freigabe | – |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

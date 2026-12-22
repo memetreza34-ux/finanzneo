@@ -1,62 +1,101 @@
-# FinanzNeo-Shorts: Skript und Stimme (ab 25.11.2026)
+# FinanzNeo: Skript und Stimme
 
-**Stand:** Stimme freigegeben von Arman am 25.11.2026 per Hörprobe („Nr. 2, normal“), also Kanalstimme in normaler Lage mit der neuen Führung. Die tiefere (−1 Halbton) und die hellere Fassung sind verworfen. Der Skript-Teil wurde am 22.12.2026 neu gefasst (siehe Teil 1).
-
-Auftrag Arman: „allgemein diese zwei Bereiche verbessern, damit wir in Zukunft besser werden.“ Gilt für neue Shorts, alte werden nicht umgebaut. Der Bild-Stil steht in `FINANZNEO-SHORTS-STIL.md`.
-
-## Was bisher schwach war (gemessen)
-
-| | Girokonto (freigegeben) | Tanken | Folge |
-|---|---|---|---|
-| Skript-Prüfer | 87 % | 67 % | Tanken spricht den Zuschauer kaum an, hat wenig Wendungen und ein Fachwort („Marge“) |
-| Sätze mit gleichem Melodiebogen (hoch rein, unten raus) | 79 % | 95 % | klingt vorgelesen, „Leier“ |
-| Streuung der Pausen | 0,21 s | 0,17 s | gleichmäßiger Takt statt Rhythmus |
-| Klarheit 2–5 kHz (Referenzstimme: −14,4 dB) | −15,8 dB | −16,8 dB | dumpfer als die eigene Referenz |
-
-**Gleicher Text, alte gegen neue Führung** (Testtext Tanken, 25.11.2026): gleicher Melodiebogen 89 % → 66 %, Pausen-Streuung 0,07 → 0,21 s, Klarheit −15,3 → −13,0 dB, Zeitdehnung 1,21 → 1,02. Das Ziel von 65 % beim Melodiebogen ist damit knapp verfehlt.
-
-Ursache der Leier: Jeder Satz wurde einzeln erzeugt. Die Stimme begann jedes Mal neu.
+Teil 1 gilt für Shorts und Langvideos, Teil 2 für die Stimme der Shorts (Langvideo-Stimme: `docs/LANGVIDEO-STIL.md`). Welche Geschichte, welcher Einstieg, welcher Schluss: `docs/STORYTELLING.md`. Alte Videos werden nicht umgebaut.
 
 # Teil 1: Skript
 
-**Welche Geschichte, welche Form, welcher Schluss:** `docs/STORYTELLING.md`. Hier steht, wie der Text klingt und was er leisten muss. Neu gefasst am 22.12.2026 (Phase 05): Weggefallen sind die vier festen Bögen, der wörtliche Regelsatz, das Ansagen von Wendepunkten, der Pflicht-Spiegelschluss und die Pflichtfigur mit Namen. Sie haben zusammen die Schablone erzeugt, die Arman am 21.12.2026 nicht mochte.
+Neu gefasst am 22.12.2026 (Phase 04). Beispiele, Textproben und Messwerte: `docs/SKRIPT-WERKSTATT-2026-12-22.md`.
 
-## Was Arman entschieden hat
-| Datum | Entscheidung | Heißt im Skript |
-|---|---|---|
-| 29.11.2026 | „flüssig und fließend“, roter Faden | Ein Satz führt zum nächsten. Kein Stakkato, keine Nebenthemen |
-| 06.12.2026 | „immer präzise und direkt“, „nicht interpretieren“ müssen | Das Thema wird früh beim Namen genannt. Die Hauptsache wird klar ausgesprochen, nie nur angedeutet |
-| 06. und 07.12.2026 | bis 80 s, Themen wechseln, auch Erklärfragen | Länge nach Geschichte |
-| 21.12.2026 | die Skripte der Woche gefallen ihm nicht | Nicht jedes Skript gleich bauen |
+## In acht Schritten zum Skript
 
-## Kopf des Skripts
-- `# Thema:` das Wort, um das es geht. Es fällt in den ersten drei Sätzen und danach noch mindestens einmal.
-- `# Faden:` ein Satz mit Frage und Antwort. Was ihn nicht weiterbringt, fliegt raus, auch wenn es richtig und belegt ist.
-- `# Kernaussage:` was der Zuschauer danach sicher weiß: wer, ab wann, wie viel, unter welcher Bedingung. **Das ist die Prüffassung für die Fakten, kein Sprechtext.** Die Stimme sagt dasselbe in eigenen Worten, wann und wie es zur Geschichte passt, auch über mehrere Sätze verteilt. Bedingungen und Einschränkungen dürfen dabei nicht verloren gehen. (Hieß bis 22.12.2026 `# Regel:`, alte Skripte bleiben gültig.)
+1. **Thema:** ein Satz, was der Zuschauer danach selbst erklären kann.
+2. **Recherche:** Quellen lesen, Belege nach `docs/FAKTEN.md`.
+3. **Perspektive:** Form aus `docs/STORYTELLING.md` und eine Schreibmethode von unten. Zwei Anfänge schreiben, den nehmen, bei dem der dritte Satz leichter fällt.
+4. **Einstieg:** `docs/STORYTELLING.md`, „Der Einstieg“.
+5. **Erklärung:** Text in einem Zug schreiben, dann den Kopf ausfüllen.
+6. **Zwei oder drei Bildstellen:** Wo versteht der Zuschauer etwas? Dort festlegen, was die Stimme sagt und was das Bild übernimmt. Danach streichen, was doppelt ist.
+7. **Überarbeiten:** laut vorlesen, nur hören, Prüfer (`short.mjs skript`, beim Langvideo `skript_pruefen.py`), Wochenvergleich.
+8. **Freigabe:** Arman bekommt den Text und höchstens drei offene Punkte. Er füllt nichts aus.
 
-So bleibt die Kernaussage prüfbar: In `quellen.md` steht bei ihr `- Skript: Kernaussage; <Stück des Satzes, der sie im Video sagt>` (`docs/FAKTEN.md`).
+## Kopf
+
+| Zeile | Inhalt |
+|---|---|
+| `# Thema:` | das Wort, um das es geht. Es fällt in den ersten drei Sätzen und später noch einmal (Arman, 06.12.2026) |
+| `# Faden:` | Frage und Antwort in einem Satz. Was ihn nicht weiterbringt, fliegt raus |
+| `# Kernaussage:` | wer, ab wann, wie viel, **unter welcher Voraussetzung**. Prüffassung, kein Sprechtext |
+
+Die Stimme sagt die Kernaussage mit eigenen Worten, auch verteilt. **Keine entscheidende Voraussetzung darf dabei verloren gehen.** Der Prüfer listet sie einzeln auf. Er kennt nur, was in der Kernaussage steht: Fehlt sie schon dort, merkt er nichts. Deshalb beim Ausfüllen fragen: Für wen gilt das nicht? In `quellen.md` steht `- Skript: Kernaussage; <Stück des gesprochenen Satzes>`.
 
 > **Kernaussage:** Der Arbeitnehmer-Pauschbetrag von 1.230 € gilt automatisch, die Homeoffice-Pauschale wirkt erst, wenn alle Werbungskosten zusammen darüber liegen.
 > **Gesprochen:** „Das Finanzamt vergleicht die beiden Zahlen und nimmt die größere. Die hattest du schon.“ … „Erst wenn Fahrten, Laptop und Homeoffice zusammen drüberkommen, sparst du Steuern.“
 
-## Sprache
-- **Küchentisch:** so, wie du es einem Freund erzählst. Sätze dürfen mit „und“, „weil“, „denn“ verbunden sein. Meist 8 bis 16 Wörter, nie über 22. Kurze Sätze sind Pointen, keine Bauweise.
-- **Die Stimme sagt die Sache.** „Dein Fitnessstudio-Vertrag“, nicht „deine Sporttasche“. Ein Vergleich darf den klaren Satz ergänzen, nie ersetzen. Figuren und Metaphern leben vor allem im Bild.
-- **Übergänge kommen aus dem Inhalt.** Der nächste Satz nimmt auf, was der vorige offen gelassen hat. Eine Ansage wie „Jetzt kommt der Haken“ ersetzt keinen Haken.
-- **Zahlen, wenn man sie braucht.** Eine pro Satz, höchstens acht verschiedene, alle aus demselben Rechenweg. Vorher muss klar sein, wozu.
-- **Du**, wenn der Zuschauer gemeint ist. Nie „man“, nie „Verbraucher“. Beispielmenschen sind erlaubt und als Beispiel erkennbar.
-- **Verben statt Hauptwörter:** „Der Preis springt“ statt „Es erfolgt eine Preisanhebung“.
-- **Fachwort nennen und sofort erklären**, sonst weglassen.
-- **Humor** aus der Sache, trocken, nie auf Kosten des Zuschauers.
-- **Ehrlich und knapp:** Durchschnitt heißt „im Schnitt“. Paragraf, Stichprobe und Quelle stehen im Bild und in `quellen.md`. Was jemand zum richtigen Handeln wissen muss, wird gesprochen.
+## Schreibmethode wählen
+
+| Lage | Methode |
+|---|---|
+| Eine Handlung lässt sich zeigen (Geld wandert, etwas wächst, etwas wird entfernt) | Bild zuerst planen, dann den Text dazu |
+| Jemand trifft eine nachvollziehbare, aber falsche oder schwere Entscheidung | Geschichte zuerst |
+| Mehrere Erklärungen stimmen teilweise | Frage und Untersuchung |
+| Das Ergebnis selbst ist erstaunlich | Ergebnis zuerst, dann der Weg dorthin |
+| Kleiner Begriff, Frist, Übersicht | direkt erklären, kurz |
+
+## So klingt es
+
+Kompetent, ruhig, freundlich, neugierig. Wie jemand, der es verstanden hat und Zeit hat.
+
+- **Ein Gedanke führt zum nächsten** (Arman, 29.11.2026). Übergänge kommen aus dem Inhalt. Wer jeden zweiten Satz mit „Aber“, „Also“ oder „Deshalb“ verbindet, verdeckt eine fehlende Verbindung.
+- **Satzlänge wechselt.** Meist 8 bis 16 Wörter. Länger ist in Ordnung, wenn der Satz der Reihe nach erzählt und das Verb nicht wartet. Sehr kurze Sätze nur, wo der Gedanke endet.
+- **Die Stimme sagt die Sache** (Arman, 06.12.2026). „Dein Fitnessstudio-Vertrag“, nicht „deine Sporttasche“. Ein Vergleich ergänzt den klaren Satz.
+- **Fragen nur, wenn sie wirklich offen sind.** Einschränkungen einfach sagen, nicht ansagen („Jetzt kommt der Haken“).
+- **Du**, wenn der Zuschauer gemeint ist, sonst darf die Sache oder eine andere Person der Satzanfang sein. Nie „Verbraucher“, möglichst kein „man“.
+- **Verben statt Hauptwörter**, keine Jugendsprache, keine Dramatisierung.
+- **Zahlen** erst, wenn klar ist, wozu. Mehrere sind gut, wenn sie eine Rechnung bilden.
+
+## So wird es verstanden
+
+| Aufgabe | Was hilft |
+|---|---|
+| Begriff | erst der Vorgang, dann der Name: „Drei Euro gehen an jede Aktie. Das ist die Dividende.“ |
+| Ursache und Wirkung | jeder Schritt braucht den vorigen; einmal prüfen, ob es auch ohne die Ursache passiert wäre |
+| Abstraktes | ein Gegenstand, der sich verändert, statt eines Symbols |
+| Rechnung | runde Beispielwerte, laut als Beispiel; Ergebnis im selben Atemzug deuten |
+| Vergleich | gleiche Größe, gleicher Zeitraum; ein Unterschied auf einmal. Oft entscheidet der Verlauf, nicht der erste Betrag |
+| Vereinfachung | der Mechanismus muss stimmen; sagen, was fehlt, wenn es das Ergebnis ändert |
+| Ausnahme | sprechen, wenn jemand sonst falsch handelt; sonst ins Bild oder weglassen |
+
+Beim Gegenlesen hilft: Was wusste er vorher? Was ist neu? Warum kommt jetzt der nächste Satz? Was kann das Bild besser? Was könnte er falsch verstehen?
+
+## Ton und Humor
+
+Der Ton folgt der Geschichte, nicht der Themenwelt, und darf im Video wechseln.
+
+| Ton | Trägt, wenn | Vorsicht |
+|---|---|---|
+| ruhig, analytisch | Rechnung, Kennzahl, Begriff | wird zum Lexikon |
+| neugierig, überraschend | Bekanntes geht nicht auf | Überraschung nicht erfinden |
+| Alltag, persönlich | Zuschauer kennt die Lage | nicht jedes Mal „Du stehst …“ |
+| dokumentarisch, investigativ | Belege und Daten tragen den Fall | keine Absicht unterstellen |
+| gespannt | es gibt eine echte Entscheidung oder Frist | kein Druck |
+| humorvoll, experimentell | Mechanismus übersteht den Spaß | nie die einzige Einschränkung im Witz verstecken |
+
+Humor entsteht aus der Sache: ein Gegenstand, der wiederkommt, eine ehrliche Folge, eine falsche Erwartung, eine unerwartet vernünftige Entscheidung. Höchstens dort, wo der Satz auch ohne Lachen etwas erklärt. **Keine Scherze** über Überschuldete, Betrogene, Trauernde oder Menschen, die ihre Arbeit verlieren.
 
 ## Abwechslung
-Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche 21.–27.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten, ebenso derselbe Folge-Satz, „Nimm …“ in 6 und „Also:“ in 5. Auch neue Lieblinge nutzen sich ab: „Lena hat …“, „Du bist jetzt …“, „Für dich … Für die Bank …“. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` zeigt Wiederholungen und stellt Einstiege und letzte Sätze aller Skripte untereinander. Das sind Hinweise, die Entscheidung bleibt beim Lesen.
 
-Ein Folge-Satz ist keine Pflicht. Wenn, dann mit eigenem Grund.
+Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche vom 21.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten. Neue Kandidaten: der trockene Nachsatz am Ende, die Beispielperson mit Denkfehler, „Du bist jetzt …“. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` stellt Einstiege und Schlüsse untereinander. Ein Folge-Satz und der Satz „Aber was hat es damit auf sich?“ sind keine Pflicht.
+
+## Was der Prüfer kann
+
+| Stopp | Hinweis | sieht er nicht |
+|---|---|---|
+| Kopf unvollständig, Thema zu spät, Floskel, Satz über 30 Wörter; im Short außerdem unter 90 oder über 240 Wörter, über 12 Zahlen | Voraussetzung nicht wiedergefunden, Satz ab 23 Wörtern, mehr als 8 Zahlen, Stakkato, gleiche Satzanfänge, Fachwort, Füllwörter | ob es stimmt, ob es packt, ob es komisch ist |
+
+Fakten prüft `fakten.mjs`, Wiederholungen `skript_woche.py`, die Geschichte ein Mensch. Es gibt keine Gesamtnote. Ein Hinweis darf mit Grund stehen bleiben.
 
 ## Beispiele
-Vollständige Vergleiche mit je drei Fassungen: `docs/STORYTELLING-WERKSTATT-2026-12-22.md`, Teil 5. Von Arman freigegebene Skripte zum Hören des Tons: `reel-03_girokonto-zinsen`, `reel-05_umtausch-laden`, `reel-08_pfand-25-8` (Woche 23.11.), `reel-02_paket-weg`.
+
+Zum Hören des Tons, von Arman freigegeben: `reel-03_girokonto-zinsen`, `reel-05_umtausch-laden`, `reel-08_pfand-25-8` (Woche 23.11.), `reel-02_paket-weg`.
 
 **Hooks der Woche, alt und neu:**
 
@@ -70,17 +109,7 @@ Vollständige Vergleiche mit je drei Fassungen: `docs/STORYTELLING-WERKSTATT-202
 | Widerruf | Für online gekaufte Geschenke hast du ein Widerrufsrecht. | Du schickst ein Online-Geschenk einfach zurück? Nach dem Widerrufsrecht ist das noch gar kein Widerruf. |
 | Homeoffice | Die Homeoffice-Pauschale bringt dir sechs Euro pro Tag in der Steuererklärung. | Hundert Tage Homeoffice bringen dir oft keinen Cent Steuern zurück. |
 
-Diese Hooks sind Beispiele für mehr Zug im ersten Satz, keine Formeln. Wie ein Einstieg entsteht: `docs/STORYTELLING.md`, „Der Einstieg“.
-
-## Ablauf
-1. Form wählen (`docs/STORYTELLING.md`): Worauf wartet der Zuschauer? Zwei verschiedene Ansätze anreißen, den stärkeren nehmen.
-2. Kopf und Text schreiben → `1-script/script.txt`. Mehrere Einstiege probieren.
-3. **Laut vorlesen.** Wo du vor jedem Satz neu Luft holst, ist es zu abgehackt. Wo du nicht weißt, warum jetzt dieser Satz kommt, fehlt die Verbindung.
-4. **Nur-hören-Test:** Weiß jemand ohne Bild nach zehn Sekunden, worum es geht, und am Ende, was gilt und unter welcher Bedingung?
-5. `python3 scripts/kanal/skript_pruefen.py <script.txt>`: ✗ bei MUSS stoppt, Hinweise sind Denkanstöße. Danach der Wochenvergleich.
-6. Jede Aussage mit Quelle in `quellen.md`. Erst dann die Stimme.
-
-**MUSS** ist nur, was Arman verlangt hat oder was sich eindeutig messen lässt: Thema, Faden, Kernaussage im Kopf, 90 bis 240 Wörter, keine Floskeln, kein Satz über 22 Wörter, höchstens acht Zahlen. Ein sauberer Prüflauf sagt nichts darüber, ob die Geschichte packt: Bei den acht freigegebenen Shorts meldet der Prüfer mehr offene Punkte als bei den sieben, die Arman nicht mochte. Das liegt zum Teil daran, dass fünf davon noch keinen Skriptkopf hatten.
+Beispiele für mehr Zug im ersten Satz, keine Formeln.
 
 # Teil 2: Stimme
 
@@ -123,6 +152,10 @@ Spricht jeden Abschnitt am Stück in drei Takes, prüft den Text mit Whisper, w�
 | Wärme 80–250 Hz | −7 bis −3,5 dB |
 
 Die Ziele sind aus der Referenzstimme und dem freigegebenen Short abgeleitet. Das letzte Wort hat das Ohr: einmal ganz anhören, bevor gerendert wird.
+
+## Ausgangspunkt der Messwerte (25.11.2026)
+
+Bei beiden ersten Shorts hatten 79 % und 95 % der Sätze denselben Melodiebogen, weil jeder Satz einzeln erzeugt wurde. Mit der neuen Führung fiel der Wert beim Testtext von 89 % auf 66 %, die Pausen-Streuung stieg von 0,07 auf 0,21 s, die Klarheit von −15,3 auf −13,0 dB. Freigegeben per Hörprobe („Nr. 2, normal“); eine tiefere und eine hellere Fassung sind verworfen.
 
 ## Klang
 - **Stimme (seit 29.11.2026 weicher):** Rumpeln weg (70 Hz), 220 Hz −1,5 dB, 3 kHz +1,8 dB, Höhen +0,8 dB, De-Esser, Kompressor 2:1 mit langsamem Ansprechen (18 ms / 220 ms), −16 LUFS / −1,5 dBTP. Die alte, härtere Kette (3,2 kHz +3,2 dB, Kompressor 2,4:1) nur mit `--hart`.

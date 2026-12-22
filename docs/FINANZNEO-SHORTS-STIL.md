@@ -19,7 +19,7 @@ Bauen: `docs/SHORTS-ANLEITUNG.md` (Bausteine in `src/shorts/`, Befehl `scripts/k
 | Echtheit | mindestens ein echter deutscher Beleg (ganz lesbar, Marker) und ein echter Daten-Chart, Quelle klein unten, `quellen.md` |
 | Aufbau | frei, je nach Geschichte (`docs/STORYTELLING.md`). Fließend erzählt, ein roter Faden, Nebendetails ins Bild statt in den Text (`docs/FINANZNEO-SKRIPT-UND-STIMME.md`) |
 | Humor | mindestens eine lebendige Figur aus dem Thema (Motte, schlafendes Bündel, laufendes Bündel) |
-| Skript und Stimme | `docs/FINANZNEO-SKRIPT-UND-STIMME.md`: `skript_pruefen.py` ohne MUSS-Fehler, dann `scripts/kanal/stimme.py` (Kanalstimme normal, von Arman am 25.11.2026 freigegeben). Pausen per Regie `\|` und `\|\|` |
+| Skript und Stimme | `docs/FINANZNEO-SKRIPT-UND-STIMME.md`: `skript_pruefen.py` ohne MUSS-Fehler, dann `scripts/kanal/stimme.py` (Kanalstimme normal, von Arman am 25.11.2026 freigegeben). Pausen per Leerzeile und `\|\|` |
 | Musik | `musikPegel()` aus `src/shorts/ton.ts`: leise unter Sprache, lauter in Pausen |
 
 ## Welten und Bewegung (verbindlich seit 21.12.2026)
@@ -41,7 +41,7 @@ Prüfung: `python3 scripts/kanal/welt_woche.py reels/<wochenordner>`. Sie zeigt 
 
 **Mix statt Schablone:**
 - Pro Short höchstens 2–3 Welten. Der Wechsel kommt beim Wendepunkt, als Schwenk.
-- Höchstens ein 3D-Objekt pro Short, und zwar am Hook oder am Haken.
+- Höchstens ein 3D-Objekt pro Short, und zwar an einer Stelle, an der es etwas erklärt.
 - Springtext nur für die eine Kernzahl, nicht für jedes Wort.
 
 Neue Orte und Figuren ergänzt man in `welt.tsx` und `figuren.tsx`. Die Liste in `welt_woche.py` wird dabei mitgeführt.

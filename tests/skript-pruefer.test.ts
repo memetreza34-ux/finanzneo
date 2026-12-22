@@ -6,9 +6,9 @@ import {join} from 'node:path';
 import {test} from 'node:test';
 
 const REGELN = readFileSync('docs/FINANZNEO-SKRIPT-UND-STIMME.md', 'utf8');
-const pruefe = (skript: string) => {
+const pruefe = (skript: string, ...mehr: string[]) => {
   const d = mkdtempSync(join(tmpdir(), 'skript-'));
-  try { const p = join(d, 's.txt'); writeFileSync(p, skript); const r = spawnSync('python3', ['scripts/kanal/skript_pruefen.py', p], {encoding: 'utf8'}); return {code: r.status, aus: r.stdout + r.stderr}; } finally { rmSync(d, {recursive: true, force: true}); }
+  try { const p = join(d, 's.txt'); writeFileSync(p, skript); const r = spawnSync('python3', ['scripts/kanal/skript_pruefen.py', p, ...mehr], {encoding: 'utf8'}); return {code: r.status, aus: r.stdout + r.stderr}; } finally { rmSync(d, {recursive: true, force: true}); }
 };
 const KOPF = '# Thema: Widerrufsrecht\n# Regel: Online gekaufte Ware kannst du vierzehn Tage lang widerrufen, ab dem Tag der Ankunft.\n# Faden: Reicht es, ein Online-Geschenk zurückzuschicken? Nein, du musst dem Shop den Widerruf ausdrücklich erklären.\n';
 const REST = `Beim Widerrufsrecht gilt eine klare Regel: Online gekaufte Ware kannst du vierzehn Tage lang widerrufen, ab dem Tag der Ankunft.
@@ -46,7 +46,8 @@ test('Kernaussage muss im Kopf stehen, aber nicht wortgleich gesprochen werden',
   const frei = `${KOPF.replace('# Regel:', '# Kernaussage:')}\n${hooks[5]}\n\n${REST.replace('gilt eine klare Regel: Online gekaufte Ware kannst du vierzehn Tage lang widerrufen, ab dem Tag der Ankunft.', 'hast du ab der Lieferung zwei Wochen, um es dir anders zu überlegen.')}\n`;
   const r = pruefe(frei);
   assert.equal(r.code, 0, r.aus);
-  assert.match(r.aus, /⚠ Kommt die Kernaussage an.*nicht gesagt/, 'fehlende Wörter bleiben als Hinweis sichtbar');
+  assert.match(r.aus, /⚠ „ab dem Tag der Ankunft“/, 'anders gesagte Bedingung bleibt als Hinweis zum Nachsehen sichtbar');
+  assert.doesNotMatch(r.aus, /Zahl nicht gesprochen/, 'zwei Wochen sind vierzehn Tage');
 });
 
 test('Dramaturgie wird nicht vorgeschrieben: keine Frage, kein Spiegelschluss, kein Wendewort nötig', () => {
@@ -70,4 +71,66 @@ test('Wochenvergleich zeigt ähnliche Einstiege, ohne sie abzulehnen', () => {
     assert.match(r.stdout, /gleicher Blick: 4 von 4/);
     assert.equal(r.status, 0, r.stdout + r.stderr);
   } finally { rmSync(d, {recursive: true, force: true}); }
+});
+
+const mitKern = (kern: string, text: string) => pruefe(`${KOPF.replace(/# Regel:.*/, `# Kernaussage: ${kern}`)}\n${hooks[5]}\n\n${text}\n`).aus;
+
+test('verlorene Voraussetzung wird sichtbar, umformulierte bleibt in Ordnung', () => {
+  const kern = 'Der Pauschbetrag von 1.230 € gilt automatisch, die Homeoffice-Pauschale wirkt erst, wenn alle Werbungskosten darüber liegen';
+  const gut = mitKern(kern, `${REST}\nZwölfhundertdreißig Euro Pauschbetrag zieht das Finanzamt sowieso ab.\nDie Homeoffice-Pauschale hilft nur, falls deine Werbungskosten zusammen höher sind.`);
+  assert.doesNotMatch(gut, /nicht wiedergefunden/, gut);
+  const ohneBedingung = mitKern(kern, `${REST}\nZwölfhundertdreißig Euro Pauschbetrag zieht das Finanzamt sowieso ab.\nDie Homeoffice-Pauschale bringt dir also Geld. Hol sie dir.`);
+  assert.match(ohneBedingung, /⚠ „die Homeoffice-Pauschale wirkt erst, wenn/);
+  const ohneZahl = mitKern(kern, `${REST}\nDie Homeoffice-Pauschale hilft nur, falls deine Werbungskosten höher sind.`);
+  assert.match(ohneZahl, /Zahl nicht gesprochen: 1230/);
+});
+
+test('fehlende Obergrenze wird sichtbar und stoppt nicht', () => {
+  const kern = 'Bar bezahlen darfst du beim Händler höchstens zehntausend Euro';
+  const r = mitKern(kern, `${REST}\nBeim Händler darfst du zehntausend Euro bar bezahlen.`);
+  assert.match(r, /⚠ „Bar bezahlen.*Obergrenze fehlt/);
+  assert.match(r, /kein MUSS offen/);
+  assert.doesNotMatch(mitKern(kern, `${REST}\nBeim Händler darfst du bis zu zehntausend Euro bar bezahlen.`), /Obergrenze fehlt/);
+});
+
+test('langer, aber hörbarer Satz ist ein Hinweis, erst über 30 Wörter stoppt es', () => {
+  const satz = (n: number) => `${KOPF}\n${hooks[5]}\n\n${REST}\n${Array.from({length: n}, (_, i) => `wort${String.fromCharCode(97 + (i % 26))}`).join(' ')}.\n`;
+  const r = pruefe(satz(25));
+  assert.equal(r.code, 0, r.aus);
+  assert.match(r.aus, /⚠ Sätze ab 23 Wörtern/);
+  assert.equal(pruefe(satz(30)).code, 0);
+  assert.equal(pruefe(satz(31)).code, 1);
+});
+
+test('Zahlen: Rechnung mit neun ist ein Hinweis, dreizehn stoppen, kleine Zählwörter belasten nicht', () => {
+  const mit = (z: string[]) => pruefe(`${KOPF}\n${hooks[5]}\n\n${REST.replaceAll('vierzehn', 'einige').replace('zehnten', 'letzten')}\n${z.map((x) => `Das kostet ${x} Euro.`).join(' ')}\n`);
+  const neun = ['elf', 'zwölf', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig'];
+  assert.equal(mit(neun).code, 0);
+  assert.match(mit(neun).aus, /⚠ mehr als 8 Zahlen/);
+  assert.equal(mit([...neun, 'neunzig', 'hundert', 'zweihundert', 'dreihundert']).code, 1);
+  const klein = pruefe(`${KOPF}\n${hooks[5]}\n\n${REST}\nIm Regal liegen zwei Packungen und drei Beutel.\n`).aus;
+  assert.doesNotMatch(klein, /Zahlen \(\d+:[^)]*\b(zwei|drei)\b/);
+});
+
+test('Langvideo hat keine Short-Länge, braucht aber denselben Kopf', () => {
+  const lang = `${KOPF}\n${hooks[5]}\n\n${REST}\n\n${`${REST}\n\n`.repeat(3)}`;
+  assert.equal(pruefe(lang).code, 1, 'als Short zu lang');
+  const r = pruefe(lang, '--lang');
+  assert.equal(r.code, 0, r.aus);
+  assert.match(r.aus, /Langvideo.*bei 160/);
+  assert.equal(pruefe(lang.replace(/# Regel:.*\n/, ''), '--lang').code, 1);
+});
+
+test('altes Format wird benannt und Übergänge mit „Aber“ werden nicht mehr belohnt', () => {
+  assert.match(pruefe(`${KOPF}\n${hooks[5]}\n\n${REST}\n`).aus, /Kopf im alten Format/);
+  assert.match(pruefe(`${hooks[5]}\n${REST}`).aus, /ohne Kopf/);
+  const aber = pruefe(`${KOPF}\n${hooks[5]}\n\n${REST}\n${'Aber das Widerrufsrecht bleibt bestehen. '.repeat(8)}\n`).aus;
+  assert.match(aber, /⚠ Übergänge aus dem Inhalt/);
+});
+
+test('gesprochene Beträge werden als Zahl erkannt', () => {
+  const kern = 'Hundert Euro kosten im Pfandhaus höchstens 10,50 € in drei Monaten, der Zins liegt bei 2,6 %';
+  const r = mitKern(kern, `${REST}\nIm Pfandhaus kosten hundert Euro in drei Monaten bis zu zehn Euro fünfzig. Der Zins liegt bei zwei Komma sechs Prozent.`);
+  assert.doesNotMatch(r, /Zahl nicht gesprochen|Obergrenze fehlt/, r);
+  assert.match(mitKern(kern, `${REST}\nIm Pfandhaus kosten hundert Euro in drei Monaten bis zu elf Euro fünfzig.`), /Zahl nicht gesprochen: 10.5/);
 });

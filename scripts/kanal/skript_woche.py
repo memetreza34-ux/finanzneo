@@ -14,6 +14,8 @@ FORMELN = {  # Satzbausteine, die höchstens zweimal pro Woche vorkommen sollen
     '„Merk dir“': r'merk dir',
     '„Du bist jetzt/heute …“ als Rolle': r'(^|[.!?]\s+)(du bist (jetzt|heute)|heute bist du|stell dir vor)\b',
     '„Für dich … Für die/den …“ als Schluss': r'für dich [^.?!]*[.?!]\s+für (die|den|das) [^.?!]*[.?!]\s*$',
+    '„(Genau) dafür gibt es eine Regel“': r'dafür gibt es eine (klare |einfache )?regel',
+    '„Abzocke? Nicht ganz.“': r'abzocke\?',
     '„Das heißt …“': r'(^|[.!?]\s+)das heißt',
 }
 KANALSATZ = r'was hat es damit auf sich'

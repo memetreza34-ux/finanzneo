@@ -39,8 +39,7 @@ Idee aus dem Vorrat in `THEMEN-REGISTER.md` nehmen oder über einen der Fundwege
 - **Jede Zahl und jede entscheidende Behauptung braucht einen Beleg mit Fundstelle** in `quellen.md`. Form, Aussagetypen und Quellenwahl: `docs/FAKTEN.md`. Eine zuständige Quelle reicht, bei Strittigem eine zweite. Liegt eine Vorrecherche vor: `neu … --idee T14`. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
 - Zeitraum mitprüfen: Gilt die Regel heute noch? Gibt es neuere Werte? Unsicheres gehört als Einschränkung ins Bild oder fliegt raus.
 - Genau sein: Was das Bild zeigt (Uhrzeit, Betrag), muss zur Quelle passen. Durchschnitt heißt „im Schnitt“.
-- **Geschichte:** `docs/STORYTELLING.md`. Worauf wartet der Zuschauer? Zwei verschiedene Ansätze anreißen, den stärkeren nehmen. Kein fester Bauplan.
-- **Skript:** `docs/FINANZNEO-SKRIPT-UND-STIMME.md`. Kopf mit `# Thema:`, `# Faden:` und `# Kernaussage:`. Die Kernaussage muss im Video klar ankommen und belegt sein, aber nicht wortgleich gesprochen werden. Laut vorlesen, Nur-hören-Test, dann der Prüfer: ✗ bei MUSS stoppt, Hinweise dürfen mit Grund stehen bleiben. Der Wochenvergleich (`skript_woche.py`) läuft bei `stimme` und `pruefen` mit.
+- **Skript:** die acht Schritte in `docs/FINANZNEO-SKRIPT-UND-STIMME.md`. ✗ bei MUSS stoppt. Den Block „VORAUSSETZUNGEN“ immer lesen: Was dort ⚠ hat und im Text wirklich fehlt, wird ergänzt. Der Wochenvergleich läuft bei `stimme` und `pruefen` mit.
 - Keine Anlageberatung, keine Markennamen schlechtmachen.
 
 ### Schritt 4: Stimme
@@ -57,7 +56,7 @@ Vor dem Zeichnen pro Abschnitt den Platzhalter „Sichtbare Veränderung“ bean
 - **Motive:** `src/shorts/motive.tsx`, Bilder in `docs/shorts/motive.png`. Wiederverwenden ist gut, aber jeder Short bekommt **eigene neue Motive** in `Zeichnungen.tsx` (Richtwert drei). Danach in `motive.tsx` und `Katalog.tsx` nachtragen und `… motive` laufen lassen.
 - **Neue Motive zeichnen:** SVG-Komponente, Nullpunkt Mitte unten, Kontur `F.k` mit 6 px, zwei Schattentöne, ein Glanzstrich, einzelne Teile beweglich über Props. Höchstens 730 px hoch und 1000 px breit. Grün = gut oder Bank, Rot = schlecht, Amber = Geld und Licht. Mindestens ein Motiv hat Augen und eine Stimmung.
 - **Zeitpunkte nur aus der Stimme:** `t(zeile, 'wortanfang')`, nie geschätzte Sekunden. Bewegung passiert auf dem Wort.
-- **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Alle 1–2 Sekunden passiert etwas Sichtbares, das den Satz **erklärt**. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
+- **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Bewegung **erklärt** den Satz. Richtwert alle 1–2 Sekunden, Ruhe ist erlaubt, wenn der Zuschauer gerade etwas liest oder versteht. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
 - **Beleg:** mindestens ein echter Ausschnitt (Gesetz, Behörde, Statistik) als `public/reels/<slug>/beleg-….png`, ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
 - **Chart:** echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet.
 - **Finale:** löst ein, was der Anfang geöffnet hat (Möglichkeiten in `docs/STORYTELLING.md`, „Im Short“). Ein Folge-Satz ist keine Pflicht, und wenn, dann mit eigenem Grund.

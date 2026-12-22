@@ -1,9 +1,16 @@
-"""Skript-Prüfer für FinanzNeo-Shorts. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md
-Aufruf: python3 scripts/kanal/skript_pruefen.py <script.txt>   (Exit 1 nur bei ✗ unter MUSS)
+"""Skript-Prüfer für FinanzNeo (Short und Langvideo). Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md
+Aufruf: python3 scripts/kanal/skript_pruefen.py <script.txt> [--lang]   (Exit 1 nur bei ✗ unter MUSS)
+Langvideo wird am Pfad youtube/ erkannt oder mit --lang gesetzt. Dort gelten keine Short-Längen und keine Zahlengrenze.
+Seit Phase 04: ab 23 Wörtern Hinweis, Stopp über 30; ab 9 Zahlen Hinweis, Stopp über 12. Eigener Block für Voraussetzungen aus der Kernaussage.
 Prüft nur Handwerk. Seit 22.12.2026 stoppt nur MUSS, und die Kernaussage (früher „Regel“) muss im Kopf stehen, aber nicht wortgleich gesprochen werden. Fragen, Wendewörter, Zahlen im Hook und Spiegelschluss werden nicht mehr verlangt: Das ist Dramaturgie, siehe docs/STORYTELLING.md. Ob die Idee stark ist und die Fakten stimmen, prüft der Mensch bzw. quellen.md."""
-import re, sys, statistics as st
+import os, re, sys, statistics as st
+sys.dont_write_bytecode = True  # kein __pycache__ im Repo
+from voraussetzungen import pruefe_voraussetzungen
 
-roh = open(sys.argv[1], encoding='utf-8').read()
+pfad = next(a for a in sys.argv[1:] if not a.startswith('--'))
+LANG = '--lang' in sys.argv or 'youtube' in os.path.abspath(pfad).split(os.sep)
+roh = open(pfad, encoding='utf-8').read()
+ALT = not re.search(r'^#\s*Kernaussage:', roh, flags=re.M | re.I)
 faden = (re.search(r'^#\s*Faden:\s*(.+)$', roh, flags=re.M | re.I) or [None, ''])[1].strip()
 thema = (re.search(r'^#\s*Thema:\s*(.+)$', roh, flags=re.M | re.I) or [None, ''])[1].strip()
 regel = (re.search(r'^#\s*(?:Kernaussage|Regel):\s*(.+)$', roh, flags=re.M | re.I) or [None, ''])[1].strip()
@@ -19,12 +26,12 @@ klein = [x.lower().strip('.,') for x in woerter]
 ZAHLWORT = r'^(zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|.*(zehn|zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig|hundert|tausend)|million\w*|milliard\w*|billion\w*)$'
 DU = {'du', 'dir', 'dich', 'dein', 'deine', 'deinem', 'deinen', 'deiner', 'deins'}
 JARGON = ['marge', 'quartal', 'liquidität', 'rendite', 'volatil', 'thesaurier', 'portfolio', 'diversifi', 'emittent', 'basispunkt', 'bonität', 'spread', 'allokation', 'fazilität', 'nominal', 'inflationsbereinig', 'vorabpauschale', 'dividendenrendite', 'annuität']
-FUELL = ['eigentlich', 'grundsätzlich', 'quasi', 'sozusagen', 'im grunde', 'letztendlich', 'tatsächlich', 'in der regel', 'gewissermaßen', 'des weiteren', 'darüber hinaus']
+FUELL = ['eigentlich', 'grundsätzlich', 'quasi', 'sozusagen', 'im grunde', 'letztendlich', 'gewissermaßen', 'des weiteren', 'darüber hinaus']
 VERBOTEN = [r'in diesem video', r'heute zeige ich', r'wusstest du', r'hallo und', r'willkommen zu', r'bleib dran', r'das erfährst du', r'es ist wichtig zu', r'zusammenfassend', r'die antwort wird dich']
 muss, rat = [], []
 ok = lambda b, t, ziel: ziel.append(('✓' if b else '✗', t))
 
-ok(8 <= len(w(faden)) <= 35, f'Faden-Satz oben im Skript (# Faden: Frage und Antwort in einem Satz) ({len(w(faden))} Wörter)', muss)
+ok(8 <= len(w(faden)) <= (60 if LANG else 35), f'Faden-Satz oben im Skript (# Faden: Frage und Antwort in einem Satz) ({len(w(faden))} Wörter)', muss)
 # Präzise und direkt (06.12.2026): Thema wird gesagt, nicht nur gezeigt
 tw = [x.lower() for x in re.findall(r'[A-Za-zÄÖÜäöüß]{4,}', thema) if not x.startswith('(')]
 nennt = lambda s: any(t[:max(5, len(t) - 2)] in s.lower() for t in tw)
@@ -33,23 +40,28 @@ ok(bool(tw) and sum(nennt(s) for s in saetze) >= 2, f'Thema mindestens 2× gesag
 rw = {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{5,}', regel)} - {'nicht', 'nach', 'immer', 'diese', 'deine', 'werde', 'wurde', 'haben', 'einem', 'einen', 'einer'}
 gesagt = {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{5,}', flach)}
 ok(len(rw) >= 4, f'Kernaussage im Kopf (# Kernaussage: wer, ab wann, wie viel, unter welcher Bedingung) ({len(rw)} Inhaltswörter)', muss)
-ok(len(rw & gesagt) >= 0.5 * len(rw), f'Kommt die Kernaussage an, mit allen Bedingungen? Eigene Worte sind erlaubt ({len(rw & gesagt)}/{len(rw)} Wörter gesagt{"; nicht gesagt: " + ", ".join(sorted(rw - gesagt)[:5]) if rw - gesagt else ""})', rat)
 ok(laengen[0] <= 12, f'erster Satz höchstens 12 Wörter ({laengen[0]})', rat)
 ok(not any(re.search(v, flach.lower()) for v in VERBOTEN), 'keine Ankündigungs- oder Floskelsätze', muss)
-ok(90 <= n <= 240, f'90–240 Wörter, also höchstens etwa 80 s ({n})', muss)  # seit 06.12.2026 bis 80 s (Arman)
-ok(max(laengen) <= 22, f'kein Satz über 22 Wörter (längster {max(laengen)}: „{saetze[laengen.index(max(laengen))][:50]}…“)', muss)
+if not LANG: ok(90 <= n <= 240, f'90–240 Wörter, also höchstens etwa 80 s ({n})', muss)  # seit 06.12.2026 bis 80 s (Arman)
+laengster = f'längster {max(laengen)}: „{saetze[laengen.index(max(laengen))][:50]}…“'
+ok(max(laengen) <= 30, f'kein Satz über 30 Wörter ({laengster})', muss)
+ok(max(laengen) <= 22, f'Sätze ab 23 Wörtern laut lesen: Kommt man ohne Stolpern durch? ({laengster})', rat)
 fremd = [j for j in JARGON if j in flach.lower()]
 ok(not fremd, f'Fachwort sofort in Alltagswörtern erklärt? ({", ".join(fremd) or "keins gefunden"})', rat)
-zahlen = sorted({x for x in klein if re.search(r'\d', x) or re.match(ZAHLWORT, x) or x == 'null'})
-ok(len(zahlen) <= 8, f'höchstens 8 verschiedene Zahlen, alle aus der einen Kette ({len(zahlen)}: {", ".join(zahlen)})', muss)
+EINHEIT = r'^(euro|cent|prozent\w*|mal|jahr\w*|monat\w*|woche\w*|tag\w*|stunde\w*|minute\w*|million\w*|milliarde\w*|komma|uhr|kilo\w*|liter)$'
+zaehlt = lambda i: not re.match(r'^(zwei|drei|vier)$', klein[i]) or (i + 1 < len(klein) and re.match(EINHEIT, klein[i + 1]))  # „zwei Packungen“ belastet nicht wie „zwei Prozent“
+zahlen = sorted({x for i, x in enumerate(klein) if (re.search(r'\d', x) or re.match(ZAHLWORT, x) or x == 'null') and zaehlt(i)})
+if not LANG:
+    ok(len(zahlen) <= 12, f'höchstens 12 verschiedene Zahlen ({len(zahlen)}: {", ".join(zahlen)})', muss)
+    ok(len(zahlen) <= 8, f'mehr als 8 Zahlen nur, wenn sie eine gemeinsame Rechnung bilden ({len(zahlen)})', rat)
 
 BILDWORT = r'\b(kette|glied|rente|elefant|heiligenschein|zauber|magie|falle)\b'
 bw = re.findall(BILDWORT, flach.lower())
-ok(len(bw) <= 2, f'kaum Bildsprache in der Stimme, Bilder zeigt das Bild ({len(bw)}: {", ".join(bw[:5])})', rat)
+ok(len(bw) <= max(2, n / 150), f'kaum Bildsprache in der Stimme, Bilder zeigt das Bild ({len(bw)}: {", ".join(bw[:5])})', rat)
 schnitt = n / len(saetze)
 ok(8 <= schnitt <= 14, f'fließend: im Schnitt 8–14 Wörter pro Satz ({schnitt:.1f})', rat)
 kurz = sum(1 for l in laengen if l <= 4)
-ok(kurz <= 5, f'Kurzsätze bis 4 Wörter nur als Pointe, höchstens 5 ({kurz})', rat)
+ok(kurz <= max(5, 0.12 * len(saetze)), f'Kurzsätze bis 4 Wörter nur als Pointe ({kurz} von {len(saetze)})', rat)
 k3 = max((len(m) for m in re.findall(r'k+', ''.join('k' if l <= 4 else '.' for l in laengen))), default=0)
 ok(k3 <= 2, f'nie 3 Kurzsätze hintereinander (längste Folge {k3})', rat)
 ok(st.pstdev(laengen) >= 3, f'Satzlängen wechseln (Streuung {st.pstdev(laengen):.1f}, Ziel ≥ 3)', rat)
@@ -60,39 +72,42 @@ ok(best <= 4, f'höchstens 4 fast gleich lange Sätze hintereinander ({best})', 
 anf = [w(s)[0].lower() for s in saetze]; dopp = sum(a == b for a, b in zip(anf, anf[1:]))
 ok(dopp <= 1, f'Satzanfänge wechseln ({dopp}× gleich hintereinander)', rat)
 du = sum(1 for x in klein if x in DU)
-ok(du >= n / 40, f'Du-Ansprache etwa alle 40 Wörter ({du} bei {n})', rat)
+du_anf = sum(a in DU for a in anf)
+ok(du_anf <= 0.3 * len(saetze), f'nicht jeder Satz beginnt mit dem Zuschauer ({du_anf} von {len(saetze)} mit du/dein)', rat)
+binde = sum(a.strip(',:') in {'aber', 'also', 'und', 'doch', 'denn', 'deshalb'} for a in anf)
+ok(binde <= 0.3 * len(saetze), f'Übergänge aus dem Inhalt statt aus Bindewörtern ({binde} von {len(saetze)} Sätzen beginnen mit aber/also/und/doch/denn/deshalb)', rat)
+gegen = len(re.findall(r'\bnicht\b[^.?!]{1,60}\bsondern\b', flach.lower()))
+ok(gegen <= 1, f'höchstens ein „nicht …, sondern …“ ({gegen})', rat)
 zs = [s for s in saetze if sum(bool(re.search(r'\d|' + ZAHLWORT, x.lower())) for x in w(s)) >= 3]
-ok(len(zs) <= 1, f'höchstens eine Zahl pro Satz ({len(zs)} überladen{": „" + zs[0][:45] + "…“" if zs else ""})', rat)
+ok(len(zs) <= (1 if not LANG else 0.05 * len(saetze)), f'höchstens zwei Zahlen pro Satz ({len(zs)} überladen{": „" + zs[0][:45] + "…“" if zs else ""})', rat)
 ung = [x for x in woerter if re.search(r'(ung|ungen|heit|keit|ierung|tion|tionen)$', x.lower())]
 ok(len(ung) <= n * 0.035, f'wenig Hauptwort-Deutsch ({len(ung)}: {", ".join(ung[:5])})', rat)
 pas = re.findall(r'\b(?:wird|werden|wurde|wurden|worden)\b[^.?!]{0,40}\b(?:ge\w+t|ge\w+en|\w+iert|er\w+t|ver\w+t)\b', flach.lower())
-ok(len(pas) <= 1, f'kaum Passiv ({len(pas)})', rat)
+ok(len(pas) <= max(1, n / 200), f'kaum Passiv ({len(pas)})', rat)
 lang = [x for x in woerter if len(x) >= 19 and not (tw and nennt(x)) and not re.match(ZAHLWORT, x.lower())]  # Thema-Wort und Jahreszahlen sind erlaubt
 ok(not lang, f'keine Zungenbrecher ab 19 Buchstaben ({", ".join(lang) or "keine"})', rat)
 fu = [f for f in FUELL if f in flach.lower()]
 ok(not fu, f'keine Füllwörter ({", ".join(fu) or "keine"})', rat)
 inhalt = lambda s: {re.sub(r'(en|er|es|e|n|s|st|t)$', '', x.lower().strip('.,')) for x in w(s) if len(x) > 4}
-ok(4 <= len(abschnitte) <= 9, f'4–9 Sinnabschnitte, durch Leerzeilen getrennt ({len(abschnitte)})', rat)
-# Roter Faden: Staffelstab zwischen Abschnitten und Faden-Wörter, die sich durchziehen
+if not LANG: ok(4 <= len(abschnitte) <= 9, f'4–9 Sinnabschnitte, durch Leerzeilen getrennt ({len(abschnitte)})', rat)
+# Roter Faden: Faden-Wörter, die sich durchziehen. Ob ein Übergang trägt, hört nur ein Mensch.
 NICHT = {'deshalb', 'nicht', 'eine', 'einen', 'einem', 'einer', 'diese', 'dieser', 'immer', 'schon', 'wieder', 'deine', 'deinem', 'deinen', 'weißt', 'heute', 'damit', 'darum', 'warum', 'woher', 'wovon', 'genau', 'gibt', 'haben', 'werden', 'aber', 'denn', 'sondern'}
 stamm = lambda s: {x for x in inhalt(s) if x not in NICHT and len(x) > 3}
-BRUECKE = r'^(und|aber|nur|doch|denn|deshalb|also|genau|dafür|dann|das|dabei|darum|trotzdem|so|sonst|wenn|weil|jetzt|heißt|statt)\b'
-ueb, gut = [], 0
-for vor, nach in zip(abschnitte, abschnitte[1:]):
-    vs = [x for x in re.split(r'(?<=[.!?:])\s+', re.sub(r'\s+', ' ', vor).strip()) if x]
-    a = re.sub(r'\s+', ' ', nach).strip()
-    if re.search(BRUECKE, a.lower()) or (stamm(vs[-1]) & stamm(' '.join(a.split()[:12]))): gut += 1
-    else: ueb.append(a[:28])
-ges_ueb = gut + len(ueb)
-ok(ges_ueb == 0 or gut / ges_ueb >= 0.75, f'Staffelstab: Abschnitte knüpfen an den vorigen an ({gut}/{ges_ueb}{"; fängt neu an: „" + ueb[0] + "…“" if ueb else ""})', rat)
 fw = stamm(faden)
 traeger = sum(1 for a in abschnitte if stamm(a) & fw)
-ok(bool(fw) and traeger >= 0.6 * len(abschnitte), f'Faden zieht sich durch: Faden-Wörter in den Abschnitten ({traeger}/{len(abschnitte)})', rat)
+ok(bool(fw) and traeger >= (0.3 if LANG else 0.6) * len(abschnitte), f'Faden zieht sich durch: Faden-Wörter in den Abschnitten ({traeger}/{len(abschnitte)})', rat)
 bild = len(re.findall(r'\b(wie ein|wie eine|stell dir|als ob|als würde|wie bei)\b|\bwie [A-ZÄÖÜ]\w+', flach))
-ok(bild <= 2, f'Vergleiche sparsam, nur zusätzlich zum klaren Satz ({bild}, höchstens 2)', rat)
+ok(bild <= max(2, n / 150), f'Vergleiche sparsam, nur zusätzlich zum klaren Satz ({bild})', rat)
 
-print(f'Skript-Prüfung: {n} Wörter · {len(saetze)} Sätze · etwa {n / 185 * 60:.0f} s bei 185 Wörtern/Min mit Pausen\n\nMUSS'); [print(' ', z, t) for z, t in muss]
+TEMPO = 160 if LANG else 175  # wie in docs/FINANZNEO-SKRIPT-UND-STIMME.md und docs/LANGVIDEO-STIL.md
+print(f"Skript-Prüfung ({'Langvideo' if LANG else 'Short'}{', ohne Kopf (altes Skript, bleibt unverändert)' if not (faden or thema or regel) else ', Kopf im alten Format' if ALT else ''}): {n} Wörter · {len(saetze)} Sätze · etwa {n / TEMPO * 60:.0f} s bei {TEMPO} Wörtern/Min\n\nMUSS"); [print(' ', z, t) for z, t in muss]
 print('\nHINWEISE (Denkanstöße, dürfen mit Grund stehen bleiben)'); [print(' ', '✓' if z == '✓' else '⚠', t) for z, t in rat]
+voraus = pruefe_voraussetzungen(regel, saetze)
+if voraus:
+    print('\nVORAUSSETZUNGEN (stehen in der Kernaussage; sinngemäß ist erlaubt, weglassen nicht)')
+    for z, teil, grund in voraus: print(' ', z, f'„{teil}“ → {grund}')
+fehlend = sum(z == '⚠' for z, _, _ in voraus)
+if fehlend: print(f'  → {fehlend} Voraussetzung(en) nicht wiedergefunden. Im Text nachsehen: Glaubt der Zuschauer sonst etwas Falsches? Dann ergänzen.')
 offen, denk = sum(z != '✓' for z, _ in muss), sum(z != '✓' for z, _ in rat)
 print(f"\n{'✓ kein MUSS offen' if not offen else f'✗ {offen} MUSS offen'} · {denk} Hinweise. Das sagt nichts darüber, ob die Geschichte packt: Nur-hören-Test machen.")
 sys.exit(1 if offen else 0)
