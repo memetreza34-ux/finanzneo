@@ -68,7 +68,7 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 - Bestätigt Arman Versprechen und Persönlichkeit? Erst dann wird aus dem Vorschlag eine Markenregel (Art B).
 - Das alte Langvideo-Gerüst schreibt noch „Zielgruppe: Finanzanfänger“ (`scripts/scaffold-finanzneo-youtube.mjs`, geschützt, nur Altsystem). Bewusst nicht geändert.
 
-**Commit:** COMMITSHA auf `improvement/finanzneo-quality-v4`
+**Commit:** `54236650` auf `improvement/finanzneo-quality-v4`
 
 ## Bearbeitungsreihenfolge
 
