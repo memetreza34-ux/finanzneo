@@ -102,7 +102,9 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 
 ## Phase 07 — Faktenprüfung und Quellen
 
-**Status: 07a UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+**Status: ABGENOMMEN (07 und 07a)**
+
+22.12.2026 · ChatGPT hat auf Stand `64cedc16` alle 24 Tests in `tests/fakten-vergleich.test.ts` und neun eigene Gegenproben mit Node 24 bestanden. Gesamtsuite laut Claude. Keine inhaltliche Quellen- oder Filmfreigabe. Nächster Schritt 05 – Storytelling für beide Formate anhand vorhandener Referenzen und kontrastierender Textskizzen, ohne Medienproduktion.
 
 **07a, Korrektur nach dem Review `b716bf7b` (22.12.2026).** Beide gemeldeten Fehler und die Lücke im Zitatvergleich sind bestätigt und behoben:
 - Das Vorzeichen ging schon beim Lesen verloren, `vergleiche()` rechnete zusätzlich mit Beträgen. Jetzt zählt es in Skript, Bild, Zitat, Rechnung und Posting-Texten.
