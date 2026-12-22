@@ -170,7 +170,9 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 
 ## Phase 06 — Hooks, Einstiege und Zuschauerbindung
 
-**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+**Status: ABGENOMMEN – redaktionelle Grundlage**
+
+22.12.2026 · ChatGPT prüfte zu `a38fa1ae` die Einstiege und ausgewählte Änderungen. Keine Tests wiederholt, erster Frame und Wirkung noch offen. T21 Kraftwerk als Modellfall, Dispo C mit Zeitvergleich, Kanalfrage optional, Kapitelnummer beim Girokonto nur zeigen. Phase 04 – Skriptsystem mit Originalvergleich und Prüfung der Übergänge, Bedingungen und ersten Bildhandlung. Keine Medienproduktion.
 
 22.12.2026 · Zu beurteilen sind die Texte in `docs/HOOK-WERKSTATT-2026-12-22.md`: sieben Vergleiche (Original, behutsam, Experiment) und 20 Hooks.
 
