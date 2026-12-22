@@ -74,7 +74,9 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 
 ## Phase 03 — Themenfindung und Recherche
 
-**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+**Status: ABGENOMMEN**
+
+22.12.2026 · ChatGPT hat den Themenprozess zu `44d21b7a` geprüft. 30 Ideen, fünf Vorrecherchen. Keine Faktenfreigabe, Tests laut Claude. Nächster Schritt 07 – Belege je Kernaussage für beide Formate prüfen. T06 auf Fraport eingrenzen, T12 behalten. Offene lokale Nr. 20 beim späteren Zusammenführen zuordnen. Keine Produktion.
 
 **Festgestellte Probleme**
 - Es gab keinen Weg zum Thema, nur einen Absatz in der Shorts-Anleitung und drei lose Ideenlisten. Themen begannen meist bei einer neuen Regel, nicht bei einer Frage.
