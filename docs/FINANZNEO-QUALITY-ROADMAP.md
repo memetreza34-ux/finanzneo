@@ -96,6 +96,8 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 - Der Titelvergleich findet nur gemeinsame Wörter, keine gleichen Gedanken.
 - Zahlen von Fraport, Strommarkt und Fiskalerbschaften müssen vor einer Produktion neu geprüft werden.
 
+**Commit:** `4e3dff50` auf `improvement/finanzneo-quality-v4`
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
