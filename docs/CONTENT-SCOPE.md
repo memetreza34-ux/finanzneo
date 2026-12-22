@@ -4,11 +4,11 @@ Status: **aktiv**. Teil 1 sagt, wofür FinanzNeo steht, Teil 2, welche Themen er
 
 # Teil 1: Kanalidentität
 
-> **VORSCHLAG ZUR ABNAHME (22.12.2026, Phase 02).** Von Arman noch nicht bestätigt, außer wo „Arman“ mit Datum dabeisteht. Bis dahin ist Teil 1 eine Hilfe beim Planen, kein Prüfpunkt und kein Grund, ein Thema abzulehnen.
+> **Das Kanalversprechen ist von Arman bestätigt (22.12.2026, „Ja, passt“).** Alles andere in Teil 1 ist eine von ChatGPT abgenommene Arbeitsgrundlage, außer wo „Arman“ mit Datum dabeisteht. Blicke und durchlaufender Betrag sind optional. Teil 1 ist eine Hilfe beim Planen, kein Prüfpunkt und kein Grund, ein Thema abzulehnen.
 
 ## Kanalversprechen
 
-**„FinanzNeo zeigt dir die andere Seite deines Geldes.“**
+**„FinanzNeo zeigt dir die andere Seite deines Geldes.“** (Arman, 22.12.2026)
 
 Bei jedem Euro siehst du nur deine Seite: Preis, Rate, Kontostand, Schild. FinanzNeo geht auf die Seite, die du sonst nicht siehst, zeigt sie im Bild, belegt sie und kommt zurück zu dir. Nach dem Video siehst du dieselbe Alltagssituation anders.
 

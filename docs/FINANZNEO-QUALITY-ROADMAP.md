@@ -50,7 +50,7 @@ Fortschrittsliste der gemeinsamen Verbesserung (Start 22.12.2026). **Keine Regel
 - Short und Langvideo teilten keine festgehaltenen Merkmale.
 
 **Umgesetzte Lösungen**
-- `docs/CONTENT-SCOPE.md` Teil 1: Versprechen „Die andere Seite deines Geldes“, sechs Blicke, Zielgruppe, sechs Themenwelten mit 30 Ideen, Persönlichkeit, fünf gemeinsame Merkmale, Freiheiten, Grenzen. Alles als Vorschlag gekennzeichnet. Teil 2 (freier Themenumfang) unverändert.
+- `docs/CONTENT-SCOPE.md` Teil 1: Versprechen „Die andere Seite deines Geldes“, sechs Blicke, Zielgruppe, sechs Themenwelten mit 30 Ideen, Persönlichkeit, fünf gemeinsame Merkmale, Freiheiten, Grenzen. Das Versprechen ist bestätigt, der Rest als Vorschlag gekennzeichnet. Teil 2 (freier Themenumfang) unverändert.
 - Verweise in `PRODUKTION.md`, `docs/SHORTS-ANLEITUNG.md`, `docs/LANGVIDEO-STIL.md`.
 
 **Test an drei Themen**
@@ -67,7 +67,7 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 **Prüfergebnisse:** 180 von 180 Tests, Lint, Typecheck und alle 14 Validatoren grün; Dateiverweise geprüft. Nicht geprüft: ob Zuschauer das Versprechen verstehen oder mögen.
 
 **Offene Fragen**
-- Bestätigt Arman Versprechen und Persönlichkeit? Erst dann wird aus dem Vorschlag eine Markenregel (Art B).
+- Das Versprechen hat Arman am 22.12.2026 bestätigt („Ja, passt“). Offen sind Persönlichkeit, Themenwelten und gemeinsame Merkmale; sie gelten als Arbeitsgrundlage, bis Arman sie bestätigt.
 - Das alte Langvideo-Gerüst schreibt noch „Zielgruppe: Finanzanfänger“ (`scripts/scaffold-finanzneo-youtube.mjs`, geschützt, nur Altsystem). Bewusst nicht geändert.
 
 **Commit:** `54236650` auf `improvement/finanzneo-quality-v4`

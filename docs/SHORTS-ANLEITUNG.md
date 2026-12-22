@@ -33,7 +33,7 @@ Vorbilder zum Nachsehen, nie umbauen:
 **Wochenordner: Eine Woche hat 7 Clips** (Arman, 07.12.2026). `neu` legt den Short in den letzten Ordner `reels/<Start>_bis_<Ende>/`, bis dort 7 Clips liegen (`reel-01` bis `reel-07`, in der Reihenfolge zum Posten). Danach beginnt `neu` von selbst den nächsten Ordner. Ein Wochenordner ist also eine Posting-Woche, nicht die Kalenderwoche, in der gebaut wurde.
 
 ### Schritt 1: Thema
-Alltag, Geld, Überraschung. Welche andere Seite zeigt der Short? Sechs Blicke dafür stehen in `docs/CONTENT-SCOPE.md` (Vorschlag, Hilfe beim Planen). Es muss in Euro oder Zeit weh tun oder gut tun. Nichts wiederholen, was im Register steht. Zeile mit Status „in Arbeit“ eintragen.
+Alltag, Geld, Überraschung. Welche andere Seite zeigt der Short? Sechs Blicke dafür stehen in `docs/CONTENT-SCOPE.md` (optional, Hilfe beim Planen). Es muss in Euro oder Zeit weh tun oder gut tun. Nichts wiederholen, was im Register steht. Zeile mit Status „in Arbeit“ eintragen.
 
 ### Schritt 3: Fakten und Skript
 - **Jede Zahl braucht eine amtliche oder unabhängige Quelle**, am besten zwei. Link in `quellen.md`, Stand-Datum dazu. Keine Zahl aus dem Gedächtnis. Wer keinen Netzzugang hat, hält an und sagt es.
