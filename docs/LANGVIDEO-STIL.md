@@ -36,7 +36,7 @@ Ergebnis: `_stimme/voiceover.wav` und `youtube/<projekt>/timing.json` (Wortzeite
 
 ## Ablauf
 0. SSD eingehängt? Sonst `hdiutil attach -nobrowse /Volumes/T7/FinanzNeo-Arbeit.sparsebundle`. Nie auf `main`, neuer Branch `youtube/<datum>-<slug>`. Alles bleibt auf der SSD.
-1. Fakten: jede Zahl mit amtlicher oder unabhängiger Quelle und Stand-Datum in `youtube/<projekt>/quellen.md`. Keine Zahl aus dem Gedächtnis.
+1. Thema: Blick und Themenwelt nach `docs/CONTENT-SCOPE.md` wählen (Vorschlag, Hilfe beim Planen). Fakten: jede Zahl mit amtlicher oder unabhängiger Quelle und Stand-Datum in `youtube/<projekt>/quellen.md`. Keine Zahl aus dem Gedächtnis.
 2. Skript `youtube/<projekt>/_stimme/1-script/script.txt`: eine Zeile = ein Bildtakt, Leerzeile = Sinnabschnitt, `||` = Pause vor Pointe, „Kapitel eins: …“ als eigene Zeile.
 3. Stimme (siehe oben), währenddessen Folien bauen.
 4. `youtube/<projekt>/Video.tsx`: Zeiten nur aus `timing.json`, nie geschätzt. Je Zeile eine Folie oder ein Schritt in einer Folie; jede Folie zeigt sofort etwas (nie leere Fläche). In `src/root/YouTubeCompositions.tsx` als 1920×1080, 30 fps eintragen.

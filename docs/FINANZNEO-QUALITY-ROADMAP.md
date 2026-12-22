@@ -12,8 +12,6 @@ Fortschrittsliste der gemeinsamen Verbesserung (Start 22.12.2026). **Keine Regel
 
 22.12.2026 · ChatGPT hat den Stand `5b767377` anhand des Dateivergleichs und ausgewählter Diffs, Regeln und Tests geprüft. Testlauf laut Claude, nicht unabhängig wiederholt. Kreative Wirkung offen. Wochenvielfalt als Hinweis behandeln. Die drei alten Bild-Timelines beschreiben das Altsystem.
 
-**Nächster Schritt** – Phase 02 in `docs/CONTENT-SCOPE.md` umsetzen. Gemeinsames Kanalversprechen an drei Themen testen, Short und Langvideo „schlicht“ gestalterisch eigenständig lassen. Keine Produktion.
-
 **Festgestellte Probleme**
 - Vier Produktionssysteme nebeneinander, mehrere Dateien nannten sich gleichzeitig höchste Quelle. Der als aktiv markierte Standard zeigte auf eine Bildwelt, deren Datei es nicht mehr gibt.
 - Der Skript-Prüfer maß Form statt Wirkung: freigegebenes Vorbild 70 %, abgelehnte Woche 96–98 %. Drei von sieben selbst empfohlenen Hooks scheiterten an MUSS-Regeln.
@@ -40,13 +38,56 @@ Fortschrittsliste der gemeinsamen Verbesserung (Start 22.12.2026). **Keine Regel
 
 **Commit:** `5d253209`, `0543bba6`, `f45d58c8` auf `improvement/finanzneo-quality-v4`
 
-## Phasen 02 bis 22
+## Phase 02 — Kanalidentität und Positionierung
+
+**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+
+**Festgestellte Probleme**
+- Der Kanal hatte einen Themenumfang, aber keinen Satz, wofür er steht. „Finanzen einfach erklärt“ passt auf jeden Finanzkanal.
+- Einordnung der Skripte durch Claude: Von zehn freigegebenen Videos zeigen sechs klar die Sicht hinter dem Vorgang, drei teilweise, eines nicht („8 Änderungen“). In der Woche 21.–27.12., deren Skripte Arman nicht gefielen, ist es eines teilweise (Dispo), sechs erklären nur die Regel. Das ist ein Hinweis, kein Beweis: kleine Zahl, eigene Einordnung, und die Woche hatte zugleich das Schablonen-Problem.
+- Short und Langvideo teilten keine festgehaltenen Merkmale.
+
+**Umgesetzte Lösungen**
+- `docs/CONTENT-SCOPE.md` Teil 1: Versprechen „Die andere Seite deines Geldes“, sechs Blicke, Zielgruppe, sechs Themenwelten mit 30 Ideen, Persönlichkeit, fünf gemeinsame Merkmale, Freiheiten, Grenzen. Alles als Vorschlag gekennzeichnet. Teil 2 (freier Themenumfang) unverändert.
+- Verweise in `PRODUKTION.md`, `docs/SHORTS-ANLEITUNG.md`, `docs/LANGVIDEO-STIL.md`.
+
+**Test an drei Themen**
+
+| | Null-Prozent-Finanzierung | Alles wird Abo | Kostenlose Dienste |
+|---|---|---|---|
+| Blick | Gegenüber | Zeit | Rollentausch (Gegenüber) |
+| Erzählform | Suche nach einem fehlenden Posten | zwei Lebensläufe desselben Produkts | du betreibst die App und musst sie am Leben halten |
+| Bild | Kassenzettel, dessen Rückseite eine zweite Rechnung ist | gekauft bleibt stehen, gemietet füllt und leert sich | Kostenlinie steigt, Einnahmen müssen sie einholen |
+| Schluss | Prüfblick auf den eigenen Vertrag | eigener Kipppunkt in Monaten | Verständnis, welche Einnahme zu welchem Dienst passt |
+
+Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und war damit dieselbe Geschichte wie Null Prozent. Er wurde verworfen, daraus entstand der Hinweis gegen die neue Schablone.
+
+**Prüfergebnisse:** 180 von 180 Tests, Lint, Typecheck und alle 14 Validatoren grün; Dateiverweise geprüft. Nicht geprüft: ob Zuschauer das Versprechen verstehen oder mögen.
+
+**Offene Fragen**
+- Bestätigt Arman Versprechen und Persönlichkeit? Erst dann wird aus dem Vorschlag eine Markenregel (Art B).
+- Das alte Langvideo-Gerüst schreibt noch „Zielgruppe: Finanzanfänger“ (`scripts/scaffold-finanzneo-youtube.mjs`, geschützt, nur Altsystem). Bewusst nicht geändert.
+
+**Commit:** COMMITSHA auf `improvement/finanzneo-quality-v4`
+
+## Bearbeitungsreihenfolge
+
+Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
+
+**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 19 → 20 → 21 → 22**
+
+- Fakten (07), Dramaturgie (05) und Hooks (06) kommen vor dem Skriptsystem (04), das sie zusammenfasst.
+- Designidentität (09) vor visueller Regie (08), Wiederholungen vermeiden (18) vor dem Ausbau der Bibliothek (10).
+- KI-Bilder (12) nur bei tatsächlichem Bedarf, ohne festen Platz.
+- Nach 08, 11 und 14 je eine kostenlose lokale Standbild-Reihe, kein Video.
+- Übernommen für spätere Phasen: Bildplan vor dem Code (08), Urteilssammlung von Arman (19), Stummtest (08, 19), Blindvergleich von Varianten (09, 19).
+
+## Phasen 03 bis 22
 
 Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine Entscheidungen. Lösungen, Prüfergebnisse und Commit werden beim Bearbeiten als eigener Abschnitt wie oben ergänzt.
 
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
-| 02 | Kanalidentität und Positionierung | Zielgruppe uneinheitlich: Altgerüst sagt „Finanzanfänger“, Scope sagt „kein reiner Einsteigerkanal“. Kein Satz, wofür FinanzNeo steht | `docs/CONTENT-SCOPE.md` |
 | 03 | Themenfindung und Recherche | Auswahlkriterien nur als kurzer Absatz in der Shorts-Anleitung | `THEMEN-REGISTER.md`, `docs/KANAL-PLAN-2026-11-22.md` |
 | 04 | Skriptsystem | Regelwerk besteht aus Schichten vom 25.11., 29.11., 06.12. und 21.12.; Zusammenfassen steht aus | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
 | 05 | Storytelling und Dramaturgie | Vier Bögen als Bauplan, Regel-Satz stand in 7 von 7 Skripten an derselben Stelle | wie 04 |
