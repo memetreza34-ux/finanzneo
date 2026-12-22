@@ -6,6 +6,17 @@ Status: **aktiv**. Teil 1 sagt, wofür FinanzNeo steht, Teil 2, welche Themen er
 
 > **Das Kanalversprechen ist von Arman bestätigt (22.12.2026, „Ja, passt“).** Alles andere in Teil 1 ist eine von ChatGPT abgenommene Arbeitsgrundlage, außer wo „Arman“ mit Datum dabeisteht. Blicke und durchlaufender Betrag sind optional. Teil 1 ist eine Hilfe beim Planen, kein Prüfpunkt und kein Grund, ein Thema abzulehnen.
 
+## Armans Ziel für beide Formate (22.12.2026)
+
+FinanzNeo ist für die gesamte Finanzwelt offen. Ob Geldanlage, Konsum, Steuern, Geschäftsmodelle, Märkte oder Geldpolitik – entscheidend ist, dass Zuschauer den finanziellen Zusammenhang danach selbst erklären können. Auch komplexe Themen und reine Erklärfragen haben Platz. Das Kanalversprechen gibt eine Perspektive, ohne die Themenauswahl zu begrenzen.
+
+Skript, Sprecherstimme, Bild, Motion Graphics, Schnitt, Geräusche und Musik gemeinsam planen. Für die entscheidende Stelle fragen wir uns, was sich genau beim gesprochenen Satz sichtbar verändert und was der Ton zum Verständnis beiträgt. Sprache muss verständlich bleiben. Ruhe ist erlaubt.
+
+- **Shorts** zeigen früh, welche Frage sich das Anschauen lohnt. Eine konkrete Veränderung im Bild macht die Antwort nachvollziehbar. Beim Prüfen markieren, wo Zuschauer wegen Leerlauf, Wiederholung oder Überforderung weiterswipen könnten.
+- **Lange YouTube-Videos** entwickeln eine Frage über mehrere Erkenntnisse. Jedes Kapitel bringt eine neue Einsicht und wählt dafür eine passende Darstellung. Einfache Gestaltung lässt Raum für anspruchsvolle Animation.
+
+Die bisherigen Girokonto-Beispiele und die Vorbilder aus den beiden Stil-Dokumenten sind Ausgangspunkte. Weitere passende Referenzen sind willkommen. Bei der Analyse konkrete Stellen, ihre Wirkung und eine eigene Umsetzung für FinanzNeo festhalten. Beobachtungen am Original von Vermutungen über Zuschauerbindung trennen.
+
 ## Kanalversprechen
 
 **„FinanzNeo zeigt dir die andere Seite deines Geldes.“** (Arman, 22.12.2026)
