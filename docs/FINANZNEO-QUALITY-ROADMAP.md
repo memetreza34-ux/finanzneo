@@ -140,7 +140,9 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 
 ## Phase 05 — Storytelling und Dramaturgie
 
-**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+**Status: ABGENOMMEN – redaktionelle Arbeitsgrundlage**
+
+22.12.2026 · ChatGPT hat Werkstatt und ausgewählte Änderungen in `51d87285` geprüft. Tests laut Claude, keine Sichtung fertiger Filme. Arman findet die alten Videos grundsätzlich gut und will gezielt verbessern. Freigegebene Originale als gleichwertige Vergleichsvarianten erhalten. In Phase 06 am selben Thema Original, behutsame Änderung und neuen Ansatz vergleichen. Bei Gleichstand Original behalten. Fokus auf erste verständliche Bildhandlung und eingelöstes Versprechen. Keine Produktion.
 
 22.12.2026 · Zu beurteilen sind die Texte: `docs/STORYTELLING-WERKSTATT-2026-12-22.md`, Teil 4 (15 Konzepte) und Teil 5 (vier Abschnitte in je drei neuen Fassungen).
 
