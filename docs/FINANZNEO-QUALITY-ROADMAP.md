@@ -124,7 +124,7 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 - Bei Langvideos stoppt nur die Stimme automatisch, der letzte Lauf vor der Abgabe ist eine Regel im Ablauf.
 - Das Format ist an künstlichen Daten und einem alten Short erprobt, noch nicht an einer neuen Produktion.
 
-**Commit:** siehe Verlauf von `improvement/finanzneo-quality-v4`
+**Commit:** `ae8e65fd` auf `improvement/finanzneo-quality-v4`
 
 ## Bearbeitungsreihenfolge
 
