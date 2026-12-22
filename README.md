@@ -2,6 +2,14 @@
 
 Remotion-Studio und Produktionspipeline für deutsche Finanz-Erklärvideos.
 
+## Übergabe für neue Chats mit ChatGPT und Claude
+
+Für die laufende Qualitätsarbeit zuerst die [aktuelle Roadmap auf dem Arbeitsbranch](https://github.com/memetreza34-ux/finanzneo/blob/improvement/finanzneo-quality-v4/docs/FINANZNEO-QUALITY-ROADMAP.md) und die jüngsten Commits auf `improvement/finanzneo-quality-v4` lesen. Der Stand auf main kann abweichen.
+
+Ziel sind natürliche Skripte, abwechslungsreiche Motion Graphics und spannende längere Finanzvideos. Arman übermittelt die Prompts und entscheidet. ChatGPT analysiert jeweils das nächste offene Problem und schreibt einen kopierbaren Auftrag. Claude prüft die Lösung kritisch, setzt sie um und berichtet über Commit, Tests, Einwände und offene Punkte. ChatGPT prüft den tatsächlichen Diff vor der Abnahme und gibt bei Bedarf einen Korrekturprompt.
+
+Bei ausstehender externer Prüfung dort fortsetzen. Nach jeder Übergabe die Roadmap mit Status, geprüftem Commit, offenen Fragen und nächstem Schritt aktualisieren. Keine Zwischenproduktion und keine Credits verbrauchen. Erst nach den Verbesserungen und Armans Freigabe einen Test-Short erstellen.
+
 ## Start
 
 ```bash
