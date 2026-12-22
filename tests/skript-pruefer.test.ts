@@ -59,3 +59,15 @@ test('Fachwort ist ein Hinweis, keine Sperre', () => {
   assert.equal(r.code, 0, r.aus);
   assert.match(r.aus, /⚠ Fachwort sofort.*rendite/);
 });
+
+test('Wochenvergleich zeigt ähnliche Einstiege, ohne sie abzulehnen', () => {
+  const d = mkdtempSync(join(tmpdir(), 'woche-'));
+  try {
+    const texte = ['Du stehst am Automaten. Er will Geld.', 'Du öffnest einen Brief. Er ist alt.', 'Du gibst eine Flasche ab. Sie bringt acht Cent.', 'Dein Paket fehlt. Der Bote sagt nein.'];
+    const pfade = texte.map((t, i) => { const p = join(d, `${i}.txt`); writeFileSync(p, `# Kernaussage: Beispiel ${i}\n\n${t}\nDanach geht es ganz anders weiter ${i}.\n`); return p; });
+    const r = spawnSync('python3', ['scripts/kanal/skript_woche.py', ...pfade], {encoding: 'utf8'});
+    assert.match(r.stdout, /EINSTIEGE \(nur Hinweise/);
+    assert.match(r.stdout, /gleicher Blick: 4 von 4/);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  } finally { rmSync(d, {recursive: true, force: true}); }
+});

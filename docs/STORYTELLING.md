@@ -107,7 +107,7 @@ Frist, neue Regel, Übersicht: keine Geschichte vortäuschen. Das Wichtigste fü
 
 ## Im Short
 
-**Der Einstieg** muss sofort verständlich sein. Das Thema fällt früh (Arman, 06.12.2026). Neugier entsteht aus der Sache, nicht aus einer Ankündigung. Ein Einstieg kann eine Lage, ein Gegenstand, eine Rechnung, eine Entscheidung oder ein Ergebnis sein; Frage und Widerspruch sind nur zwei Möglichkeiten.
+**Der Einstieg** muss sofort verständlich sein. Das Thema fällt früh (Arman, 06.12.2026). Neugier entsteht aus der Sache, nicht aus einer Ankündigung. Ein Einstieg kann eine Lage, ein Gegenstand, eine Rechnung, eine Entscheidung oder ein Ergebnis sein; Frage und Widerspruch sind nur zwei Möglichkeiten. Mehr dazu unter „Der Einstieg“.
 
 **Der erste Gewinn kommt früh.** Der Zuschauer versteht etwas, bevor er geduldig sein muss. Die stärkste Einsicht darf trotzdem später kommen, wenn sie etwas braucht, das vorher gezeigt wurde.
 
@@ -152,6 +152,20 @@ Unterschiedlich ist jeweils, **was von Kapitel zu Kapitel weiterwandert**.
 
 Der Bauplan ist frei wählbar und muss im Video nicht genannt werden.
 
+## Der Einstieg
+
+Acht Wege, Vergleiche und Beispiele: `docs/HOOK-WERKSTATT-2026-12-22.md`. Beim Schreiben helfen fünf Fragen:
+
+1. **Steckt die Frage schon in der Lage?** Erst Auskunft, dann „Aber lohnt sich das?“ klingt angehängt.
+2. **Was sieht man im allerersten Bild?** Den zentralen Gegenstand, ohne Titel und Ton erkennbar. Keine leere Bühne.
+3. **Was verändert sich, und erklärt es etwas?** Eine Veränderung reicht. Danach darf das Bild stehen.
+4. **Was sagt das Bild schon?** Das braucht der Sprecher nicht zu wiederholen.
+5. **Führt der nächste Satz weiter?** Keine Brücke, die dieselbe Frage noch einmal stellt. Der alte Kanalsatz „Aber was hat es damit auf sich?“ ist erlaubt, aber selten nötig.
+
+**Short:** Niemand hat geklickt. Lage und erste Erkenntnis kommen, bevor eine zweite Frage aufgeht. **Langvideo:** Der Zuschauer prüft, ob Titel und Vorschaubild stimmen. Also das Versprechen sofort zeigen, eine Teilantwort geben und dann sagen, was noch offen ist. Der Gegenstand aus dem Einstieg bleibt im ersten Kapitel dabei.
+
+**Danach, beim Gegenlesen anstreichen:** Satz ohne neue Information, Begriff vor dem Fall, dritte Zahl im selben Gedanken, zweite Frage vor der ersten Antwort, Bild zeigt nur das gesprochene Wort, zweite Hälfte im selben Zustand wie die erste. Ruhe ist kein Fehler, solange der Zuschauer etwas zu lesen oder zu verstehen hat.
+
 ## Spannung ohne Clickbait
 
 | | Woran man es erkennt | Beispiel Pfandhaus |
@@ -163,7 +177,7 @@ Der Bauplan ist frei wählbar und muss im Video nicht genannt werden.
 
 Mittel, die ohne Trick funktionieren: ein Widerspruch, den man selbst nachprüfen kann; eine Folge, mit der niemand rechnet; eine Entscheidung mit zwei schlechten Möglichkeiten; ein Wechsel der Seite; eine Rechnung, deren Ergebnis man vorher falsch schätzt.
 
-Eine Überraschung, die es nicht gibt, wird nicht erfunden. Dann trägt die Klarheit. Wie einzelne Hooks gebaut werden, folgt in Phase 06.
+Eine Überraschung, die es nicht gibt, wird nicht erfunden. Dann trägt die Klarheit.
 
 ## Sprache und Bild zusammen planen
 

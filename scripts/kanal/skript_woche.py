@@ -16,6 +16,28 @@ FORMELN = {  # Satzbausteine, die höchstens zweimal pro Woche vorkommen sollen
     '„Für dich … Für die/den …“ als Schluss': r'für dich [^.?!]*[.?!]\s+für (die|den|das) [^.?!]*[.?!]\s*$',
     '„Das heißt …“': r'(^|[.!?]\s+)das heißt',
 }
+KANALSATZ = r'was hat es damit auf sich'
+
+
+def einstieg(saetze):
+    """Beschreibt den Einstieg (erster Satz bis höchstens 25 Wörter). Zum Lesen, keine Note."""
+    teil, n = [], 0
+    for x in saetze:
+        w = len(x.split())
+        if teil and n + w > 25:
+            break
+        teil.append(x)
+        n += w
+    text = ' '.join(teil).lower()
+    if re.search(r'\b(du|dir|dich|dein\w*)\b', text):
+        wer = 'du'
+    elif re.search(r'\b(wir|uns|unser\w*|ich)\b', text):
+        wer = 'wir/ich'
+    else:
+        wer = 'Sache oder andere'
+    return {'text': re.sub(r'\s*\|+', '', ' '.join(teil)), 'takt': [len(x.split()) for x in teil], 'wer': wer, 'frage': any(x.endswith('?') and not re.search(KANALSATZ, x.lower()) for x in teil), 'wort': re.sub(r'\W', '', saetze[0].split()[0]).lower()}
+
+
 STOP = {'nicht', 'diese', 'einen', 'einem', 'einer', 'deine', 'deinen', 'deinem', 'deiner', 'haben', 'werden', 'wird', 'kannst', 'musst', 'dafür', 'aber', 'also', 'noch', 'schon', 'immer', 'wenn', 'dann', 'denn', 'oder', 'sind', 'auch', 'heißt'}
 
 
@@ -47,12 +69,21 @@ def main(args):
         fehler += not ok
         print(f"  {'✓' if ok else '✗'} {name}: {len(wer)}×{'  (' + ', '.join(wer) + ')' if wer and not ok else ''}")
 
-    print('\nJEDES SKRIPT (untereinander lesen: Klingen Anfänge und Schlüsse gleich?)')
+    print('\nSCHLÜSSE (untereinander lesen: Klingen sie gleich?)')
     for s in sk:
         haken = next((i for i, x in enumerate(s['saetze']) if re.search(r'haken|aber erst|nur wenn|reicht nicht|trotzdem', x.lower())), None)
         letzter = next((x for x in reversed(s['saetze']) if not x.lower().startswith('folge ')), s['saetze'][-1])
         wo = '-' if haken is None else f"{100 * haken // len(s['saetze'])} %"
-        print(f"  {s['name']:<26} Anfang: „{s['saetze'][0][:90]}“\n  {'':<26} Schluss: „{letzter[:90]}“\n  {'':<26} Wendung bei {wo}")
+        print(f"  {s['name']:<26} Schluss: „{letzter[:90]}“\n  {'':<26} Wendung bei {wo}")
+
+    ein = [einstieg(s['saetze']) for s in sk]
+    print('\nEINSTIEGE (nur Hinweise, keine Bewertung)')
+    for s, e in zip(sk, ein):
+        print(f"  {s['name']:<26} „{e['text']}“\n  {'':<26} Blick: {e['wer']} · {'mit' if e['frage'] else 'ohne'} Frage · Wörter je Satz: {' / '.join(map(str, e['takt']))}")
+    for was, werte in (('gleicher Blick', [e['wer'] for e in ein]), ('gleiches erstes Wort', [e['wort'] for e in ein]), ('gleiche Satzzahl', [f"{len(e['takt'])} Sätze" for e in ein]), ('Frage im Einstieg', ['mit Frage' if e['frage'] else 'ohne Frage' for e in ein])):
+        wert = max(sorted(set(werte)), key=werte.count)
+        if wert != 'ohne Frage' and werte.count(wert) > max(2, 0.8 * len(sk)):  # „du“ ist normal, erst fast alle gleich ist auffällig
+            print(f"  · {was}: {werte.count(wert)} von {len(sk)} „{wert}“. Absicht?")
 
     pos = [next((i for i, x in enumerate(s['saetze']) if s['regel'] and len(stamm(s['regel']) & stamm(x)) >= 0.7 * len(stamm(s['regel']))), -1) for s in sk]
     gleich = max(pos.count(p) for p in set(pos) if p >= 0) if any(p >= 0 for p in pos) else 0

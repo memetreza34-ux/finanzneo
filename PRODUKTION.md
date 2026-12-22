@@ -39,6 +39,7 @@ Richtwerte aus C (zum Beispiel Wörter im ersten Satz, Prüfpunkte, Zahl der Mot
 - **Fakten:** Jede Zahl und jede entscheidende Behauptung hat einen Beleg mit Fundstelle in `quellen.md`, nach `docs/FAKTEN.md`. Keine Zahl aus dem Gedächtnis. Ein grüner Prüfer beweist keine Wahrheit.
 - **Stimme:** nur die Kanalstimme aus `youtube/_kanal/stimme/`. Schnitte und Untertitel folgen den echten Wortzeiten.
 - **Kanalidentität und Themen:** Versprechen, Ton, Themenwelten und Umfang in `docs/CONTENT-SCOPE.md` (Versprechen von Arman bestätigt, der Rest von Teil 1 ist Arbeitsgrundlage, keine Pflicht). Vor jedem Video `THEMEN-REGISTER.md` prüfen und eintragen.
+- **Verbessern statt ersetzen (Arman, 22.12.2026):** Freigegebene Originale sind der Maßstab. Bei größeren kreativen Änderungen A Original, B behutsam verbessert und C Experiment vergleichen. Ohne erkennbaren Vorteil bleibt das Original. Ein kompletter Stilwechsel ist als C ausdrücklich erlaubt (`docs/CONTENT-SCOPE.md`).
 - **Rückschau:** Erkenntnisse nach jedem Video in `VERBESSERUNGEN.md` und als Änderung in der passenden Quelle.
 - **Speicher:** alles auf der SSD (`/Volumes/FinanzNeo-Arbeit`), Repo ist öffentlich.
 

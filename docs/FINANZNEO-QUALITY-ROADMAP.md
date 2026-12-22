@@ -168,6 +168,38 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 
 **Commit:** siehe `git log` auf `improvement/finanzneo-quality-v4`
 
+## Phase 06 — Hooks, Einstiege und Zuschauerbindung
+
+**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+
+22.12.2026 · Zu beurteilen sind die Texte in `docs/HOOK-WERKSTATT-2026-12-22.md`: sieben Vergleiche (Original, behutsam, Experiment) und 20 Hooks.
+
+**Festgestellte Probleme**
+- 15 von 20 fertigen Shorts zeigen im ersten Bild nur Titel und Hintergrund. Ursache war die Startzeit im Gerüst und das Hineinwachsen der Motive.
+- „Aber was hat es damit auf sich?“ steht in 10 von 19 Shorts und wiederholt oft die schon gestellte Frage.
+- In der Woche vom 21.12. kommt zuerst eine Auskunft, die Frage wird angehängt. Bei den freigegebenen Shorts steckt sie in der Lage.
+- Das Girokonto-Langvideo verlässt den Brief nach dem Einstieg.
+
+**Umgesetzte Lösungen**
+- `docs/STORYTELLING.md`, „Der Einstieg“: fünf Fragen, Short und Langvideo getrennt, Ausstiegsstellen. Hilfe, keine Pflicht.
+- `scripts/kanal/geruest.mjs`: Die erste Szene steht ab Bild 0 und fragt nach dem zentralen Gegenstand. Nur neue Shorts, `kern.tsx` unverändert.
+- `scripts/kanal/skript_woche.py`: stellt Einstiege mit Blickwinkel, Frage und Wörtern je Satz untereinander. Nur Hinweise, lehnt nichts ab.
+- `PRODUKTION.md`: Freigegebene Originale sind der Maßstab, Vergleich A/B/C.
+- `docs/LANGVIDEO-STIL.md`: Kapitelnummern werden nur bei echten Listen gesprochen.
+- Plan für spätere Zuschauerdaten in der Werkstatt, ohne Zielwerte.
+
+**Ergebnis der Vergleiche:** Vier Originaltexte bleiben (Umtausch, Girokonto, Tanken, Girokonto-Langvideo). Behutsam gewinnt bei Geld abheben und knapp bei Pfand, das Experiment nur beim Dispo.
+
+**Prüfergebnisse:** 239 von 239 Tests (2 neu), Lint, Typecheck und alle 14 Einzelprüfungen grün, Themenregister ohne Fehler. Das prüft die Technik, nicht die Qualität der Hooks.
+
+**Offene Fragen und Risiken**
+- Ton, Musik und Schnitt der Vorbilder wurden nicht geprüft. Vorschaubilder zeigen etwa ein Bild pro Sekunde.
+- Kein neuer Text wurde gesprochen, keine Bildidee gebaut. Alle Aussagen über Bindung sind Vermutungen.
+- Vergleiche und Urteile stammen von derselben Stelle. Arman und ChatGPT sollten unabhängig entscheiden.
+- Bei fünf Themen sind einzelne Fakten offen, sie stehen je Hook unter „Grenze“.
+
+**Commit:** siehe `git log` auf `improvement/finanzneo-quality-v4`
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -186,8 +218,7 @@ Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine
 
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
-| 04 | Skriptsystem | Skriptteil in Phase 05 neu gefasst, Stimmteil hat weiter Schichten; Humor steckt nur in einzelnen Wörtern | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
-| 06 | Hooks und Zuschauerbindung | keine Zuschauerdaten zu Shorts im Repo, Hook-Regeln beruhen auf 16 Vorbildern | wie 04 |
+| 04 | Skriptsystem | Skriptteil in Phase 05 neu gefasst, Stimmteil hat weiter Schichten; Humor steckt nur in einzelnen Wörtern; Frage wird oft nach einer Auskunft angehängt; Zwei-Satz-Pointe mit „nicht/keiner“ droht als neue Schablone; Einstieg steht jetzt in drei Dateien | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
 | 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach | `scripts/kanal/geruest.mjs` |
 | 09 | Designsystem und Markenidentität | Marke hängt an der Neon-Linie und an Zonen; Langvideo und Short teilen kaum Merkmale | `src/shorts/kern.tsx`, `src/langvideo/schlicht.tsx` |
 | 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt | `src/shorts/bewegung.tsx` |

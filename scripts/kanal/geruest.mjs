@@ -16,9 +16,9 @@ export function geruest({slug, abschnitte, shorts, ort, zeit}) {
   if (fehler) throw new Error(fehler);
   const eigen = ort === 'eigen', rein = (t) => t.replaceAll('*/', '');
   const satz = (a) => rein(a.map((z) => z.text).join(' '));
-  const zeiten = abschnitte.map((a, i) => `  s${i}: ${i === 0 ? '0' : `t(${a[0].nr}) - 0.2`}, // ${a.map((z) => `[${z.nr}] ${z.text}`).join(' ')}`).join('\n');
+  const zeiten = abschnitte.map((a, i) => `  s${i}: ${i === 0 ? '-1' : `t(${a[0].nr}) - 0.2`}, // ${a.map((z) => `[${z.nr}] ${z.text}`).join(' ')}`).join('\n');
   const szenen = abschnitte.map((a, i) => `      {/* Abschnitt ${i} sagt: ${satz(a)}
-          PLATZHALTER Sichtbare Veränderung (vorher → nachher): … */}
+          PLATZHALTER Sichtbare Veränderung (vorher → nachher): …${i === 0 ? '\n          Bild 0: Der zentrale Gegenstand steht schon da, sonst ist die Bühne leer.' : ''} */}
       <Szene s={s} ab={M.s${i}} bis={${i + 1 < abschnitte.length ? `M.s${i + 1}` : '99'}}><g /></Szene>`).join('\n');
   const flaeche = eigen
     ? `      {/* PLATZHALTER eigener Hintergrund: hier zeichnen, die leere Fläche allein reicht nicht */}\n      <Grund s={s} art="leer" abschnitte={ABSCHNITTE} />`

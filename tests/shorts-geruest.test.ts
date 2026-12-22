@@ -40,3 +40,10 @@ test('Orte und Zeiten im Gerüst stimmen mit der Welt-Komponente überein', () =
   assert.deepEqual(ORTE, liste('ORTE'));
   assert.deepEqual(ZEITEN, liste('ZEITEN'));
 });
+
+test('Erste Szene steht ab Bild 0, spätere starten auf ihrem Satz', () => {
+  // Szene blendet erst ab + 0,05 s ein. Mit ab = 0 wäre das erste Bild jedes Shorts leer.
+  const code = baue('park', 'tag');
+  assert.match(code, /s0: -1,/);
+  assert.match(code, /s1: t\(1\) - 0\.2,/);
+});

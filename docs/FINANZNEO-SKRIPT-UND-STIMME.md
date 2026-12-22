@@ -51,7 +51,7 @@ So bleibt die Kernaussage prüfbar: In `quellen.md` steht bei ihr `- Skript: Ker
 - **Ehrlich und knapp:** Durchschnitt heißt „im Schnitt“. Paragraf, Stichprobe und Quelle stehen im Bild und in `quellen.md`. Was jemand zum richtigen Handeln wissen muss, wird gesprochen.
 
 ## Abwechslung
-Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche 21.–27.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten, ebenso derselbe Folge-Satz, „Nimm …“ in 6 und „Also:“ in 5. Auch neue Lieblinge nutzen sich ab: „Lena hat …“, „Du bist jetzt …“, „Für dich … Für die Bank …“. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` zeigt Wiederholungen und stellt ersten und letzten Satz aller Skripte untereinander. Das sind Hinweise, die Entscheidung bleibt beim Lesen.
+Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche 21.–27.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten, ebenso derselbe Folge-Satz, „Nimm …“ in 6 und „Also:“ in 5. Auch neue Lieblinge nutzen sich ab: „Lena hat …“, „Du bist jetzt …“, „Für dich … Für die Bank …“. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` zeigt Wiederholungen und stellt Einstiege und letzte Sätze aller Skripte untereinander. Das sind Hinweise, die Entscheidung bleibt beim Lesen.
 
 Ein Folge-Satz ist keine Pflicht. Wenn, dann mit eigenem Grund.
 
@@ -70,7 +70,7 @@ Vollständige Vergleiche mit je drei Fassungen: `docs/STORYTELLING-WERKSTATT-202
 | Widerruf | Für online gekaufte Geschenke hast du ein Widerrufsrecht. | Du schickst ein Online-Geschenk einfach zurück? Nach dem Widerrufsrecht ist das noch gar kein Widerruf. |
 | Homeoffice | Die Homeoffice-Pauschale bringt dir sechs Euro pro Tag in der Steuererklärung. | Hundert Tage Homeoffice bringen dir oft keinen Cent Steuern zurück. |
 
-Diese Hooks sind Beispiele für mehr Zug im ersten Satz, keine Formeln. Mehr dazu in Phase 06.
+Diese Hooks sind Beispiele für mehr Zug im ersten Satz, keine Formeln. Wie ein Einstieg entsteht: `docs/STORYTELLING.md`, „Der Einstieg“.
 
 ## Ablauf
 1. Form wählen (`docs/STORYTELLING.md`): Worauf wartet der Zuschauer? Zwei verschiedene Ansätze anreißen, den stärkeren nehmen.
