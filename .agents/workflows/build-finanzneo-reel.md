@@ -6,11 +6,11 @@ description: Execute FinanzNeo Phase 3 safely from prepared Phase-1/Phase-2 asse
 
 > Old scene-index reels only. New Shorts: workflow `short-erstellen`.
 
-`CLAUDE.md` is the highest authority. Antigravity integrates a prepared reel; it does not invent missing Phase-1 creative work.
+Ranking of rules: `PRODUKTION.md`. Antigravity integrates a prepared reel; it does not invent missing Phase-1 creative work.
 
 ## Read first
 
-1. `CLAUDE.md`
+1. `PRODUKTION.md` (which system applies), then `reels/PRODUKTIONSSTANDARD.md` (old reel system)
 2. `.agents/rules/finanzneo-reel-safety.md`
 3. target `03-szenen/scene-index.json`
 4. target `05-projektdateien/PHASENSTATUS.md`

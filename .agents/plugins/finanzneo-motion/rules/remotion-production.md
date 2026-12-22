@@ -4,7 +4,7 @@ These rules apply whenever Antigravity authors, reviews or integrates FinanzNeo 
 
 ## Authority
 
-1. `CLAUDE.md`
+1. `PRODUKTION.md` (which system applies), then `reels/PRODUKTIONSSTANDARD.md` (old reel system)
 2. `docs/FINANZNEO-EDITORIAL-MOTION-V1.md`
 3. target reel `03-szenen/scene-index.json`
 4. target scene `szene.md` / `remotion.md`

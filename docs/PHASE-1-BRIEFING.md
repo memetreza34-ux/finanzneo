@@ -1,6 +1,8 @@
 # Phase-1-Briefing für ChatGPT
 
-Dieses Dokument ist die verbindliche Übergabe an Phase 1. Bei Widersprüchen gilt `CLAUDE.md`.
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
+Dieses Dokument ist die verbindliche Übergabe an Phase 1. Bei Widersprüchen gilt `reels/PRODUKTIONSSTANDARD.md`.
 
 ## So wird es benutzt
 

@@ -1,6 +1,8 @@
 # FinanzNeo — Plattform-Publishing
 
-`CLAUDE.md` bleibt die höchste Regelquelle.
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
+Innerhalb des Altsystems gilt `reels/PRODUKTIONSSTANDARD.md` zuerst.
 
 ## Reel-Plattformen
 

@@ -15,7 +15,7 @@ The animation must help a beginner understand the spoken sentence faster and mor
 
 Read in this order:
 
-1. `CLAUDE.md`
+1. `PRODUKTION.md` (which system applies), then `reels/PRODUKTIONSSTANDARD.md` (old reel system)
 2. `docs/FINANZNEO-EDITORIAL-MOTION-V3.md`
 3. target reel `03-szenen/scene-index.json`
 4. target scene `szene.md`

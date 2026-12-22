@@ -1,5 +1,7 @@
 # FinanzNeo Editorial Motion — Base Visual Language
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `ACTIVE_MOTION_WORLD: finanzneo-editorial-motion-v3`
 
 This is the canonical visual direction for **new FinanzNeo animations**.

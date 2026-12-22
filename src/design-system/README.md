@@ -25,7 +25,7 @@ Direkte Imports aus `src/bausteine` sind für neue Produktionsdateien nicht vorg
 
 ## Aktiver Standard
 
-Die aktuell gültige Kombination aus Layout, Hintergrund, Bildwelt, Flow und Animationsstandard steht in:
+Dieses Paket gehört zum abgelösten Reel-System; neue Shorts importieren aus `src/shorts/`. Welches System wofür gilt, steht in `PRODUKTION.md` und maschinenlesbar in:
 
 ```text
 config/finanzneo-production-standard.json

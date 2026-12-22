@@ -1,0 +1,65 @@
+# FinanzNeo — Fahrplan Qualitätsoffensive
+
+Fortschrittsliste der gemeinsamen Verbesserung (Start 22.12.2026). **Keine Regelquelle:** Was gilt, steht in `PRODUKTION.md` und den Quellen der Formate. Ergebnisse einer Phase werden dort eingearbeitet, hier steht nur, was wann und warum geändert wurde.
+
+**Rollen:** ChatGPT leitet kreativ und prüft extern, Claude Code setzt um und prüft gegen, Arman entscheidet.
+**Bis zum Abschluss aller Phasen:** keine Shorts, Langvideos, Renderläufe, Voiceovers, Flow-Bilder oder kostenpflichtigen Dienste. Die erste Testproduktion (Phase 21) braucht Armans ausdrückliche Freigabe.
+**Status:** `OFFEN` → `IN ARBEIT` → `UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND` → `ABGENOMMEN` (nur nach Prüfung durch ChatGPT).
+
+## Phase 01 — Repository und Regelbereinigung
+
+**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+
+**Festgestellte Probleme**
+- Vier Produktionssysteme nebeneinander, mehrere Dateien nannten sich gleichzeitig höchste Quelle. Der als aktiv markierte Standard zeigte auf eine Bildwelt, deren Datei es nicht mehr gibt.
+- Der Skript-Prüfer maß Form statt Wirkung: freigegebenes Vorbild 70 %, abgelehnte Woche 96–98 %. Drei von sieben selbst empfohlenen Hooks scheiterten an MUSS-Regeln.
+- `short.mjs bau` legte in jeden Abschnitt dieselbe Münze vor dieselbe Nachtstadt, obwohl seit 21.12.2026 wechselnde Orte gelten.
+- `reel:create` und `youtube:create` erzeugten ohne Warnung abgelöste Looks.
+- Vier Prüfungen waren schon vorher rot (Compositions, Konsistenz, Reel-Regeln, Lint). Die CI läuft nur bei Pull Requests und `main`, deshalb fiel es nicht auf.
+
+**Umgesetzte Lösungen**
+- Eine Rangfolge und drei Regelarten (zwingend, Marke, kreativ) in `PRODUKTION.md`; `CLAUDE.md` von 417 auf rund 30 Zeilen gekürzt, die Technik des Altsystems unverändert in die Standards von `reels/` und `youtube/` verschoben.
+- Formate-Register mit Prüfung: tote Verweise, fehlende Kennzeichnung, nicht eingeordnete Dokumente und eine zweite Rangfolge sind harte Fehler. Altdokumente tragen ein Banner.
+- Alte Gerüste nur noch mit `--altsystem`.
+- Neues Short-Gerüst ohne Beispielmotive: Ort und Zeit werden bewusst gewählt, pro Abschnitt steht die Frage nach der sichtbaren Veränderung.
+- Skript-Prüfer ohne Prozent-Hürde; Hook-Form, „du“, Fragezeichen und Fachwort sind Hinweise. Szenenzahl ist kein Pflichtwert mehr. Der Wochenvergleich läuft bei `stimme` und `pruefen` automatisch mit.
+- Die vier roten Prüfungen an der Ursache repariert.
+
+**Betroffene Dateien:** `PRODUKTION.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `START-HIER.md`, `README.md`, `config/finanzneo-production-standard.json`, `scripts/validate-*.mjs` (3 geändert, 1 neu), `scripts/altsystem.mjs`, `scripts/kanal/` (`short.mjs`, `geruest.mjs`, `skript_pruefen.py`, `skript_woche.py`), aktive Shorts-Dokumente, Banner in Altdokumenten, drei neue Tests.
+
+**Prüfergebnisse:** 180 von 180 Tests grün (vorher 170, zehn neue), Lint, Typecheck und alle 14 Validatoren grün, Remotion-Bundle gebaut. Gerüst mit einer Wegwerf-Kopie durchlaufen und typgeprüft. Nicht geprüft: kreative Wirkung, kein Video gerendert.
+
+**Offene Fragen**
+- Langvideo „schlicht“ hat weder Gerüst noch Schluss-Prüfung. Vorschlag: Phase 16 und 19.
+- Welche der Wochen-Regeln (Ort, Tageszeit, Figur) soll Arman als fest behalten, welche als Ziel?
+- Rund 30 alte offene Pull Requests und sieben Preview-Workflows an einem alten Branch: aufräumen nur mit Armans Freigabe.
+
+**Commit:** COMMITSHA
+
+## Phasen 02 bis 22
+
+Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine Entscheidungen. Lösungen, Prüfergebnisse und Commit werden beim Bearbeiten als eigener Abschnitt wie oben ergänzt.
+
+| Phase | Thema | Schon bekannt | Wichtigste Dateien |
+|---|---|---|---|
+| 02 | Kanalidentität und Positionierung | Zielgruppe uneinheitlich: Altgerüst sagt „Finanzanfänger“, Scope sagt „kein reiner Einsteigerkanal“. Kein Satz, wofür FinanzNeo steht | `docs/CONTENT-SCOPE.md` |
+| 03 | Themenfindung und Recherche | Auswahlkriterien nur als kurzer Absatz in der Shorts-Anleitung | `THEMEN-REGISTER.md`, `docs/KANAL-PLAN-2026-11-22.md` |
+| 04 | Skriptsystem | Regelwerk besteht aus Schichten vom 25.11., 29.11., 06.12. und 21.12.; Zusammenfassen steht aus | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
+| 05 | Storytelling und Dramaturgie | Vier Bögen als Bauplan, Regel-Satz stand in 7 von 7 Skripten an derselben Stelle | wie 04 |
+| 06 | Hooks und Zuschauerbindung | keine Zuschauerdaten zu Shorts im Repo, Hook-Regeln beruhen auf 16 Vorbildern | wie 04 |
+| 07 | Faktenprüfung und Quellen | geprüft wird nur die Zahl der Links, nicht ob Skriptzahl und Quelle zusammenpassen | `quellen.md`, `scripts/kanal/short.mjs` |
+| 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach | `scripts/kanal/geruest.mjs` |
+| 09 | Designsystem und Markenidentität | Marke hängt an der Neon-Linie und an Zonen; Langvideo und Short teilen kaum Merkmale | `src/shorts/kern.tsx`, `src/langvideo/schlicht.tsx` |
+| 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt | `src/shorts/bewegung.tsx` |
+| 11 | Individuelle Animationen und Metaphern | kein Kriterium, wann eine Metapher trägt | `docs/FINANZNEO-SHORTS-STIL.md` |
+| 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
+| 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |
+| 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |
+| 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
+| 16 | Longform-Dramaturgie | alte V4-Regeln gelten nur fürs Altsystem, für „schlicht“ gibt es keine | `docs/LANGVIDEO-STIL.md` |
+| 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
+| 18 | Vermeidung von Wiederholungen | Wochenvergleich für Skript und Welt vorhanden, Vergleich über mehrere Wochen fehlt | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
+| 19 | Kreative und technische Qualitätskontrolle | keine automatische Prüfung für Langvideos; CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
+| 20 | Gesamtsystemprüfung | – | alle |
+| 21 | Erste gemeinsame Testproduktion | nur nach Armans Freigabe | – |
+| 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

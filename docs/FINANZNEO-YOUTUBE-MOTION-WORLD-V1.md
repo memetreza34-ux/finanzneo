@@ -1,5 +1,7 @@
 # FinanzNeo YouTube Light Motion Direction V2
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
 MOTION_WORLD: finanzneo-youtube-light-motion-v2
 
 This is the active visual direction for new FinanzNeo YouTube animations.

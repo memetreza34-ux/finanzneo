@@ -1,5 +1,7 @@
 # FinanzNeo Future Reel Presentation V1
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `FUTURE_REEL_PRESENTATION: finanzneo-future-reel-presentation-v1`
 
 Dieser Standard gilt nur für neu erzeugte Reels und wird durch `docs/FUTURE-REEL-QUALITY-GUARDS-V1.md` technisch verschärft.

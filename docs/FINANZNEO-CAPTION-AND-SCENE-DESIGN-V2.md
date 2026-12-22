@@ -1,5 +1,7 @@
 # FinanzNeo — Caption, Scene Header, Timing & Motion V5/V9
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 Verbindlicher Qualitätsstandard für neue Reel-Produktionen. Layout = V5, visuelle Welt/Hintergrund = V9.
 
 ## 1. Untertitel

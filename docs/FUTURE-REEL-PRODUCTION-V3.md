@@ -1,8 +1,10 @@
 # FinanzNeo Future Reel Production V3
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `FUTURE_PRODUCTION_STANDARD: finanzneo-future-production-v3`
 
-Dieser Standard gilt nur für neue Reels aus `npm run reel:create`. Zusätzliche harte Schutzregeln stehen in `docs/FUTURE-REEL-QUALITY-GUARDS-V1.md`.
+Dieser Standard gilt nur für Reels aus `npm run reel:create -- --altsystem`. Zusätzliche harte Schutzregeln stehen in `docs/FUTURE-REEL-QUALITY-GUARDS-V1.md`.
 
 ## 1. Timing und Visual Beats
 

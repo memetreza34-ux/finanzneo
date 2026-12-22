@@ -1,5 +1,7 @@
 # FinanzNeo Image World — Editorial Finance V1
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `IMAGE_WORLD: finanzneo-editorial-finance-v1`
 
 This is the **single canonical source** for all new FinanzNeo still images.

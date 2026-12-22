@@ -88,3 +88,7 @@
 - Arman nach Hörprobe (normal / tiefer / heller): „Nr. 2, normal“. Kanalstimme, Referenz und Engine unverändert; nur Führung und Klang sind neu. Langvideos unverändert.
 - `pausen_kuerzen.py`: 12 ms Drift pro Schnitt behoben.
 - Bekannt, bleibt so (Arman 25.11.2026: „Nein, lassen“): Im Tank-Short steht „12:05 +15 Cent“ (Cover) und 12:04 im Hook; laut amtlicher Kurve sind es da rund 12 Cent, 15 Cent erst gegen 12:15.
+
+## 2026-12-22 · Regeln bereinigt (Qualitätsoffensive, Phase 01)
+- Muster dahinter: Nach jeder Rückmeldung kam eine Regel dazu, die alte blieb stehen, und der Prüfer belohnte die Schablone. Ab jetzt: Quelle ändern statt ergänzen, Kreatives als Hinweis statt als Hürde.
+- Einzelheiten und offene Punkte: `docs/FINANZNEO-QUALITY-ROADMAP.md`.

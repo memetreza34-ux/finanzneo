@@ -1,5 +1,7 @@
 # FinanzNeo — Google Flow Strict Single Job V3
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 Dieser Vertrag gilt für alle neuen Reels und jede `03-szenen/alle-bildprompts.txt`.
 
 ## Verbindliche Marker

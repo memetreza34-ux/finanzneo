@@ -1,6 +1,8 @@
 # FinanzNeo — YouTube-Longform in drei Phasen
 
-> Bei Widersprüchen gilt `CLAUDE.md`. Für Motion gilt zusätzlich `docs/YOUTUBE-MOTION-V3.md`.
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
+> Bei Widersprüchen gilt `youtube/PRODUKTIONSSTANDARD.md`. Für Motion gilt zusätzlich `docs/YOUTUBE-MOTION-V3.md`.
 
 YouTube-Longform ist ein eigenständiges Format. Ein Reel wird weder gestreckt noch als YouTube Short gespiegelt. Ein Thema gehört in Longform, wenn es für Verständnis echte Tiefe braucht: mehrere Schritte, Beispiele, Vergleiche, Rechnungen, Einordnung oder häufige Fehler.
 

@@ -10,31 +10,20 @@ npm run validate
 npm run studio
 ```
 
-## Aktiver Produktionsstandard
+## Was gilt
 
-Die aktuell zusammengehörige Kombination aus Reel-Layout, Hintergrund, Bildwelt, Flow-Modus, Animationsstandard und Produktions-Gates steht in:
-
-```text
-config/finanzneo-production-standard.json
-```
-
-`CLAUDE.md` bleibt die höchste Regelquelle für Produktionsverantwortung und Agent-Verhalten. Der schnelle Einstieg liegt in `START-HIER.md`.
+`PRODUKTION.md` nennt für jedes Format die eine Quelle und die Rangfolge. Maschinenlesbar: `config/finanzneo-production-standard.json`. Schneller Einstieg: `START-HIER.md`.
 
 ## Zentrale Befehle
 
 ```bash
-npm run reel:create -- --target reels/<Woche>/<Tag>/<Reel> --title "Titel"
-npm run reel:validate -- reels/<Woche>/<Tag>/<Reel>
-npm run reel:ready -- reels/<Woche>/<Tag>/<Reel>
-npm run reel:sort-images -- reels/<Woche>/<Tag>/<Reel>
-npm run youtube:create -- --target youtube/<Projekt> --title "Titel"
-npm run youtube:validate -- youtube/<Projekt>
-npm run youtube:ready -- youtube/<Projekt>
-npm run protect:install
+node scripts/kanal/short.mjs hilfe   # Shorts, von der Idee bis zur MP4
+npm run validate                     # alle kostenlosen Prüfungen
 npm run build
-npm run smoke
-npm run render
+npm run protect:install
 ```
+
+Langvideos: Ablauf in `docs/LANGVIDEO-STIL.md`. Die Befehle `reel:*` und `youtube:*` gehören zum Altsystem.
 
 ## Struktur
 
@@ -47,6 +36,6 @@ npm run render
 - `scripts/` — Scaffold, Validatoren und Render-Gates
 - `docs/` — Detailregeln, Workflows und Qualitätsstandards
 
-Verbindliche Abläufe: `docs/3-PHASEN-WORKFLOW.md` und `docs/YOUTUBE-LONGFORM-WORKFLOW.md`.
+Abläufe des Altsystems: `docs/3-PHASEN-WORKFLOW.md` und `docs/YOUTUBE-LONGFORM-WORKFLOW.md`.
 
 Die Produktionsregistry bleibt bewusst eine Freigabeliste und kann leer sein, solange kein Reel den vollständigen Produktionspfad bestanden hat.

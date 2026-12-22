@@ -1,6 +1,8 @@
 # FinanzNeo — verbindlicher Komponenten-Katalog V9
 
-Dieser Katalog gilt für **neue produktive Reels**. Bei Widerspruch gelten `CLAUDE.md`, `REEL_STYLE` und der Phase-3-Hintergrundvertrag.
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
+Dieser Katalog gilt für **neue produktive Reels**. Bei Widerspruch gelten `reels/PRODUKTIONSSTANDARD.md`, `REEL_STYLE` und der Phase-3-Hintergrundvertrag.
 
 Alle neuen Produktionsdateien importieren aus `src/design-system`.
 

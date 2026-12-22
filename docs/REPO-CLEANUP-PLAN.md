@@ -1,8 +1,10 @@
 # FinanzNeo — Repo-Status nach der Bereinigung
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Stand: 21. August 2026
 
-`CLAUDE.md` bleibt die höchste interne Regelquelle. Dieses Dokument hält nur den technischen Bereinigungsstand fest.
+Dieses Dokument hält nur den technischen Bereinigungsstand fest.
 
 ## Abgeschlossen
 

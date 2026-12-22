@@ -1,5 +1,7 @@
 # YouTube Open Motion Showcase
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
 Composition:
 
 ```text

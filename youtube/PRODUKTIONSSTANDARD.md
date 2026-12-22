@@ -1,8 +1,10 @@
 # FinanzNeo — YouTube-Longform-Produktionsstandard
 
+> **ALTSYSTEM.** Gilt nur für Projekte aus `youtube:create`. Rangfolge und Übersicht: `PRODUKTION.md`.
+>
 > **Neue Langvideos (Arman, 27.11.2026): zuerst `docs/LANGVIDEO-STIL.md`.** Dort steht der verbindliche Stil „schlicht“ mit Ablauf; er geht den Flow-Bildern, dem Bildmix-Vertrag und dem Motion-Seal unten vor, und jeder Agent darf ihn bauen. Diese Datei gilt nur noch für ältere Projekte.
 >
-> Bei Widersprüchen gilt `CLAUDE.md`. Für YouTube-Motion gilt zusätzlich `docs/YOUTUBE-MOTION-V3.md`. Für die Wahl zwischen Remotion, Bild+Remotion, SVG, Icons und Lottie gilt `docs/FINANZNEO-VISUAL-SELECTION-RULE.md`.
+> Innerhalb des Altsystems gilt diese Datei samt Anhang zuerst. Für YouTube-Motion gilt zusätzlich `docs/YOUTUBE-MOTION-V3.md`. Für die Wahl zwischen Remotion, Bild+Remotion, SVG, Icons und Lottie gilt `docs/FINANZNEO-VISUAL-SELECTION-RULE.md`.
 
 ## Projektstruktur — einfach (Arman, 10.10.2026)
 
@@ -323,3 +325,93 @@ npm run youtube:ready -- youtube/<Projekt>
 ```
 
 `youtube:ready` prüft Phase 1, den unveränderten Motion-V3-Seal, exakte Nutzerbilder, 16:9-Abmessungen, genau ein lesbares Voiceover, passende Wortzeiten und das vollständige Publishing-Paket. Nur ein erfolgreicher Lauf gibt Phase 3 frei.
+
+# Anhang B: Flow-Autopilot vom 15.11.2026
+
+Am 22.12.2026 unverändert aus `PRODUKTION.md` und `CLAUDE.md` §1 und §7 übernommen. Beschreibt, wie die Langvideos mit Flow-Bildern entstanden sind. Für neue Langvideos gilt `docs/LANGVIDEO-STIL.md`.
+
+### Die verbindliche 7-Schritte-Chronologie (1 durchgehender Lauf)
+
+#### 1. Thema, Recherche & Klick-Konzept (Autonom)
+- Der Agent wählt selbstständig ein starkes, klickstarkes Finanz-Thema (Zinsen, Inflation, Steuern, ETF/Aktien, Kredite, Gesetzesänderungen, Betrugsmaschen, Konsum).
+- Alle Zahlen, Paragrafen und Quellen werden wasserdicht recherchiert und dokumentiert.
+- Vor dem Schreiben stehen der klickstärkste YouTube-/Reel-Titel und das Thumbnail-Konzept fest.
+
+#### 2. Skript & Szenen-Regieplan
+- Hook in den ersten 3–5 Sekunden (Verlustangst, Neugier, Geldfehler), danach nachvollziehbare Argumentationskette bis zum konkreten Mehrwert.
+- Das Skript wird in präzise Visual Beats unterteilt:
+  - **Longform (16:9):** Ø 3,5–5 Sekunden pro Beat.
+  - **Reels (9:16):** Ø 1,8–2,5 Sekunden pro Beat.
+- Fachbegriffe und Zahlen werden für die Sprachausgabe phonetisch vorbereitet.
+
+#### 3. Geklonte Master-Stimme zuerst (`npm run youtube:stimme`)
+- Der Agent erzeugt **vor** der Bildproduktion das finale Voiceover über die lokale Qwen3-TTS-Engine mit der kalibrierten FinanzNeo-Kanalstimme:
+  - **Longform:** `npm run youtube:stimme -- youtube/<Projekt>` → `4-audio-hier-rein/voiceover.wav`.
+  - **Reels:** dieselbe Kanalstimme → `02-audio/voiceover.wav`. Für Shorts: `node scripts/kanal/short.mjs stimme <slug>`.
+- Danach liefert Whisper die echten Wortzeiten; Schnitte und Untertitel richten sich nur nach ihnen.
+- Dadurch steht die exakte Sekundendauer jedes einzelnen Satzes und jedes Beats vor dem Schnitt unverrückbar fest.
+
+#### 4. Bildwelt-Anker & Autonome Cover-Entscheidung in Google Flow (`flow-mcp`)
+- **Kanal-Bildwelt (`Editorial Finance 2.5D`):** Helle, edle Hintergründe (Weiß, Slate, Ice-Grey) oder tiefe Kontraste, klare 3D-Finanz-Icons, reduzierte Schaubilder, echte Beleg-Elemente (Gesetze, offizielle Rechnungen, Charts). Keine kitschigen Comic-Gesichter, keine unleserlichen Mini-Grafiken.
+- **Reels (9:16):** Werkzeugkasten offen – Flow-Bilder, echte freie Fotos (Wikimedia Commons, Lizenz in `public/arsenal/bilder/BILDNACHWEISE.json`), Folien, Charts und Belege aus Remotion, Bausteine aus `src/brand/arsenal/`. Qualitätsregeln: `reels/PRODUKTIONSSTANDARD.md`.
+- **Longform (16:9):** Der Bildmix-Vertrag bleibt (gezeichnete Flow-Bilder höchstens 40 % der Sprechzeit, Rest Folien, Belege, Daten; geprüft von `scripts/lib/youtube-quality.mjs`).
+- Der Agent ruft zuerst `flow_status` auf und öffnet dann über **Flow MCP** (`flow_new_project`) ein Projekt in Google Flow. **Bilder kosten 0 Credits.**
+- **Flow-Videoclips (Arman, 16.11.2026):** Der Agent darf Clips selbst einplanen – pro Reel bis 2 Clips / höchstens 25 Credits, pro Langvideo bis 6 Clips / höchstens 80 Credits; alles darüber vorher fragen. Clips nur für Stimmung, Hook und Beispielszenen, nie für Zahlen, Charts oder Belege; keine echten Personen als KI-Video; kein Text im Clip. Ablauf: Standbild kostenlos erzeugen und prüfen, dann daraus animieren (`flow_generate` mit `first_frame`), Modell standardmäßig Omni 1.1 Flash.
+  1. **Stil- & Objekt-Referenz (`00-referenz.png`):** Erzeugung des zentralen Referenzblatts, damit alle Szenen stilistisch harmonieren.
+  2. **3 Cover-Kandidaten (`A`, `B`, `C`) → Autonome Auswahl:** Der Agent generiert 3 Cover-Varianten, **schaut sie sich selbst an (Read-Werkzeug)**, wählt eigenständig das visuell stärkste Cover mit fehlerfreier deutscher Typografie als finales `cover.png` (`THUMBNAIL.png`) aus und **löscht die 2 anderen Kandidaten sofort und restlos**.
+
+#### 5. Vollautomatische Szenen-Produktion & Strenge Eigenkontrolle (`flow-mcp`)
+- Der Agent übergibt die Bildprompts samt angehängter Referenz (`00-referenz.png`) über `flow_agent_images` / `flow_generate` an Google Flow und lädt sie per `flow_download` direkt herunter.
+- **Verbindliche Sicht- & Qualitätskontrolle durch den Agenten:**
+  - Der Agent prüft jedes heruntergeladene Bild selbst visuell.
+  - Fehlt ein Bild, weicht der Stil ab, passt das Motiv nicht zur gesprochenen Finanz-Aussage oder enthält Text im Bild Fehler, **löscht der Agent dieses Bild sofort und generiert exakt diese Szene automatisch neu**, bis alle Szenen lückenlos und fehlerfrei vorliegen.
+
+#### 6. Synchronisation, Motion, Belege & Finaler Render
+- Die geprüften Szenenbilder und Belege werden sekundengenau auf die Sprachspur gelegt.
+- Render erfolgt über die etablierte Remotion-Engine (`npm run youtube:render -- youtube/<Projekt>` bzw. `npm run reel:render`).
+
+#### 7. Endkontrolle & Saubere Übergabe
+- Der Agent prüft das gerenderte Video: Audio −16 LUFS / −1 dBTP (mastern `youtube:render` und `reel:render` automatisch), Bild-Ton-Synchronität, saubere Übergänge. Bei Shorts zusätzlich `npm run reel:auto-qa -- <video.mp4>` plus Sichtprüfung der Kontaktbögen.
+- Erst wenn alles fehlerfrei ist, erfolgt die Übergabe an den Nutzer.
+
+---
+
+### Ordnerstruktur (so, wie der Code sie anlegt und prüft)
+
+**Longform** (`youtube/<datum>_<thema>/`):
+```text
+1-script/            Skript
+2-bildprompts/       Bildprompts (Flow)
+3-bilder-hier-rein/  fertige Flow-Bilder
+4-audio-hier-rein/   voiceover.wav
+5-export/            video.mp4, cover.png, caption.txt, untertitel-zeitstempel.txt
+_intern/             Recherche, Quellen, Daten, Projektdateien
+```
+
+**Reels** (`reels/<woche>/<reel>/`): `01-script/`, `02-audio/`, `03-szenen/`, `04-caption/`, `05-projektdateien/`, `06-export/` (Details: `reels/PRODUKTIONSSTANDARD.md` A4).
+
+Kein Ballast: verworfene Entwürfe kommen nach `_archiv/` (lokal, nicht im Repo), Zwischenstände in `_intern/` bzw. `05-projektdateien/`.
+
+## Bild- und Dramaturgie-Regeln dieser Projekte
+
+- YouTube zeigt Zahlen, Gesetze und Aussagen Dritter als **echte Quellen-Screenshots** (Visualtyp `beleg`, mind. 3 pro Video, Qualitätsregel V3): `docs/YOUTUBE-BELEG-SZENEN.md`
+- YouTube-Bildwelt (seit 30.10.2026): weiße Folien mit 3D-Icons (`folie`, Icon-Katalog `youtube:icons`), Metapher-Bilder als kostenlose Freehand-Doodles (`youtube:doodles`, KI-Sticker nur als Ausnahme) + Belege; Flow-Bilder (erzeugt vom Agenten über Flow MCP) höchstens 40 % der Sprechzeit, Ziel 10–15 % (Validator `youtube-quality`), max. 6 s ohne neue Information; Cover-Text setzt `youtube:cover` (max. 5 Wörter): `docs/YOUTUBE-BILDMIX-UND-COVER.md`
+- YouTube-Dramaturgie (Qualitätsregel V4, seit 08.11.2026, für neue Projekte): 1.600–2.200 Wörter bei 160 Wörtern/Min, Kapitelkarten, Zwischenfazit je Kapitel, durchlaufendes Rechenbeispiel, wiederkehrendes Leitbild, „Was das für dich heißt“ am Ende, Abo-Bitte und Hinweis erst nach dem ersten Inhaltskapitel: `docs/YOUTUBE-DRAMATURGIE-V4.md`
+
+### Google Flow (Flow MCP)
+
+Bilder erzeugt der Agent selbst über den MCP-Server `flow` (`~/flow-mcp`, eingetragen in `.mcp.json`):
+
+```text
+flow_status (Anmeldung, Credits, Warteschlange)
+→ flow_agent_images (bis 50 Bilder parallel, mit Referenzen) oder flow_generate type:"image" (genauer, einzeln)
+→ jedes Bild selbst ansehen und prüfen (Satz-Bezug, First-Glance, Bildwelt, Format, nur deutscher Text)
+→ fehlerhafte Szenen neu erzeugen, bis alle bestehen
+```
+
+- Bilder kosten 0 Credits.
+- **Flow-Videoclips (Arman, 16.11.2026):** Der Agent darf Clips selbst einplanen – pro Reel bis 2 Clips / höchstens 25 Credits, pro Langvideo bis 6 Clips / höchstens 80 Credits; alles darüber vorher fragen. Clips nur für Stimmung, Hook und Beispielszenen, nie für Zahlen, Charts oder Belege; keine echten Personen als KI-Video; kein Text im Clip. Ablauf: Standbild kostenlos erzeugen und prüfen, dann daraus animieren (`flow_generate` mit `first_frame`), Modell standardmäßig Omni 1.1 Flash.
+- Longform: Kanal-Stilvorlage `youtube/_kanal/FinanzNeo Stilvorlage.png` als Referenz an jedem Bild, 16:9.
+- Reels: 9:16; Flow ist ein Werkzeug unter mehreren (siehe §11 und `reels/PRODUKTIONSSTANDARD.md`).
+- Progressive Bildfolgen: das zuletzt freigegebene Bild als echte Referenz (§6).
+- Text im Bild nur deutsch und nur, wenn er erklärt.

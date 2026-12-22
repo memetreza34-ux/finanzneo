@@ -1,5 +1,7 @@
 # FinanzNeo — Phase-1-Animationscode-Standard
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 ## Scope
 
 Dieser Standard betrifft **nur Animationsszenen**.

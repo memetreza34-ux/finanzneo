@@ -1,7 +1,9 @@
 # YouTube — Beleg-Szenen (`finanzneo-youtube-beleg-v1`)
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
 > Arman, 30.10.2026: „Wir sollten nicht nur KI-Bilder erstellen, sondern auch richtige Screenshots wie Finanzbär im Video.“
-> Bei Widersprüchen gilt `CLAUDE.md`. Gilt für YouTube-Longform; Reels sind nicht betroffen.
+> Bei Widersprüchen gilt `youtube/PRODUKTIONSSTANDARD.md`. Gilt für YouTube-Longform; Reels sind nicht betroffen.
 
 ## Warum
 

@@ -1,5 +1,7 @@
 # FinanzNeo-Arsenal: Remotion-Bausteine für Shorts (14.11.2026)
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 > **Stand 15.11.2026:** Das Arsenal ist ein **Werkzeugkasten**, kein Pflicht-Look. Der Tafel-Look (Story-Karte, Wort im Takt, Kopfzeile) wurde von Arman verworfen und liegt in `_archiv/`. Für neue Shorts gilt `reels/PRODUKTIONSSTANDARD.md` → „Shorts-Bildstil“; einzelne Bausteine (Charts, Belege, Schaubilder) dürfen weiter genutzt werden.
 
 Arman: „Wir haben keinen Moderator. Unser Werkzeug ist hauptsächlich Remotion (dazu Claude Design). Folien, Mindmaps, Animationen, Screenshots, Aussagen und Bilder aus dem Internet: Mach dir ein komplettes Arsenal. Ich würde Schwarz empfehlen. Finanzbär, finanz.lehre & Co. nur als Vorlage, daraus ein eigenes Design, das am besten ankommt.“

@@ -1,67 +1,23 @@
 # FinanzNeo — Start hier
 
-> `CLAUDE.md` ist die höchste Regelquelle für Produktionsverantwortung und Agent-Verhalten.
+1. **[`PRODUKTION.md`](PRODUKTION.md)** lesen: Welches Format, welche Quelle, was gilt bei Widersprüchen.
+2. Dann nur die Quelle des Formats:
+   - **Neuer Short (9:16):** [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md), `node scripts/kanal/short.mjs hilfe`
+   - **Neues Langvideo (16:9):** [`docs/LANGVIDEO-STIL.md`](docs/LANGVIDEO-STIL.md)
+   - Stile nicht mischen (Arman, 27.11.2026).
+3. Schutzregeln für alle Agenten: [`AGENTS.md`](AGENTS.md).
 
-> **Neuer Short (9:16)?** Dann nur [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md) und `node scripts/kanal/short.mjs hilfe`. Alles Weitere auf dieser Seite betrifft das ältere Reel-System.
->
-> **Neues Langvideo (16:9)?** Dann zuerst [`docs/LANGVIDEO-STIL.md`](docs/LANGVIDEO-STIL.md) (Stil „schlicht“, jeder Agent darf bauen). Stil nicht mischen: Shorts = Mix-2D, Langvideos = schlicht (Arman, 27.11.2026).
+## Altsystem (nur auf ausdrücklichen Auftrag)
 
-## Aktiver Produktionsstandard
-
-Welche Versionen aktuell zusammengehören, steht nur noch in:
-
-```text
-config/finanzneo-production-standard.json
-```
-
-Der Index verweist auf die jeweils autoritative Quelle für Layout, Hintergrund, Bildwelt, Google Flow, Animationscode und Produktions-Gates. Versionsnummern nicht aus alten Dokumenten zusammensuchen oder frei kombinieren.
-
-Wichtige Quellen:
-
-- Layout und Safe-Zones: `src/brand/tokens.ts -> REEL_STYLE`
-- Reel-Hintergrund: `src/design-system/FinanceBackground.tsx`
-- Bildwelt und Flow: `config/finanzneo-image-world-lock.json`
-- Komponentenwahl: `docs/COMPONENT-CATALOG.md`
-- Phase 1: `docs/PHASE-1-BRIEFING.md`
-- Animationscode: `docs/PHASE-1-ANIMATION-CODE-STANDARD.md`
-- Gesamtworkflow: `docs/3-PHASEN-WORKFLOW.md`
-- Phase 3: `docs/PHASE-3-COMPLETION-GATE.md`
-
-## Drei Phasen
-
-```text
-PHASE 1 — ChatGPT
-Recherche + Skript + Bildprompts + produktionsreife animation.tsx
-
-        ↓
-
-PHASE 2 — Nutzer
-Flow-Bilder + genau ein finales Voiceover + echte Wort-Timings
-
-        ↓
-
-PHASE 3 — konfigurierter Executor
-Assets integrieren + Animationen binden + Preflight + Render + QA + Export
-```
-
-## Neues Reel im alten System (nur auf ausdrücklichen Auftrag)
+Die 3-Phasen-Reels und die Langvideos mit Flow-Bildern bleiben lauffähig. Ihre Gerüste starten nur mit dem Schalter `--altsystem`, damit alte Regeln nicht versehentlich in neue Videos geraten:
 
 ```bash
-npm run reel:create -- --target reels/<Woche>/<Tag>/<Reel> --title "Titel"
+npm run reel:create -- --altsystem --target reels/<Woche>/<Tag>/<Reel> --title "Titel"
+npm run youtube:create -- --altsystem --target youtube/<Projekt> --title "Titel"
 ```
 
-Danach gilt der im aktiven Standard referenzierte Workflow. Ein Reel ist erst final, wenn die dort definierten Produktions-Gates vollständig bestanden sind. Eine vorhandene MP4 allein ist kein Fertigkeitsnachweis.
+Regeln und Phase-3-Befehle: `reels/PRODUKTIONSSTANDARD.md` und `youtube/PRODUKTIONSSTANDARD.md`. Eine vorhandene MP4 allein ist kein Fertigkeitsnachweis.
 
-## Phase 3 — Befehle
+## Regeln ändern
 
-```bash
-npm run reel:ready -- <Reel>
-npm run reel:phase3:init -- <Reel> <Composition-ID>
-npm run reel:phase3:preflight -- <Reel>
-npm run reel:render -- <Reel>/05-projektdateien/phase3-production-manifest.json
-npm run reel:export -- <Reel> <Final-MP4>
-```
-
-## Grundregel für Änderungen
-
-Neue Regeln nicht parallel in mehreren Dokumenten neu definieren. Stattdessen die autoritative Quelle ändern und bei Bedarf nur darauf verweisen. Alte Versionsdokumente sind keine Grundlage für neue Produktionen, sofern sie nicht vom aktiven Produktionsstandard referenziert werden.
+Nur die eine Quelle ändern und dort die überholte Aussage ersetzen. Neue Dokumente unter `docs/` müssen in `config/finanzneo-production-standard.json` eingeordnet sein, sonst schlägt `npm run validate:regel-register` fehl.

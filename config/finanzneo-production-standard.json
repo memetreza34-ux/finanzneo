@@ -1,40 +1,89 @@
 {
-  "standardId": "finanzneo-production-2026-09",
+  "standardId": "finanzneo-formate-2026-12",
   "status": "active",
-  "scope": "reels",
-  "layout": {
-    "id": "finanzneo-reel-layout-v5",
-    "source": "src/brand/tokens.ts#REEL_STYLE"
+  "zweck": "Formate-Register: welches Produktionssystem gilt wofür, wo steht die Regel. Enthält selbst keine kreativen Regeln. Geprüft von scripts/validate-regel-register.mjs.",
+  "einstieg": "PRODUKTION.md",
+  "formate": {
+    "short": {
+      "status": "aktiv",
+      "name": "Short 9:16, Stil Mix 2D",
+      "quelle": "docs/SHORTS-ANLEITUNG.md",
+      "regeln": ["docs/FINANZNEO-SHORTS-STIL.md", "docs/FINANZNEO-SKRIPT-UND-STIMME.md"],
+      "code": ["scripts/kanal/short.mjs", "src/shorts/kern.tsx", "src/shorts/welt.tsx", "src/shorts/figuren.tsx", "src/shorts/bewegung.tsx"],
+      "pruefung": "node scripts/kanal/short.mjs pruefen <slug>"
+    },
+    "langvideo": {
+      "status": "aktiv",
+      "name": "Langvideo 16:9, Stil schlicht",
+      "quelle": "docs/LANGVIDEO-STIL.md",
+      "regeln": [],
+      "code": ["src/langvideo/schlicht.tsx", "scripts/kanal/stimme.py", "scripts/kanal/pruefen.sh"],
+      "pruefung": "scripts/kanal/pruefen.sh <video.mp4> <ordner> (kein eigenes Gerüst und kein Schluss-Gate, siehe Roadmap)"
+    },
+    "alt-reel": {
+      "status": "abgeloest",
+      "name": "Reels mit scene-index.json (Pure Black, Editorial Motion V3, Future V3)",
+      "quelle": "reels/PRODUKTIONSSTANDARD.md",
+      "ersetztDurch": "short",
+      "regeln": [
+        "docs/3-PHASEN-WORKFLOW.md",
+        "docs/COMPONENT-CATALOG.md",
+        "docs/FINANZNEO-ARSENAL.md",
+        "docs/FINANZNEO-CAPTION-AND-SCENE-DESIGN-V2.md",
+        "docs/FINANZNEO-EDITORIAL-MOTION-V1.md",
+        "docs/FINANZNEO-EDITORIAL-MOTION-V3.md",
+        "docs/FINANZNEO-IMAGE-WORLD.md",
+        "docs/FINANZNEO-VISUAL-SELECTION-RULE.md",
+        "docs/FINANZNEO-VISUAL-TIMING-AND-CLARITY-STANDARD.md",
+        "docs/FUTURE-REEL-PHASE1-MOTION-DIRECTION-V1.md",
+        "docs/FUTURE-REEL-PRESENTATION-V1.md",
+        "docs/FUTURE-REEL-PRODUCTION-V3.md",
+        "docs/FUTURE-REEL-QUALITY-GUARDS-V1.md",
+        "docs/GOOGLE-FLOW-AUTONOMOUS-FULL-RUN.md",
+        "docs/PHASE-1-ANIMATION-CODE-STANDARD.md",
+        "docs/PHASE-1-BRIEFING.md",
+        "docs/PHASE-3-COMPLETION-GATE.md",
+        "docs/PLATFORM-PUBLISHING.md",
+        "docs/SCENE-INDEX-SCHEMA.md",
+        "ANLEITUNG.md",
+        "MASTER-PROMPTS.md"
+      ],
+      "code": ["src/brand/tokens.ts", "src/design-system/FinanceBackground.tsx"],
+      "pruefung": "npm run reel:ready, reel:phase3:preflight, reel:render"
+    },
+    "alt-langvideo": {
+      "status": "abgeloest",
+      "name": "Langvideos aus youtube:create (Flow-Bilder, Folien, Qualitätsregeln V1 bis V4)",
+      "quelle": "youtube/PRODUKTIONSSTANDARD.md",
+      "ersetztDurch": "langvideo",
+      "regeln": [
+        "docs/FINANZNEO-YOUTUBE-MOTION-WORLD-V1.md",
+        "docs/MOTION-AUTHORSHIP-CLAUDE-OPUS.md",
+        "docs/YOUTUBE-BELEG-SZENEN.md",
+        "docs/YOUTUBE-BILDMIX-UND-COVER.md",
+        "docs/YOUTUBE-DRAMATURGIE-V4.md",
+        "docs/YOUTUBE-LIGHT-MOTION-V3-ENGINE.md",
+        "docs/YOUTUBE-LONGFORM-WORKFLOW.md",
+        "docs/YOUTUBE-MOTION-V3.md",
+        "docs/YOUTUBE-OPEN-MOTION-SHOWCASE.md"
+      ],
+      "code": ["scripts/lib/youtube-quality.mjs", "scripts/lib/youtube-contract.mjs"],
+      "pruefung": "npm run youtube:ready, youtube:render"
+    }
   },
-  "background": {
-    "id": "finanzneo-pure-black-background-v1",
-    "renderMarker": "pure-black-v1",
-    "source": "src/design-system/FinanceBackground.tsx"
-  },
-  "imageWorld": {
-    "id": "finanzneo-stylized-3d-animated-black-v9",
-    "source": "config/finanzneo-image-world-lock.json"
-  },
-  "flow": {
-    "id": "finanzneo-flow-strict-single-job-v3",
-    "source": "config/finanzneo-image-world-lock.json#googleFlow"
-  },
-  "animation": {
-    "id": "finanzneo-phase1-animation-code-v1",
-    "source": "docs/PHASE-1-ANIMATION-CODE-STANDARD.md"
-  },
-  "pipeline": {
-    "id": "finanzneo-three-phase-production-v1",
-    "source": "docs/3-PHASEN-WORKFLOW.md"
-  },
-  "productionGate": {
-    "source": "docs/PHASE-3-COMPLETION-GATE.md",
-    "steps": [
-      "reel:ready",
-      "reel:phase3:preflight",
-      "reel:render",
-      "post-render-qa",
-      "reel:export"
-    ]
-  }
+  "gemeinsam": ["docs/CONTENT-SCOPE.md", "docs/REPOSITORY-SCHUTZ.md", "docs/REEL-REGRESSION-GUARD.md"],
+  "steuerung": ["docs/FINANZNEO-QUALITY-ROADMAP.md"],
+  "nachschlagen": [
+    "docs/FACELESS-ANALYSE-2026-11-23.md",
+    "docs/FINANZBAER-ANALYSE.md",
+    "docs/FINANZLEHRE-ANALYSE-2026-11-14.md",
+    "docs/KANAL-PLAN-2026-11-22.md",
+    "docs/MAC-WEITERARBEIT.md",
+    "docs/REPO-CLEANUP-PLAN.md",
+    "docs/STIMMEN-BENCHMARK-UND-PIPELINE.md",
+    "docs/VORBILD-ANALYSE-SHORTS-2026-11-14.md",
+    "docs/VORBILD-ANALYSE-SHORTS-2026-11-21.md",
+    "docs/VORBILD-HOOD-INFORMATIK-2026-11-22.md",
+    "docs/WINDOWS-UEBERGABE.md"
+  ]
 }

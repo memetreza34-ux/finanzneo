@@ -1,5 +1,7 @@
 # Weiterarbeit auf dem Mac (Stand 07.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Die Arbeit läuft jetzt wieder auf dem Mac weiter, weil `youtube:stimme` nur dort läuft. Arbeitsbranch: `youtube/testclip-v3`.
 
 ## Stand

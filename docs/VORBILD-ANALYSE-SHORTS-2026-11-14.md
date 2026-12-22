@@ -1,5 +1,7 @@
 # Vorbild-Analyse Shorts: Finanzbär + finanz.lehre (14.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Arman: Look A wirkt „wie KI-Slop“. Er will einen echten Mix aus beiden Kanälen, für News (z. B. Nvidia, Börsencrash) genauso wie für allgemeine Themen (z. B. ETF). Dafür habe ich 9 Shorts komplett Sekunde für Sekunde angesehen, die Transkripte gelesen und die Bilder in voller Größe verglichen.
 
 ## Angesehene Videos

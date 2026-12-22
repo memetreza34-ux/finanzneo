@@ -1,6 +1,8 @@
 # FinanzNeo — aktueller Produktionsablauf V9
 
-> `CLAUDE.md` ist die höchste Regelquelle. Dieses Dokument beschreibt den praktischen Ablauf.
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
+> Innerhalb des Altsystems gilt `reels/PRODUKTIONSSTANDARD.md` zuerst. Dieses Dokument beschreibt den praktischen Ablauf.
 
 ## Die drei Phasen
 

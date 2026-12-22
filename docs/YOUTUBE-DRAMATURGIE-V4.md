@@ -1,7 +1,9 @@
 # YouTube — Dramaturgie V4 (`finanzneo-youtube-quality-v4`)
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
 > Arman, 08.11.2026: Regeln aus der Finanzbär-Analyse übernehmen (`docs/FINANZBAER-ANALYSE.md`).
-> Bei Widersprüchen gilt `CLAUDE.md`. V4 schließt alle Regeln aus V3 ein (Belege, Bildmix, Animation, Cover).
+> Bei Widersprüchen gilt `youtube/PRODUKTIONSSTANDARD.md`. V4 schließt alle Regeln aus V3 ein (Belege, Bildmix, Animation, Cover).
 > `youtube:create` legt neue Projekte mit V4 an. Ältere Projekte werden nicht rückwirkend migriert.
 
 ## Warum

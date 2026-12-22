@@ -1,6 +1,8 @@
 # FinanzNeo — verbindlicher 3-Phasen-Workflow
 
-> Bei Widersprüchen gilt `CLAUDE.md`. Layout/Captions/Transition kommen technisch aus `REEL_STYLE`.
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
+> Bei Widersprüchen gilt `reels/PRODUKTIONSSTANDARD.md`. Layout/Captions/Transition kommen technisch aus `REEL_STYLE`.
 
 ## Phase 1 — ChatGPT
 

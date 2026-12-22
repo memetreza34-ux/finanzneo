@@ -37,4 +37,4 @@ Die Umgebungsvariablen werden nicht dauerhaft gespeichert.
 
 ## GitHub-Einschränkung
 
-Das Repository ist privat. Serverseitiger GitHub-Branch-Schutz ist im aktuellen Tarif nicht verfügbar. Die lokalen Git-Hooks, CODEOWNERS und Pull-Request-Regeln sind deshalb die stärkste derzeit ohne Tarif- oder Sichtbarkeitsänderung verfügbare Absicherung.
+Das Repository ist **öffentlich** (geprüft am 22.12.2026): keine Zugangsdaten, keine privaten Daten, keine fremden Inhalte ohne Lizenz committen. Ein serverseitiger Branch-Schutz ist bisher nicht eingerichtet; bei öffentlichen Repositories bietet GitHub ihn auch im kostenlosen Tarif an. Bis dahin sind die lokalen Git-Hooks, CODEOWNERS und Pull-Request-Regeln die Absicherung.

@@ -8,6 +8,7 @@ const allowedRegistryFiles = new Set([
   'src/root/ProductionCompositions.tsx',
   'src/root/ExperimentCompositions.tsx',
   'src/root/ShowcaseCompositions.tsx',
+  'src/root/YouTubeCompositions.tsx', // Langvideos, eingebunden in src/Root.tsx
 ]);
 const productionRegistry = 'src/root/ProductionCompositions.tsx';
 

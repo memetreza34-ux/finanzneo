@@ -6,7 +6,7 @@
 | Format | Stil | Quelle |
 |---|---|---|
 | **Langvideo 16:9** | **schlicht**: weiß, Wörter, Zahlen, Fluent-2D-Bilder, keine Gesichter | diese Datei |
-| **Short 9:16** | **Mix-2D**: dunkelgrün, Neon-Linie, selbst gezeichnete Figuren mit Humor | `docs/SHORTS-ANLEITUNG.md` |
+| **Short 9:16** | **Mix-2D**: Neon-Linie, selbst gezeichnete Figuren und Motive mit Humor, wechselnde Orte und Tageszeiten | `docs/SHORTS-ANLEITUNG.md` |
 
 Nicht mischen. Der schlichte Stil wurde am 27.11.2026 als Short getestet (`reels/2026-11-23_bis_2026-11-29/_alt-muster-und-tests/muster-schlicht-short/`): Arman findet für Shorts den alten Mix-2D-Stil besser. Figuren und Gesichter gehören nie ins Langvideo.
 

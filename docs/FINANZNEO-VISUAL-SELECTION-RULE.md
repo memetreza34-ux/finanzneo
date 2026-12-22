@@ -1,5 +1,7 @@
 # FinanzNeo Visual Selection Rule V1
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `VISUAL_SELECTION_STANDARD: finanzneo-visual-selection-v1`
 
 ## Kernprinzip

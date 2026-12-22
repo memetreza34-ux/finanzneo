@@ -49,7 +49,7 @@ Do not run `playwright-cli install --skills` as the Antigravity integration mech
 
 Read in this order:
 
-1. `CLAUDE.md`
+1. `PRODUKTION.md` (which system applies), then `reels/PRODUKTIONSSTANDARD.md` (old reel system)
 2. target reel `03-szenen/scene-index.json`
 3. target reel `05-projektdateien/visual-qa.md`
 4. `.agents/plugins/finanzneo-motion/rules/playwright-qa.md`

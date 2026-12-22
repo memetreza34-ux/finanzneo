@@ -1,5 +1,7 @@
 # Vorbild-Analyse Shorts, Runde 2 (21.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Anlass: Arman gefallen unsere Shorts nicht (Tafel-, Bild-, Foto- und Lohnzettel-Stil), er weiß aber nicht genau, warum. Er hat zwei Reels von finanz.lehre geschickt und will einen Faceless-Stil. Finanzfluss ist kein Vorbild, weil dort ein Gesicht zu sehen ist.
 
 Methode: Bilder direkt aus dem Video gelesen. Für jeden Short gibt es alle 0,5 s einen Bildvergleich (wie viel ändert sich?) und einen Kontaktbogen mit einem Bild pro Sekunde.

@@ -1,5 +1,7 @@
 # FinanzNeo · Stimmen-Benchmark & Moderne TTS-Sprecher-Pipeline
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 > ⚠️ **ÜBERHOLT, nur noch als Archiv (Stand 08.11.2026).** Die hier beschriebenen neu entworfenen Stimmen (Qwen3 VoiceDesign A–F) hat Arman am 01./02.11.2026 abgelehnt („klingt komisch“). Der Befehl `youtube:voice` existiert auf dem aktiven Branch nicht. Die Hörproben liegen nicht im Git.
 > **Gültig ist:** Kanalstimme = lokaler Nachbau der bisherigen Google-KI-Stimme, `npm run youtube:stimme -- youtube/<Projekt>`, 160 Wörter/Min. Siehe `youtube/_kanal/stimme/README.md` und `stimme.json`.
 

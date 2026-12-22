@@ -126,17 +126,18 @@ if (!tokens) {
   notes.push(`Layoutwerte konsistent: Header Y=${werte.headerTop} · Visual ${werte.visualTop}–${werte.visualBottom} · Untertitel ${werte.captionBottom} · ${werte.captionSize} px.`);
 }
 
-const gehirn = read('CLAUDE.md');
-if (gehirn && !gehirn.includes('PHASE-1-BRIEFING') && !/Phase 1\s*[—-]\s*ChatGPT/.test(gehirn)) errors.push('CLAUDE.md enthält weder Verweis noch verbindliche Phase-1-Regeln.');
-if (gehirn && !gehirn.includes('PHASE-1-ANIMATION-CODE-STANDARD') && !gehirn.includes('finanzneo-phase1-animation-code-v1')) errors.push('CLAUDE.md enthält weder Verweis noch den verbindlichen Phase-1-Animationscode-Standard.');
-if (gehirn && !gehirn.includes('finanzneo-editorial-finance-v1')) errors.push('CLAUDE.md enthält die aktuelle Editorial-Finance-Bildwelt nicht.');
+// Die Regeln der Vorlagen-Pipeline standen bis 22.12.2026 in CLAUDE.md, seither im Reel-Standard.
+const altReel = read('reels/PRODUKTIONSSTANDARD.md');
+for (const marker of ['PHASE-1-BRIEFING', 'finanzneo-phase1-animation-code-v1', 'finanzneo-editorial-finance-v1']) {
+  if (!altReel?.includes(marker)) errors.push(`reels/PRODUKTIONSSTANDARD.md nennt ${marker} nicht (Regel der Vorlagen-Pipeline).`);
+}
 const master = read('MASTER-PROMPTS.md');
 if (master && !master.includes('PHASE-1-BRIEFING')) errors.push('MASTER-PROMPTS.md verweist nicht auf das Phase-1-Briefing.');
 
 if (errors.length) {
   console.error('\nRepo-Konsistenz verletzt:\n');
   errors.forEach((e) => console.error(`- ${e}`));
-  console.error('\nVerbindliche Quelle ist REEL_STYLE in src/brand/tokens.ts sowie CLAUDE.md für Produktionsverantwortung.');
+  console.error('\nVerbindliche Quelle ist REEL_STYLE in src/brand/tokens.ts; welches System wofür gilt, steht in PRODUKTION.md.');
   process.exit(1);
 }
 

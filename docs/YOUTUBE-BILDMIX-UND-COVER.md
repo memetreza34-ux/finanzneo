@@ -1,6 +1,8 @@
 # YouTube — Bildmix und Cover (Qualitätsregel V3, Arman 30.10.2026)
 
-> Bei Widersprüchen gilt `CLAUDE.md`. Gilt für YouTube-Longform-Projekte mit `qualityRules: finanzneo-youtube-quality-v3`. Ältere Projekte werden nicht rückwirkend migriert.
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
+> Bei Widersprüchen gilt `youtube/PRODUKTIONSSTANDARD.md`. Gilt für YouTube-Longform-Projekte mit `qualityRules: finanzneo-youtube-quality-v3`. Ältere Projekte werden nicht rückwirkend migriert.
 
 ## Warum
 

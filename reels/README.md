@@ -1,41 +1,15 @@
-# Reels
+# Reels und Shorts
 
-Hier liegen ausschließlich FinanzNeo-Reel-Projekte. Aktuell ist keines angelegt.
-
-Pfad:
-
-`reels/<Wochenordner>/<Wochentag>/<Reel-Ordner>/`
-
-Jedes neue Reel hat diese Struktur:
+**Neue Shorts** (seit 24.11.2026): `reels/<Start>_bis_<Ende>/reel-<nr>_<slug>/`, sieben pro Wochenordner. Anlegen und bauen mit `node scripts/kanal/short.mjs`, Anleitung in `docs/SHORTS-ANLEITUNG.md`.
 
 ```text
-01-script/
-02-audio/
-03-szenen/
-├── 00-cover/
-├── 00-ALLE-BILDER-HIER-REIN/
-├── EINZELNE-SZENEN/scene-XX/
-├── alle-bildprompts.txt
-├── bildwelt.txt
-└── scene-index.json
-04-caption/
-05-projektdateien/
-README.md
+_stimme/1-script/script.txt   Skript
+Short.tsx, Zeichnungen.tsx    Szenen und eigene Motive
+timing.json                   echte Wortzeiten
+quellen.md                    Belege
+export/                       MP4, cover.png, caption.txt, titel.txt
 ```
 
-Vollständige Regeln: `reels/PRODUKTIONSSTANDARD.md`
+Schon gebaute Handschriften: `STIL-REGISTER.md`.
 
-Neues Reel erzeugen:
-
-```bash
-npm run reel:create -- --target reels/<Woche>/<Tag>/<Reel> --title "Titel"
-```
-
-Reel prüfen:
-
-```bash
-npm run reel:validate -- reels/<Woche>/<Tag>/<Reel>
-npm run reel:ready -- reels/<Woche>/<Tag>/<Reel>
-```
-
-`reel:validate` prüft die Struktur. `reel:ready` entscheidet streng, ob Phase 3 ohne Rückfragen starten darf.
+**Ältere Reels** mit `scene-index.json` und den Ordnern `01-script/` bis `06-export/` gehören zum Altsystem und werden nicht umgebaut. Regeln: `reels/PRODUKTIONSSTANDARD.md`. Welches System gilt, steht in `PRODUKTION.md`.

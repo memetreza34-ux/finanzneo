@@ -1,6 +1,12 @@
-# YouTube-Longform
+# YouTube-Langvideos
 
-Dieser Bereich ist ausschließlich für eigenständige längere FinanzNeo-Videos. Keine YouTube Shorts und keine gestreckten Reel-Kopien.
+Eigenständige längere FinanzNeo-Videos, keine gestreckten Shorts. Shorts liegen unter `reels/`. Rangfolge: `PRODUKTION.md`.
+
+**Neue Langvideos:** nur nach `docs/LANGVIDEO-STIL.md` (Stil „schlicht“). Vorbild: `youtube/2026-11-26_girokonto-schlicht/`.
+
+# Altsystem: Projekte aus `youtube:create`
+
+Alles ab hier gilt nur für bestehende Projekte mit Flow-Bildern und `_intern/`.
 
 ## Ordner eines Projekts
 
@@ -16,7 +22,7 @@ _intern/             alles andere
 ## Ablauf
 
 ```bash
-npm run youtube:create -- --target youtube/<Projekt> --title "Titel"
+npm run youtube:create -- --altsystem --target youtube/<Projekt> --title "Titel"
 npm run youtube:stimme -- youtube/<Projekt>
 npm run youtube:zusammenbau -- youtube/<Projekt> --whisper youtube/<Projekt>/_intern/03-audio/whisper.json
 npm run youtube:render -- youtube/<Projekt>
@@ -34,13 +40,13 @@ npm run youtube:render -- youtube/<Projekt>
 ## Neues Projekt
 
 ```bash
-npm run youtube:create -- --target youtube/<Projekt> --title "Titel"
+npm run youtube:create -- --altsystem --target youtube/<Projekt> --title "Titel"
 ```
 
 Ohne `--types` wird bewusst **keine feste Visualzahl** vorgegeben. Phase 1 plant zuerst Skript und Visual Beats. Wenn die Visualtypen bereits feststehen, können sie beim Scaffold übergeben werden:
 
 ```bash
-npm run youtube:create -- --target youtube/<Projekt> --title "Titel" --types image,hybrid,animation,data,image
+npm run youtube:create -- --altsystem --target youtube/<Projekt> --title "Titel" --types image,hybrid,animation,data,image
 ```
 
 Erlaubt:
@@ -68,7 +74,6 @@ Verbindlich:
 - [Produktionsstandard](PRODUKTIONSSTANDARD.md)
 - [YouTube Motion V3](../docs/YOUTUBE-MOTION-V3.md)
 - [3-Phasen-Workflow](../docs/YOUTUBE-LONGFORM-WORKFLOW.md)
-- `CLAUDE.md`
 
 `youtube:ready` gibt Phase 3 nur frei, wenn Recherche, Skript, Visuals, produktionsreife und Motion-V3-versiegelte Quellen, Publishing-Paket, alle exakten 16:9-Nutzerbilder, genau ein finales Voiceover und echte Wort-Timings vollständig sind.
 

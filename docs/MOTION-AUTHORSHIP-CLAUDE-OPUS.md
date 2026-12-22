@@ -1,5 +1,7 @@
 # FinanzNeo — Claude Code Opus 5.5 als Motion-Graphics-Owner
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
 **Geltung (seit 25.11.2026):** nicht für Shorts nach `docs/SHORTS-ANLEITUNG.md`; dort darf jeder Agent animieren. Sonst nur neue Motion-Graphics-Arbeiten an FinanzNeo Reels und YouTube-Longform. Bestehende versiegelte Produktionen, KI-Bilder, Cover, Voiceover, Captioning, Publishing und gewählte Bildwelten bleiben unverändert. Die vorhandenen Validatoren und Production-Seals behalten Vorrang.
 
 ## Eindeutige Aufgabenverteilung

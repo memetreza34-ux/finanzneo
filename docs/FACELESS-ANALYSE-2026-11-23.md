@@ -1,5 +1,7 @@
 # Faceless-Analyse: Warum unsere Shorts künstlich wirken (23.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Anlass: Arman zum fertigen Echtzeit-Short: „gefällt mir gar nicht“. Was stört: **Aussehen, Tempo und Text**, nicht die Stimme. Wunsch: „kreativer, bessere Animation und Bilder, richtig faceless, natürlich aussehen“. Vorbild: Hood Informatik.
 
 ## Angesehen (Bild für Bild, Schnitte gemessen)

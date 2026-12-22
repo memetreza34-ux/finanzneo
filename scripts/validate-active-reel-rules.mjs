@@ -2,6 +2,7 @@
 
 import {existsSync, readFileSync} from 'node:fs';
 
+// Prüft die Vorlagen-Pipeline (scene-index.json, seit 25.11.2026 abgelöst). Neue Shorts und Langvideos sind hier nicht gemeint.
 const ACTIVE_RULE_FILES = [
   'README.md',
   'ANLEITUNG.md',
@@ -81,12 +82,11 @@ const requiredMarkers = new Map([
   ['ANLEITUNG.md', ['finanzneo-editorial-finance-v1', '#000000', 'phase3Executor']],
   ['docs/FINANZNEO-IMAGE-WORLD.md', ['finanzneo-editorial-finance-v1', 'ONE SPOKEN THOUGHT', 'Progressive image sequences']],
   ['docs/FINANZNEO-EDITORIAL-MOTION-V3.md', ['finanzneo-editorial-motion-v3', '3 visual concepts', '10% / 35% / 65% / 90%']],
-  ['CLAUDE.md', ['finanzneo-editorial-finance-v1', '#000000', 'Visualzone           Y = 320–1400', 'Header Text          56 px']],  ['docs/PHASE-1-ANIMATION-CODE-STANDARD.md', ['finanzneo-editorial-motion-v3', 'finanzneo-editorial-motion-v3-library', 'EDITORIAL_VISUAL_NARRATIVE', 'PremiumPhysicalStage']],
+  ['docs/PHASE-1-ANIMATION-CODE-STANDARD.md', ['finanzneo-editorial-motion-v3', 'finanzneo-editorial-motion-v3-library', 'EDITORIAL_VISUAL_NARRATIVE', 'PremiumPhysicalStage']],
   ['docs/FINANZNEO-CAPTION-AND-SCENE-DESIGN-V2.md', ['56 px', 'Y = 320–1400', 'SourceNote']],
   ['docs/PHASE-3-COMPLETION-GATE.md', ['Post-Render', 'Caption-/Header-only', 'FINAL_COMPLETE']],
   ['docs/PLATFORM-PUBLISHING.md', ['caption-universal.txt', 'keine separaten Plattform-Captiondateien']],
-  ['reels/PRODUKTIONSSTANDARD.md', ['caption-universal.txt', 'Playwright Visual QA', 'Keine separaten Plattform-Captiondateien']],
-  ['CLAUDE.md', ['caption-universal.txt', 'Playwright Visual QA']],
+  ['reels/PRODUKTIONSSTANDARD.md', ['finanzneo-editorial-finance-v1', '#000000', 'Visualzone           Y = 320–1400', 'Header Text          56 px', 'caption-universal.txt', 'Playwright Visual QA', 'Keine separaten Plattform-Captiondateien']],
   ['MASTER-PROMPTS.md', ['#000000', 'FNBgParticles', 'customAnimations']],
   ['src/brand/tokens.ts', ['fontSize:56', 'minFontSize:50', 'maxLines:2', 'top:320,bottom:1400', 'sourceNote']],
   ['src/brand/components/ReelStage.tsx', ['clipPath', 'Y320–1400', 'visual-only']],

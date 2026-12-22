@@ -1,5 +1,7 @@
 # FinanzNeo Editorial Motion V3
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `MOTION_WORLD: finanzneo-editorial-motion-v3`
 
 V3 is the preferred implementation layer for new high-quality FinanzNeo animations.

@@ -1,5 +1,7 @@
 # FinanzNeo — Scene-Index-Schema V5
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 Technische Quelle ist `scripts/lib/reel-scene-schema.mjs`. Dieses Dokument erklärt die Felder nur; bei Widersprüchen gilt der Code.
 
 ## Globale Reel-Felder

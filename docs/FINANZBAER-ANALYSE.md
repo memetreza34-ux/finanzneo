@@ -1,5 +1,7 @@
 # Finanzbär-Analyse: Wie er es macht und wie wir ihn überholen
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 > Stand 07.11.2026. Nur das Prinzip übernehmen, nichts 1:1 nachbauen (Armans Vorgabe). Transkripte sind bewusst nicht gespeichert, hier stehen nur eigene Zusammenfassungen und Messwerte.
 
 ## Das Wichtigste in 60 Sekunden

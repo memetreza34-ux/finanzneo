@@ -1,5 +1,7 @@
 # FinanzNeo YouTube Motion V3
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
 MOTION_STANDARD: finanzneo-youtube-motion-v3
 MOTION_WORLD: finanzneo-youtube-light-motion-v2
 

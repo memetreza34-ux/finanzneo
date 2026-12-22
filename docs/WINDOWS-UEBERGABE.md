@@ -1,5 +1,7 @@
 # Umzug vom Mac auf Windows (Stand 06.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 ## Mit welchem Branch weitermachen
 
 `claude/adoring-neumann-051170`: enthält die neue YouTube-Bildwelt (weiße Folien, Belege, Doodles) und den Befehl `youtube:stimme`.

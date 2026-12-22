@@ -1,5 +1,7 @@
 # FinanzNeo Phase 3 — Hard Completion Gate
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 Ein technisch erfolgreicher Remotion-Render ist **kein** fertiges Reel.
 
 Dieses Gate verhindert insbesondere:

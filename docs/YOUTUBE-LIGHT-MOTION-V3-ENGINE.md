@@ -1,5 +1,7 @@
 # FinanzNeo YouTube Light Motion V3 — Implementation
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Langvideos: `docs/LANGVIDEO-STIL.md`. Rangfolge: `PRODUKTION.md`.
+
 ## Purpose
 
 One canonical reusable motion engine for **new** 16:9 YouTube finance animation.

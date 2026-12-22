@@ -1,5 +1,7 @@
 # finanz.lehre komplett analysiert (14.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Arman wollte, dass ich finanz.lehre auf Instagram komplett durchgehe, die 3 stärksten Videos von A bis Z auseinandernehme, eines 1:1 nachbaue und daraus ein eigenes Design ableite.
 
 ## Kanal
@@ -45,7 +47,7 @@ Arman wollte, dass ich finanz.lehre auf Instagram komplett durchgehe, die 3 stä
 4. **Wiedererkennung durch die Figur:** Das ist der einzige Teil, den wir nicht übernehmen (kein Maskottchen).
 
 ## Nachbau + eigenes Design
-`reels/2026-11-16_bis_2026-11-22/reel-04_nachbau-boersennews/BoersenNews.tsx`, eigenes Skript (Nvidia-CEO-Rücktritt) im Börsennews-Aufbau:
+`reels/2026-11-16_bis_2026-11-22/reel-04_nachbau-boersennews/BoersenNews.tsx` (verworfen, nicht mehr im Repo), eigenes Skript (Nvidia-CEO-Rücktritt) im Börsennews-Aufbau:
 - `BoersenNewsNachbau`: Technik 1:1 (helles Studio, Kopfzeile BÖRSENNEWS + Gold, Wert-Schilder, goldene Riesenzahl, Chart-Karten, Namenskarten, gelbes Wort, Moderator-Zone als Platzhalter).
 - `BoersenNewsFinanzNeo`: **eigenes Design.** Gleiches Gerüst, aber Kopfzeile „FINANZNEO · BÖRSENNEWS“ mit FinanzNeo-Grün statt Gold, keine Figur, dafür ist die Infografik größer und mittig, das Wort schwarz und kursiv groß, Quellen klein unten.
 

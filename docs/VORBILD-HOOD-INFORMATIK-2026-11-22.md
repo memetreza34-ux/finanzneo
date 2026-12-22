@@ -1,5 +1,7 @@
 # Vorbild Hood Informatik – Analyse & Übertragung auf FinanzNeo (22.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Kanal: YouTube @HoodInformatik (77.700 Abos, Cyber-Security). Untersucht: 3 Shorts, Bild für Bild (alle 0,4–4 s) plus Original-Transkript mit Wortzeiten.
 
 | Short | Aufrufe | Länge | Tempo |

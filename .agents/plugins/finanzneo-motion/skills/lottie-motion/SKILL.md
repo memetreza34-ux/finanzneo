@@ -22,7 +22,7 @@ The goal is higher-quality motion, cleaner micro-animations, more varied mechani
 
 Read before acting:
 
-1. `CLAUDE.md`
+1. `PRODUKTION.md` (which system applies), then `reels/PRODUKTIONSSTANDARD.md` (old reel system)
 2. target reel `03-szenen/scene-index.json`
 3. target scene `remotion.md`
 4. target scene `animation.tsx`

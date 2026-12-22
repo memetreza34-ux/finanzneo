@@ -1,5 +1,7 @@
 # FinanzNeo Future Reel Quality Guards V1
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `REEL_QUALITY_GUARDS: finanzneo-reel-quality-guards-v1`
 
 Diese Schutzschicht gilt für neu mit `reel:create` erzeugte Reels.

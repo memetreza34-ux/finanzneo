@@ -1,5 +1,7 @@
 # FinanzNeo Future Reel — Phase 1 Motion Direction
 
+> **ALTSYSTEM.** Gilt nur für bestehende Projekte dieses Systems, nicht für neue Videos. Neue Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+
 `PHASE1_MOTION_DIRECTION: finanzneo-phase1-hybrid-motion-v2`
 
 Dieser Standard gilt für neue Animationsszenen.

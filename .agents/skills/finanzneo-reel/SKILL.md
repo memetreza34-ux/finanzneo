@@ -11,7 +11,7 @@ description: OLD scene-index reel system only, not for new Shorts (use finanzneo
 
 Read in this order:
 
-1. `CLAUDE.md`
+1. `PRODUKTION.md` (which system applies), then `reels/PRODUKTIONSSTANDARD.md` (old reel system)
 2. target `03-szenen/scene-index.json`
 3. `docs/3-PHASEN-WORKFLOW.md`
 4. `docs/PHASE-3-COMPLETION-GATE.md`
@@ -22,7 +22,7 @@ Read in this order:
 9. `.agents/plugins/finanzneo-motion/rules/sound-design.md`
 10. `.agents/plugins/finanzneo-motion/rules/playwright-qa.md`
 
-`CLAUDE.md` wins on conflicts.
+`reels/PRODUKTIONSSTANDARD.md` wins on conflicts inside the old reel system.
 
 ## Three phases
 

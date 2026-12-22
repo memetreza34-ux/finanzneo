@@ -1,5 +1,7 @@
 # FinanzNeo – Kanal-Plan (22.11.2026)
 
+> **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
+
 Ziel: Claude produziert Shorts und Langvideos allein, kostenlos, mit gleichbleibender Qualität. Arman entscheidet nur noch: gefällt / gefällt nicht.
 
 ## 1. Warum die bisherigen Shorts nicht gezündet haben
