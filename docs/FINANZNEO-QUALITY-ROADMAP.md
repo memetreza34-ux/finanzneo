@@ -72,6 +72,30 @@ Der erste Entwurf zu „Kostenlose Dienste“ fragte wieder „Wer zahlt?“ und
 
 **Commit:** `54236650` auf `improvement/finanzneo-quality-v4`
 
+## Phase 03 — Themenfindung und Recherche
+
+**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+
+**Festgestellte Probleme**
+- Es gab keinen Weg zum Thema, nur einen Absatz in der Shorts-Anleitung und drei lose Ideenlisten. Themen begannen meist bei einer neuen Regel, nicht bei einer Frage.
+- Einordnung der 26 Registereinträge durch Claude: Regeln, Rechte und Staat 11, Bank und Kredit 7, Wirtschaft 3, Anlegen 3, Kaufen 2, **Firmen und Geschäftsmodelle 0**.
+- Ob ein Thema ein Bild hat, wurde erst nach dem Skript gefragt.
+- `short.mjs` suchte den Namen des Shorts in der ganzen Registerdatei. Mit einem Ideenvorrat in derselben Datei hätte die Prüfung fälschlich bestanden.
+
+**Umgesetzte Lösungen**
+- `THEMEN-REGISTER.md`: acht Fundwege, Themenprüfung in Worten, Bildprobe vor dem Skript, Formatwahl, Vorrecherche mit Kennzeichen, 30 neue Ideen, fünf Karten mit gelesenen Quellen. Die 30 Ideen aus Phase 02 sind als Kurzideen dorthin umgezogen.
+- `docs/CONTENT-SCOPE.md`: Blick und durchlaufender Betrag sind nicht mehr als Pflicht formuliert, Servicestücke 20 bis 30 % als Orientierung ohne Quote.
+- `scripts/kanal/themen.mjs`: Verteilung, Hinweis auf ähnliche Titel, Formprüfung. Bewertet keine Themen. Vier Tests. `short.mjs` prüft nur noch die Registertabelle und zeigt beim Anlegen ähnliche Titel.
+- Verweise in `docs/SHORTS-ANLEITUNG.md` und `docs/LANGVIDEO-STIL.md`.
+
+**Prüfergebnisse:** 184 von 184 Tests, Lint, Typecheck und alle 14 Einzelprüfungen grün. Alle 24 vorhandenen Shorts werden von der neuen Registerprüfung gleich beurteilt wie vorher.
+
+**Offene Fragen und Risiken**
+- Keine Zuschauerdaten. Ob die Ideen interessieren, ist eine redaktionelle Annahme.
+- 25 der 30 Ideen sind nicht recherchiert.
+- Der Titelvergleich findet nur gemeinsame Wörter, keine gleichen Gedanken.
+- Zahlen von Fraport, Strommarkt und Fiskalerbschaften müssen vor einer Produktion neu geprüft werden.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -84,13 +108,12 @@ Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser R
 - Nach 08, 11 und 14 je eine kostenlose lokale Standbild-Reihe, kein Video.
 - Übernommen für spätere Phasen: Bildplan vor dem Code (08), Urteilssammlung von Arman (19), Stummtest (08, 19), Blindvergleich von Varianten (09, 19).
 
-## Phasen 03 bis 22
+## Phasen 04 bis 22
 
 Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine Entscheidungen. Lösungen, Prüfergebnisse und Commit werden beim Bearbeiten als eigener Abschnitt wie oben ergänzt.
 
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
-| 03 | Themenfindung und Recherche | Auswahlkriterien nur als kurzer Absatz in der Shorts-Anleitung | `THEMEN-REGISTER.md`, `docs/KANAL-PLAN-2026-11-22.md` |
 | 04 | Skriptsystem | Regelwerk besteht aus Schichten vom 25.11., 29.11., 06.12. und 21.12.; Zusammenfassen steht aus | `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
 | 05 | Storytelling und Dramaturgie | Vier Bögen als Bauplan, Regel-Satz stand in 7 von 7 Skripten an derselben Stelle | wie 04 |
 | 06 | Hooks und Zuschauerbindung | keine Zuschauerdaten zu Shorts im Repo, Hook-Regeln beruhen auf 16 Vorbildern | wie 04 |

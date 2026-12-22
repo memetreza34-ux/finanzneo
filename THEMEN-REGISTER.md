@@ -8,6 +8,7 @@
 - Ein Thema, das schon in der Tabelle steht, wird **nicht** wiederholt.
 - Ausnahme **Update**: Es gibt echte Neuigkeiten (Gesetz beschlossen, neue Zahlen, neue Masche). Dann neue Zeile mit Typ `Update` und Verweis auf die Nr. des ursprünglichen Videos.
 - Eintrag sofort, wenn ein Thema in Produktion geht (Status `in Arbeit`), dann auf `veröffentlicht` setzen.
+- Neue Themen kommen aus dem Ideenvorrat oder über einen der Fundwege, beides weiter unten in dieser Datei.
 - Themenvorschläge über alle Bereiche mischen: Gesetze/Änderungen, News, Tipps & Tricks, Aufklärung, Betrug, Unternehmen, Börse, Konsum, Wirtschaft (siehe `docs/CONTENT-SCOPE.md`).
 
 ## Register
@@ -40,3 +41,283 @@
 | 25 | 2026-12-20 | Reel | Gutschein geschenkt: Wie lange gilt er? (3 Jahre ab Jahresende, Pleite-Risiko) | Verbraucherrecht / Gesetz | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-05_gutschein-3-jahre |
 | 26 | 2026-12-20 | Reel | Online bestellt: 14 Tage ab Erhalt (Widerruf erklären, Knopf „Vertrag widerrufen“) | Verbraucherrecht / Gesetz | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-06_widerruf-online |
 | 27 | 2026-12-20 | Reel | Homeoffice-Pauschale: 6 € pro Tag (max. 1.260 €, lohnt erst über 1.230 €) | Steuern | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale |
+
+### Einordnung nach Themenwelten
+
+Nur zur Übersicht. Jede neue Registerzeile bekommt hier ihre Nummer.
+
+| Welt | Nummern |
+|---|---|
+| 1 Kaufen und Konsum | 1, 13 |
+| 2 Firmen und Geschäftsmodelle | – |
+| 3 Bank, Kredit und Alltagsgeld | 2, 5, 6, 9, 12, 15, 22 |
+| 4 Regeln, Rechte und Staat | 4, 7, 11, 14, 16, 17, 18, 23, 25, 26, 27 |
+| 5 Wirtschaft und Preise | 8, 10, 21 |
+| 6 Anlegen und Vermögen | 3, 19, 24 |
+
+## Themen finden und prüfen
+
+Ablauf: **Fundweg → Themenprüfung → Bildprobe → Format → Vorrecherche → Register.** Erst danach beginnt das Skript. Bringt Arman ein fertiges Thema mit, beginnt der Ablauf bei der Themenprüfung.
+
+`node scripts/kanal/themen.mjs aehnlich "Titel"` zeigt mögliche Doppelungen, `… uebersicht` die Verteilung, `… pruefen` nur die Form der Listen. Ob ein Thema gut ist, entscheidet kein Werkzeug.
+
+### Acht Fundwege
+
+Bisher begannen die meisten Themen bei einer neuen Regel. Diese Wege beginnen woanders. Sie sind Startpunkte für die Suche, keine Erzählformen.
+
+| Fundweg | Wo man sucht | Beispiel |
+|---|---|---|
+| **Alltagsrätsel** | etwas Bekanntes, das nicht aufgeht; auch verbreitete Irrtümer | T07, T14 |
+| **Fremde Kasse** | Geschäftsbericht: Welche Zeile verdient das Geld wirklich? | T06, T08 |
+| **Spur** | einem Euro, einer Ware oder einem Preis Station für Station folgen | T01, T11, T19 |
+| **Rest** | Was passiert mit dem, was übrig bleibt, liegen bleibt oder niemand will? | T05, T16, T20 |
+| **Kipppunkt** | Wo wird ein Preis null, negativ oder dreht sich um? | T21, T18 |
+| **Ausnahme im Gesetz** | Wer darf etwas nicht, was alle anderen dürfen? | T16, T14 |
+| **Versuch** | Experiment oder Gedankenexperiment mit nachprüfbarem Ausgang | T02, T30 |
+| **Archiv** | Was wurde aus einer alten Liste, Regel oder Firma? | T17, T26 |
+
+Aktuelle Meldungen und neue Verbraucherrechte bleiben erlaubt. Sie sind meist Servicestücke, grob 20 bis 30 % sind dafür eine erste Orientierung, keine Quote. Bei einer Meldung zuerst fragen, ob dahinter eines der acht Rätsel steckt.
+
+### Themenprüfung
+
+Keine Punkte, keine Prozente. Jede Frage in einem Satz beantworten. Ein schwacher Punkt ist kein Ausschluss, er muss aber benannt sein.
+
+1. **Frage:** Welche Frage würde jemand am Küchentisch wirklich stellen?
+2. **Alltag:** Wo begegnet einem das?
+3. **Ursache:** Was steckt dahinter, das man nicht schon ahnt? Lässt sich die Antwort nach dem Titel erraten?
+4. **Entwicklung:** Was weiß man in der Mitte, das man am Anfang nicht wusste, und was dreht sich danach noch?
+5. **Bild:** Besteht das Thema die Bildprobe?
+6. **Beleg:** Welche Quelle trägt die Kernaussage? Gibt es ein Gegenbeispiel?
+7. **Eigenes:** Was zeigen wir, das ein beliebiger Finanzkanal so nicht zeigt?
+8. **Aufwand:** Ist es mit Bausteinen, eigenen Zeichnungen und kostenlosen Quellen machbar?
+
+Danach steht eine Entscheidung mit Grund: **weiter**, **umbauen** (andere Frage oder Perspektive), **als Servicestück**, **zurückstellen** (Beleg fehlt) oder **verwerfen**.
+
+### Bildprobe vor dem Skript
+
+- **Welcher Ort oder Gegenstand trägt das Thema, und was passiert mit ihm?** Ein Satz mit Tätigkeitswort: „Der Flughafen wird aufgeschnitten, und das Licht wandert von der Startbahn in die Ladenstraße.“
+- **Ohne Ton:** Versteht man, dass sich etwas verändert und in welche Richtung?
+- **Austauschprobe:** Passt das Bild auch zu drei anderen Themen, ist es Dekoration.
+- Balken, Zahlenkarte und Icon sind erlaubt, wenn die Zahl selbst die Geschichte ist. Als erste Idee sind sie ein Zeichen, dass das Bild noch fehlt.
+
+Findet sich kein Bild: Frage ändern, nicht das Bild dekorieren. Der genaue Bildplan folgt erst bei der Produktion.
+
+### Short oder Langvideo
+
+| | Short | Langvideo |
+|---|---|---|
+| Trägt | **eine** Frage, **eine** Ursache, ein Umschlag | mehrere Ursachen, die aufeinander aufbauen |
+| Gegenprobe | Der Kern passt in zwei Sätze und bleibt richtig | Jedes Kapitel ändert die Antwort des vorigen |
+| Falsches Format | Es braucht zwei neue Begriffe oder eine lange Einschränkung | Kapitel lassen sich vertauschen oder streichen, ohne dass etwas fehlt |
+
+Ein Langvideo ist kein gestreckter Short und keine Liste von Fakten. Grundlagen kommen nur vor, wenn der nächste Schritt sie braucht. Beide Formate zu einem Thema nur, wenn sie **verschiedene Fragen** beantworten.
+
+### Vorrecherche
+
+Ziel: wissen, ob das Thema trägt. Die Kontrolle jeder einzelnen Skriptzahl kommt später bei der Faktenprüfung (Phase 07).
+
+1. Kernaussage in einem Satz aufschreiben.
+2. Die Stelle suchen, die es wissen muss: Gesetz, Behörde, Geschäftsbericht, Statistik, Studie. Medien helfen beim Finden und bei Fällen, Verbraucherzentralen bei Folgen für den Alltag, Archive bei Geschichte.
+3. **Seite öffnen und lesen.** Ein Suchergebnis ist keine Quelle.
+4. Nach dem Gegenbeispiel suchen: Wer widerspricht, wann stimmt es nicht, welche andere Kennzahl erzählt etwas anderes?
+5. Ergebnis als Karte festhalten (Muster unten) und jede Aussage kennzeichnen:
+
+| Kennzeichen | Bedeutung |
+|---|---|
+| **Tatsache** | steht in der gelesenen Quelle |
+| **Rechnung** | von uns gerechnet, Rechenweg dabei |
+| **Vermutung** | plausible Ursache, noch ohne Beleg |
+| **Meinung** | Bewertung mit Absender |
+| **Unbestätigt** | nur Medienbericht, Schätzung oder Suchergebnis |
+| **Veraltet schnell** | gilt nur mit Stand-Datum, vor Produktion neu prüfen (Zusatz) |
+
+Vermutungen und Unbestätigtes kommen nicht als Tatsache ins Skript. Trägt keine erreichbare Quelle die Kernaussage, wird das Thema umgebaut oder zurückgestellt.
+
+## Ideenvorrat
+
+Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status: `Idee`, `vorrecherchiert` (Karte unten), `in Produktion (Nr. …)`, `verworfen`. Geht eine Idee in Produktion, bekommt sie oben eine Registerzeile. Aufwand meint die Recherche.
+
+### 1 Kaufen und Konsum
+
+| ID | Arbeitstitel | Zuschauerfrage | Perspektive | Bildidee | Format | Aufwand | Quellenarten | Status |
+|---|---|---|---|---|---|---|---|---|
+| T01 | Das vermietete Regal | Warum steht genau dieses Produkt auf Augenhöhe? | Das Regal selbst ist ein Geschäft zwischen Händler und Hersteller | Regalbretter werden zu Grundstücken mit Pachtschildern, Produkte ziehen um | Short | hoch | Bundeskartellamt, Handelsforschung, Geschäftsberichte | Idee |
+| T02 | Das Angebot, das niemand nehmen soll | Warum gibt es eine mittlere Größe, die kaum Sinn ergibt? | Eine Option kann nur dazu da sein, eine andere gut aussehen zu lassen | Drei Becher auf einer Wippe; der mittlere verschwindet, die Wippe kippt | Short | mittel | Originalstudie, Wiederholungsstudien | Idee |
+| T03 | Noch 6 Euro bis zum Gratisversand | Warum legst du etwas dazu, das du nicht brauchst? | Die Versandkosten verschwinden nicht, sie wechseln den Platz | Das Paket wächst um ein leeres Fach, das du selbst füllst | Short | mittel | Studien zum Kaufverhalten, Händlerberichte | Idee |
+| T04 | Derselbe Sitz, zwei Preise | Warum hat dein Nachbar im Flugzeug weniger bezahlt? | Verkauft wird nicht der Sitz, sondern der Zeitpunkt der Entscheidung | Sitzreihen von oben, jede Preisfarbe erscheint in der Reihenfolge der Buchung | Langvideo | mittel | Geschäftsberichte, Verbraucherzentrale, Wissenschaft | Idee |
+| T05 | Der Gutschein in der Schublade | Was macht ein Laden mit Geld für etwas, das nie abgeholt wird? | In der Bilanz ist dein Gutschein zuerst eine Schuld (anders als Nr. 25: dort die Frist) | Der Gutschein fällt durch den Schubladenboden in die Bilanz und wechselt dort die Seite | Short | hoch | Bilanzregeln, Geschäftsbericht mit Gutscheinposten | Idee |
+
+### 2 Firmen und Geschäftsmodelle
+
+| ID | Arbeitstitel | Zuschauerfrage | Perspektive | Bildidee | Format | Aufwand | Quellenarten | Status |
+|---|---|---|---|---|---|---|---|---|
+| T06 | Wovon lebt ein Flughafen? | Verdient ein Flughafen am Fliegen? | Jedes Geschäft im Haus hat eine andere Kasse | Flughafen im Querschnitt; das Licht wandert von der Startbahn durch Läden und Parkhaus bis ins Ausland | Langvideo | mittel | Geschäftsbericht, Investorenunterlagen | vorrecherchiert |
+| T07 | Eine Fabrik, zwei Marken | Steckt im billigen Produkt dasselbe wie im teuren? | Wer fremde Verpackungen füllt, lastet die eigenen Maschinen aus | Ein Fließband teilt sich, gleiche Ware bekommt zwei Kleider; ein zweites Band zeigt den Unterschied | Short | hoch | Herstellerangaben, Warentests, Geschäftsberichte | Idee |
+| T08 | Der Burger und das Grundstück | Verdient eine Fast-Food-Kette an Burgern oder an Miete? | Die Zentrale kann Vermieterin ihrer eigenen Filialen sein | Die Filiale wird angehoben, darunter liegt der Mietvertrag | Langvideo | mittel | Börsenpflichtbericht, Firmengeschichte | Idee |
+| T09 | Wer versichert die Versicherung? | Wer zahlt, wenn ein Sturm für eine Versicherung zu groß ist? | Ein Risiko wird weiterverkauft, bis es klein genug ist | Schirm unter Schirm unter Schirm, der Regen verteilt sich | Langvideo | mittel | Geschäftsberichte, Aufsicht, Schadenstatistik | Idee |
+| T10 | Milliarden für eine Voreinstellung | Warum bezahlt ein Suchdienst einen Handyhersteller? | Verkauft wird deine Bequemlichkeit | Ein Schalter im Handy, an dem ein Geldrohr hängt; niemand legt ihn um | Short | mittel | Gerichtsurteil, Prozessunterlagen, Pflichtberichte | Idee |
+
+### 3 Bank, Kredit und Alltagsgeld
+
+| ID | Arbeitstitel | Zuschauerfrage | Perspektive | Bildidee | Format | Aufwand | Quellenarten | Status |
+|---|---|---|---|---|---|---|---|---|
+| T11 | Ein Euro geht ins Café | Was kommt beim Café an, wenn du mit Karte zahlst? | Beide Zahlungsarten kosten, nur an anderer Stelle | Zwei Wege vom Tisch zur Kasse: die Karte durch Tore, das Bargeld durch Hände und Tresor | Short | mittel | EU-Verordnung, Bundesbank-Studie | Idee |
+| T12 | Dein Kredit war vorher nicht da | Wessen Geld verleiht die Bank? | Die Gutschrift entsteht mit der Buchung, und die Tilgung löscht sie wieder | Ein leeres Buch: links und rechts erscheint gleichzeitig dieselbe Zahl; beim Tilgen werden beide ausradiert | Langvideo | mittel | Zentralbank, Wissenschaft | vorrecherchiert |
+| T13 | Der falsche Bankmitarbeiter | Wer trägt den Schaden, wenn du selbst freigegeben hast? | Entscheidend ist der eine Moment der Freigabe | Zeitlupe eines Anrufs, eine Weiche liegt unter dem Daumen | Langvideo | hoch | Gesetz, Urteile, Verbraucherzentrale | Idee |
+| T14 | Der Kredit, der dich nicht kennt | Warum fragt das Pfandhaus nicht nach deinem Gehalt? | Nicht du haftest, sondern deine Uhr | Die Uhr sitzt auf dem Stuhl des Kreditnehmers, du stehst in der Tür | Short | niedrig | Verordnung, Verbraucherzentrale, Verband | vorrecherchiert |
+| T15 | Du gibst deinem Chef Kredit | Warum kommt das Gehalt erst am Monatsende? | Du leistest vor, und bei einer Pleite zählt genau das | Arbeitstage stapeln sich im Büro als Schuldscheine, am Zahltag löst sich der Stapel auf | Short | mittel | Gesetz, Arbeitsagentur, Geschichte der Lohnzahlung | Idee |
+
+### 4 Regeln, Rechte und Staat
+
+| ID | Arbeitstitel | Zuschauerfrage | Perspektive | Bildidee | Format | Aufwand | Quellenarten | Status |
+|---|---|---|---|---|---|---|---|---|
+| T16 | Das Erbe, das keiner will | Wer erbt, wenn alle Nein sagen? | Einer darf nicht Nein sagen: der Staat | Ein Schlüsselbund wird weitergereicht, jede Tür schließt sich; die letzte hat keine Klinke | Short | niedrig | Gesetz, Rechnungshof, Finanzbehörden | vorrecherchiert |
+| T17 | Die Steuer, die ihren Anlass überlebt | Was hat dein Sekt mit einer Kriegsflotte zu tun? | Ein Zweck verschwindet, die Einnahme bleibt | Das Schiff sinkt, der Korken schwimmt oben und zahlt weiter | Short | mittel | Gesetz, Zoll, Archiv, Steuerstatistik | Idee |
+| T18 | Wenn ein Cent mehr kostet als einen Cent | Lohnt es sich, kleine Münzen herzustellen? | Der aufgedruckte Wert und der Aufwand sind zwei Zahlen | Eine Münze auf der Waage gegen Metall, Prägung, Rolle und Transport | Short | mittel | Finanzministerium, Zentralbank, EU-Kommission | Idee |
+| T19 | Der Weg deines Bußgelds | Wer bekommt das Geld, wenn du geblitzt wirst? | Je nach Ort und Behörde nimmt derselbe Betrag einen anderen Weg | Der Blitz friert die Straße ein, der Schein fliegt über Gemeindegrenzen und biegt ab | Short | hoch | Gesetz, Haushaltspläne, Rechnungshöfe | Idee |
+| T20 | Die Flasche, die nie zurückkommt | Wer behält dein Pfand, wenn die Flasche im Müll landet? | Aus einem Versprechen wird Einnahme (anders als Nr. 14: dort die Pfandhöhe) | 25 Cent warten an einem Bahnsteig auf eine Flasche, die nicht kommt | Short | hoch | Umweltbundesamt, Marktstudien, Pfandsystem | Idee |
+
+### 5 Wirtschaft und Preise
+
+| ID | Arbeitstitel | Zuschauerfrage | Perspektive | Bildidee | Format | Aufwand | Quellenarten | Status |
+|---|---|---|---|---|---|---|---|---|
+| T21 | Strom, den man loswerden muss | Warum zahlt jemand Geld dafür, dass ihm Strom abgenommen wird? | Der Preis ist ein Hilferuf: Abschalten wäre teurer oder lohnt sich nicht | Ein Marktstand, dessen Ware sofort weg muss; das Preisschild rutscht durch den Boden | Short | mittel | Bundesnetzagentur, Umweltbundesamt, Versorger | vorrecherchiert |
+| T22 | Die Reise der leeren Kiste | Warum fahren Schiffe Luft über den Ozean? | Der Hinweg bezahlt den Rückweg mit | Ein Containerschiff im Schnitt, auf der Rückfahrt sind die Kisten durchsichtig | Langvideo | hoch | UN-Handelsbericht, Reedereien, Hafenstatistik | Idee |
+| T23 | Ein Konzert verschiebt die Stadt | Warum kostet dasselbe Hotelzimmer plötzlich das Dreifache? | Nicht das Zimmer ändert sich, sondern die Schlange davor | Eine Stadt von oben, Lichter gehen an, die letzten dunklen Fenster werden teuer | Short | mittel | Statistikamt, Hotelverband, Fallbeispiel | Idee |
+| T24 | Vom Acker zum Bauland | Wie wird dieselbe Wiese über Nacht viel mehr wert? | Der Wert entsteht durch einen Beschluss, nicht durch Arbeit am Boden | Eine Linie wird auf eine Karte gezogen, auf einer Seite wächst die Wiese in die Höhe | Langvideo | mittel | Bodenrichtwerte, Baugesetzbuch, Gutachterausschüsse | Idee |
+| T25 | Wem hilft ein schwacher Euro? | Ist es schlecht, wenn der Euro fällt? | Dieselbe Bewegung ist für zwei Nachbarn das Gegenteil | Ein Haus kippt: Die eine Familie packt für den Urlaub, die andere verlädt Maschinen | Short | mittel | Zentralbank, Außenhandelsstatistik | Idee |
+
+### 6 Anlegen und Vermögen
+
+| ID | Arbeitstitel | Zuschauerfrage | Perspektive | Bildidee | Format | Aufwand | Quellenarten | Status |
+|---|---|---|---|---|---|---|---|---|
+| T26 | Klassentreffen der ersten 30 | Was wurde aus den ersten Firmen im DAX? | Der Index überlebt, weil er Mitglieder austauscht | Ein Klassenfoto von damals, Gesichter verblassen, neue rücken nach | Langvideo | mittel | Indexanbieter, Firmenarchive, Geschäftsberichte | Idee |
+| T27 | Das Gold im Keller | Wo liegt das deutsche Gold, und wer passt darauf auf? | Besitz und Lagerort sind zwei Entscheidungen mit einer Geschichte | Ein Globus wird aufgeklappt, Barren wandern von einem Keller in den anderen | Langvideo | niedrig | Bundesbank, Rechnungshof, Archiv | Idee |
+| T28 | Der Trade für einen Euro | Wer bezahlt, wenn dein Aktienkauf fast nichts kostet? | Eine Geldquelle wurde verboten, der Preis blieb trotzdem | Hinter dem App-Knopf steht ein Tresen; das Rohr dahinter wird zugeschweißt, ein zweites geht auf | Short | hoch | EU-Verordnung, Aufsicht, Preisverzeichnisse | Idee |
+| T29 | Der letzte in der Schlange | Was ist eine Aktie wert, wenn die Firma pleite ist? | Eigentümer kommen als Letzte dran, gehandelt wird trotzdem weiter | Eine Schlange vor einer Kasse, jeder nimmt etwas mit, am Ende stehst du | Short | mittel | Insolvenzordnung, Börse, Fallakte | Idee |
+| T30 | Tausend Münzwerfer | Ist der beste Fonds gut oder hatte er Glück? | Bei genug Teilnehmern gewinnt immer jemand oft hintereinander | Ein Stadion wirft Münzen, nach jeder Runde setzen sich die Verlierer | Short | mittel | eigene Rechnung, Fondsstudien | Idee |
+
+## Vorrecherche: fünf Favoriten
+
+Gelesen am 22.12.2026. Es sind Themenkarten, keine Skripte und keine abgeschlossene Faktenprüfung.
+
+### T16 Das Erbe, das keiner will
+
+**Kernaussage:** Jeder Erbe darf ausschlagen, nur der Staat als gesetzlicher Erbe nicht.
+**Warum stark:** Eine Regel mit einer einzigen Ausnahme, ein Gegenstand (Schlüsselbund) trägt alles, der Schluss ist nicht zu erraten.
+
+| Aussage | Art | Quelle |
+|---|---|---|
+| Gibt es keine Verwandten, Ehe- oder Lebenspartner, erbt das Land des letzten Wohnsitzes, sonst der Bund | Tatsache | [§ 1936 BGB](https://www.gesetze-im-internet.de/bgb/__1936.html) |
+| „Der Fiskus kann die ihm als gesetzlichem Erben angefallene Erbschaft nicht ausschlagen“ | Tatsache | [§ 1942 Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__1942.html) |
+| Hamburg: die meisten dieser Nachlässe sind überschuldet; gehaftet wird nur mit dem Nachlass | Tatsache | [Finanzbehörde Hamburg](https://www.hamburg.de/politik-und-verwaltung/behoerden/finanzbehoerde/themen/fiskalerbschaften-261940) |
+| Baden-Württemberg 2025: 1.080 Fälle, 13,5 Mio. € ohne Grundstücksverkäufe (2024: 6,7 Mio. €) | Tatsache laut Ministerium, über Medien; veraltet schnell | [Stuttgarter Zeitung](https://www.stuttgarter-zeitung.de/lokales/baden-wuerttemberg/baden-wuerttemberg-so-viele-millionen-erbt-das-land-78823737.html) |
+| Sachsen: im Schnitt 1.155 Fälle pro Jahr (2020 bis 2022), rund 11 % mit Immobilien; Februar 2025 waren 93 Immobilien verkaufsreif, 74 davon wurden nicht angeboten | Tatsache; das Ministerium widerspricht der Kritik | [Rechnungshof Sachsen](https://www.rechnungshof.sachsen.de/JB2025-B2_Fiskalerbschaften.pdf) |
+
+**Gegencheck:** „Der Staat kassiert“ wäre falsch, oft kommt ein überschuldeter Nachlass. Es gibt keine gelesene Bundeszahl, nur Länder. Kein Rechtsrat zum Ausschlagen.
+
+### T14 Der Kredit, der dich nicht kennt
+
+**Kernaussage:** Beim Pfandkredit haftet nur das Pfand, deshalb spielt dein Einkommen keine Rolle.
+**Warum stark:** Der Rollentausch ist sofort ein Bild. Die Verordnung liefert Preis, Frist und den überraschenden Schluss: Nicht abgeholter Überschuss geht an den Staat.
+
+| Aussage | Art | Quelle |
+|---|---|---|
+| Der Pfandleiher darf sich nur aus dem Pfand befriedigen; Laufzeit mindestens drei Monate | Tatsache | [Pfandleiherverordnung § 5](https://www.gesetze-im-internet.de/pfandlv/BJNR000580961.html) |
+| Verwertung frühestens einen Monat nach Fälligkeit, sofern der Kunde nicht früher zustimmt | Tatsache | dieselbe, § 9 |
+| Höchstens 1 % Zins im Monat plus gestaffelte Gebühr, bei 100 € höchstens 2,50 €; über 300 € ist die Gebühr frei | Tatsache | dieselbe, § 10 und Anlage |
+| 100 € kosten damit höchstens 3,50 € im Monat, in drei Monaten 10,50 € (ohne Kosten einer Verwertung) | Rechnung: 1,00 + 2,50; mal 3 | aus § 10 und Anlage |
+| Nicht abgeholter Überschuss geht nach drei Jahren (ab Jahresende) an die Behörde und verfällt dem Land | Tatsache | dieselbe, §§ 5 und 11 |
+| Einkommen und Schufa spielen keine Rolle; Schmuck wird am häufigsten beliehen | Aussage des Verbands | [ZDFheute](https://www.zdfheute.de/ratgeber/pfandleihe-pfandleihhaus-pfandkredit-darlehen-100.html) |
+| Rund 90 % werden wieder abgeholt | Unbestätigt, nur Suchergebnis | – |
+
+**Gegencheck:** Klingt schnell wie Werbung. Der Preis muss gleich stark vorkommen: Aufs Jahr gerechnet ist das teuer. Nicht direkt neben T16 zeigen, beide enden beim Staat.
+
+### T21 Strom, den man loswerden muss
+
+**Kernaussage:** Der Börsenpreis wird negativ, wenn zu viel Strom da ist und ein Teil der Anlagen trotzdem weiterläuft.
+**Warum stark:** Ein Preis unter null widerspricht allem, was man über Preise weiß, und Ware, die sofort weg muss, versteht jeder.
+
+| Aussage | Art | Quelle |
+|---|---|---|
+| 2025: negative Großhandelspreise in 573 von 8.760 Stunden (2024: 457 von 8.784); Jahresschnitt 89,32 €/MWh | Tatsache | [Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260105_Smard.html) |
+| Das sind rund 6,5 % der Stunden | Rechnung: 573 / 8.760 | – |
+| Gründe fürs Weiterlaufen: Mindestleistung, Regelenergie, Lieferverträge | Tatsache laut Versorger (eigenes Interesse) | [EnBW](https://www.enbw.com/unternehmen/themen/windkraft/negative-strompreise.html) |
+| Wer eine feste Einspeisevergütung bekommt, hat keinen Anreiz abzuschalten; für viele neue Solaranlagen entfällt sie seit 2025 bei negativen Preisen | Tatsache | [Umweltbundesamt, Climate Change 01/2026](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-01/01_2026_CC.pdf) |
+| Haushalte merken es nur mit dynamischem Tarif und Smart Meter | Tatsache laut Versorger | EnBW, wie oben |
+
+**Gegencheck:** Gefahr ist ein politischer Streit über Wind und Sonne. Beide Ursachen nennen, starre Kraftwerke und starre Vergütung. „Du bekommst Geld fürs Waschen“ ist nicht belegt, weil Netzentgelte und Abgaben bleiben; das muss vor einem Skript gelesen werden.
+
+### T06 Wovon lebt ein Flughafen?
+
+**Kernaussage:** Bei Fraport brachten Läden, Parken und Mieten 2025 beim bereinigten EBIT mehr als der Flugbetrieb in Frankfurt, und das Auslandsgeschäft mehr als beide einzeln.
+**Warum stark:** Die Antwort dreht sich zweimal: nicht das Fliegen, aber auch nicht nur die Läden. Das trägt Kapitel, die aufeinander aufbauen.
+
+| Aussage | Art | Quelle |
+|---|---|---|
+| Bereinigtes EBIT 2025 in Mio. €: Flugbetrieb 264,1 · Läden und Immobilien 290,6 · Bodendienste −21,0 · Ausland 399,9 | Tatsache, veraltet schnell | [Fraport Visual Fact Book 2025, S. 94](https://www.fraport.com/content/dam/fraport-company/documents/investoren/termine-und-publikationen/visual-fact-book/Visual%20Fact%20Book%202025.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Visual%20Fact%20Book%202025.pdf) |
+| Rendite auf das eingesetzte Vermögen: Flugbetrieb 4,6 %, Läden und Immobilien 8,8 % | Tatsache | dieselbe |
+| Läden und Immobilien: 551 Mio. € Umsatz, 3,29 € Ladenerlös je Fluggast (6 Cent weniger als 2024) | Tatsache | [Fraport, Mitschrift zur Bilanz 2025](https://www.fraport.com/content/dam/fraport-company/documents/investoren/termine-und-publikationen/transcription/2025/Transcript%20FY%202025%20Results.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Transcript%20FY%202025%20Results.pdf) |
+| Nach EBITDA liegt der Flugbetrieb vorn: 422 gegen 386 Mio. € | Tatsache, **Gegenbeispiel** | dieselbe |
+| Konzernumsatz 4,2 Mrd. €, bereinigt um Bauleistungen | Tatsache | [Fraport-Mitteilung](https://www.presseportal.de/pm/31522/6236913) |
+
+**Gegencheck:** Die Aussage hängt an der Kennzahl. Das gehört ins Video, sonst ist es Rosinenpicken. Ein Flughafen ist nicht jeder Flughafen: Titel und Skript müssen Fraport nennen oder einen zweiten vergleichen. Ohne Flugbetrieb gäbe es keine Kunden für die Läden. Das neue Terminal 3 verändert die Zahlen ab 2026.
+
+### T12 Dein Kredit war vorher nicht da
+
+**Kernaussage:** Die Bank verleiht nicht einfach das Geld anderer Sparer. Mit der Gutschrift des Kredits entsteht neues Guthaben, mit der Tilgung verschwindet es.
+**Warum stark:** Widerlegt einen verbreiteten Irrtum mit der bestmöglichen Quelle. Entstehen und Verschwinden sind von sich aus Bewegung.
+
+| Aussage | Art | Quelle |
+|---|---|---|
+| Banken schaffen Buchgeld allein durch einen Buchungsvorgang; dass sie nur vorhandene Einlagen weiterreichen, nennt die Bundesbank einen weitverbreiteten Irrtum | Tatsache | [Bundesbank, Wie Geld entsteht](https://www.bundesbank.de/de/aufgaben/themen/wie-geld-entsteht-665288) |
+| Grenzen: Refinanzierung, Regulierung, Kreditnachfrage, eigenes Gewinnkalkül, Leitzins | Tatsache | dieselbe |
+| Tilgung von Bankkrediten vernichtet Buchgeld | Tatsache | [Bundesbank, Monatsbericht April 2017](https://www.bundesbank.de/resource/blob/614448/c0acb63e33120467bbb3615c63dc7e1a/mL/2017-04-%20%20%20geldschoepfungsprozess-data.pdf) |
+| Das ältere Lehrbuchmodell, der Geldmultiplikator, ist nicht als Ursache-Wirkungs-Kette zu verstehen | Tatsache | [Bundesbank, Fragen zur Geldschöpfung](https://www.bundesbank.de/de/service/schule-und-bildung/unterrichtsmaterialien/faq-zum-thema-geldschoepfung) |
+
+**Gegencheck:** „Geld aus dem Nichts“ ist Clickbait und lockt Verschwörungserzählungen an. Die Grenzen sind die halbe Geschichte, deshalb Langvideo. Unter den fünf ist das Thema am schwersten verständlich und braucht einen konkreten Kredit als Fall.
+
+### Nicht unter den fünf
+
+- **T28 Trade für einen Euro:** gelesen wurden [PwC Legal](https://legal.pwc.de/de/news/fachbeitraege/deutschlands-pfof-verbot-ist-nun-vollstaendig-in-kraft), [biallo](https://www.biallo.de/fonds/news/pfof-aenderungen-neobroker/) und [t3n](https://t3n.de/news/trotz-pfof-verbot-warum-der-aktienhandel-per-app-meist-kostenlos-bleibt-1752257/). Starkes Rätsel, erste Reserve. Zurückgestellt, weil der Anteil der verbotenen Einnahme nur eine Branchenschätzung ist, die BaFin-Mitteilung selbst noch nicht gelesen wurde und sich Preise je Anbieter ändern.
+- **T10 Voreinstellung:** nur Suchergebnisse, die zentrale Zahl ist nicht am Urteil geprüft.
+- **T05 Gutschein:** starkes Bild, aber noch kein Geschäftsbericht gefunden, der den Posten zeigt.
+
+**Vor dem Vorrat verworfen:** Burger-Preise in zehn Ländern (gleiche Geschichte wie „Kaffee hier und dort“), Paketdienst-Kalkulation (gleiche Geschichte wie „eine einzige Bestellung“), Möbelhaus-Restaurant (keine tragende Quelle in Sicht).
+
+## Kurzideen aus Phase 02
+
+Ältere Fragen ohne Themenprüfung. Wer eine davon nimmt, beginnt oben bei der Themenprüfung. Noch ältere „Warum“-Fragen stehen in `docs/KANAL-PLAN-2026-11-22.md` §6.
+
+| Themenwelt | Idee | Blick | Erzählform | Was sich im Bild verändert |
+|---|---|---|---|---|
+| **1 Kaufen und Konsum** | Warum kaufst du mehr, als auf dem Zettel steht? | Kopf | ein Einkauf in Echtzeit | der Zettel bleibt kurz, der Wagen wächst |
+| | Warum enden so viele Preise auf 99? | Entscheidung | Experiment mit zwei Schildern | ein Cent kippt die Waage im Kopf |
+| | Was kostet eine Rückgabe den Händler? | Weg | Reise eines Pullovers zurück | das Paket verliert an jeder Station Wert |
+| | Warum wird die Packung kleiner und der Preis nicht? | Innenleben | Vergleich gestern und heute | Schnitt durch die Packung, die Luft wächst |
+| | Wann ist billig am Ende teuer? | Zeit | Wettlauf zweier Paar Schuhe | eines zerfällt, der Stapel Kassenzettel wächst |
+| **2 Firmen und Geschäftsmodelle** | Was bleibt von einer einzigen Bestellung übrig? | Innenleben | Abrechnung, Posten für Posten | der Schein wird Streifen um Streifen kleiner |
+| | Wie überlebt eine App, für die fast niemand zahlt? | Gegenüber | Rollentausch: du betreibst sie | hundert Punkte, wenige tragen das Dach |
+| | Warum sind Drucker billig und Tinte teuer? | Zeit | Rechnung rückwärts | der Gewinn wandert vom Gerät in die Patrone |
+| | Warum wird plötzlich alles zum Abo? | Zeit | zwei Lebensläufe eines Produkts | gekauft bleibt stehen, gemietet füllt und leert sich |
+| | Wovon lebt ein Laden, in dem nie jemand ist? | Gegenüber | Ermittlung mit Indizien | leerer Laden, dahinter ein zweites Geschäft |
+| **3 Bank, Kredit und Alltagsgeld** | Was passiert mit deinem Geld auf dem Konto? | Weg | Verfolgung eines Hunderters | der Schein geht, die Zahl bleibt stehen |
+| | Null Prozent: Wer zahlt die Zinsen? | Gegenüber | Suche nach einem fehlenden Posten | die Rückseite des Kassenzettels |
+| | Warum bekommt der eine den Kredit und der andere nicht? | Entscheidung | zwei gleiche Anträge | eine Angabe ändert den ganzen Weg |
+| | Warum bleibt trotz Gehaltserhöhung nichts übrig? | Kopf | Tagebuch über zwei Jahre | Wasserstand steigt, der Boden steigt mit |
+| | Was passiert, wenn deine Bank pleitegeht? | Weg | Stunde für Stunde | Schalter schließen, ein zweites Netz fängt auf |
+| **4 Regeln, Rechte und Staat** | Wer bestimmt, was eine Briefmarke kostet? | Entscheidung | Rückblende | ein Preis geht durch mehrere Hände |
+| | Wohin geht dein Steuer-Euro? | Weg | Sortieranlage | eine Münze teilt sich auf |
+| | Was sieht das Finanzamt, wenn du nichts abgibst? | Gegenüber | Akte aus Sicht des Amts | leere Felder, die nur du füllen kannst |
+| | Was ist ein Versprechen auf der Verpackung wert? | Entscheidung | Prüfung vor Gericht | ein Wort wird gewogen |
+| | Was bleibt von einer Abfindung übrig? | Innenleben | Auspacken | Schicht um Schicht |
+| **5 Wirtschaft und Preise** | Warum ist deine Inflation nicht die aus den Nachrichten? | Innenleben | zwei Haushalte, ein Warenkorb | gleicher Korb, andere Gewichte |
+| | Warum merkst du eine Zinsentscheidung erst Monate später? | Weg | Dominokette | jeder Stein ist größer und langsamer |
+| | Warum fällt der Spritpreis langsamer, als er steigt? | Zeit | Beobachtung über einen Tag | Rakete hoch, Feder runter |
+| | Wem schuldet der Staat Geld? | Gegenüber | Umkehrung | der Gläubiger dreht sich um und bist teilweise du |
+| | Warum kostet derselbe Kaffee hier mehr als dort? | Innenleben | zwei Tassen nebeneinander | Miete, Lohn und Bohne als Schichten |
+| **6 Anlegen und Vermögen** | Wem gehört die Aktie, bevor du sie kaufst? | Gegenüber | ein Tausch von beiden Seiten | zwei Überzeugungen, ein Preis |
+| | Was machen ein Prozent Gebühren in dreißig Jahren? | Zeit | zwei gleiche Bäume | einer wird jedes Jahr leicht gestutzt |
+| | Warum verkaufen viele im schlechtesten Moment? | Kopf | Achterbahn ohne Blick auf die Strecke | Kurve wird erst danach sichtbar |
+| | Woher kommt die Dividende? | Weg | Rückverfolgung vom Konto zur Kasse | der Kurs gibt ab, was du bekommst |
+| | Woraus besteht ein Vermögen wirklich? | Innenleben | Inventur | die Geldberge schrumpfen, Anteile und Häuser bleiben |

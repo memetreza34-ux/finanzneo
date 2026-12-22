@@ -7,6 +7,7 @@ import {homedir} from 'node:os';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {geruest, pruefeWelt} from './geruest.mjs';
+import {aehnliche, imRegister} from './themen.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 process.chdir(REPO);
@@ -75,7 +76,9 @@ function neu() {
   // Arman, 07.12.2026: Texte zum Posten 1:1 kopierbar, ohne Markdown und ohne Beschriftungen (Publer: caption.txt ins Textfeld, titel.txt ins Titelfeld)
   writeFileSync(join(o, 'export/titel.txt'), 'PLATZHALTER Titel für YouTube Shorts, höchstens 100 Zeichen\n');
   writeFileSync(join(o, 'export/caption.txt'), 'PLATZHALTER Hook-Satz\n\nPLATZHALTER Beschreibung in ganzen Sätzen.\n\nQuellen:\nPLATZHALTER Name: https://…\n\nStimme: KI-erzeugt. Keine Anlageberatung.\n\n#finanzen #shorts\n');
-  console.log(`✓ ${o}\n\nJetzt:\n1. THEMEN-REGISTER.md prüfen und Zeile eintragen (Status „in Arbeit“)\n2. ${o}/_stimme/1-script/script.txt schreiben, quellen.md füllen\n3. node scripts/kanal/short.mjs skript ${slug}`);
+  const nah = aehnliche(titel, lies('THEMEN-REGISTER.md')).slice(0, 5);
+  if (nah.length) console.log(`⚠ Ähnliche Titel, bitte auf Doppelung ansehen (Hinweis, kein Stopp):\n${nah.map((x) => `  ${x.wo}: ${x.titel}`).join('\n')}\n`);
+  console.log(`✓ ${o}\n\nJetzt:\n1. Themenprüfung und Vorrecherche nach THEMEN-REGISTER.md, dann dort Registerzeile (Status „in Arbeit“) und Themenwelt eintragen\n2. ${o}/_stimme/1-script/script.txt schreiben, quellen.md füllen\n3. node scripts/kanal/short.mjs skript ${slug}`);
 }
 
 // Vergleich mit den anderen Shorts der Woche. Kreative Hinweise: sichtbar, aber kein Stopp (PRODUKTION.md, Regelart C).
@@ -152,7 +155,7 @@ function pruefen(o) {
   p(existsSync(join(o, 'Zeichnungen.tsx')), 'Zeichnungen.tsx mit neuen Motiven für diesen Short');
   const bilder = readdirSync(join('public/reels', slug)).filter((x) => /\.(jpe?g|png|webp|mp4)$/i.test(x) && !/^beleg/i.test(x)); p(!bilder.length, `keine KI-Bilder, Fotos oder Clips${bilder.length ? `: ${bilder.join(', ')}` : ''}`);
   p(!/[\u{1F300}-\u{1FAFF}]/u.test(code), 'keine Emojis');
-  p(lies('THEMEN-REGISTER.md').includes(slug), 'Zeile in THEMEN-REGISTER.md'); p(lies('reels/STIL-REGISTER.md').includes(slug) || new RegExp(slug.split('-')[0], 'i').test(lies('reels/STIL-REGISTER.md')), 'Zeile in reels/STIL-REGISTER.md');
+  p(imRegister(lies('THEMEN-REGISTER.md'), slug), 'Zeile in THEMEN-REGISTER.md (Tabelle „Register“)'); p(lies('reels/STIL-REGISTER.md').includes(slug) || new RegExp(slug.split('-')[0], 'i').test(lies('reels/STIL-REGISTER.md')), 'Zeile in reels/STIL-REGISTER.md');
   const cap = existsSync(join(o, 'export/caption.txt')) ? lies(join(o, 'export/caption.txt')) : '', tit = existsSync(join(o, 'export/titel.txt')) ? lies(join(o, 'export/titel.txt')).trim() : '';
   p(cap.length > 80 && !/PLATZHALTER|\*\*|^#+ |^[•*-] /m.test(cap) && cap.length <= 2200 && /#\S/.test(cap), `caption.txt fertig zum Kopieren (ohne Markdown, ${cap.length}/2200 Zeichen, mit Hashtags)`);
   p(tit.length > 5 && tit.length <= 100 && !/PLATZHALTER|\*\*/.test(tit) && !tit.includes('\n'), `titel.txt eine Zeile, höchstens 100 Zeichen (${tit.length})`);

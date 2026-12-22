@@ -16,7 +16,7 @@ Kurz für Kanalbeschreibungen: „Die andere Seite deines Geldes. Sichtbar gemac
 
 ### Sechs Blicke auf die andere Seite
 
-Pro Video wird **vor dem Skript** ein Blick gewählt. Er bestimmt, was man im Bild sieht. Die Liste ist offen, Blicke dürfen sich mischen.
+Sechs Möglichkeiten, ein Thema anzusehen. Sie helfen, wenn eine Idee noch flach ist. **Kein Video muss einen Blick haben oder einen nennen.** Die Liste ist offen, Blicke dürfen sich mischen.
 
 | Blick | Leitfrage | Was sichtbar wird | Beispiel im Repo |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Pro Video wird **vor dem Skript** ein Blick gewählt. Er bestimmt, was man im Bi
 | **Entscheidung** | Wer hat diese Zahl festgelegt, und warum? | der Moment, in dem die Regel entsteht | Pfand 25 oder 8 Cent |
 | **Eigener Kopf** | Was glaubst du, und was tust du? | Gefühl neben Rechnung | Streichpreis |
 
-**Probe:** Lässt sich die andere Seite in einem Satz mit Tätigkeitswort sagen („Der Händler zahlt der Bank die Zinsen“)? Wenn nicht, ist es ein **Servicestück** (Frist, neue Regel, Übersicht). Servicestücke sind ausdrücklich erlaubt, Arman hat am 13.12.2026 eines freigegeben („8 Änderungen“). Sie brauchen keinen erzwungenen Blick.
+**Probe:** Lässt sich die andere Seite in einem Satz mit Tätigkeitswort sagen („Der Händler zahlt der Bank die Zinsen“)? Wenn nicht, ist es ein **Servicestück** (Frist, neue Regel, Übersicht). Servicestücke sind ausdrücklich erlaubt, Arman hat am 13.12.2026 eines freigegeben („8 Änderungen“). Sie brauchen keinen erzwungenen Blick. Grob 20 bis 30 % aller Videos sind eine erste Orientierung, keine Quote und keine Sperre.
 
 **Gegen die neue Schablone:** Die andere Seite ist nicht automatisch der Gegner. „Du denkst X, in Wahrheit Y“ und „Wer verdient daran?“ sind je nur eine Möglichkeit. Gleicher Blick und gleiche Erzählform sollten nicht direkt hintereinander kommen (Hinweis, keine Sperre).
 
@@ -48,40 +48,16 @@ Menschen, die ihr Geld im Alltag selbst regeln und wissen wollen, was dahinterst
 
 ## Themenwelten
 
-Sechs Regale zum Planen und Abwechseln, keine Grenze und keine Quote. Psychologie ist kein eigenes Regal, sondern der Blick „eigener Kopf“ und passt überall. **Alle Ideen sind Fragen vor der Recherche.** Keine enthält eine geprüfte Aussage, vor Produktion gilt `THEMEN-REGISTER.md`.
+Sechs Regale zum Planen und Abwechseln, keine Grenze und keine Quote. Psychologie ist kein eigenes Regal, sondern der Blick „eigener Kopf“ und passt überall. Ideen, Themenprüfung und Recherche stehen in `THEMEN-REGISTER.md`.
 
-| Themenwelt | Idee | Blick | Erzählform | Was sich im Bild verändert |
-|---|---|---|---|---|
-| **1 Kaufen und Konsum** | Warum kaufst du mehr, als auf dem Zettel steht? | Kopf | ein Einkauf in Echtzeit | der Zettel bleibt kurz, der Wagen wächst |
-| | Warum enden so viele Preise auf 99? | Entscheidung | Experiment mit zwei Schildern | ein Cent kippt die Waage im Kopf |
-| | Was kostet eine Rückgabe den Händler? | Weg | Reise eines Pullovers zurück | das Paket verliert an jeder Station Wert |
-| | Warum wird die Packung kleiner und der Preis nicht? | Innenleben | Vergleich gestern und heute | Schnitt durch die Packung, die Luft wächst |
-| | Wann ist billig am Ende teuer? | Zeit | Wettlauf zweier Paar Schuhe | eines zerfällt, der Stapel Kassenzettel wächst |
-| **2 Firmen und Geschäftsmodelle** | Was bleibt von einer einzigen Bestellung übrig? | Innenleben | Abrechnung, Posten für Posten | der Schein wird Streifen um Streifen kleiner |
-| | Wie überlebt eine App, für die fast niemand zahlt? | Gegenüber | Rollentausch: du betreibst sie | hundert Punkte, wenige tragen das Dach |
-| | Warum sind Drucker billig und Tinte teuer? | Zeit | Rechnung rückwärts | der Gewinn wandert vom Gerät in die Patrone |
-| | Warum wird plötzlich alles zum Abo? | Zeit | zwei Lebensläufe eines Produkts | gekauft bleibt stehen, gemietet füllt und leert sich |
-| | Wovon lebt ein Laden, in dem nie jemand ist? | Gegenüber | Ermittlung mit Indizien | leerer Laden, dahinter ein zweites Geschäft |
-| **3 Bank, Kredit und Alltagsgeld** | Was passiert mit deinem Geld auf dem Konto? | Weg | Verfolgung eines Hunderters | der Schein geht, die Zahl bleibt stehen |
-| | Null Prozent: Wer zahlt die Zinsen? | Gegenüber | Suche nach einem fehlenden Posten | die Rückseite des Kassenzettels |
-| | Warum bekommt der eine den Kredit und der andere nicht? | Entscheidung | zwei gleiche Anträge | eine Angabe ändert den ganzen Weg |
-| | Warum bleibt trotz Gehaltserhöhung nichts übrig? | Kopf | Tagebuch über zwei Jahre | Wasserstand steigt, der Boden steigt mit |
-| | Was passiert, wenn deine Bank pleitegeht? | Weg | Stunde für Stunde | Schalter schließen, ein zweites Netz fängt auf |
-| **4 Regeln, Rechte und Staat** | Wer bestimmt, was eine Briefmarke kostet? | Entscheidung | Rückblende | ein Preis geht durch mehrere Hände |
-| | Wohin geht dein Steuer-Euro? | Weg | Sortieranlage | eine Münze teilt sich auf |
-| | Was sieht das Finanzamt, wenn du nichts abgibst? | Gegenüber | Akte aus Sicht des Amts | leere Felder, die nur du füllen kannst |
-| | Was ist ein Versprechen auf der Verpackung wert? | Entscheidung | Prüfung vor Gericht | ein Wort wird gewogen |
-| | Was bleibt von einer Abfindung übrig? | Innenleben | Auspacken | Schicht um Schicht |
-| **5 Wirtschaft und Preise** | Warum ist deine Inflation nicht die aus den Nachrichten? | Innenleben | zwei Haushalte, ein Warenkorb | gleicher Korb, andere Gewichte |
-| | Warum merkst du eine Zinsentscheidung erst Monate später? | Weg | Dominokette | jeder Stein ist größer und langsamer |
-| | Warum fällt der Spritpreis langsamer, als er steigt? | Zeit | Beobachtung über einen Tag | Rakete hoch, Feder runter |
-| | Wem schuldet der Staat Geld? | Gegenüber | Umkehrung | der Gläubiger dreht sich um und bist teilweise du |
-| | Warum kostet derselbe Kaffee hier mehr als dort? | Innenleben | zwei Tassen nebeneinander | Miete, Lohn und Bohne als Schichten |
-| **6 Anlegen und Vermögen** | Wem gehört die Aktie, bevor du sie kaufst? | Gegenüber | ein Tausch von beiden Seiten | zwei Überzeugungen, ein Preis |
-| | Was machen ein Prozent Gebühren in dreißig Jahren? | Zeit | zwei gleiche Bäume | einer wird jedes Jahr leicht gestutzt |
-| | Warum verkaufen viele im schlechtesten Moment? | Kopf | Achterbahn ohne Blick auf die Strecke | Kurve wird erst danach sichtbar |
-| | Woher kommt die Dividende? | Weg | Rückverfolgung vom Konto zur Kasse | der Kurs gibt ab, was du bekommst |
-| | Woraus besteht ein Vermögen wirklich? | Innenleben | Inventur | die Geldberge schrumpfen, Anteile und Häuser bleiben |
+| Themenwelt | Worum es geht |
+|---|---|
+| **1 Kaufen und Konsum** | Preise, Angebote, Verpackung, Verhalten beim Einkaufen |
+| **2 Firmen und Geschäftsmodelle** | womit eine Firma wirklich verdient und wovon sie lebt |
+| **3 Bank, Kredit und Alltagsgeld** | Konto, Karte, Kredit, Gehalt, Betrug |
+| **4 Regeln, Rechte und Staat** | Gesetze, Steuern, Abgaben und wohin das Geld geht |
+| **5 Wirtschaft und Preise** | wie ein Preis entsteht, Inflation, Zinsen, Handel, Energie |
+| **6 Anlegen und Vermögen** | Aktien, Fonds, Gold, Vorsorge, Vermögen |
 
 ## Redaktionelle Persönlichkeit
 
@@ -105,8 +81,10 @@ Die Beispiele zeigen den Ton. Sie sind keine Formeln zum Wiederverwenden.
 
 ## Gemeinsam in Short und Langvideo
 
-1. **Die andere Seite:** Beide zeigen etwas, das man im Alltag nicht sieht (Ausnahme: Servicestücke).
-2. **Dein Euro bleibt im Bild:** Ein konkreter Fall mit einem Betrag trägt die Erklärung und kommt am Ende zurück. Bei Übersichten hat jeder Punkt seinen eigenen Betrag.
+Wiedererkennbare Merkmale, keine Pflichtliste. Was zum Thema nicht passt, fällt weg.
+
+1. **Die andere Seite:** Beide zeigen meist etwas, das man im Alltag nicht sieht. Servicestücke müssen das nicht.
+2. **Ein konkreter Fall:** Eine Person, ein Gegenstand, ein Ort oder ein Betrag macht das Thema greifbar. Ein durchlaufender Geldbetrag ist nur dann sinnvoll, wenn er die Erklärung verbessert.
 3. **Gerechnet und belegt:** Man sieht, woher die Zahl kommt. Rechenweg oder Vergleich im Bild, Quelle klein dazu, echter Beleg mit Marker, wo es einen gibt.
 4. **Fair im Urteil:** Der Grund der anderen Seite und die Grenze der Aussage kommen vor.
 5. **Farbe bedeutet Geld:** Grün heißt Gewinn oder Zufluss, Rot heißt Verlust oder null, der Marker heißt „hier steht es“. Die Farben gibt es in beiden Baukästen schon. Genaue Regeln folgen in Phase 09.
