@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
@@ -142,4 +142,43 @@ test('bekannte Grenze: vertauschter Ort bleibt grün, der Handvergleich wird ver
   const r = mitKern('Du bekommst höchstens fünfzig Euro, wenn du in Berlin wohnst', `${REST}\nDu bekommst höchstens fünfzig Euro, wenn du in Hamburg wohnst.`);
   assert.doesNotMatch(r, /nicht wiedergefunden/, 'wird das je erkannt, Doku und Test anpassen');
   assert.match(r, /Immer von Hand vergleichen: Ort, Person/);
+});
+
+test('Wochenvergleich findet über mehrere Wochen neue Formeln selbst und stoppt nie', () => {
+  const d = mkdtempSync(join(tmpdir(), 'wochen-'));
+  try {
+    const lege = (woche: string, nr: number, text: string, handlung = '') => {
+      const o = join(d, woche, `reel-0${nr}_t${nr}`, '_stimme/1-script'); mkdirSync(o, {recursive: true});
+      writeFileSync(join(o, 'script.txt'), `# Kernaussage: Beispiel\n${handlung ? `# Handlung: ${handlung}\n` : ''}\n${text}\nFolge finanzneo für mehr.\n`);
+    };
+    const formel = 'Und genau hier wird es spannend.';
+    lege('2026-01-05_bis_2026-01-11', 1, `Ein Haus steht leer. ${formel}`);
+    lege('2026-01-12_bis_2026-01-18', 1, `Eine Karte ist weg. ${formel}`, 'Eine Karte wandert durch drei Hände');
+    lege('2026-01-19_bis_2026-01-25', 1, `Drei Bäume wachsen. ${formel}`);
+    lege('2026-01-19_bis_2026-01-25', 2, 'Der Laden macht zu. Danach bleibt es still.');
+    const lauf = (...a: string[]) => spawnSync('python3', ['scripts/kanal/skript_woche.py', join(d, '2026-01-19_bis_2026-01-25'), ...a], {encoding: 'utf8'});
+    const r = lauf();
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /3× „und genau hier wird es spannend“/);
+    assert.match(r.stdout, /Eine Karte wandert durch drei Hände/);
+    assert.match(r.stdout, /· „Folge finanzneo für mehr.“: 2 von 2, davor 2 von 2 {2}\(gewollt/);
+    assert.doesNotMatch(r.stdout, /× „folge finanzneo/);
+    const erster = spawnSync('python3', ['scripts/kanal/skript_woche.py', join(d, '2026-01-12_bis_2026-01-18')], {encoding: 'utf8'});
+    assert.match(erster.stdout, /1 von 1, davor 1 von 1/, 'schon der erste Short einer Woche wird mit den Wochen davor verglichen');
+    assert.doesNotMatch(lauf('--wochen', '1').stdout, /× „und genau hier/);
+  } finally { rmSync(d, {recursive: true, force: true}); }
+});
+
+test('Bildvergleich zählt Bildmittel über mehrere Wochen, auch in frei gebauten Videos', () => {
+  const d = mkdtempSync(join(tmpdir(), 'welt-'));
+  try {
+    const lege = (woche: string, nr: number, code: string) => { const o = join(d, woche, `reel-0${nr}_t${nr}`); mkdirSync(o, {recursive: true}); writeFileSync(join(o, 'Short.tsx'), code); };
+    ['2026-01-05_bis_2026-01-11', '2026-01-12_bis_2026-01-18'].forEach((w) => [1, 2].forEach((n) => lege(w, n, `<Querschnitt a={1} /><Sofa x={1} />${n === 1 ? '<Welt ort="park" zeit="tag" />' : ''}`)));
+    const r = spawnSync('python3', ['scripts/kanal/welt_woche.py', join(d, '2026-01-12_bis_2026-01-18')], {encoding: 'utf8'});
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /⚠ Querschnitt: 4/);
+    assert.match(r.stdout, /Sofa 4×/);
+    assert.match(r.stdout, /Ort frei/);
+    assert.match(r.stdout, /fertiger Ort schon in den Wochen davor: park/);
+  } finally { rmSync(d, {recursive: true, force: true}); }
 });
