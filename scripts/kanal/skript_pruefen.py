@@ -1,7 +1,7 @@
 """Skript-Prüfer für FinanzNeo (Short und Langvideo). Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md
 Aufruf: python3 scripts/kanal/skript_pruefen.py <script.txt> [--lang]   (Exit 1 nur bei ✗ unter MUSS)
 Langvideo wird am Pfad youtube/ erkannt oder mit --lang gesetzt. Dort gelten keine Short-Längen und keine Zahlengrenze.
-Seit Phase 04: ab 23 Wörtern Hinweis, Stopp über 30; ab 9 Zahlen Hinweis, Stopp über 12. Eigener Block für Voraussetzungen aus der Kernaussage.
+Seit Phase 04/09A: Satzlänge (ab 23, deutlicher über 30 Wörter) und Zahlen (ab 9, deutlicher über 12) sind nur Hinweise. Eigener Block für Voraussetzungen aus der Kernaussage.
 Prüft nur Handwerk. Seit 22.12.2026 stoppt nur MUSS, und die Kernaussage (früher „Regel“) muss im Kopf stehen, aber nicht wortgleich gesprochen werden. Fragen, Wendewörter, Zahlen im Hook und Spiegelschluss werden nicht mehr verlangt: Das ist Dramaturgie, siehe docs/STORYTELLING.md. Ob die Idee stark ist und die Fakten stimmen, prüft der Mensch bzw. quellen.md."""
 import os, re, sys, statistics as st
 sys.dont_write_bytecode = True  # kein __pycache__ im Repo
@@ -44,16 +44,14 @@ ok(laengen[0] <= 12, f'erster Satz höchstens 12 Wörter ({laengen[0]})', rat)
 ok(not any(re.search(v, flach.lower()) for v in VERBOTEN), 'keine Ankündigungs- oder Floskelsätze', muss)
 if not LANG: ok(90 <= n <= 240, f'90–240 Wörter, also höchstens etwa 80 s ({n})', muss)  # seit 06.12.2026 bis 80 s (Arman)
 laengster = f'längster {max(laengen)}: „{saetze[laengen.index(max(laengen))][:50]}…“'
-ok(max(laengen) <= 30, f'kein Satz über 30 Wörter ({laengster})', muss)
-ok(max(laengen) <= 22, f'Sätze ab 23 Wörtern laut lesen: Kommt man ohne Stolpern durch? ({laengster})', rat)
+ok(max(laengen) <= 22, f'Sätze ab 23 Wörtern laut lesen{", über 30 meist teilen" if max(laengen) > 30 else ""}: Kommt man ohne Stolpern durch? ({laengster})', rat)
 fremd = [j for j in JARGON if j in flach.lower()]
 ok(not fremd, f'Fachwort sofort in Alltagswörtern erklärt? ({", ".join(fremd) or "keins gefunden"})', rat)
 EINHEIT = r'^(euro|cent|prozent\w*|mal|jahr\w*|monat\w*|woche\w*|tag\w*|stunde\w*|minute\w*|million\w*|milliarde\w*|komma|uhr|kilo\w*|liter)$'
 zaehlt = lambda i: not re.match(r'^(zwei|drei|vier)$', klein[i]) or (i + 1 < len(klein) and re.match(EINHEIT, klein[i + 1]))  # „zwei Packungen“ belastet nicht wie „zwei Prozent“
 zahlen = sorted({x for i, x in enumerate(klein) if (re.search(r'\d', x) or re.match(ZAHLWORT, x) or x == 'null') and zaehlt(i)})
 if not LANG:
-    ok(len(zahlen) <= 12, f'höchstens 12 verschiedene Zahlen ({len(zahlen)}: {", ".join(zahlen)})', muss)
-    ok(len(zahlen) <= 8, f'mehr als 8 Zahlen nur, wenn sie eine gemeinsame Rechnung bilden ({len(zahlen)})', rat)
+    ok(len(zahlen) <= 8, f'mehr als 8 Zahlen nur, wenn sie eine gemeinsame Rechnung bilden ({len(zahlen)}: {", ".join(zahlen)}){" – über 12, bitte kürzen oder begründen" if len(zahlen) > 12 else ""}', rat)
 
 BILDWORT = r'\b(kette|glied|rente|elefant|heiligenschein|zauber|magie|falle)\b'
 bw = re.findall(BILDWORT, flach.lower())
@@ -108,6 +106,7 @@ if voraus:
     for z, teil, grund in voraus: print(' ', z, f'„{teil}“ → {grund}')
 fehlend = sum(z == '⚠' for z, _, _ in voraus)
 if fehlend: print(f'  → {fehlend} Voraussetzung(en) nicht wiedergefunden. Im Text nachsehen: Glaubt der Zuschauer sonst etwas Falsches? Dann ergänzen.')
+if regel: print('  Immer von Hand vergleichen: Ort, Person, Produkt, Zeitraum. Berlin statt Hamburg fällt hier nicht auf.')
 offen, denk = sum(z != '✓' for z, _ in muss), sum(z != '✓' for z, _ in rat)
 print(f"\n{'✓ kein MUSS offen' if not offen else f'✗ {offen} MUSS offen'} · {denk} Hinweise. Das sagt nichts darüber, ob die Geschichte packt: Nur-hören-Test machen.")
 sys.exit(1 if offen else 0)

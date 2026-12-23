@@ -4,6 +4,8 @@
 
 Phase 04. Nur Texte, nichts davon ist produziert. Die geltenden Regeln stehen in `docs/FINANZNEO-SKRIPT-UND-STIMME.md`.
 
+**Entscheidung der externen Prüfung, 23.12.2026:** Pfandhaus im Short mit der Uhr (erste Fassung), Langvideo-Konzept L2 vor L1. Keine Produktionsfreigabe.
+
 ## 1. Was die echten Skripte zeigen
 
 Gemessen an 19 Shorts, 9 Langvideo-Skripten (darunter Muster und nahezu gleiche Fassungen) und 16 Vorbild-Transkripten. Die Transkripte haben unzuverlässige Satzzeichen, ihre Satzlängen sind nur ein grober Anhalt.

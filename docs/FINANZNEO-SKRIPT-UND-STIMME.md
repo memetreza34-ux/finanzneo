@@ -14,7 +14,7 @@ Neu gefasst am 22.12.2026 (Phase 04). Beispiele, Textproben und Messwerte: `docs
 4. **Einstieg:** `docs/STORYTELLING.md`, „Der Einstieg“.
 5. **Erklärung:** Text in einem Zug schreiben, dann den Kopf ausfüllen.
 6. **Zwei oder drei Bildstellen:** Wo versteht der Zuschauer etwas? Dort festlegen, was die Stimme sagt und was das Bild übernimmt. Danach streichen, was doppelt ist.
-7. **Überarbeiten:** laut vorlesen, nur hören, Prüfer (`short.mjs skript`, beim Langvideo `skript_pruefen.py`), Wochenvergleich.
+7. **Überarbeiten:** laut vorlesen, nur hören, Voraussetzungen von Hand mit der Kernaussage vergleichen, Prüfer (`short.mjs skript`, beim Langvideo `skript_pruefen.py`), Wochenvergleich.
 8. **Freigabe:** Arman bekommt den Text und höchstens drei offene Punkte. Er füllt nichts aus.
 
 ## Kopf
@@ -25,7 +25,11 @@ Neu gefasst am 22.12.2026 (Phase 04). Beispiele, Textproben und Messwerte: `docs
 | `# Faden:` | Frage und Antwort in einem Satz. Was ihn nicht weiterbringt, fliegt raus |
 | `# Kernaussage:` | wer, ab wann, wie viel, **unter welcher Voraussetzung**. Prüffassung, kein Sprechtext |
 
-Die Stimme sagt die Kernaussage mit eigenen Worten, auch verteilt. **Keine entscheidende Voraussetzung darf dabei verloren gehen.** Der Prüfer listet sie einzeln auf. Er kennt nur, was in der Kernaussage steht: Fehlt sie schon dort, merkt er nichts. Deshalb beim Ausfüllen fragen: Für wen gilt das nicht? In `quellen.md` steht `- Skript: Kernaussage; <Stück des gesprochenen Satzes>`.
+Die Stimme sagt die Kernaussage mit eigenen Worten, auch verteilt. **Keine entscheidende Voraussetzung darf dabei verloren gehen.** Der Prüfer listet sie einzeln auf. Er kennt nur, was in der Kernaussage steht: Fehlt sie schon dort, merkt er nichts. Er versteht auch keinen Sinn: Steht in der Kernaussage „wenn du in Berlin wohnst“ und im Text „in Hamburg“, bleibt er grün. Beim Ausfüllen fragen: Für wen gilt das nicht?
+
+**Vor der Stimme, immer von Hand:** Kernaussage und gesprochenen Text nebeneinander lesen und Person, Ort, Produkt, Zeitraum, Grenze und Bedingung Stück für Stück vergleichen.
+
+In `quellen.md` steht `- Skript: Kernaussage; <Stück des gesprochenen Satzes>`.
 
 > **Kernaussage:** Der Arbeitnehmer-Pauschbetrag von 1.230 € gilt automatisch, die Homeoffice-Pauschale wirkt erst, wenn alle Werbungskosten zusammen darüber liegen.
 > **Gesprochen:** „Das Finanzamt vergleicht die beiden Zahlen und nimmt die größere. Die hattest du schon.“ … „Erst wenn Fahrten, Laptop und Homeoffice zusammen drüberkommen, sparst du Steuern.“
@@ -89,7 +93,7 @@ Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche
 
 | Stopp | Hinweis | sieht er nicht |
 |---|---|---|
-| Kopf unvollständig, Thema zu spät, Floskel, Satz über 30 Wörter; im Short außerdem unter 90 oder über 240 Wörter, über 12 Zahlen | Voraussetzung nicht wiedergefunden, Satz ab 23 Wörtern, mehr als 8 Zahlen, Stakkato, gleiche Satzanfänge, Fachwort, Füllwörter | ob es stimmt, ob es packt, ob es komisch ist |
+| Kopf unvollständig, Thema zu spät, Floskel; im Short außerdem unter 90 oder über 240 Wörter | Voraussetzung nicht wiedergefunden, Satz ab 23 Wörtern (über 30 deutlicher), mehr als 8 Zahlen (über 12 deutlicher), Stakkato, gleiche Satzanfänge, Fachwort, Füllwörter | ob es stimmt, ob es packt, ob es komisch ist |
 
 Fakten prüft `fakten.mjs`, Wiederholungen `skript_woche.py`, die Geschichte ein Mensch. Es gibt keine Gesamtnote. Ein Hinweis darf mit Grund stehen bleiben.
 

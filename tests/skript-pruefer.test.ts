@@ -39,7 +39,6 @@ test('klare Fehler stoppen weiterhin', () => {
   assert.equal(pruefe(gut.replace(/# Thema:.*\n/, '')).code, 1, 'Thema fehlt');
   assert.equal(pruefe(`${gut}\nWusstest du das schon?`).code, 1, 'Floskel');
   assert.equal(pruefe(`${KOPF}\n${hooks[5]}\n`).code, 1, 'zu kurz');
-  assert.equal(pruefe(`${gut}\n${'und noch ein Wort '.repeat(8)}.`).code, 1, 'Satz zu lang');
 });
 
 test('Kernaussage muss im Kopf stehen, aber nicht wortgleich gesprochen werden', () => {
@@ -93,21 +92,25 @@ test('fehlende Obergrenze wird sichtbar und stoppt nicht', () => {
   assert.doesNotMatch(mitKern(kern, `${REST}\nBeim Händler darfst du bis zu zehntausend Euro bar bezahlen.`), /Obergrenze fehlt/);
 });
 
-test('langer, aber hörbarer Satz ist ein Hinweis, erst über 30 Wörter stoppt es', () => {
+test('lange Sätze sind immer nur ein Hinweis, über 30 Wörter ein deutlicherer', () => {
   const satz = (n: number) => `${KOPF}\n${hooks[5]}\n\n${REST}\n${Array.from({length: n}, (_, i) => `wort${String.fromCharCode(97 + (i % 26))}`).join(' ')}.\n`;
   const r = pruefe(satz(25));
   assert.equal(r.code, 0, r.aus);
   assert.match(r.aus, /⚠ Sätze ab 23 Wörtern/);
-  assert.equal(pruefe(satz(30)).code, 0);
-  assert.equal(pruefe(satz(31)).code, 1);
+  assert.doesNotMatch(pruefe(satz(30)).aus, /über 30 meist teilen/);
+  const lang = pruefe(satz(31));
+  assert.equal(lang.code, 0, lang.aus);
+  assert.match(lang.aus, /⚠ Sätze ab 23 Wörtern laut lesen, über 30 meist teilen/);
 });
 
-test('Zahlen: Rechnung mit neun ist ein Hinweis, dreizehn stoppen, kleine Zählwörter belasten nicht', () => {
+test('Zahlen: Rechnung mit neun ist ein Hinweis, dreizehn ein deutlicherer, kleine Zählwörter belasten nicht', () => {
   const mit = (z: string[]) => pruefe(`${KOPF}\n${hooks[5]}\n\n${REST.replaceAll('vierzehn', 'einige').replace('zehnten', 'letzten')}\n${z.map((x) => `Das kostet ${x} Euro.`).join(' ')}\n`);
   const neun = ['elf', 'zwölf', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig'];
   assert.equal(mit(neun).code, 0);
   assert.match(mit(neun).aus, /⚠ mehr als 8 Zahlen/);
-  assert.equal(mit([...neun, 'neunzig', 'hundert', 'zweihundert', 'dreihundert']).code, 1);
+  const viele = mit([...neun, 'neunzig', 'hundert', 'zweihundert', 'dreihundert']);
+  assert.equal(viele.code, 0, viele.aus);
+  assert.match(viele.aus, /⚠ mehr als 8 Zahlen.*über 12/);
   const klein = pruefe(`${KOPF}\n${hooks[5]}\n\n${REST}\nIm Regal liegen zwei Packungen und drei Beutel.\n`).aus;
   assert.doesNotMatch(klein, /Zahlen \(\d+:[^)]*\b(zwei|drei)\b/);
 });
@@ -133,4 +136,10 @@ test('gesprochene Beträge werden als Zahl erkannt', () => {
   const r = mitKern(kern, `${REST}\nIm Pfandhaus kosten hundert Euro in drei Monaten bis zu zehn Euro fünfzig. Der Zins liegt bei zwei Komma sechs Prozent.`);
   assert.doesNotMatch(r, /Zahl nicht gesprochen|Obergrenze fehlt/, r);
   assert.match(mitKern(kern, `${REST}\nIm Pfandhaus kosten hundert Euro in drei Monaten bis zu elf Euro fünfzig.`), /Zahl nicht gesprochen: 10.5/);
+});
+
+test('bekannte Grenze: vertauschter Ort bleibt grün, der Handvergleich wird verlangt', () => {
+  const r = mitKern('Du bekommst höchstens fünfzig Euro, wenn du in Berlin wohnst', `${REST}\nDu bekommst höchstens fünfzig Euro, wenn du in Hamburg wohnst.`);
+  assert.doesNotMatch(r, /nicht wiedergefunden/, 'wird das je erkannt, Doku und Test anpassen');
+  assert.match(r, /Immer von Hand vergleichen: Ort, Person/);
 });

@@ -229,9 +229,32 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 - Kein Text wurde gehört. Urteile stammen von derselben Stelle wie die Texte.
 - Die Prüfung der Voraussetzungen vergleicht Wörter. Fehlt eine Bedingung schon in der Kernaussage, bleibt sie unsichtbar, und ein ✓ beweist nichts.
 - Fakten vor einer Produktion: Neustartkosten eines Kraftwerks, FlowTex-Strafurteil, amtliche Quelle zum Dividendenabschlag, Verbraucherseite bei negativen Strompreisen.
-- Grenzen von 30 Wörtern und 12 Zahlen sind redaktionell gesetzt.
+- Nachtrag 23.12.2026: 30 Wörter und 12 Zahlen stoppen nicht mehr. Die Stimme spricht ganze Absätze, eine technische Grenze je Satz gibt es nicht. Der Handvergleich der Voraussetzungen (Berlin/Hamburg) steht jetzt im Ablauf und in der Ausgabe des Prüfers.
 
 **Commit:** siehe `git log` auf `improvement/finanzneo-quality-v4`
+
+## Phase 09 — Designsystem und Markenidentität
+
+| Teil | Inhalt | Status |
+|---|---|---|
+| 09A | Bestandsaufnahme und Referenzanalyse | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** |
+| 09B | Designrichtungen ausarbeiten | OFFEN, nur auf Auftrag |
+| 09C | kostenlose lokale Standbildvergleiche | OFFEN |
+| 09D | Auswahl oder Kombination durch Arman | OFFEN |
+| 09E | Umsetzung im Designsystem | OFFEN |
+
+### 09A, 23.12.2026
+Zu beurteilen ist `docs/DESIGN-REFERENZEN-PHASE-09A.md`. Am Designsystem wurde nichts geändert.
+
+**Festgestellt**
+- Die Shorts bewegen sich genug, wirken aber gleich: feste Bühne, Halbtotale, drei Textebenen, Austausch statt Verwandlung.
+- Die stärksten Vorbilder führen einen Gegenstand durch das ganze Video.
+- Die nötige Technik ist weitgehend installiert und kaum benutzt. Neue Programme sind nicht nötig.
+
+**Offene Risiken**
+- Referenzen nur in stummen Ausschnitten gesehen; Instagram, TikTok und Behance nicht untersucht.
+- Standbilder in 09C können Verwandlungen nicht zeigen.
+- Ob 3D hier gut genug aussieht, ist unbewiesen.
 
 ## Bearbeitungsreihenfolge
 
@@ -247,12 +270,11 @@ Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser R
 
 ## Restliche Phasen
 
-Alle `OFFEN`. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine Entscheidungen. Lösungen, Prüfergebnisse und Commit werden beim Bearbeiten als eigener Abschnitt wie oben ergänzt.
+Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befunde aus Phase 01, keine Entscheidungen. Lösungen, Prüfergebnisse und Commit werden beim Bearbeiten als eigener Abschnitt wie oben ergänzt.
 
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
 | 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
-| 09 | Designsystem und Markenidentität | Marke hängt an der Neon-Linie und an Zonen; Langvideo und Short teilen kaum Merkmale | `src/shorts/kern.tsx`, `src/langvideo/schlicht.tsx` |
 | 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt | `src/shorts/bewegung.tsx` |
 | 11 | Individuelle Animationen und Metaphern | kein Kriterium, wann eine Metapher trägt | `docs/FINANZNEO-SHORTS-STIL.md` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
