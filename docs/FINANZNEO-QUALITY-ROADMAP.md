@@ -241,7 +241,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09B | Designrichtungen ausarbeiten | **ABGENOMMEN – Entwürfe, keine Stilfreigabe** |
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
 | 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **ABGENOMMEN – V2 als kreative Grundlage für Shorts; Longform offen** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
-| 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | OFFEN, nächster Auftrag |
+| 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`) |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
 ### 09A, 23.12.2026
@@ -326,6 +326,16 @@ Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Zu beurteilen sind die Bilder
 - Longform-Bank ist noch zu sehr Kinderbuch/Übersichtstafel. Vergleich mit „schlicht“ bei exakt derselben Aussage und zwei bis drei zeitlich aufeinanderfolgenden Erklärzuständen; Longform selbst nicht freigegeben.
 
 **Nächster Auftrag 09D:** kurze flexible Gestaltungsgrundlage statt einer neuen starren Style Bible. Armans ausdrückliches Ziel: eine eigene erweiterbare Welt für *alle* Finanzthemen, jede Szene nach Inhalt individuell. Keine Pflicht für Neon, Kontur, Gesichtsgrundform, Lichtart, Perspektive, Anzahl von Orten/Entfernungen oder bestimmte Animationen; Wiedererkennung und funktionale Lesbarkeit, Quellen, Lizenzierung und korrekte Darstellung sind wichtig. Alte harte Stilprüfungen identifizieren und Änderungen für 09E planen, nicht stillschweigend Produktionsschutz aufheben. Gleiche Aussage Longform als kontrollierter kostenloser Test (maximal drei neue 16:9-Stills und optional eine stumme 3–5-s-Probe). Keine vollständigen Videos, keine TTS, keine Credits, keine Änderung alter Produktionen, kein Merge. 09E erst nach Review. Danach Phase 08 mit einem inhaltsgetriebenen Bild-/Bewegungsplan statt festem Kamerawechsel- oder Szenenquotensystem.
+
+### 09D, 23.12.2026
+
+Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Alles steht in `docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`. Aktive Regeln, Prüfer, `src/` und Produktionen sind unverändert.
+
+- **Identität:** kurze Grundlage ohne Pflichtmerkmale, technische Anforderungen und kreative Empfehlungen getrennt.
+- **Alte Regeln:** Liste mit Vorschlag je Stelle, auch für harte Prüfungen in `short.mjs`, `geruest.mjs` und `welt_woche.py`.
+- **Langvideo:** drei zusammenhängende Bilder mit echten Bundesbank-Zahlen, Vergleich mit „schlicht“ bei gleicher Aussage, eine stumme Probe von 5 s. Empfehlung: „schlicht“ behalten, V2-Szenen an den Verständnisstellen.
+- **Plan für 09E:** vorhandene Bausteine erweitern, keine neue Sammlung, alte Shorts pixelgleich.
+- **Offen:** Langvideo-Richtung, Fotos als Beleg, KI-Bilder, Freigabe für Zeilen in geschützten Dateien.
 
 ## Bearbeitungsreihenfolge
 
