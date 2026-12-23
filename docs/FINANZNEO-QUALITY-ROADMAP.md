@@ -240,8 +240,8 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09A | Bestandsaufnahme und Referenzanalyse | **ABGENOMMEN – Analyse, keine Stilfreigabe** |
 | 09B | Designrichtungen ausarbeiten | **ABGENOMMEN – Entwürfe, keine Stilfreigabe** |
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
-| 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
-| 09D | Auswahl oder Kombination durch Arman | OFFEN, nur auf Auftrag |
+| 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **ABGENOMMEN – V2 als kreative Grundlage für Shorts; Longform offen** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
+| 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | OFFEN, nächster Auftrag |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
 ### 09A, 23.12.2026
@@ -313,6 +313,19 @@ Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Zu beurteilen sind die Bilder
 - **Gebaut:** zwei alte Szenen mit gleicher Aussage neu (Inflation, Geldautomat), drei neue Themen (Aktie, Wirecard, Pizza-Kalkulation), ein Langvideo-Bild (Bank im Querschnitt), zwei stumme Proben mit 4,6 s und 4,9 s.
 - **Einschätzung:** Die alte Welt ist entwicklungsfähig genug. Das Langvideo-Bild ist das schwächste.
 - **Offen:** unabhängiger Blick, ganzer Short in dieser Dichte, Langvideo gegen „schlicht“ bei gleicher Aussage, Korrekturen zu Dividende und Strom.
+
+### Review 09C2 und Armans Urteil, 23.12.2026 (Stand `df9f7fb2`)
+
+**Arman:** Diese Richtung ist deutlich besser und bisher seine bevorzugte. **ChatGPT:** V2 als kreative Grundlage der Shorts abgenommen, keine Freigabe sämtlicher Details, aktiver Produktion oder Longform. Die drei vom Nutzer gezeigten Tafeln und beide im Repo verfügbaren Bewegungs-Kontaktbögen visuell geprüft; die MP4s, Ton und 247 Tests nicht unabhängig geprüft.
+
+- Der Supermarkt und die Regengasse lösen die alte leere Bühne auf; die Figur handelt statt nur neben einem Text zu stehen. Der Hochhausblick und die Pizza von oben zeigen echte visuelle Vielfalt bei wiedererkennbarer Illustration. Weiter so.
+- Pizza: besonders gute Verbindung von Gegenstand und Daten. Beim Abziehen der Stücke, den wechselnden Untertiteln und dem Zähler muss die Zuordnung zeitlich eindeutig sein; Teilbeträge und Zwischensummen auch bei Zwischenframes nachvollziehbar darstellen. Modellrechnung, Rundung, Kostenannahmen und Umsatzsteuerbehandlung klar machen; Rest nicht als Nettogewinn ausgeben.
+- Automat: laut Bildfolge Gebühr bereits vorher sichtbar, später hervorgehoben. Die Geste als Metapher für Gebühr ist verständlich; vor Produktion Datum/Quelle der Gebührenspanne sowie tatsächlichen Ablauf prüfen. Kein pauschales Versprechen aktueller Gebühren. Inflation: Preisindex und Bezugszeitpunkt zur Angabe 79 € angeben, Warenkorb und Einzelpreis klar als Modell.
+- Wirecard-Tresor ist ein Sinnbild für fehlende Gelder auf Treuhandkonten, keine Darstellung eines tatsächlichen Tresorfunds. Vor Veröffentlichung Abschnitt und aktuelles Verfahren prüfen.
+- Handy-Tafel ist simuliert. Quellen klein, einige Bildelemente nahe der rechten UI-Leiste; Smartphone-Ansicht und Quellenzugänglichkeit weiter verbessern. Nicht jede Szene braucht gleichzeitig Beschriftung, große Zahl und Untertitel.
+- Longform-Bank ist noch zu sehr Kinderbuch/Übersichtstafel. Vergleich mit „schlicht“ bei exakt derselben Aussage und zwei bis drei zeitlich aufeinanderfolgenden Erklärzuständen; Longform selbst nicht freigegeben.
+
+**Nächster Auftrag 09D:** kurze flexible Gestaltungsgrundlage statt einer neuen starren Style Bible. Armans ausdrückliches Ziel: eine eigene erweiterbare Welt für *alle* Finanzthemen, jede Szene nach Inhalt individuell. Keine Pflicht für Neon, Kontur, Gesichtsgrundform, Lichtart, Perspektive, Anzahl von Orten/Entfernungen oder bestimmte Animationen; Wiedererkennung und funktionale Lesbarkeit, Quellen, Lizenzierung und korrekte Darstellung sind wichtig. Alte harte Stilprüfungen identifizieren und Änderungen für 09E planen, nicht stillschweigend Produktionsschutz aufheben. Gleiche Aussage Longform als kontrollierter kostenloser Test (maximal drei neue 16:9-Stills und optional eine stumme 3–5-s-Probe). Keine vollständigen Videos, keine TTS, keine Credits, keine Änderung alter Produktionen, kein Merge. 09E erst nach Review. Danach Phase 08 mit einem inhaltsgetriebenen Bild-/Bewegungsplan statt festem Kamerawechsel- oder Szenenquotensystem.
 
 ## Bearbeitungsreihenfolge
 
