@@ -434,6 +434,16 @@ Zu beurteilen ist `docs/FINANZNEO-VIELFALT-PHASE-18.md`. Kein Video, keine Stimm
 - **Kleiner bestätigter Randfall:** Ein aktuelles Skript nur mit Kopfzeilen (z. B. frisch angelegter Entwurf) lässt `skript_woche.py` beim Schluss mit IndexError abbrechen, obwohl andere Skripte vorhanden sind. Mit originalem Modul lokal nachgestellt. Bei nächster Änderung kurz korrigieren: solche Entwürfe überspringen, verständlich melden, bei zu wenigen auswertbaren Skripten regulär als Hinweis enden, Regression mit leerem Entwurf und gültigen Skripten. Reale Eingabefehler dürfen weiterhin sichtbar sein. `short.mjs` stoppt deshalb nicht; kein eigener Korrekturzyklus nötig. `welt_woche.py` scannt nur direkt liegende TSX und statische Namen; getrennte/nestende Szenen und dynamische Props können fehlen. Diese Grenze benennen, keine komplexe Semantikanalyse bauen.
 - **Phase 10:** Bestehenden V2-/Motion-Code erst inventarisieren, nützliche Primitive erweitern statt duplizieren. Priorität Menge/Verbindung, danach lebende Rechnung/Zustandswechsel. Gewicht und Maßstab nach Bedarf und nachgewiesener Qualität; kein Zwang alle sechs abzuhaken. Daten/logische Zustände getrennt von frei gestaltbarem Aussehen; Geldsummen, Anteile, Objekt-Identität, Richtung/Einheiten und Skala bleiben korrekt. Framebasierte deterministische Bewegung ohne Laufzeit-Zufall, stabile Zwischenzustände, negative/Null-/Grenzwerte und Layouts testen. Keine voreingestellte Welt, Figuren, Neon, Farbpalette oder Kamerabewegung, keine feste Grafik je Thema. Pro fertiggestelltem Werkzeug kleine Kontrollbildfolge, sinnvoll in zwei verschiedenen Themen/Szenen demonstrieren (Proben kombinierbar, keine vollständigen Videos). Mobile Lesbarkeit und Longform-Anwendbarkeit prüfen. Kleine Sandbox, keine aktiven Compositions/Altproduktionen ändern, keine TTS, Credits, neue Pakete ohne belegten Bedarf oder Merge. Weiter mit 11 nach Review. Figurenspiel in 11, komplexe Daten/Belege in 13, Schnitt/Kamera in 14 und Ton in 15 belassen. Phase 21 bleibt ausdrücklich freigabepflichtig.
 
+### 10, 23.12.2026
+
+Zu beurteilen ist `docs/FINANZNEO-MOTION-PHASE-10.md` mit den Tafeln in `docs/bilder/phase-10/`. Kein Video, keine Stimme, keine Credits, keine alte Produktion und keine geschützte Datei geändert.
+
+- Vier Werkzeuge unter `src/v2/`: Menge, Verbindung, Lebende Rechnung, Zustandswechsel. Sie liefern Orte, Beträge und Zustände, kein Aussehen. Bedienung in `docs/V2-WERKZEUGE.md`.
+- Sieben stumme Bildproben mit sieben Themen in sieben Welten, vier hochkant und drei quer, dazu ein technisches Prüfblatt.
+- 20 neue Tests, darunter: kein Cent geht verloren, die Summe der Teile stimmt, jedes Ding behält seine Nummer, gleiche Zeit gibt das gleiche Bild.
+- Der Fehler aus Phase 18 ist behoben: Leere Entwürfe werden im Wochenvergleich übersprungen und genannt.
+- Verschoben: Stapeln, Kippen und Zusammendrücken. Keine Probe brauchte sie.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -453,7 +463,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
 | 08 | Visuelle Regie und Storyboard: **ABGENOMMEN – Regiekonzept, keine Produktionsfreigabe** (`docs/FINANZNEO-VISUELLE-REGIE-PHASE-08.md`) | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
-| 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt; Rangliste mit sechs Werkzeugen in `docs/FINANZNEO-VIELFALT-PHASE-18.md`, Abschnitt 6 | `src/shorts/bewegung.tsx` |
+| 10 | Motion-Graphics-Bibliothek: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-MOTION-PHASE-10.md`) | vier Werkzeuge, noch in keinem ganzen Video erprobt; Stapeln und Kippen fehlen | `src/v2/menge.tsx`, `verbindung.tsx`, `rechnung.tsx`, `wandel.tsx` |
 | 11 | Individuelle Animationen und Metaphern | kein Kriterium, wann eine Metapher trägt | `docs/FINANZNEO-SHORTS-STIL.md` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |

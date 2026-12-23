@@ -1,6 +1,6 @@
 # V2-Werkzeuge: Übersicht
 
-Handwerk zum Zeichnen eigener Welten, für Shorts und Langvideos. **Keine Vorlagen:** Farbe, Kontur, Licht und Proportion kommen immer vom Video. Was hier fehlt, darf jedes Video selbst zeichnen. Beispiele ansehen: `docs/bilder/phase-09e/` (nicht abschreiben).
+Handwerk zum Zeichnen eigener Welten, für Shorts und Langvideos. **Keine Vorlagen:** Farbe, Kontur, Licht und Proportion kommen immer vom Video. Was hier fehlt, darf jedes Video selbst zeichnen. Beispiele ansehen: `docs/bilder/phase-09e/` und `docs/bilder/phase-10/` (nicht abschreiben).
 
 | Datei | Werkzeuge |
 |---|---|
@@ -9,6 +9,36 @@ Handwerk zum Zeichnen eigener Welten, für Shorts und Langvideos. **Keine Vorlag
 | `src/v2/figur.tsx` | `Hand` mit beweglichen Fingern und Gegenstand dazwischen, `Figur` mit Körpermaßen und Gelenken, `zielL`/`zielR` (Hand erreicht einen Punkt), `gang()` (Standfuß rutscht nicht, auch geduckt), `scheitel()` (passt sie unter die Decke?) |
 | `src/v2/raum.tsx` | `Quader` in jeder Ansicht, `aufFlaeche` (Fenster und Schilder auf schrägen Wänden), `Querschnitt` (Kammern maßstäblich, Umriss frei), `Papier` (entfaltet sich), `Marker` |
 | `src/v2/rechnen.ts` | `skala`, `ablesen` (ein Wert für Figur, Linie, Kurve, Zahl), `flaecheAus`, `anteile`, `fuellhoehe`, `verwandle` (Form wird Form), `gelenk`, `zentral`/`schraeg`/`vonOben`, `fahrt` (Kamera mit Tiefe) |
+
+**Bewegungswerkzeuge (Phase 10).** Sie liefern Orte, Zustände und Beträge zum Zeitpunkt t. Was dort zu sehen ist, zeichnet das Video.
+
+| Datei | Werkzeuge |
+|---|---|
+| `src/v2/menge.tsx` | Plätze: `raster` (auch unordentlich), `haufen`, `ringe`, `inForm` (in jedem Umriss). `gruppiere` (aufteilen, zusammenführen), `zaehle` (Anteile als ganze Dinge), `bewege` (Zustand wird Zustand, jedes Ding behält seine Nummer), `hervor`, `Menge` und `punkte` (Zeichnen), `auslese` (Zufallsmodell) |
+| `src/v2/verbindung.tsx` | Linien: `weich`, `bogen`, `strecke`, `bandform`. Körper: `kabel` (feste Länge, wird straff), `traege` (schwingt nach), `schleppe` (läuft einem Kopf hinterher), `reisse`. Fluss: `pakete`, `takt`, `abprall`, `teileStrom` (Breite = Betrag). Daran befestigt: `An`, `Bandschrift` |
+| `src/v2/rechnung.tsx` | `cent`, `euro`, `buche` (Geld wandert zwischen Konten), `posten` (Liste wächst und schrumpft), `Ziffern` (Zählwerk) |
+| `src/v2/wandel.tsx` | `Verblassen` (grau, einfarbig, nur Umriss), `kante` und `flecken` (Masken für `Uebergang`), `schnitte` (nach Werten), `scherben`, `Zerlegt` |
+| `src/v2/rechnen.ts` | dazu: `zufall` (fest, je Kennung gleich), `verteile` (Summe stimmt immer), `seiteFuer` (Fläche und Volumen ehrlich vergrößern) |
+
+```tsx
+// 200 Dinge gehen in zwei Gruppen. Karten, Häuser oder Menschen: teil() entscheidet
+const {gruppe} = zaehle([70, 30], 200), a = stelle(haufen(200, 24, [540, 900]));
+const b = stelle(gruppiere(gruppe, (g, n) => haufen(n, 24, [g ? 820 : 300, 900]), a.map((d) => d.p)));
+<Menge z={bewege(a, b, k)} teil={(i) => <MeinDing i={i} />} />
+// Geld wandert in 10 Scheinen, Kontostand und Bild kommen aus derselben Rechnung
+const s = buche({lohn: cent(2400), miete: 0}, [{t: 1, dauer: 2, von: 'lohn', nach: 'miete', betrag: cent(900), stueck: 10}], t);
+s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
+```
+
+- Ein Ding, das verschwindet, bekommt `o: 0`. Es wird nie aus der Liste gelöscht, sonst springen die anderen.
+- Zustände, `inForm`, `flecken` und `verwandle` einmal vor der Szene berechnen (oder `useMemo`), nicht in jedem Bild.
+- `zaehle().verloren` nicht leer? Dann verschwindet ein kleiner Anteil im Bild: mehr Dinge nehmen oder es sagen.
+- `auslese`: `uebrig` ist ein einzelner gewürfelter Durchlauf, `erwartet` der Durchschnitt vieler. Beides getrennt beschriften. Über echte Fonds sagt das Modell nichts.
+- Laufende Beträge ohne Cent anzeigen? Erst auf ganze Euro runden, dann den Rest ausrechnen. Sonst fehlt im Zwischenbild ein Euro.
+- `buche` bricht ab, wenn ein Konto ungewollt ins Minus fällt. Gewollt (Dispo): Kontoname in `minus`.
+- `flecken` mit Rand: `<Uebergang randAussen …>`, sonst kreuzen sich die Ränder.
+- `scherben` sind verschieden groß und nie als Anteile zu lesen. Für Anteile `schnitte`.
+- `Menge` ist mit 1.000 gezeichneten Menschen geprüft. Für mehrere tausend `punkte()` als ein Pfad je Farbe.
 
 ## Gut zu wissen
 - `Stil` umschließt eine Szene: `<Stil kontur={null} licht={[-40, 0]}>`. Eine einzelne Form darf abweichen.
