@@ -67,7 +67,7 @@ Keine Münze als Held. Kleine Münzen gibt es nur in Bild 6, dort sind sie der g
 | 2 Automat | Gebühr 1,95 bis 6 € | eine Hand gibt, die andere fordert | wie Original |
 | 3 Aktie | ein Anteil von 1.000 | genau 1.000 Fenster gezeichnet, eines leuchtet | Modell |
 | 4 Wirecard | 1,9 Mrd. € fehlen | Blick aus dem leeren Tresor | [bpb](https://www.bpb.de/kurz-knapp/hintergrund-aktuell/562462/der-wirecard-skandal-und-die-bafin/); Sinnbild, es ging um Treuhandkonten |
-| 5 Pizza | von 20 € bleiben 1,30 € | Stückgröße entspricht dem Betrag | Beispielrechnung |
+| 5 Pizza | von 20 € bleiben 1,30 € | Stückgröße entspricht dem Betrag | Beispielrechnung; 7 % auf Speisen seit 1.1.2026, Getränke 19 % ([IHK Dresden](https://www.ihk.de/dresden/servicenavigation/presse-publikationen/meldungen/dauerhafte-steuersenkung-auf-speisen-seit-1-januar-in-kraft-6929266)) |
 | 6 Bank (16:9) | Bank lebt vom Zinsunterschied | Querschnitt, Rohr wird von 4 € zu 1 € dünner | Modellrechnung |
 
 Punkte aus dem Review: Budget bleibt konstant und Stückpreis steigt (Bild 1). Die Alt/Neu-Tafel vergleicht dieselbe Aussage mit fertigem Untertitel und Quelle. Nur freie Schrift (Inter, OFL). Dividende und Strom wurden nicht wieder verwendet, ihre Korrekturen bleiben offen. „Schlicht“ bleibt eigener Maßstab für Langvideos. Farbfeld, Druckwerkstatt und Modelltisch brachten in keiner der sechs Szenen einen Vorteil und wurden weggelassen.
