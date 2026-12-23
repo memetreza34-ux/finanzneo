@@ -397,6 +397,14 @@ Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Alle gemeldeten Fälle wurden
 - Sichtprüfung am echten V2-Film, Quellen-/Rechtewahrheit und vollständige Longform-Schlussprüfung offen. Zu Phase 19 auch prüfen, ob eine Änderung des Inhalts von `quellen.md` (nicht nur der Zeiten) die Sichtfreigabe invalidieren sollte. Keine neue Korrekturschleife für diese bekannte Grenze jetzt.
 - Phase 08 als nächstes: ein konkretes Short-Konzept und ein Longform-Konzept aus dem recherchierten Themen-/Skriptbestand auswählen; Quellenlücken offen markieren. Aus gesprochenen Sinnabschnitten eine zusammenhängende visuelle Handlung entwickeln (Aussage, Vorher/Nachher, sichtbare Mechanik, Schnitt/Kamera, Text/Beleg, geplante Tonereignisse, keine TTS). Für Longform Kapitelbogen plus eine vertiefte Beispielsequenz. Kleine, kostenlose Standbildfolgen mit bestehenden V2-Mitteln, kein vollständiger Film, keine Credits. Kein Zwang zu drei Welten, Figuren, Kamerawechseln, Anzahl von Szenen oder Effekten. Zeit-/Aufwandsabschätzung und Wiederholungsrisiken dokumentieren. Keine neuen großen Bibliotheken; konkrete fehlende Werkzeuge für 10/11/13/14 sammeln.
 
+### 08, 23.12.2026
+Zu beurteilen ist `docs/FINANZNEO-VISUELLE-REGIE-PHASE-08.md` mit zwei Standbildfolgen (`docs/bilder/phase-08/`, Code `sandbox/regie-08/`). Kein Video, keine Stimme, keine Credits, keine alte Produktion geändert.
+
+- **Befund:** Die Shorts sind nicht zu ruhig, sie verändern zu wenig. 16 von 16 haben denselben Bildaufbau und denselben Szenenwechsel, in keinem fährt eine Kamera. Von 237 großen Wort-Einblendungen werden 166 (70 %) auch gesprochen. Die Langvideos sind zu über 90 % weiße Fläche mit Schlagwort und Symbol.
+- **Short-Konzept T16 „Das Erbe, das keiner will“:** Schlüsselbund mit Schuldenband wandert durch ein Familienfoto, acht Bilder. Vier Gesetzesbelege in `recherche/T16.md` ergänzt.
+- **Langvideo-Konzept T21 „Warum schaltet keiner ab?“:** fünf Stationen eines Preises, Sequenz „Das Dach“ in sechs Bildern.
+- **Offen:** Stummtest mit einem fremden Zuschauer, bundesweite Fachquelle zur Haftung des Staates, Neustartkosten, echter Preisverlauf, Aufwand einer ganzen Animation.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -415,7 +423,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
-| 08 | Visuelle Regie und Storyboard | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
+| 08 | Visuelle Regie und Storyboard: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-VISUELLE-REGIE-PHASE-08.md`) | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
 | 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt | `src/shorts/bewegung.tsx` |
 | 11 | Individuelle Animationen und Metaphern | kein Kriterium, wann eine Metapher trägt | `docs/FINANZNEO-SHORTS-STIL.md` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
