@@ -452,6 +452,15 @@ Zu beurteilen ist `docs/FINANZNEO-MOTION-PHASE-10.md` mit den Tafeln in `docs/bi
 - Vier Werkzeuge bleiben gerade deshalb wertvoll, weil sie Bewegungs-/Rechenzustände vom Aussehen trennen. Die Werkzeuge mit den tatsächlich bevorzugten V2-Bildern nutzen. Vor Produktion: Zahlen in Bewegungsphasen eindeutig lesbar (Ziffernrollen teils kein gültiger Stand); bei Münzwurfmodell Erwartungen und einen Durchlauf trennen, nächste Runde/Simulation kann auch gleich enden, Zufall im Modell belegt nichts über tatsächliche Fondsleistung. Quellen/Beispielkennzeichnung wie bisher. Kontostände/Werttreue bei Verwendung prüfen; keine pauschale Behauptung, dass alle denkbaren Inputs abgedeckt sind.
 - **Phase 11:** Individuelle Animation und Metapher anhand weniger Ausschnitte aus der bevorzugten V2-Welt; bestehende 09C2/08-Motive als optische Referenz, nicht zwingend jedes Video remake. Besonders Schlüsselübergabe aus T16 (Hand/Griff, Blick, Schulter, Schwerpunkt, Fußkontakt, Band), Geldautomat oder Pizza (Gegenstände sinnhaft handeln, Reaktion, Kontakt) sind geeignete Proben. Neue Bewegungsbausteine nur bei realem Bedarf. Zweite sachlich andere Anwendung, gern in 16:9, um Übertragbarkeit zu zeigen. Anfang/Mitte/Ende und Kontakt-/Übergabeframes zeigen, Lesbarkeit und Kontinuität prüfen. Optionaler Stummtest der Metapher mit unvoreingenommener Person, sonst als offen dokumentieren. Keine Pflicht für Figuren oder Emotion/realistische Physik in jeder Szene. Keine komplette Produktion/TTS/Credits, kein Merge. Phase 13 nach Prüfung; Kamera/Schnitt bleibt 14, Ton 15. T16/T21-Faktenlücken bleiben vor Produktion zu schließen.
 
+## Phase 11: Figuren und Handlungen in der V2-Welt
+
+**UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (23.12.2026). Bericht: `docs/FINANZNEO-FIGUREN-PHASE-11.md`, Bildfolgen: `docs/bilder/phase-11/`.
+
+- Bildwelt aus 09C2 beibehalten, kein Stilwechsel. Verbessert sind Körper, Griff, Gewicht und Reaktion.
+- Neu: `src/v2/leib.tsx` und `src/v2/spiel.ts`, 11 Tests. `Figur` und bestehende Produktionen unverändert, keine neuen Pakete.
+- Drei stumme Proben: Schlüssel mit Schuldenband, Geldautomat, Ratenkauf (quer).
+- Offen: Stummtest mit unbeteiligter Person, reichere Kleidung, Sitzen und Profil.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -472,7 +481,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 |---|---|---|---|
 | 08 | Visuelle Regie und Storyboard: **ABGENOMMEN – Regiekonzept, keine Produktionsfreigabe** (`docs/FINANZNEO-VISUELLE-REGIE-PHASE-08.md`) | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
 | 10 | Motion-Graphics-Bibliothek: **ABGENOMMEN – technische Werkzeuge, Proben keine Stilfreigabe** (`docs/FINANZNEO-MOTION-PHASE-10.md`) | vier Werkzeuge, noch in keinem ganzen Video erprobt; Stapeln und Kippen fehlen | `src/v2/menge.tsx`, `verbindung.tsx`, `rechnung.tsx`, `wandel.tsx` |
-| 11 | Individuelle Animationen und Metaphern | kein Kriterium, wann eine Metapher trägt | `docs/FINANZNEO-SHORTS-STIL.md` |
+| 11 | Individuelle Animationen und Metaphern: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-FIGUREN-PHASE-11.md`) | Körper und Übergaben gelöst; Stummtest fehlt, Kleidung noch schlicht | `src/v2/leib.tsx`, `src/v2/spiel.ts` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |

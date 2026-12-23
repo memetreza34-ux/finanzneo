@@ -40,6 +40,18 @@ s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
 - `scherben` sind verschieden groß und nie als Anteile zu lesen. Für Anteile `schnitte`.
 - `Menge` ist mit 1.000 gezeichneten Menschen geprüft. Für mehrere tausend `punkte()` als ein Pfad je Farbe.
 
+**Körper und Handlung (Phase 11).** Für Figuren, die greifen, tragen, ziehen, übergeben oder gehen. `Figur` bleibt für bestehende Szenen. Bevorzugter Look für V2 ist die Welt aus Phase 09C2 (`docs/bilder/phase-09c2/`), `Leib` ist darauf eingestellt.
+
+| Datei | Werkzeuge |
+|---|---|
+| `src/v2/leib.tsx` | `Leib` (Körper aus Maßen, Kleidung, Haltung), `leib()` (Gelenke; `hand.l.fehlt` sagt, wie weit die Hand am Ziel vorbeigeht), `ausgleich` (lehnt gegen Zug und Last), `schreite` (gehen), `armlaenge` |
+| `src/v2/spiel.ts` | `reaktion`, `schwung`, `uebergabe`, `faellt`, `stapel`, `auf` |
+
+- `zL`/`zR` sind Bildpunkte: Dort liegt die Handfläche. `haeltL`/`haeltR` zeichnet den Gegenstand zwischen Finger und Daumen.
+- Liegt etwas zwischen Körper und Arm (Theke, Paket): `ohneArme` und danach dieselbe Figur mit `nur="L"` oder `nur="R"`.
+- `ausgleich` braucht kleine Werte: 0.1 ist deutlicher Zug, 0.4 schwere Last. `haelt: false` heißt, die Figur müsste umfallen oder einen Schritt machen.
+- Unterschiedliche Menschen über die Maße (`k`): Größe, Kopf, Bauch, Schulter, Beinlänge. Nicht nur über die Farbe.
+
 ## Gut zu wissen
 - `Stil` umschließt eine Szene: `<Stil kontur={null} licht={[-40, 0]}>`. Eine einzelne Form darf abweichen.
 - `MIENEN`, `GRIFFE`, `POSEN` sind Startpunkte. Eigene Werte sind normale Objekte: `{...POSEN.steht, neig: 12}`.
