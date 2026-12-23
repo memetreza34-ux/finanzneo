@@ -388,6 +388,15 @@ Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Alle gemeldeten Fälle wurden
 - **Grenzen:** Kontrast, Überdeckung und berechnete Lagen erkennt nur, wer hinsieht. Das Werkzeug weiß nicht, ob jemand wirklich hingesehen hat und ob ein Rechte-Eintrag wahr ist. Der Ablauf am Film lief bisher nur mit einem künstlichen Testbild, noch nicht mit einem echten V2-Short.
 - **Offen für 16/19:** Gerüst und gesammelte Schlussprüfung für Langvideos.
 
+### Review ChatGPT zu 09E1, 23.12.2026 (Stand `45bc68c3`)
+
+**09E/09E1 abgenommen für Weiterarbeit an Phase 08, keine Produktionsfreigabe.** GitHub-Compare gegen `03e97fc3`: nur Regeln, Prüfer, Tests und Dokumentation; kein Bildcode/Produktionsasset verändert. Die beiden früheren Medien-Gegenproben mit aktuellem Originalmodul in Node wiederholt: fehlender Nachweis bei `beleg-fremdfoto.jpg` und mehrdeutiger Dateiname werden jetzt abgewiesen, eindeutiger Nachweis akzeptiert. Mit Original-`film.mjs` bestätigt: Änderung des Filmhashes oder der Quellenzeiten ändert die Filmmarke. Bildcode-Korrekturen gelesen (AST statt Tag-Regex), nicht lokal ausgeführt, da TypeScript-Abhängigkeit fehlt. 324 Tests und 28 Renderbilder nicht unabhängig vollständig wiederholt.
+
+- Langvideo-Stil und `START-HIER.md` korrigiert: Darstellungsformen frei kombinierbar.
+- Renderwiederholung ist Diagnose, kein Beweis, dass jede Abweichung rendererbedingt ist. Ersten abweichenden Stand/Wiederholungen für spätere QA erhalten; bei künftig geänderter Bildlogik nicht automatisch anhand eines passenden Wiederholungsrenders abnehmen. Ursache der Schwankung bleibt offen.
+- Sichtprüfung am echten V2-Film, Quellen-/Rechtewahrheit und vollständige Longform-Schlussprüfung offen. Zu Phase 19 auch prüfen, ob eine Änderung des Inhalts von `quellen.md` (nicht nur der Zeiten) die Sichtfreigabe invalidieren sollte. Keine neue Korrekturschleife für diese bekannte Grenze jetzt.
+- Phase 08 als nächstes: ein konkretes Short-Konzept und ein Longform-Konzept aus dem recherchierten Themen-/Skriptbestand auswählen; Quellenlücken offen markieren. Aus gesprochenen Sinnabschnitten eine zusammenhängende visuelle Handlung entwickeln (Aussage, Vorher/Nachher, sichtbare Mechanik, Schnitt/Kamera, Text/Beleg, geplante Tonereignisse, keine TTS). Für Longform Kapitelbogen plus eine vertiefte Beispielsequenz. Kleine, kostenlose Standbildfolgen mit bestehenden V2-Mitteln, kein vollständiger Film, keine Credits. Kein Zwang zu drei Welten, Figuren, Kamerawechseln, Anzahl von Szenen oder Effekten. Zeit-/Aufwandsabschätzung und Wiederholungsrisiken dokumentieren. Keine neuen großen Bibliotheken; konkrete fehlende Werkzeuge für 10/11/13/14 sammeln.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
