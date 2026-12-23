@@ -8,9 +8,9 @@ Grundlage für neue Shorts. Jedes Video bekommt seine eigene Welt aus seiner Ges
 - Jede Quelle im Bild nennt ihre Aussage: `<Quelle … beleg="A1">`.
 - Schrift ist auf dem Handy lesbar und liegt nicht unter den App-Knöpfen (oben 200, unten 1570). Text überlappt nichts, was man lesen muss.
 - Fotos, Archivbilder und Clips nur mit erkennbarem Mehrwert und Eintrag unter „Medienrechte“ (`docs/FAKTEN.md`). Nachgestellte Papiere sind als nachgestellt erkennbar. KI-Bilder sind noch nicht freigegeben (erst Phase 12).
-- Kanalstimme, Untertitel im Takt, 1080×1920, 30 Bilder/s, keine Emojis.
+- Kanalstimme, Untertitel im Takt, 1080×1920, 30 Bilder/s.
 
-**Frei, pro Video entschieden:** Ort, Bühne und Bildaufteilung, Farbe und Licht, Kontur (auch keine), Neon-Linie, Figuren und Gesichter, Diagramme, Kamera, Übergänge, Zahl der Orte, Gegenstände und Animationen, Titelzeile. Bedeutet eine Farbe etwas (Gewinn, Verlust), bleibt sie im selben Video dabei.
+**Frei, pro Video entschieden:** Ort, Bühne und Bildaufteilung, Farbe und Licht, Kontur (auch keine), Neon-Linie, Figuren und Gesichter, Diagramme, Kamera, Übergänge, Zahl der Orte, Gegenstände und Animationen, Titelzeile. Verschiedene Darstellungsformen dürfen sich in einem Video verbinden. Emojis mag Arman nicht, sie sind ein Hinweis, kein Fehler. Bedeutet eine Farbe etwas (Gewinn, Verlust), bleibt sie im selben Video dabei.
 
 **Gute Fragen, keine Pflicht:** Ist im ersten Bild klar, worum es geht? Zeigt das Bild die Aussage, ohne dass man deuten muss? Sieht es anders aus als die letzten fünf Shorts? Würde ein echter Ausschnitt der Quelle helfen? Bewegt sich etwas, weil es etwas erklärt?
 

@@ -9,7 +9,7 @@
       "name": "Short 9:16, freie V2-Welt oder klassisch Mix 2D",
       "quelle": "docs/SHORTS-ANLEITUNG.md",
       "regeln": ["docs/FINANZNEO-SHORTS-STIL.md", "docs/FINANZNEO-SKRIPT-UND-STIMME.md"],
-      "code": ["scripts/kanal/short.mjs", "src/shorts/kern.tsx", "src/shorts/welt.tsx", "src/shorts/figuren.tsx", "src/shorts/bewegung.tsx", "src/v2/form.tsx", "src/v2/rechnen.ts", "scripts/kanal/szenen.mjs", "scripts/kanal/medien.mjs"],
+      "code": ["scripts/kanal/short.mjs", "src/shorts/kern.tsx", "src/shorts/welt.tsx", "src/shorts/figuren.tsx", "src/shorts/bewegung.tsx", "src/v2/form.tsx", "src/v2/rechnen.ts", "scripts/kanal/szenen.mjs", "scripts/kanal/medien.mjs", "scripts/kanal/film.mjs"],
       "pruefung": "node scripts/kanal/short.mjs pruefen <slug>"
     },
     "langvideo": {

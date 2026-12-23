@@ -4,6 +4,6 @@ Für jedes neue Langvideo gilt zuerst `docs/LANGVIDEO-STIL.md` (V2 als freie Wel
 
 Für neue Langvideos **nicht** anwenden: Flow-Bilder, Bildmix-Vertrag, 3 Phasen, Motion-Seal, Opus-Monopol aus `docs/MOTION-AUTHORSHIP-CLAUDE-OPUS.md`.
 
-Eine Form trägt das ganze Video. Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
+Formen dürfen im Video wechseln, müssen aber nicht. Shorts: `docs/SHORTS-ANLEITUNG.md`. Rangfolge: `PRODUKTION.md`.
 
 Weiter gültig für alle: nie auf `main`, kein Merge, kein Force-Push, nichts löschen, keine Prüfung abschwächen, alte Videos nicht ändern, nur die Kanalstimme, nicht veröffentlichen.

@@ -2,17 +2,17 @@
 
 **Für jeden Agenten** (Claude, Codex, Antigravity, Gemini). Jeder darf neue Langvideos komplett bauen, auch die Animation (Arman, 27.11.2026). Für neue Langvideos gilt diese Datei **vor** den älteren Regeln (Flow-Bilder, Bildmix-Vertrag, 3 Phasen, Motion-Seal, Opus-Monopol).
 
-## Zwei Darstellungsformen (Arman, 23.12.2026)
+## Darstellungsformen, frei kombinierbar (Arman, 23.12.2026)
 | Form | Aussehen | Wann |
 |---|---|---|
 | **V2** | gezeichnete oder datenbasierte Welt, eigene Orte, auf Wunsch Figuren und Gesichter, Fotos und Archivbilder mit Rechtenachweis | Grundlage, wird weiterentwickelt. Werkzeuge: `docs/V2-WERKZEUGE.md`, Entwürfe: `docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md` |
 | **schlicht** | weiße Fläche, große Wörter und Zahlen, 2D-Bilder, Diagramme, echte Belege | optional, wenn Ruhe und Lesbarkeit mehr helfen als eine Welt. Bausteine unten, unverändert |
 
-Die Wahl trifft die Geschichte. Eine Form trägt das ganze Video, nicht jedes Video wechselt hin und her. Für beide gilt fest: richtige Zahlen und Maße, Quelle mit Stand, lesbare Schrift, Rechte für Fotos (`docs/FAKTEN.md`), Kanalstimme, 1920×1080 mit 30 Bildern/s.
+Die Wahl trifft die Geschichte, Szene für Szene. Ein Video darf in einer Form bleiben oder mehrere verbinden, etwa eine gezeichnete Welt, eine ruhige Zahlenfolie und ein Archivfoto. Ein Wechsel ist weder Pflicht noch verboten. Er ist gut, wenn die Aussage dadurch klarer wird und der Zuschauer den Faden behält. Fest ist nur: richtige Zahlen und Maße, Quelle mit Stand, lesbare Schrift, Rechte für Fotos (`docs/FAKTEN.md`), Kanalstimme, 1920×1080 mit 30 Bildern/s.
 Bis 23.12.2026 war „schlicht“ Pflicht und Figuren waren in Langvideos verboten.
 
 ## Grundsatz für „schlicht“
-Sehr einfach wie Finanzbär, aber mit guter Bewegung: weiße Fläche, große Wörter und Zahlen, schlichte 2D-Bilder, Diagramme, echte Belege. In dieser Form ohne Figuren, Gesichter und Landschaft, sonst verliert sie ihre Ruhe.
+Sehr einfach wie Finanzbär, aber mit guter Bewegung: weiße Fläche, große Wörter und Zahlen, schlichte 2D-Bilder, Diagramme, echte Belege. Diese Folien leben von ihrer Ruhe, deshalb stehen sie meist ohne Figuren und Landschaft. Szenen davor und danach dürfen anders aussehen.
 
 ## Bausteine für „schlicht“ (`src/langvideo/schlicht.tsx`, importieren, nicht kopieren)
 | Baustein | Wofür |
@@ -40,7 +40,7 @@ Ergebnis: `_stimme/voiceover.wav` und `youtube/<projekt>/timing.json` (Wortzeite
 2. Geschichte: Bauplan nach `docs/STORYTELLING.md`, „Im Langvideo“. Zwischen je zwei Kapiteln steht „und deshalb“ oder „aber dann“, sonst ist es eine Liste. Das Versprechen des Einstiegs wird zuerst weitergeführt, nicht vertagt. Skript `youtube/<projekt>/_stimme/1-script/script.txt`: eine Zeile = ein Bildtakt, Leerzeile = Sinnabschnitt, `||` = Pause vor Pointe, Kapitelnummern sprechen nur bei einer echten Liste („8 Änderungen“, dann „Kapitel eins: …“ als eigene Zeile). Bei einer zusammenhängenden Geschichte reicht die Nummer im Bild. Schreiben nach den acht Schritten in `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, mit demselben Kopf. Danach `python3 scripts/kanal/skript_pruefen.py <script.txt>` (erkennt Langvideos am Pfad).
 3. Stimme (siehe oben), währenddessen Folien bauen. `stimme.py` prüft zuerst die Fakten und spricht nicht, solange ein harter Fehler offen ist.
 4. `youtube/<projekt>/Video.tsx`: Zeiten nur aus `timing.json`, nie geschätzt. In „schlicht“ je Zeile eine Folie oder ein Schritt in einer Folie, in V2 frei. Nie eine leere Fläche ohne Absicht. Werden Daten zur Form, lesen Figur, Messlinie, Kurve und Zahl denselben Wert ab (`ablesen()`). In `src/root/YouTubeCompositions.tsx` als 1920×1080, 30 fps eintragen.
-5. Vorschau: Standbilder mit `--scale=0.25`, Kontaktbogen wirklich als Bild ansehen. Dann voller Render mit `TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp npx remotion render …` nach `youtube/<projekt>/export/`, danach `scripts/kanal/pruefen.sh <video.mp4> out/<projekt>-pruefung`. Zum Schluss `node scripts/kanal/fakten.mjs youtube/<projekt> --bild --links` und die Sichtprüfung aus `docs/FAKTEN.md`. Ohne ✓ keine Abgabe.
+5. Vorschau: Standbilder mit `--scale=0.25`, Kontaktbogen wirklich als Bild ansehen. Dann voller Render mit `TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp npx remotion render …` nach `youtube/<projekt>/export/`, danach `scripts/kanal/pruefen.sh <video.mp4> out/<projekt>-pruefung`. Zum Schluss die Sichtprüfung am fertigen Film nach `docs/FAKTEN.md` (`--sicht`, ansehen, `--gesehen "Name"`), dann `node scripts/kanal/fakten.mjs youtube/<projekt> --bild --links`. Ohne ✓ keine Abgabe.
 6. Thumbnail (`Cover.tsx`): ein starkes Motiv, wenige Wörter, klein noch lesbar. Aussehen frei.
 7. Arman MP4 und Thumbnail zeigen. Nicht veröffentlichen, nicht mergen; Commit und Push nur, wenn Arman es sagt (Repo ist öffentlich).
 

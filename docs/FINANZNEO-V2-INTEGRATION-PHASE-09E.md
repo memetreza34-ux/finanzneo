@@ -1,5 +1,7 @@
 # Phase 09E: V2 technisch eingebaut (23.12.2026)
 
+> **Korrigiert in 09E1 (23.12.2026):** Rechte je Datei, Sichtprüfung am Film, freie Stilwechsel. Stand: Fahrplan, Abschnitt „09E1“.
+
 > **NACHSCHLAGEWERK.** Analyse oder Zwischenstand, keine Regel. Was gilt: `PRODUKTION.md`.
 
 Auftrag: V2 wird eine freie, erweiterbare Bildwelt für alle Finanzthemen. Werkzeuge statt Schablonen, alte Videos bleiben unverändert. Keine Videos, keine Stimme, keine Credits.
@@ -19,7 +21,7 @@ Auftrag: V2 wird eine freie, erweiterbare Bildwelt für alle Finanzthemen. Werkz
 | Grün, Rot, Amber fest belegt | Bedeutung gilt innerhalb eines Videos | starre Farben erzwangen denselben Look | CONTENT-SCOPE, Shorts-Stil |
 | `bau` verlangt `--ort` | ohne Angabe freies Gerüst | Auswahl aus 10 Orten war die erste Festlegung | `geruest.mjs` |
 | keine Fotos | mit Mehrwert und Rechtenachweis, sonst Stopp | Armans Entscheidung | `medien.mjs`, FAKTEN |
-| Langvideo nur schlicht, Figuren verboten | V2 oder schlicht, eine Form je Video | Armans Entscheidung | LANGVIDEO-STIL, AGENTS, CLAUDE, GEMINI |
+| Langvideo nur schlicht, Figuren verboten | V2 oder schlicht, eine Form je Video | Armans Entscheidung („eine Form je Video“ in 09E1 gestrichen) | LANGVIDEO-STIL, AGENTS, CLAUDE, GEMINI |
 | Thumbnail dunkel, 3–4 Wörter | ein starkes Motiv, klein lesbar | Form frei, Lesbarkeit fest | LANGVIDEO-STIL |
 
 In `AGENTS.md` und `CLAUDE.md` sind nur Stil- und Wegweiserzeilen geändert, die Schutzregeln nicht.
@@ -84,7 +86,7 @@ Die freie Szene gibt es auch als stumme Bewegungsprobe (5 s, nur auf der SSD). B
 ## 8. Empfehlungen für Phase 08
 
 1. Ein Storyboard beginnt mit der Aussage und der sichtbaren Veränderung, nicht mit einem Werkzeug aus der Liste.
-2. Pro Thema drei wirklich verschiedene Welten skizzieren, davon mindestens eine ohne Figur.
+2. Ort, Figur und Darstellungsform aus der Geschichte entwickeln. Mehrere Skizzen oder eine Fassung ohne Figur sind möglich, keine Vorgabe (geändert in 09E1).
 3. Bei Datenbildern vor dem Zeichnen festlegen: Größe, Bezug, Zeitraum, was sichtbar daneben steht.
 4. Licht, Kontur und Farbe als erste Entscheidung im Storyboard festhalten, damit die Startwerte nicht zum neuen Einheitslook werden.
 5. Prüfen, ob ein Foto oder Archivbild mehr zeigt als eine Zeichnung, und die Rechte vor dem Storyboard klären.

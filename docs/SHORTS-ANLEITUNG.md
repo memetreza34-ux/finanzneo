@@ -60,7 +60,7 @@ Vor dem Zeichnen pro Abschnitt fragen: Was ist am Ende dieses Satzes anders zu s
 - **Motive zeichnen:** SVG-Komponente, Nullpunkt Mitte unten, einzelne Teile beweglich über Props. Im klassischen Design: Kontur `F.k` mit 6 px, zwei Schattentöne, höchstens 730 px hoch und 1000 px breit. Bei mehreren Kopien im selben Bild Kennungen mit `useUid()` bilden, sonst greift die falsche Maske.
 - **Zeitpunkte nur aus der Stimme:** `t(zeile, 'wortanfang')`, nie geschätzte Sekunden. Bewegung passiert auf dem Wort.
 - **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Bewegung **erklärt** den Satz. Ruhe ist erlaubt, wenn der Zuschauer gerade etwas liest oder versteht. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
-- **Beleg:** empfohlen, wo er die Aussage stärkt: ein echter Ausschnitt (Gesetz, Behörde, Statistik) als `public/reels/<slug>/beleg-….png`, ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
+- **Beleg:** empfohlen, wo er die Aussage stärkt: ein echter Ausschnitt (Gesetz, Behörde, Statistik) als Datei in `public/reels/<slug>/`, mit Eintrag unter „Medienrechte“ (Lizenz „amtliches Werk“ oder „Zitat“), ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
 - **Daten als Bild:** ein Diagramm ist keine Pflicht. Wenn, dann echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet. Wird eine Form aus Daten gebaut (`src/v2/rechnen.ts`), lesen Figur, Linie, Kurve und Zahl denselben Wert ab. Zinsen mit verschiedenen Laufzeiten sind ein Abstand, keine Gewinnspanne.
 - **Finale:** löst ein, was der Anfang geöffnet hat (Möglichkeiten in `docs/STORYTELLING.md`, „Im Short“). Ein Folge-Satz ist keine Pflicht, und wenn, dann mit eigenem Grund.
 - **Cover:** ein starkes Motiv, wenige Wörter. Muss ohne Ton verständlich sein.
@@ -73,7 +73,7 @@ Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sag
 - [ ] Versteht man jede Szene ohne Ton in einer Sekunde?
 - [ ] Weiß man in jedem Moment, wohin man schauen soll?
 - [ ] Steht alles auf etwas, nichts schwebt oder ist ungewollt abgeschnitten?
-- [ ] Stimmt das Bild mit den Zahlen überein? Die sieben Punkte „Sichtprüfung“ in `docs/FAKTEN.md`, danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`
+- [ ] Stimmt das Bild mit den Zahlen überein? Sichtprüfung am fertigen Film nach `docs/FAKTEN.md` (`--sicht`, ansehen, `--gesehen "Name"`)
 - [ ] Text: keine Tippfehler, Umlaute richtig, nichts ragt über den Rand.
 - [ ] Sieht es anders aus als die letzten fünf Shorts (`reels/STIL-REGISTER.md`)?
 

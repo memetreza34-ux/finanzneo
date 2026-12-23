@@ -11,7 +11,7 @@ Gilt für Shorts und Langvideos. Eine Datei pro Video (`quellen.md`), ein Prüfe
 | 1 Recherche | Agent | Quelle öffnen, lesen, Aussage in `recherche/Txx.md` oder `quellen.md` eintragen |
 | 2 Skript | Agent | `short.mjs neu … --idee T14` übernimmt die Belege. `short.mjs skript` zeigt Fakten und Handwerk zusammen |
 | 3 Stimme | Werkzeug | `stimme.py` spricht erst, wenn kein harter Fehler offen ist (Short und Langvideo) |
-| 4 Bild | Agent | `node scripts/kanal/fakten.mjs <ordner> --bild --links`, dann die Sichtprüfung unten |
+| 4 Bild | Agent | rendern, Sichtprüfung am fertigen Film (unten), dann `node scripts/kanal/fakten.mjs <ordner> --bild --links` |
 | 5 Freigabe | Arman | Video ansehen. Bei den Hinweisen „Einschränkung erkennbar?“ und „nicht geprüft“ selbst urteilen |
 
 Arman trägt nichts ein. Der Agent legt ihm in der Abgabe höchstens drei offene Punkte vor.
@@ -32,6 +32,7 @@ Die Aussage in einem Satz.
 - Grenze: …                      was die Aussage nicht hergibt
 - Gegenquelle: Q2, S. 1          wo es strittig ist
 - Skript: Kernaussage; <Satzstück>  die Kernaussage aus dem Skriptkopf (früher „Regel“, gilt weiter) und das Stück des Satzes, der sie im Video sagt; bei Zahlen nicht nötig
+- Im Bild: 3,2–6,0 s            nach dem Rendern: wann die Quelle im Film zu sehen ist
 ```
 
 Nur eintragen, was die Aussage braucht. **Kern** ist jede Zahl und jede Behauptung, ohne die das Video falsch wäre. Erzählung, Bilder und Übergänge brauchen keinen Beleg.
@@ -86,8 +87,19 @@ Reihenfolge: Gesetz, Behörde, Bundesbank, EZB, Statistikamt, Geschäftsbericht,
 Ausnahme mit Grund: `Zahlen ohne Beleg: 40 € (Kontostand im Bild, frei erfunden)`. Sie steht danach in jedem Bericht.
 Ein Hinweis stoppt, wenn die ehrliche Antwort „Der Zuschauer würde etwas Falsches glauben“ lautet. Das entscheidet ein Mensch oder der Agent, nicht das Werkzeug.
 
-## Sichtprüfung (zwei Minuten, Kontaktbogen)
+## Sichtprüfung am fertigen Film
 
+Ein Bauteil im Code beweist nicht, dass man es sieht. Deshalb zählt nur die gerenderte MP4 in `export/`.
+
+1. Bei jeder geprüften Aussage mit Quelle `- Im Bild: 3,2–6,0 s` eintragen (Sekunden im Film, mindestens 1,5 s).
+2. `node scripts/kanal/fakten.mjs <ordner> --sicht` holt aus der MP4 eine Übersicht und je Aussage zwei große Bilder.
+3. Jedes Bild öffnen und die Liste durchgehen. Bei Bewegung oder Zweifel die Stelle im Film abspielen.
+4. `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`. Wer nichts ansehen kann, trägt nichts ein.
+
+- [ ] Ist jede Quelle wirklich da, lesbar, mit genug Kontrast, unverdeckt und nicht unter den App-Knöpfen?
+- [ ] Gehört sie erkennbar zu der Aussage, die gerade gesagt oder gezeigt wird?
+- [ ] Stimmen die Untertitel mit der Stimme überein, und ist keiner verdeckt oder abgeschnitten?
+- [ ] Zeigt jedes Foto genau das Bild aus seinem Rechte-Eintrag?
 - [ ] Sind Balken, Stapel, Flächen und Münzen so groß wie ihre Zahlen? Doppelt so viel darf nicht viermal so groß aussehen
 - [ ] Beginnt die Achse bei null, oder ist der Ausschnitt beschriftet? Sind Jahre gleich weit auseinander?
 - [ ] Wird Gleiches verglichen: gleiche Größe, gleicher Zeitraum, gleiche Einheit?
@@ -96,9 +108,9 @@ Ein Hinweis stoppt, wenn die ehrliche Antwort „Der Zuschauer würde etwas Fals
 - [ ] Steht „Beispiel“ oder „Rechnung“ dabei, wo wir rechnen?
 - [ ] Sieht etwas Gezeichnetes aus wie ein echtes Dokument? Dann umbauen oder kennzeichnen
 
-Danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`. Der Eintrag gilt für das Skript und alle Dateien, die das Bild bestimmen: Szenen, importierte Bauteile und Daten, genannte Grafiken und Schriften. Ändert sich eine davon, verfällt er. Wer nichts ansehen kann, trägt nichts ein.
+Der Eintrag gilt für diese eine MP4, die „Im Bild“-Zeiten, das Skript und alle Dateien, die das Bild bestimmen: Szenen, importierte Bauteile und Daten, genannte Grafiken und Schriften. Ändert sich eine davon, verfällt er. Auch ein neuer Render verlangt neues Ansehen.
 
-Nicht erfasst sind npm-Pakete, Dateinamen, die erst beim Rendern entstehen, die Eintragung in `src/root` und ob die MP4 aus diesem Stand stammt. `short.mjs pruefen` vergleicht dafür die Änderungszeiten, bei Langvideos ist das Handarbeit.
+Nicht erfasst sind npm-Pakete, Dateinamen, die erst beim Rendern entstehen, und die Eintragung in `src/root`. Ob die MP4 zum Code passt, wird an der Änderungszeit erkannt. Ob wirklich jemand hingesehen hat, kann das Werkzeug nicht wissen.
 
 ## Medienrechte (Pflicht für jedes Foto, Archivbild und jeden Clip)
 
@@ -107,7 +119,7 @@ Seit 23.12.2026 sind echte Fotos erlaubt, wenn sie mehr zeigen als eine Zeichnun
 ```
 ## Medienrechte
 
-### M1 · boerse.jpg
+### M1 · reels/mein-thema/boerse.jpg
 - Urheber: Name, wie er genannt werden will
 - Fundstelle: https://… (Seite der Datei, nicht die Bildersuche)
 - Lizenz: CC BY 4.0
@@ -116,10 +128,12 @@ Seit 23.12.2026 sind echte Fotos erlaubt, wenn sie mehr zeigen als eine Zeichnun
 - Stand: 23.12.2026
 ```
 
-- **Lizenz:** CC0, gemeinfrei, CC BY, CC BY-SA, Pexels, Pixabay, Unsplash, eigene Aufnahme, Agenturlizenz, schriftliche Genehmigung, Pressematerial. NC und ND gehen nicht. Bei den letzten drei zusätzlich `Nachweis:`.
+- **Lizenz:** CC0, gemeinfrei, CC BY, CC BY-SA, Pexels, Pixabay, Unsplash, eigene Aufnahme, Agenturlizenz, schriftliche Genehmigung, Pressematerial. NC und ND gehen nicht. Bei Agentur, Genehmigung und Presse zusätzlich `Nachweis:`.
 - **CC BY** verlangt den Namen im Bild oder in der Caption.
 - **Personen:** „keine“, „nicht erkennbar“, „Einwilligung …“ oder „Zeitgeschichte …“ mit Grund.
-- Ausschnitte der Quelle selbst heißen `beleg-….png` und brauchen nur die Quellenangabe. KI-Bilder sind noch nicht freigegeben.
+- **Datei:** Ein Medium ist sein Pfad unter `public/`. Der bloße Name reicht nur, solange es ihn einmal gibt. Zwei Dateien brauchen zwei Einträge.
+- **Ausschnitt einer Quelle** (Gesetzestext, Tabelle, Artikel): derselbe Eintrag, Lizenz `amtliches Werk` (Gesetze, Verordnungen, Urteile, § 5 UrhG) oder `Zitat` (nur soweit er die Aussage belegt, § 51 UrhG), dazu `- Quelle: Q1`. Fundstelle und Quelle müssen zur selben Seite gehören. Der Dateiname „beleg-…“ ist kein Nachweis.
+- KI-Bilder sind noch nicht freigegeben.
 
 `fakten.mjs --bild` (Shorts und Langvideos) und `short.mjs pruefen` stoppen bei fehlenden oder unklaren Angaben. Ob ein Eintrag wahr ist, kann das Werkzeug nicht wissen.
 

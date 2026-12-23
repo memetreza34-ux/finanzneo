@@ -242,7 +242,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
 | 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **ABGENOMMEN – V2 als kreative Grundlage für Shorts; Longform offen** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
 | 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | **KREATIVES KONZEPT ABGENOMMEN – Longform-Nutzung und geschützte Änderungen nach Armans Freigabe** (`docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`) |
-| 09E | Umsetzung im Designsystem | **KREATIV/TECHNISCH WEITGEHEND UMGESETZT – 09E1 Korrekturen vor 08** (`docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`) |
+| 09E | Umsetzung im Designsystem | **KREATIV/TECHNISCH WEITGEHEND UMGESETZT – 09E1 UMGESETZT, EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`) |
 
 ### 09A, 23.12.2026
 Zu beurteilen ist `docs/DESIGN-REFERENZEN-PHASE-09A.md`. Am Designsystem wurde nichts geändert.
@@ -369,6 +369,24 @@ V2-Werkzeuge und freie Gestaltung grundsätzlich abgenommen. Bildvergleich auf N
 - `docs/LANGVIDEO-STIL.md` erzwingt „Eine Form trägt das ganze Video“ entgegen Armans Wunsch nach freien Kombinationen und Review 09D. Stilwechsel weder Pflicht noch Verbot, nach Aussage und Kohärenz entscheiden. Widerspruch in `START-HIER.md` mit begrenzter ausdrücklicher Nutzerfreigabe beheben; Schreibschutz unverändert. Weitere unnötige Pflichtregeln (z. B. Emoji-Fehler im Bildcode) auf sachlichen Grund prüfen, nicht pauschal neue Verbote.
 - 09E1 als kleiner Korrekturcommit mit Regressionen für bestätigte Fälle und positive freie Fälle, alte Render-/Validator-Ergebnisse erhalten. Keine Änderung fertiger Produktionen, kein Merge, keine TTS/Credits. Geschützte Änderungen nur mit ausdrücklicher begrenzter Freigabe.
 - Phase 08 danach: an einem Short und einem Longform-Konzept zeigen, wie aus Skript/Quelle eine zusammenhängende Bild- und Bewegungsregie wird. Drei Welten je Thema und eine figurenlose Variante sind optionale Ideen, keine Quoten. Kein weiterer allgemeiner Bausteinkatalog; vorhandene Werkzeuge als Mittel nutzen. Langvideo-Gerüst/Schlussprüfung als offenen Punkt für 16/19 führen.
+
+### 09E1, 23.12.2026
+
+Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Alle gemeldeten Fälle wurden zuerst mit unverändertem Code nachgestellt, dann als Test festgehalten, dann behoben.
+
+| Fall | Vorher | Jetzt |
+|---|---|---|
+| `beleg-fremdfoto.jpg` ohne Nachweis | akzeptiert | Fehler. Ausschnitte brauchen einen Eintrag mit Quelle (`Q1`), passender Fundstelle und geprüfter Aussage |
+| `a/foto.jpg` und `b/foto.jpg`, ein Eintrag | akzeptiert | Fehler. Ein Medium ist sein Pfad, nicht sein Name |
+| Quelle mit `links={5000}` | akzeptiert | Fehler, auch bei zu schmalem Kasten, durchsichtiger Farbe, stehender Zeit, nach dem Filmende |
+| Quelle und Untertitel hinter `false && …` | akzeptiert | Fehler, auch über Konstanten, `? :`, `if`, `display: none` und nie benutzte Szenen |
+| leere Wortliste als Untertitel | akzeptiert | Fehler |
+
+- **Sichtprüfung am Film (Pflicht für neue Shorts und Langvideos):** Je Aussage steht in `quellen.md`, wann ihre Quelle zu sehen ist (`Im Bild`). `fakten.mjs --sicht` holt die Bilder aus der fertigen MP4, `--gesehen` bestätigt genau diese MP4 und diese Zeiten. Neuer Render, geänderter Code oder geänderte Zeit: neu ansehen. Ablauf in `docs/FAKTEN.md`. Weit entfernte Quelle und Aussage geben einen Hinweis.
+- **Kreativ:** Darstellungsformen dürfen in Shorts und Langvideos wechseln, ohne Pflicht und ohne Verbot (`docs/LANGVIDEO-STIL.md`, `START-HIER.md`, Agentenregel). Emojis sind Geschmack und deshalb nur noch ein Hinweis. Drei Welten je Thema und eine Fassung ohne Figur sind keine Vorgabe.
+- **Altbestand:** `src/` ist unverändert, ältere Produktionen behalten ihre alten Prüfregeln.
+- **Grenzen:** Kontrast, Überdeckung und berechnete Lagen erkennt nur, wer hinsieht. Das Werkzeug weiß nicht, ob jemand wirklich hingesehen hat und ob ein Rechte-Eintrag wahr ist. Der Ablauf am Film lief bisher nur mit einem künstlichen Testbild, noch nicht mit einem echten V2-Short.
+- **Offen für 16/19:** Gerüst und gesammelte Schlussprüfung für Langvideos.
 
 ## Bearbeitungsreihenfolge
 
