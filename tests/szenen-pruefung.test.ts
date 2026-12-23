@@ -155,7 +155,8 @@ for (const [name, quellen, x, muster] of [
 
 test('Alle bestehenden Shorts bestehen die neue Bildprüfung so wie die alte', () => {
   let n = 0;
-  for (const w of readdirSync('reels').filter((x) => /^\d{4}-/.test(x))) for (const r of readdirSync(join('reels', w))) {
+  // 2099- sind kurzlebige Ordner anderer Tests, die parallel laufen
+  for (const w of readdirSync('reels').filter((x) => /^\d{4}-/.test(x) && !x.startsWith('2099-'))) for (const r of readdirSync(join('reels', w))) {
     const o = join('reels', w, r); if (!existsSync(join(o, 'Short.tsx'))) continue;
     const code = ['Short.tsx', 'Zeichnungen.tsx'].filter((x) => existsSync(join(o, x))).map((x) => readFileSync(join(o, x), 'utf8')).join('\n'), alt = istAlt(o);
     if (!alt) continue; n++;

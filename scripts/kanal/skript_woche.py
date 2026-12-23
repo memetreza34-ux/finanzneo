@@ -101,10 +101,16 @@ def main(args):
     for a in args:
         pfade += skripte(a) if os.path.isdir(a) else [a]
     if len(args) == 1 and os.path.isdir(args[0]):
-        davor = [lesen(p) for p in fruehere(args[0], wochen)]
-    if not pfade or len(pfade) + len(davor) < 2:
-        sys.exit('Mindestens zwei Skripte oder ein Wochenordner nötig.')
+        davor = [k for k in map(lesen, fruehere(args[0], wochen)) if k['saetze']]
     sk = [lesen(p) for p in pfade]
+    leer, sk = [k['name'] for k in sk if not k['saetze']], [k for k in sk if k['saetze']]
+    if leer:
+        print(f"· Übersprungen, noch ohne gesprochenen Text: {', '.join(leer)}")
+    if not pfade:
+        sys.exit('Mindestens zwei Skripte oder ein Wochenordner nötig.')
+    if not sk or len(sk) + len(davor) < 2:
+        print('· Noch zu wenige fertige Skripte für einen Vergleich.')
+        return
     fehler = 0
     print(f'Wochen-Check: {len(sk)} Skripte\n\nFORMELN (bekannte Bausteine; ⚠ ab dem dritten Mal)')
     for formel, muster in FORMELN.items():

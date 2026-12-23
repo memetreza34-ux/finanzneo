@@ -9,6 +9,17 @@ export const mixP = (a: P, b: P, k: number): P => [mix(a[0], b[0], k), mix(a[1],
 const rund = (x: number) => Math.round(x * 100) / 100;
 export const pfad = (p: P[], zu = false) => `M${p.map(([x, y]) => `${rund(x)} ${rund(y)}`).join('L')}${zu ? 'Z' : ''}`;
 
+/** Fester „Zufall“ 0…1: gleiche Kennung, gleicher Wert, in jedem Bild und auf jedem Rechner */
+export const zufall = (saat: string) => { let h = 2166136261; for (let i = 0; i < saat.length; i++) { h ^= saat.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+/** Ganze Einheiten (Cent, Personen, Häuser) nach Gewichten verteilen. Die Summe stimmt immer, Reste gehen an die größten Nachkommastellen */
+export const verteile = (ganz: number, gewichte: number[]): number[] => {
+  const s = gewichte.reduce((a, b) => a + b, 0); if (!Number.isInteger(ganz) || ganz < 0 || gewichte.some((g) => !(g >= 0)) || (ganz > 0 && !(s > 0))) throw new Error('verteile(): ganze Zahl ab 0 und Gewichte ab 0, mindestens eines größer 0');
+  if (ganz === 0) return gewichte.map(() => 0); const roh = gewichte.map((g) => (ganz * g) / s), aus = roh.map((r) => Math.floor(r + 1e-9)); let rest = ganz - aus.reduce((a, b) => a + b, 0);
+  for (const i of roh.map((r, j) => j).sort((x, y) => roh[y] - aus[y] - (roh[x] - aus[x]) || x - y)) { if (rest <= 0) break; if (gewichte[i] > 0) { aus[i]++; rest--; } } return aus;
+};
+/** Seitenlänge, damit Länge (1), Fläche (2) oder Volumen (3) genau zum Wert passt. Doppelter Wert als Fläche heißt 1,41-fache Seite, nicht doppelte */
+export const seiteFuer = (wert: number, bezug: number, seite: number, dim: 1 | 2 | 3 = 2) => { if (wert < 0 || !(bezug > 0)) throw new Error('seiteFuer(): Wert ab 0, Bezug größer 0'); return seite * (wert / bezug) ** (1 / dim); };
+
 // ─── Farbe ────────────────────────────────────────────────────────────────────────────────────────────────
 /** Farbe heller (k > 0) oder dunkler (k < 0), k von −1 bis 1. Nimmt #RRGGBB */
 export const ton = (hex: string, k: number) => {

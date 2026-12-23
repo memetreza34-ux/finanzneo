@@ -1,0 +1,30 @@
+import React from 'react';
+import {Figur, POSEN} from '../../../src/v2/figur';
+import {Form, Lichtkegel, rund, Text, Uebergang, useUid, Verlauf} from '../../../src/v2/form';
+import {MIENEN, mische, Person} from '../../../src/v2/gesicht';
+import {zufall} from '../../../src/v2/rechnen';
+import {flecken, Verblassen} from '../../../src/v2/wandel';
+import {auf, Bild, useT} from '../kern';
+
+// ZUSTANDSWECHSEL, Langvideo. Thema: Kein Nachfolger. Welt: gezeichnete Ladenfront, warm bis verwildert. Derselbe Laden in drei Zuständen
+const CHEF: Person = {haut: '#E0AC86', haar: '#D9D5CE', frisur: 'kranz', b: 1.05, h: 1, kiefer: 0.6, kinn: 0.3, alter: 0.8, augen: 'punkt'};
+const Brot: React.FC<{x: number; y: number; art: number}> = ({x, y, art}) => <g transform={`translate(${x} ${y})`}>{art === 0 ? <><Form d="M-58 0Q-64 -48 0 -52Q64 -48 58 0Z" f="#C98240" /><path d="M-26 -42l14 26M2 -46l14 26M28 -40l12 22" stroke="#F0C98C" strokeWidth={7} strokeLinecap="round" /></> : art === 1 ? <Form d="M-40 0Q-46 -30 -18 -34Q0 -48 18 -34Q46 -30 40 0Z" f="#E0A452" /> : <><Form d="M-12 0L-20 -120Q-10 -132 0 -120L12 0Z" f="#D6924A" /><path d="M-14 -96l14 8M-12 -66l14 8M-10 -36l14 8" stroke="#F3D3A0" strokeWidth={6} strokeLinecap="round" /></>}</g>;
+const Haus: React.FC<{licht: number; alt?: boolean}> = ({licht, alt}) => { const id = useUid(), wand = alt ? '#8C8F86' : '#B5533C'; return <g><clipPath id={`${id}w`}><rect x={150} width={1620} height={930} /></clipPath>
+  <rect width={1920} height={1080} fill={alt ? '#A9B7B5' : '#26324F'} /><rect x={150} width={1620} height={930} fill={wand} />
+  <g clipPath={`url(#${id}w)`} stroke={alt ? '#7B7E76' : '#A34733'} strokeWidth={4}>{Array.from({length: 24}, (_, r) => <path key={r} d={`M150 ${r * 40}H1770`} />)}{Array.from({length: 24}, (_, r) => Array.from({length: 17}, (_, c) => <path key={`${r}${c}`} d={`M${200 + c * 100 + (r % 2) * 50 - 30} ${r * 40}v40`} />))}</g>
+  <path d={rund(250, 232, 1420, 130, 10)} fill={alt ? '#59615D' : '#2C4A3E'} /><Text x={960} y={325} g={88} f={alt ? '#89918C' : '#F6D9A0'} eng={0.06}>{alt ? 'BÄCK R I LEN' : 'BÄCKEREI LENZ'}</Text>
+  <rect x={280} y={396} width={900} height={440} fill={alt ? '#3C4644' : '#1D2622'} /><Verlauf id={id} stufen={[[0, '#FFD98A'], [1, '#F2A950']]} />{!alt && <rect x={300} y={414} width={860} height={404} fill={`url(#${id})`} opacity={0.12 + licht * 0.88} />}
+  {!alt && <><rect x={300} y={590} width={860} height={14} fill="#7A4A26" /><rect x={300} y={770} width={860} height={48} fill="#8A562E" />{[380, 520, 660].map((x) => <Brot key={x} x={x} y={590} art={0} />)}{[820, 910, 1000, 1090].map((x) => <Brot key={x} x={x} y={590} art={1} />)}{[360, 410, 460].map((x) => <Brot key={x} x={x} y={770} art={2} />)}{[600, 740, 880, 1020].map((x) => <Brot key={x} x={x} y={770} art={x % 40 ? 1 : 0} />)}{[500, 960].map((x) => <g key={x}><path d={`M${x} 414V446`} stroke="#3B2A1C" strokeWidth={6} /><path d={`M${x - 40} 482Q${x - 36} 444 ${x} 444T${x + 40} 482Z`} fill="#2C4A3E" />{licht > 0 && <Lichtkegel von={[x, 482]} a={[x - 190, 818]} b={[x + 190, 818]} o={0.28 * licht} breite={34} />}</g>)}</>}
+  {alt && <><g fill="#8B7355">{[430, 545, 660, 760].map((y, i) => <path key={y} d={`M270 ${y}L1190 ${y + (i % 2 ? 26 : -18)}v66L270 ${y + 66}Z`} stroke="#6A563D" strokeWidth={5} />)}</g><g transform="translate(720 610) rotate(-4)"><path d={rund(-190, -70, 380, 150, 6)} fill="#F1EBD8" /><Text x={0} y={22} g={54} f="#5A2A22" eng={0}>Zu vermieten</Text></g></>}
+  <rect x={1270} y={396} width={330} height={534} fill={alt ? '#4E5854' : '#2C4A3E'} /><rect x={1310} y={436} width={250} height={270} fill={alt ? '#303836' : '#F2B65C'} opacity={alt ? 1 : 0.25 + licht * 0.75} />{alt && <path d="M1310 436L1420 560L1390 706M1420 560L1560 520" stroke="#9AA6A2" strokeWidth={5} fill="none" />}<circle cx={1330} cy={760} r={14} fill="#D9A441" />
+  <path d="M0 930H1920V1080H0Z" fill={alt ? '#7F8B80' : '#4B5064'} /><path d="M0 930H1920V952H0Z" fill={alt ? '#98A397' : '#6B7088'} />
+  {alt && <g>{Array.from({length: 420}, (_, i) => { const w = zufall(`e${i}`), seite = i % 3, x = seite === 0 ? 150 + w * 230 : seite === 1 ? 1770 - w * w * 260 : 150 + w * 1620, y = seite < 2 ? 60 + zufall(`f${i}`) * 880 : 190 + zufall(`f${i}`) * 80 - (x % 90), g = 0.55 + zufall(`g${i}`) * 0.6; return Math.abs(x - 960) < 130 && y < 200 ? null : <g key={i} transform={`translate(${x} ${y}) rotate(${zufall(`r${i}`) * 120 - 60}) scale(${g})`}><path d="M0 -16C8 -30 34 -26 28 -4C38 6 20 18 12 14Q8 30 0 40Q-8 30 -12 14C-20 18 -38 6 -28 -4C-34 -26 -8 -30 0 -16Z" fill={['#3F6B3C', '#54854A', '#2F5434'][Math.floor(w * 97) % 3]} /><path d="M0 -14V30M0 2L-18 -8M0 2L18 -8" stroke="#8DB07C" strokeWidth={2.5} fill="none" opacity={0.7} /></g>; })}{Array.from({length: 40}, (_, i) => <path key={`g${i}`} d={`M${i * 49 + 10} 950q${zufall(`q${i}`) * 20 - 10} -50 ${zufall(`r${i}`) * 40 - 20} ${-50 - zufall(`s${i}`) * 60}`} stroke="#54854A" strokeWidth={9} strokeLinecap="round" fill="none" />)}</g>}
+</g>; };
+export const Laden: React.FC = () => {
+  const t = useT(), aus = auf(t, 1.4, 0.35), grau = auf(t, 1.5, 1.4), wild = auf(t, 3.6, 2.4), M = React.useMemo(() => flecken({x: 0, y: 0, b: 1920, h: 1080}, {ab: [[160, 900], [1760, 820], [1180, 200], [420, 220]], rau: 0.24}), []), geht = auf(t, 3.1, 0.6);
+  return <Bild b={1920} h={1080} f="#26324F">
+    <Uebergang k={wild} maske={M} rand="#DCE6D2" randW={7} randAussen alt={<><Verblassen k={grau * 0.92} zu="grau"><Haus licht={1 - aus} /></Verblassen><rect width={1920} height={1080} fill="#0F1626" opacity={aus * 0.34} /></>} neu={<Haus licht={0} alt />} />
+    <g transform={`translate(${1680 + geht * 420} 1000)`}><ellipse cy={4} rx={110} ry={15} fill="#101523" opacity={0.4} /><Figur p={CHEF} kl={{oben: '#F4F0E6', unten: '#3D4A66', schuhe: '#2A211C', vorn: <path d="M-46 -20H46V150H-46Z" fill="#C8453A" />}} k={{h: 560, kopf: 0.2, bauch: 0.2}} pose={POSEN.steht} m={mische({...MIENEN.froh}, {...MIENEN.sorge}, aus)} /></g>
+    <Text x={960} y={150} g={76} f={wild > 0.6 ? '#1F2A27' : 'white'}>{t < 1.5 ? 'Der Laden läuft.' : t < 3.7 ? 'Aber niemand übernimmt.' : 'Zu.'}</Text>
+  </Bild>;
+};

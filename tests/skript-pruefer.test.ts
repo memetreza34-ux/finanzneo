@@ -182,3 +182,16 @@ test('Bildvergleich zählt Bildmittel über mehrere Wochen, auch in frei gebaute
     assert.match(r.stdout, /fertiger Ort schon in den Wochen davor: park/);
   } finally { rmSync(d, {recursive: true, force: true}); }
 });
+
+test('Wochenvergleich überspringt leere Entwürfe und vergleicht den Rest', () => {
+  const d = mkdtempSync(join(tmpdir(), 'leer-'));
+  try {
+    const datei = (n: string, t: string) => { const p = join(d, `${n}.txt`); writeFileSync(p, `# Titel\n# Kernaussage: Beispiel\n${t}`); return p; };
+    const leer = datei('entwurf', ''), a = datei('a', '\nDas Haus steht leer. Niemand zahlt.\n'), b = datei('b', '\nEine Karte ist weg. Das kostet.\n');
+    const lauf = (...p: string[]) => spawnSync('python3', ['scripts/kanal/skript_woche.py', ...p], {encoding: 'utf8'});
+    const r = lauf(leer, a, b);
+    assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /Übersprungen, noch ohne gesprochenen Text: entwurf/); assert.match(r.stdout, /Wochen-Check: 2 Skripte/);
+    for (const p of [[leer], [leer, a], [a]]) { const w = lauf(...p); assert.equal(w.status, 0, w.stderr); assert.match(w.stdout, /zu wenige fertige Skripte/); }
+    assert.notEqual(lauf(join(d, 'gibt-es-nicht.txt'), a).status, 0, 'echte Eingabefehler bleiben sichtbar');
+  } finally { rmSync(d, {recursive: true, force: true}); }
+});
