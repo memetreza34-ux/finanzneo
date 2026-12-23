@@ -240,7 +240,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09A | Bestandsaufnahme und Referenzanalyse | **ABGENOMMEN – Analyse, keine Stilfreigabe** |
 | 09B | Designrichtungen ausarbeiten | **ABGENOMMEN – Entwürfe, keine Stilfreigabe** |
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
-| 09C2 | wenige produktionsnahe Layout- und Bewegungsproben | OFFEN, nur auf Auftrag |
+| 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | OFFEN, neuer Auftrag statt alter Empfehlung |
 | 09D | Auswahl oder Kombination durch Arman | OFFEN, nur auf Auftrag |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
@@ -294,6 +294,16 @@ Alle fünf Vergleichstafeln A, B, C1, C2 und D im Repository visuell geprüft. D
 - Noch kein Farbfeld-Standard, keine feste Themen-Welt-Zuordnung, kein verpflichtender Figurenstil und keine festgelegte Anzahl von Welten. Gemeinsame Schrift, Hierarchie, Quellen- und Zahlenkonventionen, dezentes Branding und kohärente Regie testen; Farbsemantik nicht allein über Farbe vermitteln.
 
 **Auftragsempfehlung 09C2:** maximal sechs produktionsnahe Standbilder (vier Short, zwei Long, inklusive altem Maßstab bzw. direktem Vergleich), zwei stumme 3–5-s-Proben nur wenn nötig. Gleiche Aussage im Vergleich, echte Caption/Quelle bzw. Modellhinweis/Logo und Plattform-UI-Simulation mit verkleinerter Handyansicht, freie Schrift samt Lizenz. Teste Druckwerkstatt und Modelltisch plus Farbfeld als Datenebene; alte Figuren optional dort, wo sie erklären. Einzelbilder/Kontaktbogen und tatsächliche Renderzeit dokumentieren, keine vollständigen Videos, keine TTS, keine Credits. 09D erst nach unabhängiger visueller Prüfung und Armans Entscheidung, bestehende Produktionen/Regeln nicht ändern. Kein Merge; Feature-Branch beibehalten.
+
+### Armans Richtungsentscheidung, 23.12.2026 (nach Sichtung der Tafeln)
+
+**Vorrang vor der vorherigen 09C2-Empfehlung:** Arman bevorzugt ausdrücklich die bisherige FinanzNeo-Bildwelt. Die sechs neuen Richtungen gefallen ihm als Ersatz nicht ausreichend. Sie haben interessante Einzelideen, sollen aber nicht als Grundstil weiterverfolgt werden. Die bisherige Mix-2D-Welt soll deutlich hochwertiger, vielfältiger und weniger monoton werden. Figuren/Gesichter sind möglich, aber keine Pflicht.
+
+- Erhalte die erkennbare Zeichensprache, Persönlichkeit und Humor der freigegebenen Shorts; löse die feste Bühne, wiederkehrende Nachtstadt, immer gleiche Halbtotale, Gegenstände und Übergänge als Standard. Die alte Welt ist Ausgangspunkt, nicht unveränderliche Schablone.
+- Mehr individuell gezeichnete Orte, Gegenstände, Hände, Figuren, Gesichtsausdrücke, Perspektiven, Lichtstimmungen, räumliche Ebenen, grafische Effekte, kreative Ein-/Ausgänge, Formverwandlungen, Bewegungsregie und sinnvolle Daten-/Dokumentanimationen. Nicht mehr Bewegung um ihrer selbst willen.
+- Alle Finanzthemen abdecken; Orte, Handlung und Darstellung aus der konkreten Aussage auswählen, nicht aus einem festen Themen-Welt-Schema. 3D, Farbfeld, Druckwerkstatt und Belege als optionale Mittel in der bisherigen Sprache, sofern integriert und erklärungsstark.
+- 09C2 neu: vorhandene freigegebene Szenen und ungenutzte Bausteine im Repo prüfen; zwei konkrete alte Short-Szenen mit gleicher Aussage als Vorher/Nachher verbessern, weitere unterschiedliche Themen und eine Longform-Übertragung getrennt testen (insgesamt maximal sechs neue Stills und zwei lokale stumme 3–5-s-Proben). Produktionsnahe Typografie, Quellen, Caption und Handy-Safe-Zones prüfen. Alte Longform „schlicht“ separat als Maßstab erhalten. Fachliche Korrekturpunkte aus früherem Review bleiben bestehen.
+- Keine vollständige Produktion, keine TTS, keine Credits, kein Merge oder Umbau aktiver Produktionen. 09D/09E erst nach Sichtung und Entscheidung. Keine neuen Regeln allein wegen der Entwürfe.
 
 ## Bearbeitungsreihenfolge
 
