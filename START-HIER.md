@@ -4,7 +4,7 @@
 2. Dann nur die Quelle des Formats:
    - **Neuer Short (9:16):** [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md), `node scripts/kanal/short.mjs hilfe`
    - **Neues Langvideo (16:9):** [`docs/LANGVIDEO-STIL.md`](docs/LANGVIDEO-STIL.md)
-   - Stile nicht mischen (Arman, 27.11.2026).
+   - Aussehen: in Shorts und Langvideos frei, auch gemischt, passend zur Geschichte (Arman, 23.12.2026). Werkzeuge: [`docs/V2-WERKZEUGE.md`](docs/V2-WERKZEUGE.md).
 3. Schutzregeln für alle Agenten: [`AGENTS.md`](AGENTS.md).
 
 ## Altsystem (nur auf ausdrücklichen Auftrag)
