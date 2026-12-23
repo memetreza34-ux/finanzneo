@@ -4,6 +4,8 @@ import {test} from 'node:test';
 // @ts-expect-error reines JS-Modul ohne Typen
 import {bericht, istAlt, linkHinweise, pruefe, pruefsumme, VORLAGE} from '../scripts/kanal/fakten.mjs';
 // @ts-expect-error reines JS-Modul ohne Typen
+import {filmmarke, sprechzeit} from '../scripts/kanal/film.mjs';
+// @ts-expect-error reines JS-Modul ohne Typen
 import {findeZahlen, rechne, vergleiche} from '../scripts/kanal/zahlen.mjs';
 
 // Alles hier ist erfunden: Firma, Bank, Quellen und Zahlen gibt es nicht.
@@ -160,6 +162,24 @@ test('Sichtprüfung gilt nur für den gesehenen Stand', () => {
   assert.deepEqual(lauf({code, quellen: gesehen}).fehler, []);
   hart({code: `${code} `, quellen: gesehen}, /älteren Stand/);
   weich({code: `${code}<LinienChart yVon={50} />`, quellen: gesehen.replace(/\[.*\]/, pruefsumme(SCRIPT, `${code}<LinienChart yVon={50} />`))}, /beginnt bei 50 statt null/);
+});
+test('Sichtprüfung verlangt den fertigen Film und die Zeit jeder Quelle', () => {
+  const code = '<svg />', zeiten = (z: string) => QUELLEN.replace(/(### A(?:1|2|3) [^\n]*\n)([\s\S]*?)(?=\n\n|$)/g, `$1$2\n- Im Bild: ${z}`), film = {hash: 'a'.repeat(64), dauer: 30};
+  const mit = (q: string, f: object = film) => q.replace('Sichtprüfung: offen', `Sichtprüfung: 15.06.2030 Test ${pruefsumme(SCRIPT, code)} ${filmmarke(f, q)}`), l = (quellen: string, f: object = film) => pruefe({quellen, script: SCRIPT, code, film: f, heute: HEUTE}).fehler.join('\n');
+  const gut = mit(zeiten('2,0–5,0 s'));
+  assert.equal(l(gut), '');
+  assert.match(l(mit(QUELLEN)), /A1: „Im Bild“ fehlt/);
+  assert.match(l(gut, {...film, hash: 'b'.repeat(64)}), /anderen Film/, 'neu gerendert');
+  assert.match(l(gut.replace('Im Bild: 2,0–5,0 s', 'Im Bild: 3,0–6,0 s')), /anderen Film/, 'Zeit nachträglich geändert');
+  assert.match(l(mit(zeiten('2,0–2,5 s'))), /mindestens 1,5/);
+  assert.match(l(mit(zeiten('28–40 s'))), /endet nach 30/);
+  assert.match(l(mit(zeiten('irgendwann'))), /„Im Bild“ als/);
+  assert.match(l(gut, {fehler: 'keine MP4 in export/'}), /keine MP4/);
+});
+test('Quelle weit weg vom gesprochenen Satz fällt auf', () => {
+  const script = '# Kopf\nErster Satz.\nZweiter Satz.\n\nDritter Satz.', zeilen = [{s: 0, e: 2}, {s: 2, e: 4}, {s: 20, e: 22}];
+  assert.deepEqual(sprechzeit(script, zeilen, 'Dritter Satz.'), [20, 22]);
+  assert.equal(sprechzeit(script, zeilen.slice(1), 'Dritter Satz.'), null, 'Skript und Zeiten passen nicht zusammen');
 });
 test('Hinweise stoppen nicht: alte Quelle, Eigeninteresse', () => {
   weich({quellen: QUELLEN.replaceAll('- Gelesen: 10.06.2030', '- Gelesen: 01.03.2030')}, /A1: vor \d+ Tagen gelesen/);

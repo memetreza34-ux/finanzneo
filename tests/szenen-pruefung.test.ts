@@ -63,8 +63,36 @@ for (const [name, code, muster] of [
   ['Quelle blitzt nur auf', FREI.replace('bis={4}', 'bis={1.6}'), /nur 0\.6 s/],
   ['Untertitel fehlen', FREI.replace(/<Untertitel.*/, ''), /Untertitel fehlen/],
   ['Platzhalter', `${FREI}{/* PLATZHALTER */}`, /PLATZHALTER/],
-  ['Emoji', `${FREI}<text>💰</text>`, /Emojis/],
+  // Phase 09E1: von ChatGPT nachgestellt, vorher akzeptiert
+  ['Quelle weit außerhalb des Bildes', FREI.replace('beleg="A1"', 'beleg="A1" links={5000}'), /außerhalb/],
+  ['Quelle links aus dem Bild geschoben', FREI.replace('beleg="A1"', 'beleg="A1" links={-900}'), /außerhalb/],
+  ['Kasten schmaler als das längste Wort', FREI.replace('beleg="A1"', 'beleg="A1" links={500} rechts={500}'), /außerhalb/],
+  ['Quelle in totem Zweig', FREI.replace(/(<Quelle[^\n]*"A1"[^\n]*)/, '{false && $1}'), /fehlt für A1/],
+  ['Untertitel in totem Zweig', FREI.replace(/(<Untertitel.*)/, '{false && <>$1</>}'), /Untertitel fehlen/],
+  ['toter Zweig über eine Konstante', `const ZEIGEN = false;\n${FREI.replace(/(<Quelle[^\n]*"A2"[^\n]*)/, '{ZEIGEN && $1}')}`, /fehlt für A2/],
+  ['toter Zweig hinter echter Bedingung', FREI.replace(/(<Quelle[^\n]*"A1"[^\n]*)/, '{s > 2 && false && $1}'), /fehlt für A1/],
+  ['toter Zweig in der Auswahl', FREI.replace(/(<Quelle[^\n]*"A1"[^\n]*)/, '{true ? null : $1}'), /fehlt für A1/],
+  ['unsichtbarer Behälter', FREI.replace(/(<Quelle[^\n]*"A1"[^\n]*)/, "<div style={{display: 'none'}}>$1</div>"), /fehlt für A1/],
+  ['Szene wird nie benutzt', `const Alt = () => ${/<Quelle[^\n]*"A2"[^\n]*/.exec(FREI)![0]};\n${FREI.replace(/<Quelle[^\n]*"A2"[^\n]*\n/, '')}`, /fehlt für A2/],
+  ['Quelle durchsichtig', FREI.replace('farbe="#3A2412" lage', 'farbe="transparent" lage'), /durchsichtig/],
+  ['Zeit steht still', FREI.replace('<Quelle s={s} ab={1}', '<Quelle s={0} ab={1}'), /Zeit steht fest/],
+  ['Untertitel ohne Wörter', FREI.replace('worte={Z.worte}', 'worte={[]}'), /ohne Wörter/],
 ] as const) test(`Fehler wird erkannt: ${name}`, () => assert.match(szene(code).fehler.join('\n'), muster));
+test('Quelle nach dem Ende des Videos wird erkannt', () => {
+  assert.deepEqual(szene(FREI, {dauer: 40}).fehler, []); assert.match(szene(FREI.replace('ab={1} bis={4}', 'ab={90} bis={95}'), {dauer: 40}).fehler.join('\n'), /nach dem Ende/);
+});
+test('Angegebene Zeit „Im Bild“ und Zeit im Code müssen zusammenpassen', () => {
+  const mit = (z: string) => ({quellen: QUELLEN.replace('- Quelle: Q1\n', `- Quelle: Q1\n- Im Bild: ${z}\n`)});
+  assert.deepEqual(szene(FREI, mit('1,2–3,8 s')).fehler, []); assert.match(szene(FREI, mit('20–24 s')).fehler.join('\n'), /A1: laut quellen\.md/);
+});
+test('Emojis sind Geschmack: Hinweis, kein Stopp', () => { const r = szene(`${FREI}<text>💰</text>`); assert.deepEqual(r.fehler, []); assert.match(r.hinweise.join('\n'), /Emojis/); });
+for (const [name, code] of [
+  ['echte Bedingungen und Schleifen', `{s > 3 && ${FREI.split('\n')[1]}}{ORTE.map((o) => <g key={o} />)}{s < 9 ? ${FREI.split('\n')[2]} : null}${FREI.split('\n')[3]}`],
+  ['eigene Bauteile mit durchgereichten Werten', `const Fuss = ({s, x}) => <>${FREI.split('\n')[1].replace('y={230}', 'y={x}')}</>;\nexport const Short = () => <><Fuss s={s} x={240 + weg} />${FREI.split('\n').slice(2).join('\n')}</>;`],
+  ['Text am Rand, schmaler Kasten, gerechnete feste Werte', `const RAND = 80;\n${FREI.replace('beleg="A1"', 'beleg="A1" links={RAND} rechts={1080 - RAND - 520}')}`],
+  ['wahrer Schalter', `const ZEIGEN = true;\n{ZEIGEN && ${FREI.split('\n')[1]}}${FREI.split('\n').slice(2).join('\n')}`],
+  ['gleicher Name als Parameter ist nicht die Konstante', `const an = false;\nconst Teil = ({an}) => <>{an && ${FREI.split('\n')[1]}}</>;\nexport const Short = () => <><Teil an />${FREI.split('\n').slice(2).join('\n')}</>;`],
+] as const) test(`Freie Szene bleibt erlaubt: ${name}`, () => assert.deepEqual(szene(code).fehler, []));
 test('Eine Angabe darf mehrere Aussagen tragen, falscher Name fällt als Hinweis auf', () => {
   const r = szene('<Quelle s={s} ab={1} bis={4} text="Quelle: Bild-Zeitung" beleg="A1 A2" /><Untertitel s={s} worte={w} />');
   assert.deepEqual(r.fehler, []); assert.match(r.hinweise.join('\n'), /Gleiche Stelle/);
@@ -80,9 +108,30 @@ const EINTRAG = `## Medienrechte
 - Mehrwert: zeigt den echten Handelssaal
 - Stand: 23.12.2026
 `;
-const medien = (quellen: string, x: object = {}): R => pruefeMedien({dateien: ['boerse.jpg', 'voiceover.wav'], code: "<Img src={staticFile('reels/x/boerse.jpg')} />", quellen, texte: 'Foto: Erika Beispiel, CC BY 4.0', ...x});
+const medien = (quellen: string, x: object = {}): R => pruefeMedien({dateien: ['public/reels/x/boerse.jpg', 'public/reels/x/voiceover.wav'], code: "<Img src={staticFile('reels/x/boerse.jpg')} />", quellen, texte: 'Foto: Erika Beispiel, CC BY 4.0', ...x});
 
 test('Foto mit vollständigem Nachweis geht durch', () => assert.deepEqual(medien(EINTRAG).fehler, []));
+// Phase 09E1: Dateinamen sind kein Nachweis, gleiche Namen sind nicht dasselbe Bild
+const AUSSCHNITT = `${QUELLEN}\n${EINTRAG.replace('boerse.jpg', 'beleg-destatis.png').replace('https://commons.wikimedia.org/wiki/File:Boerse.jpg', 'https://www.destatis.de/x/tabelle').replace('CC BY 4.0', 'Zitat').replace('- Stand', '- Quelle: Q1\n- Stand')}`;
+const zwei = (q: string): R => pruefeMedien({dateien: ['public/reels/x/a/foto.jpg', 'public/reels/x/b/foto.jpg'], quellen: q, texte: 'Erika Beispiel'}), einzeln = (id: string, d: string) => EINTRAG.replace('M1 · boerse.jpg', `${id} · ${d}`);
+test('Datei „beleg-…“ braucht einen Nachweis wie jede andere', () => {
+  assert.match(pruefeMedien({dateien: ['beleg-fremdfoto.jpg']}).fehler.join('\n'), /beleg-fremdfoto\.jpg: kein Nachweis/);
+  assert.deepEqual(pruefeMedien({dateien: ['public/reels/x/beleg-destatis.png'], quellen: AUSSCHNITT}).fehler, []);
+});
+for (const [name, q, muster] of [
+  ['ohne Quellennummer', AUSSCHNITT.replace('- Quelle: Q1\n- Stand', '- Stand'), /welcher Quelle/],
+  ['erfundene Quelle', AUSSCHNITT.replace('- Quelle: Q1\n- Stand', '- Quelle: Q9\n- Stand'), /welcher Quelle/],
+  ['Fundstelle gehört nicht zur Quelle', AUSSCHNITT.replace('https://www.destatis.de/x/tabelle', 'https://bilder.example/foto'), /gehört nicht zu Q1/],
+  ['Quelle trägt keine geprüfte Aussage', AUSSCHNITT.replace('### A1 · Aktuell · geprüft', '### A1 · Aktuell · offen'), /keine geprüfte Aussage/],
+] as const) test(`Ausschnitt einer Quelle wird abgelehnt: ${name}`, () => assert.match(pruefeMedien({dateien: ['public/reels/x/beleg-destatis.png'], quellen: q}).fehler.join('\n'), muster));
+test('Gleicher Dateiname in zwei Ordnern: jede Datei braucht ihren eigenen Eintrag', () => {
+  assert.match(zwei(einzeln('M1', 'foto.jpg')).fehler.join('\n'), /nicht eindeutig/);
+  assert.match(zwei(einzeln('M1', 'a/foto.jpg')).fehler.join('\n'), /b\/foto\.jpg: kein Nachweis/);
+  assert.deepEqual(zwei(einzeln('M1', 'a/foto.jpg') + einzeln('M2', 'b/foto.jpg')).fehler, []);
+  assert.match(medien(EINTRAG, {code: "staticFile('reels/anderer-short/boerse.jpg')"}).fehler.join('\n'), /nicht eindeutig/, 'gleicher Name aus einem fremden Short');
+  assert.match(zwei(einzeln('M1', 'a/foto.jpg') + einzeln('M1', 'b/foto.jpg')).fehler.join('\n'), /M1 doppelt/);
+});
+test('Bild neben dem Code statt in public/ wird erkannt', () => assert.match(medien(EINTRAG, {code: "import f from './foto.jpg'"}).fehler.join('\n'), /nach public/));
 test('Ohne Medien ist nichts nachzuweisen', () => assert.deepEqual(pruefeMedien({dateien: ['voiceover.wav'], code: FREI, quellen: ''}).fehler, []));
 for (const [name, quellen, x, muster] of [
   ['kein Eintrag', '', {}, /kein Nachweis/],
@@ -113,7 +162,8 @@ test('Alle bestehenden Shorts bestehen die neue Bildprüfung so wie die alte', (
     // Alte Regel, wörtlich wie bis 23.12.2026: mindestens zwei <Quelle, kein PLATZHALTER, kein Emoji
     const frueher = (code.match(/<Quelle\b/g) ?? []).length >= 2 && !/PLATZHALTER/.test(code) && !/[\u{1F300}-\u{1FAFF}]/u.test(code), jetzt = pruefeSzene({code, alt}).fehler;
     assert.equal(jetzt.length === 0, frueher, `${o}: ${jetzt.join(' | ')}`);
-    assert.ok(Array.isArray(medienOrdner(join('public/reels', r.replace(/^reel-\d+_/, '')))));
+    const m: R = pruefeMedien({dateien: medienOrdner(join('public/reels', r.replace(/^reel-\d+_/, ''))), code, alt});
+    assert.ok(!m.fehler.some((x) => /beleg/i.test(x)), `${o}: ${m.fehler.join(' | ')}`);
   }
   assert.ok(n >= 7, `nur ${n} Shorts gefunden`);
 });

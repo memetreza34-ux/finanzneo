@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Faktenprüfung für Shorts und Langvideos: quellen.md (Belege) gegen Skript, Bildcode und Posting-Texte.
-//   node scripts/kanal/fakten.mjs <ordner> [--bild] [--links] [--gesehen "Name"]     Regeln: docs/FAKTEN.md
+//   node scripts/kanal/fakten.mjs <ordner> [--bild] [--links] [--sicht] [--gesehen "Name"]     Regeln: docs/FAKTEN.md
 // Das Werkzeug prüft Form, Rechnung und Widersprüche. Ob eine Quelle stimmt und richtig verstanden wurde, kann es nicht wissen.
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {filmAus, filmmarke, juenger, OHNE_QUELLE, pruefeZeiten, sichtbilder, sichtbilderFehlen, slugAus} from './film.mjs';
 import {medienOrdner, pruefeMedien} from './medien.mjs';
 import {sichtstand} from './sichtstand.mjs';
 import {findeZahlen, gespiegelt, rechne, vergleiche, ZEITEINHEITEN} from './zahlen.mjs';
@@ -23,7 +24,7 @@ export const TYPEN = {
   Vereinfachung: {pflicht: ['Quelle', 'Grenze']},
   Unbestätigt: {pflicht: []},
 };
-const STATUS = ['offen', 'geprüft', 'verworfen'], FELDER = ['Wert', 'Größe', 'Quelle', 'Zitat', 'Gilt', 'Annahme', 'Rechnung', 'Grenze', 'Gegenquelle', 'Skript'];
+const STATUS = ['offen', 'geprüft', 'verworfen'], FELDER = ['Wert', 'Größe', 'Quelle', 'Zitat', 'Gilt', 'Annahme', 'Rechnung', 'Grenze', 'Gegenquelle', 'Skript', 'Im Bild'];
 const QUELLENART = ['Gesetz', 'Behörde', 'Zentralbank', 'Statistik', 'Studie', 'Verbraucherschutz', 'Unternehmen', 'Verband', 'Medien', 'Sonstige'];
 const LAENDER = ['Baden-Württemberg', 'Bayern', 'Berlin', 'Brandenburg', 'Bremen', 'Hamburg', 'Hessen', 'Mecklenburg-Vorpommern', 'Niedersachsen', 'Nordrhein-Westfalen', 'Rheinland-Pfalz', 'Saarland', 'Sachsen-Anhalt', 'Sachsen', 'Schleswig-Holstein', 'Thüringen'];
 const GROESSEN = {Umsatz: /umsatz|umsätze|erlös/i, EBITDA: /ebitda/i, EBIT: /ebit(?!da)|betriebsergebnis|operative[rnms]? (?:gewinn|ergebnis)/i, Gewinn: /(?<!operative[rnms]? )gewinn(?!e? nicht)|überschuss|jahresergebnis/i, Brutto: /brutto/i, Netto: /netto(?!erlös)/i, Verlust: /verlust|fehlbetrag|defizit/i, Durchschnitt: /durchschnitt|im schnitt|im mittel/i, Median: /median/i, Nominal: /nominal/i, Real: /\breal(?:e[rnms]?)?\b|kaufkraft/i};
@@ -81,7 +82,7 @@ export const bildTexte = (code) => {
 };
 
 /** @returns {{fehler: string[], hinweise: string[], alt: boolean}} */
-export const pruefe = ({quellen: text, script = '', code, stand = '', luecken = [], texte = {}, heute = new Date(), karte = false, alt = false}) => {
+export const pruefe = ({quellen: text, script = '', code, stand = '', film, zeilen, luecken = [], texte = {}, heute = new Date(), karte = false, alt = false}) => {
   const fehler = [], hinweise = [], d = lesen(text), F = (t) => fehler.push(t), H = (t) => hinweise.push(t);
   if (!d.neu) { if (alt) H('quellen.md im alten Format: Belege werden hier nicht einzeln geprüft'); else F('quellen.md hat keinen Abschnitt „## Kernaussagen“ (Format: docs/FAKTEN.md)'); return {fehler, hinweise, alt}; }
   for (const l of [d.quellen, d.belege]) for (const x of new Set(l.map((y) => y.id).filter((y, i, a) => a.indexOf(y) !== i))) F(`${x} gibt es doppelt`);
@@ -242,6 +243,9 @@ export const pruefe = ({quellen: text, script = '', code, stand = '', luecken = 
     const bau = ['Saeulen', 'Stapel', 'Turm', 'Muenzturm', 'Geldflug', 'Punktfeld', 'Beleg', 'LinienChart'].filter((x) => new RegExp(`<${x}\\b`).test(code)); if (bau.length) H(`Maße nicht automatisch prüfbar, bitte ansehen: ${bau.join(', ')}`);
     for (const l of luecken) H(`Sichtprüfung deckt nicht alles ab: ${l}`);
     const soll = pruefsumme(script, code, stand); if (!d.sicht.includes(soll)) F(`Sichtprüfung ${/\[[0-9a-f]{8}\]/.test(d.sicht) ? 'gilt für einen älteren Stand' : 'fehlt'}. Nach dem Ansehen: node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`);
+    // Code allein beweist kein Bild: Der Eintrag gilt für genau die MP4, die angesehen wurde, mit der Zeit jeder Quelle
+    if (film?.fehler) F(`Sichtprüfung am Film nicht möglich: ${film.fehler}. Erst rendern`);
+    else if (film) { const z = pruefeZeiten({belege: d.belege, dauer: film.dauer, script, zeilen}); z.fehler.forEach(F); z.hinweise.forEach(H); if (!d.sicht.includes(filmmarke(film, text))) F(/Film \[/.test(d.sicht) ? 'Sichtprüfung gilt für einen anderen Film oder andere „Im Bild“-Zeiten' : 'Sichtprüfung nennt keinen Film. Ablauf: docs/FAKTEN.md'); }
   }
   return {fehler, hinweise, alt};
 };
@@ -276,7 +280,8 @@ export const ausOrdner = (o, {bild = false} = {}) => {
   const s = sichtstand(o, ['Short.tsx', 'Video.tsx', 'Zeichnungen.tsx', 'Cover.tsx']), code = s.dateien.filter((d) => d.eigen && /\.[jt]sx?$/.test(d.name)).map((d) => readFileSync(d.pfad, 'utf8')).join('\n');
   const daten = s.dateien.filter((d) => d.eigen && d.name.endsWith('.json') && !d.name.endsWith('/timing.json')).map((d) => basename(d.name)), fremd = s.dateien.filter((d) => !d.eigen && /^(?:reels|youtube)\//.test(d.name) && /\.[jt]sx?$/.test(d.name)).map((d) => d.name);
   const luecken = [s.fehlend.length && `nicht gefunden: ${s.fehlend.join(', ')}`, s.dynamisch.length && `Dateiname entsteht erst beim Rendern in ${s.dynamisch.join(', ')}`, daten.length && `Zahlen in ${daten.join(', ')} mit der Quelle vergleichen (Änderungen werden erkannt, Inhalte nicht geprüft)`, fremd.length && `Beschriftungen aus ${fremd.join(', ')} nicht gelesen`].filter(Boolean);
-  return {...basis, code, stand: s.stand, luecken, umfang: s.dateien.length, dateien: s.dateien.map((d) => d.pfad), texte: Object.fromEntries(['titel.txt', 'caption.txt'].map((x) => [x, l(`export/${x}`)]).filter((x) => x[1]))};
+  const zeit = l('timing.json') && JSON.parse(l('timing.json')); // nur neue Produktionen brauchen die Prüfung am Film
+  return {...basis, code, film: basis.alt ? undefined : filmAus(o), zeilen: zeit?.zeilen, woerter: zeit?.worte?.length ?? 0, ende: zeit?.ende, stand: s.stand, luecken, umfang: s.dateien.length, dateien: s.dateien.map((d) => d.pfad), texte: Object.fromEntries(['titel.txt', 'caption.txt'].map((x) => [x, l(`export/${x}`)]).filter((x) => x[1]))};
 };
 export const VORLAGE = `## Quellen
 
@@ -310,14 +315,18 @@ export const bericht = ({fehler, hinweise, alt}) => [...fehler.map((x) => `✗ $
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), ziel = args[0], an = (x) => args.includes(`--${x}`);
-  if (!ziel || !existsSync(ziel)) { console.log('Aufruf: node scripts/kanal/fakten.mjs <ordner oder recherche/Txx.md> [--bild] [--links] [--gesehen "Name"]'); process.exit(1); }
+  if (!ziel || !existsSync(ziel)) { console.log('Aufruf: node scripts/kanal/fakten.mjs <ordner oder recherche/Txx.md> [--bild] [--links] [--sicht] [--gesehen "Name"]'); process.exit(1); }
   const karte = ziel.endsWith('.md'), ordner = !karte && basename(resolve(ziel)) === '_stimme' ? dirname(resolve(ziel)) : ziel;
+  const zeigbar = (x) => lesen(x.quellen).belege.filter((b) => b.status === 'geprüft' && !OHNE_QUELLE.includes(b.typ)), stopp = (t) => { console.log(`✗ ${t}`); process.exit(1); };
+  const filmBereit = (x) => { if (x.film.fehler) stopp(`${x.film.fehler}. Erst rendern`); const j = juenger(x.film, x.dateien); if (j.length) stopp(`Der Film ist älter als ${j.slice(0, 4).map((y) => basename(y)).join(', ')}. Neu rendern, dann ansehen`); const z = pruefeZeiten({belege: zeigbar(x), dauer: x.film.dauer}).fehler; if (z.length) stopp(z.join('\n✗ ')); };
+  if (an('sicht')) { const x = ausOrdner(ordner, {bild: true}); if (x.alt || !x.code) stopp(x.alt ? 'Ältere Produktion, bleibt wie sie ist' : 'Kein Bildcode gefunden'); filmBereit(x); console.log(`✓ Bilder aus dem fertigen Film: ${sichtbilder(ordner, x.film, zeigbar(x))}/\n  Jedes öffnen: Ist die Quelle zu sehen, lesbar, unverdeckt und passt sie zur Aussage? Stimmen Untertitel? Danach --gesehen "Name"`); process.exit(0); }
   if (an('gesehen')) {
     const name = args[args.indexOf('--gesehen') + 1], p = join(ordner, 'quellen.md'), x = ausOrdner(ordner, {bild: true}); if (!name || name.startsWith('--') || !x.code || !/^Sichtprüfung:/m.test(x.quellen)) { console.log('✗ Name, Bildcode oder Zeile „Sichtprüfung:“ in quellen.md fehlt'); process.exit(1); }
-    writeFileSync(p, x.quellen.replace(/^Sichtprüfung:.*$/m, () => `Sichtprüfung: ${new Date().toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric'})} ${name} ${pruefsumme(x.script, x.code, x.stand)}`)); console.log(`✓ Sichtprüfung eingetragen für Skript und ${x.umfang} Dateien (Szenen, Bauteile, Daten, Grafiken). Ändert sich eine davon, gilt sie nicht mehr.\n  Nicht erfasst: npm-Pakete, erst beim Rendern gebildete Dateinamen und ob die MP4 aus diesem Stand stammt.`);
+    if (!x.alt) { filmBereit(x); const f = sichtbilderFehlen(ordner, x.film, zeigbar(x)); if (f.length) stopp(`Bilder zum Ansehen fehlen (${f.length}). Erst: node scripts/kanal/fakten.mjs ${ordner} --sicht`); }
+    writeFileSync(p, x.quellen.replace(/^Sichtprüfung:.*$/m, () => `Sichtprüfung: ${new Date().toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric'})} ${name} ${pruefsumme(x.script, x.code, x.stand)}${x.film ? ` ${filmmarke(x.film, x.quellen)}` : ''}`)); console.log(`✓ Sichtprüfung eingetragen für Skript und ${x.umfang} Dateien (Szenen, Bauteile, Daten, Grafiken). Ändert sich eine davon, gilt sie nicht mehr.\n  Nicht erfasst: npm-Pakete und erst beim Rendern gebildete Dateinamen.${x.film ? ' Gilt nur für diese MP4 und diese „Im Bild“-Zeiten.' : ''}`);
   }
   const e = karte ? {quellen: readFileSync(ziel, 'utf8'), karte: true} : ausOrdner(ordner, {bild: an('bild') || an('gesehen')}), r = pruefe(e);
   // Fotos und Clips: gilt für Shorts und Langvideos, ältere Produktionen bleiben, wie sie sind
-  if (e.code !== undefined && !e.alt) { const slug = basename(resolve(ordner)).replace(/^(?:reel-\d+|\d{4}-\d\d-\d\d)_/, ''), m = pruefeMedien({dateien: ['reels', 'youtube'].flatMap((x) => medienOrdner(join('public', x, slug))), code: e.code, quellen: e.quellen, texte: Object.values(e.texte).join('\n')}); r.fehler.push(...m.fehler); r.hinweise.push(...m.hinweise); }
+  if (e.code !== undefined && !e.alt) { const slug = slugAus(ordner), m = pruefeMedien({dateien: ['reels', 'youtube'].flatMap((x) => medienOrdner(join('public', x, slug))), code: e.code, quellen: e.quellen, texte: Object.values(e.texte).join('\n')}); r.fehler.push(...m.fehler); r.hinweise.push(...m.hinweise); }
   (an('links') ? linkHinweise(e.quellen, hole) : Promise.resolve([])).then((h) => { r.hinweise.push(...h); console.log(bericht(r)); process.exit(r.fehler.length ? 1 : 0); });
 }
