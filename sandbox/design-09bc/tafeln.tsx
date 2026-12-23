@@ -1,0 +1,23 @@
+import React from 'react';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {DIN, INTER} from './gemeinsam';
+
+/* Vergleichstafeln für Phase 09C. Bilder liegen auf der SSD und werden von bilder.sh in den Bundle-Ordner verlinkt. */
+type B = [src: string, titel: string, text: string];
+const NAMEN = ['1 Freie Bühne', '2 Druckwerkstatt', '3 Modelltisch', '4 Beleg', '5 Farbfeld', '6 Hybrid'];
+const Tafel: React.FC<{titel: string; unter: string; sp: number; b: number; h: number; bilder: B[]}> = ({titel, unter, sp, b, h, bilder}) => (
+  <AbsoluteFill style={{background: '#e9e9e6', padding: 50, color: '#17191a'}}>
+    <div style={{fontFamily: DIN, fontSize: 76, lineHeight: 1}}>{titel}</div><div style={{font: `500 26px ${INTER}`, marginTop: 12, marginBottom: 30}}>{unter}</div>
+    <div style={{display: 'grid', gridTemplateColumns: `repeat(${sp},${b}px)`, gap: '34px 26px'}}>{bilder.map(([s, t, x]) => <div key={s}><Img src={staticFile(s)} style={{width: b, height: h, objectFit: 'cover', display: 'block'}} /><div style={{fontFamily: DIN, fontSize: 40, marginTop: 12}}>{t}</div><div style={{font: `500 21px/1.3 ${INTER}`}}>{x}</div></div>)}</div>
+  </AbsoluteFill>
+);
+const st = (n: string) => `stills/${n}.png`;
+export const TafelA: React.FC = () => <Tafel titel="Tafel A: Inflation als Short" unter="Derselbe Moment, dieselben Beispielwerte: Preis je Flasche von 1,00 € auf 1,25 €. Aus 10 werden 8 Flaschen." sp={6} b={450} h={800} bilder={([['A1-kuehlschrank', 'Lücke im Fach'], ['A2-collage', 'zwei Löcher im Papier'], ['A3-modell', 'zwei Fächer leer'], ['A4-kassenbon', 'gleiche Summe, kürzerer Bon'], ['A5-farbfeld', 'gleiche Höhe, größere Stücke'], ['A6-messbecher', 'Skala auf dem Gegenstand']] as const).map(([n, x], i) => [st(n), NAMEN[i], x])} />;
+export const TafelB: React.FC = () => <Tafel titel="Tafel B: Negative Strompreise im Langvideo" unter="Dieselbe Entscheidung, angenommene Beträge: 4 Stunden × 10.000 € gegen 60.000 € für den Neustart." sp={3} b={920} h={518} bilder={([['B1-leitwarte', 'die Hand zögert'], ['B2-collage', '4 gegen 6 Scheine'], ['B3-modell', '4 gegen 6 Münzen'], ['B4-ausdruck', 'Rechenzettel'], ['B5-farbfeld', 'zeigt auch, wann sich die Entscheidung dreht'], ['B6-dampfkurve', 'Dampf folgt der Kostenlinie']] as const).map(([n, x], i) => [st(n), NAMEN[i], x])} />;
+export const TafelC1: React.FC = () => <Tafel titel="Tafel C1: Bisherige Shorts gegen neue Entwürfe" unter="Links echte Standbilder aus fertigen Shorts mit Untertiteln, rechts einzelne Entwürfe ohne Untertitel. Kein ganz fairer Vergleich." sp={6} b={450} h={800} bilder={[['alt/kurz-inflation.png', 'Bisher: Inflation', 'Schein schrumpft'], ['alt/kurz-etf.png', 'Bisher: ETF', 'Beleg auf der Bühne'], ['alt/kurz-geld.png', 'Bisher: Geld abheben', 'Automat als Figur'], [st('A3-modell'), 'Neu: Modelltisch', 'Inflation'], [st('A2-collage'), 'Neu: Druckwerkstatt', 'Inflation'], [st('A5-farbfeld'), 'Neu: Farbfeld', 'Inflation']]} />;
+export const TafelC2: React.FC = () => <Tafel titel="Tafel C2: Bisheriges Langvideo gegen neue Entwürfe" unter="Oben echte Standbilder aus „schlicht“, unten Entwürfe zu negativen Strompreisen." sp={3} b={920} h={518} bilder={[['alt/lang-aend.png', 'Bisher: Änderungen 2027', 'zwei Karten, ein Pfeil'], ['alt/lang-giro.png', 'Bisher: Girokonto', 'Balken'], ['alt/lang-bafin.png', 'Bisher: Girokonto', 'nachgestellte Tabelle'], [st('B2-collage'), 'Neu: Druckwerkstatt', ''], [st('B3-modell'), 'Neu: Modelltisch', ''], [st('B5-farbfeld'), 'Neu: Farbfeld', '']]} />;
+export const TafelD: React.FC = () => (
+  <AbsoluteFill style={{background: '#e9e9e6', padding: 50, color: '#17191a'}}><div style={{fontFamily: DIN, fontSize: 76, lineHeight: 1}}>Tafel D: Tragen die Welten auch Aktien und Skandale?</div><div style={{font: `500 26px ${INTER}`, margin: '12px 0 30px'}}>Dividende: Beispiel vor Steuern. FlowTex: Zahlen laut Tagesspiegel vom 24.09.2003, andere Quellen weichen ab.</div>
+    <div style={{display: 'flex', gap: 30}}>{([['C1-dividende-farbfeld', 'Dividende, Farbfeld', 648], ['C2-dividende-modell', 'Dividende, Modelltisch', 648], ['C3-flowtex-collage', 'FlowTex, Druckwerkstatt', 1340]] as const).map(([n, t, b], i) => i < 2 ? <div key={n}><Img src={staticFile(st(n))} style={{width: b, height: 1152, objectFit: 'cover'}} /><div style={{fontFamily: DIN, fontSize: 40, marginTop: 8}}>{t}</div></div> : <div key={n}><Img src={staticFile(st(n))} style={{width: 924, display: 'block'}} /><div style={{fontFamily: DIN, fontSize: 40, margin: '4px 0 12px'}}>{t}</div><Img src={staticFile(st('C4-flowtex-farbfeld'))} style={{width: 924, display: 'block'}} /><div style={{fontFamily: DIN, fontSize: 40, marginTop: 4}}>FlowTex, Farbfeld</div></div>)}</div>
+  </AbsoluteFill>
+);

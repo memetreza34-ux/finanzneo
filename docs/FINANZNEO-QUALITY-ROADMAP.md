@@ -238,9 +238,9 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | Teil | Inhalt | Status |
 |---|---|---|
 | 09A | Bestandsaufnahme und Referenzanalyse | **ABGENOMMEN – Analyse, keine Stilfreigabe** |
-| 09B | Designrichtungen ausarbeiten | OFFEN, nur auf Auftrag |
-| 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | OFFEN |
-| 09D | Auswahl oder Kombination durch Arman | OFFEN |
+| 09B | Designrichtungen ausarbeiten | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** |
+| 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** |
+| 09D | Auswahl oder Kombination durch Arman | OFFEN, nur auf Auftrag |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
 ### 09A, 23.12.2026
@@ -263,6 +263,23 @@ Zu beurteilen ist `docs/DESIGN-REFERENZEN-PHASE-09A.md`. Am Designsystem wurde n
 - Referenzen nur in stummen Ausschnitten gesehen; Instagram, TikTok und Behance nicht untersucht.
 - Standbilder in 09C können Verwandlungen nicht zeigen.
 - Ob 3D hier gut genug aussieht, ist unbewiesen.
+
+### 09B und 09C, 23.12.2026
+Zu beurteilen sind die Bilder in `docs/DESIGN-RICHTUNGEN-PHASE-09BC.md`. Am Designsystem und an Produktionen wurde nichts geändert, ein Stil ist nicht entschieden.
+
+**Umgesetzt**
+- 16 Einzelbilder: je sechs zu Inflation und negativen Strompreisen, je zwei zu Dividende und FlowTex.
+- Vier stumme Bewegungsproben (4,3 bis 5 s) und fünf Vergleichstafeln, darunter alt gegen neu.
+- Entwurfscode getrennt in `sandbox/design-09bc/`, Originale auf der SSD.
+
+**Vorläufiges Ergebnis**
+- Tragfähig: Farbfeld, Modelltisch, Druckwerkstatt. Beleg ist ein Baustein. Hybrid und Freie Bühne überzeugen nicht als eigene Welt.
+- Die alten Figuren bleiben bei Gefühl, Humor und Wiedererkennung überlegen.
+
+**Offene Risiken**
+- Untertitel, Logo und Bedienleisten sind nicht getestet, ebenso wenig die Wirkung am Handy.
+- Drei Welten könnten wie drei Kanäle wirken.
+- Die schmale Schrift der Entwürfe ist eine Systemschrift und braucht einen freien Ersatz.
 
 ## Bearbeitungsreihenfolge
 
