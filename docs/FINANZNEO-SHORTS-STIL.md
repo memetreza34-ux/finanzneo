@@ -53,11 +53,11 @@ Arman am 21.12.2026: Die Richtung mit echten Motion Graphics ist gut, aber als M
 | `<Mensch {...FIGUREN.lena} pose>` | `src/shorts/figuren.tsx` | Es gibt 10 Menschen: Lena, Max, Aylin, Ben, Oma Hilde, Tom, Yusuf, Mia, Opa Karl und Sophie, dazu einen Hund. Mögliche Posen sind gehen, winken, jubeln, denken, schreck, zeigen, halten, stehen und traurig. Spielt ein Mensch die Hauptrolle, passt er zum Skript. Trägt ein Gegenstand oder ein Betrag die Geschichte, ist er die Hauptfigur. Gegenstände mit Gesicht spielen daneben weiter mit. |
 | Bewegung | `src/shorts/bewegung.tsx` | Diese Bausteine stehen bereit: `kamera()` für eine Fahrt mit Zoom, `<Schwenk>` als Reißschwenk statt Schnitt, `<Springtext>` für Buchstaben mit Feder, `<Flugbahn>` für Scheine und Münzen im Bogen, `<Funken>`, `<Wegflug>`, `<Konfetti>` und `<Objekt3D>` (paket, muenze, karte, tresor, wuerfel). |
 
-**Abwechslung in der Woche:** `python3 scripts/kanal/welt_woche.py reels/<wochenordner>` zeigt, welche fertigen Orte, Tageszeiten und Figuren sich wiederholen. Das ist ein Hinweis, kein Fehler. `short.mjs bau` und `pruefen` zeigen ihn von selbst.
+**Abwechslung in der Woche:** `python3 scripts/kanal/welt_woche.py reels/<wochenordner>` zeigt, welche Orte, Figuren, Motive, Bildmittel und Klänge sich über vier Wochen wiederholen. Mit `--bilder tafel.jpg` legt er die fertigen Filme nebeneinander; das zeigt mehr als jede Zählung. Das ist ein Hinweis, kein Fehler. `short.mjs bau` und `pruefen` zeigen ihn von selbst.
 
 **Empfehlungen:** Ortswechsel beim Wendepunkt. 3D-Objekte und Springtext dort, wo sie etwas erklären, nicht als Schmuck.
 
-Neue Orte und Figuren ergänzt man in `welt.tsx` und `figuren.tsx`. Die Liste in `welt_woche.py` wird dabei mitgeführt.
+Neue Orte und Figuren ergänzt man in `welt.tsx` und `figuren.tsx`.
 
 ## Pro Video neu
 Kein Video gleich; Eintrag in `reels/STIL-REGISTER.md`.

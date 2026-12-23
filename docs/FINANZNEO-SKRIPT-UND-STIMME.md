@@ -87,7 +87,7 @@ Humor entsteht aus der Sache: ein Gegenstand, der wiederkommt, eine ehrliche Fol
 
 ## Abwechslung
 
-Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche vom 21.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten. Neue Kandidaten: der trockene Nachsatz am Ende, die Beispielperson mit Denkfehler, „Du bist jetzt …“. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` stellt Einstiege und Schlüsse untereinander. Ein Folge-Satz und der Satz „Aber was hat es damit auf sich?“ sind keine Pflicht.
+Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche vom 21.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten. Neue Kandidaten: der trockene Nachsatz am Ende, die Beispielperson mit Denkfehler, „Du bist jetzt …“. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` stellt Einstiege und Schlüsse untereinander. Er zählt die drei Wochen davor mit und findet gleiche Wortfolgen selbst, auch bei Langvideos (`… skript_woche.py youtube`). Freiwillig: `# Handlung:` im Skriptkopf, ein Satz dazu, was sich vom ersten bis zum letzten Bild verändert. Alles nur Hinweise: Eine bewusste Reihe darf sich wiederholen. Ideen für andere Handlungen: `docs/FINANZNEO-VIELFALT-PHASE-18.md`, Abschnitt 4. Ein Folge-Satz und der Satz „Aber was hat es damit auf sich?“ sind keine Pflicht.
 
 ## Was der Prüfer kann
 

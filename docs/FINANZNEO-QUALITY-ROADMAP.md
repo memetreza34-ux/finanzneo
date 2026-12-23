@@ -414,6 +414,18 @@ Zu beurteilen ist `docs/FINANZNEO-VISUELLE-REGIE-PHASE-08.md` mit zwei Standbild
 - **Regie:** Veränderung statt beliebiger Bewegung; Texte, Wiederholung, Tempo und ruhige Einstellungen bewusst einsetzen. Keine Pflicht für einen wandernden Gegenstand, eine Kamerafahrt, ein rotes Band, identische Schlussbilder, Figuren oder eine bestimmte Anzahl Bilder. V2 ist flexible eigene Zeichen-/Animationssprache für alle Finanzthemen, keine neue feste Bühne. Beide Konzepte zeigen verwandte Handlungsform; Phase 18 untersucht das ebenso wie die bisherigen Standardmotive.
 - **Nächster Auftrag Phase 18:** gezielter Vergleich mehrerer Wochen/Bestandsvideos und Workshop-Konzepte, Shorts und Langvideos getrennt mit gemeinsamem Blick auf Wiedererkennung. Wiederholung bei Hook, dramaturgischem Aufbau, Erklärmechanik, Leitobjekt, Perspektive, Komposition, Schnitt, Typografie, Ort, Farbe, Figur, Ton und Schluss anhand realer Beispiele prüfen. Bewusste Reihen/Wiedererkennung von unbeabsichtigter Schablone unterscheiden. Bestehende Wochenvergleiche nutzen/klein ergänzen, keine neuen Pflichtquoten, kreativen Sperren oder Qualitätspunktzahlen. Mehrere alternative Handlungsformen an unterschiedlichen Finanzthemen skizzieren; keine verpflichtende Variantenanzahl pro Video. Priorisierte Vorschläge für Phase 10 passend zu realem Bedarf, keine riesige Komponentenbibliothek. Keine vollständigen Videos, TTS, Credits, Merge oder Änderungen an bestehenden Produktionen. T16 als möglicher Pilot für Phase 21 vorgemerkt, Entscheidung bei Arman.
 
+### 18, 23.12.2026
+Zu beurteilen ist `docs/FINANZNEO-VIELFALT-PHASE-18.md`. Kein Video, keine Stimme, keine Credits, keine alte Produktion und keine geschützte Datei geändert.
+
+- **Befund:** 18 von 19 Shorts teilen Bildaufbau und Szenenwechsel, 17 das Geräusch am Schnitt, 10 „Jetzt kommt der Haken“. 11 von 27 Registerthemen sind Regeln und Rechte, keines erklärt eine Firma. Das prägt die Dramaturgie mit.
+- **Drohende V2-Schablonen:** wandernder Gegenstand, Haus im Querschnitt, ratloser Mann mit Krawatte, Zahl auf Zettel, trockener Nachsatz.
+- **Alternativen:** zehn Skizzen an echten Themen, davon ein Langvideo. Ideen, keine Pflichtformate, Fakten überwiegend offen.
+- **Werkzeuge:** `skript_woche.py` und `welt_woche.py` vergleichen über vier Wochen, finden Wortfolgen und Bildmittel selbst, lesen Langvideos und stoppen nie. Bildtafel mit `--bilder`.
+- **Vorschlag für Phase 10, Reihenfolge:** Menge, Verbindung, dann lebende Rechnung und Zustandswechsel, danach Gewicht und ehrlicher Maßstab. Abnahmeprobe: zwei Szenen aus verschiedenen Themenfeldern, denen man das gemeinsame Werkzeug nicht ansieht. Kein Schmuck, keine fertigen Bilder.
+- **Vorgemerkt aus dem Review zu 08:** Fakten T16 (Haftung, Ausnahme Bund, Fristbeginn) und T21 (Neustartkosten, Tagesverlauf, Speicher), dazu Arme und Hände, Band in A4, Bild A7. Vor jeder Produktion klären.
+- **Offen:** Armans Urteil zu den Skizzen, Aufwand je Short, Zuschauerdaten.
+- **Weiter in einem neuen Chat:** diesen Abschnitt und Abschnitt 6 des Berichts lesen. Phase 10 beginnt erst nach externer Prüfung und Auftrag.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -433,7 +445,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | Phase | Thema | Schon bekannt | Wichtigste Dateien |
 |---|---|---|---|
 | 08 | Visuelle Regie und Storyboard: **ABGENOMMEN – Regiekonzept, keine Produktionsfreigabe** (`docs/FINANZNEO-VISUELLE-REGIE-PHASE-08.md`) | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
-| 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt | `src/shorts/bewegung.tsx` |
+| 10 | Motion-Graphics-Bibliothek | neue Bausteine vom 21.12. sind noch in keinem fertigen Short benutzt; Rangliste mit sechs Werkzeugen in `docs/FINANZNEO-VIELFALT-PHASE-18.md`, Abschnitt 6 | `src/shorts/bewegung.tsx` |
 | 11 | Individuelle Animationen und Metaphern | kein Kriterium, wann eine Metapher trägt | `docs/FINANZNEO-SHORTS-STIL.md` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |
@@ -441,7 +453,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
-| 18 | Vermeidung von Wiederholungen | Wochenvergleich für Skript und Welt vorhanden, Vergleich über mehrere Wochen fehlt; neue Kandidaten: trockener Nachsatz, Beispielperson mit Denkfehler | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
+| 18 | Vermeidung von Wiederholungen: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Kreative und technische Qualitätskontrolle | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung | – | alle |
 | 21 | Erste gemeinsame Testproduktion | nur nach Armans Freigabe | – |
