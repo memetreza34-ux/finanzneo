@@ -1,0 +1,144 @@
+import React from 'react';
+import {Form, rund, useStil, useUid} from './form';
+import {c01, mix, P, ton} from './rechnen';
+
+// V2-WERKZEUGE: Gesichter. Alles stufenlos einstellbar, damit kein Gesicht dem nächsten gleicht. Übersicht: docs/V2-WERKZEUGE.md
+// <Antlitz> geht auch ohne Kopf auf Gegenstände. Ein Gesicht ist nie Pflicht.
+
+/** Stufenlose Miene. bogen −1 traurig … 1 froh, auf 0 zu … 1 offen, lid 0 weit offen … 1 zu, braue = [Höhe, Neigung in Grad] */
+export type Miene = {blick: P; lid: number; lidU: number; braueL: P; braueR: P; bogen: number; auf: number; breit: number; schief: number; zaehne: number};
+export const RUHE: Miene = {blick: [0, 0], lid: 0.16, lidU: 0, braueL: [0, 0], braueR: [0, 0], bogen: 0.15, auf: 0, breit: 1, schief: 0, zaehne: 0};
+/** Startpunkte zum Abwandeln und Mischen, keine vollständige Liste */
+export const MIENEN: Record<string, Miene> = {
+  ruhig: RUHE, froh: {...RUHE, bogen: 0.8, lidU: 0.2}, lacht: {...RUHE, bogen: 0.9, auf: 0.7, zaehne: 1, lidU: 0.35, braueL: [0.3, 0], braueR: [0.3, 0]},
+  skeptisch: {...RUHE, bogen: -0.1, schief: 0.6, lid: 0.42, braueL: [-0.2, 10], braueR: [0.8, -8], breit: 0.8}, erschrocken: {...RUHE, lid: 0, bogen: -0.15, auf: 0.8, breit: 0.5, braueL: [0.9, -12], braueR: [0.9, -12]},
+  sorge: {...RUHE, bogen: -0.6, lid: 0.25, braueL: [0.3, -20], braueR: [0.3, -20], breit: 0.75}, wut: {...RUHE, bogen: -0.5, lid: 0.35, lidU: 0.2, braueL: [-0.5, 22], braueR: [-0.5, 22], zaehne: 1, auf: 0.25}, muede: {...RUHE, bogen: -0.1, lid: 0.62, braueL: [-0.1, -6], braueR: [-0.1, -6]},
+};
+type Zahlen = number | Zahlen[] | {[k: string]: Zahlen};
+/** Zwei Mienen, Griffe oder Posen mischen: so bewegt sich ein Ausdruck, statt umzuspringen */
+export const mische = <T,>(a: T, b: T, k: number): T => {
+  const m = (x: Zahlen, y: Zahlen): Zahlen => (typeof x === 'number' && typeof y === 'number' ? mix(x, y, k) : Array.isArray(x) && Array.isArray(y) ? x.map((v, i) => m(v, y[i])) : typeof x === 'object' && typeof y === 'object' && x && y ? Object.fromEntries(Object.entries({...x, ...y}).map(([n]) => { const [u, v] = [(x as Record<string, Zahlen>)[n], (y as Record<string, Zahlen>)[n]]; return [n, u === undefined ? v : v === undefined ? u : m(u, v)]; })) : k < 0.5 ? x : y);
+  return m(a as Zahlen, b as Zahlen) as T;
+};
+
+/** voll = V2-Auge mit Lid, mandel = kleiner und erwachsener, punkt = nur Pupille */
+export type AugenArt = 'voll' | 'mandel' | 'punkt';
+export const Auge: React.FC<{art?: AugenArt; r?: number; blick?: P; lid?: number; lidU?: number; iris?: string; haut: string; strich?: string}> = ({art = 'voll', r = 28, blick = [0, 0], lid = 0.12, lidU = 0, iris = '#4A6B5A', haut, strich}) => {
+  const id = useUid(), k = strich ?? useStil().kontur ?? '#1A1512', h = art === 'mandel' ? r * 0.62 : r * 1.1, x = blick[0] * r * 0.42, y = blick[1] * h * 0.36;
+  if (lid > 0.93) return <path d={`M${-r} 2Q0 ${h * 0.55} ${r} 2`} stroke={k} strokeWidth={r * 0.24} fill="none" strokeLinecap="round" />;
+  if (art === 'punkt') return <ellipse cx={blick[0] * r * 0.3} cy={blick[1] * r * 0.3} rx={r * 0.3} ry={r * 0.44 * (1 - lid * 0.8)} fill={k} />;
+  const u = art === 'mandel' ? `M${-r} ${h * 0.12}Q${-r * 0.3} ${-h * 1.25} ${r * 0.35} ${-h * 0.85}Q${r * 0.8} ${-h * 0.6} ${r} ${h * 0.05}Q${r * 0.2} ${h * 1.05} ${-r} ${h * 0.12}Z` : `M${-r} 0A${r} ${h} 0 1 1 ${r} 0A${r} ${h} 0 1 1 ${-r} 0Z`, p = art === 'mandel' ? h * 0.78 : r * 0.56;
+  return (
+    <g>
+      <clipPath id={id}><path d={u} /></clipPath><path d={u} fill="#FFFDF8" />
+      <g clipPath={`url(#${id})`}>
+        <circle cx={x} cy={y} r={p} fill={iris} /><circle cx={x} cy={y} r={p * 0.58} fill={ton(k.startsWith('#') ? k : '#1A1512', -0.2)} /><circle cx={x + p * 0.34} cy={y - p * 0.38} r={p * 0.28} fill="white" />
+        <path d={`M${-r - 4} ${-h * 1.4}H${r + 4}V${h * (-1.1 + lid * 2.2)}Q0 ${h * (-1.42 + lid * 2.5)} ${-r - 4} ${h * (-1.1 + lid * 2.2)}Z`} fill={haut} stroke={k} strokeWidth={r * 0.17} />
+        {lidU > 0 && <path d={`M${-r - 4} ${h * 1.4}H${r + 4}V${h * (1.1 - lidU)}Q0 ${h * (0.9 - lidU * 1.3)} ${-r - 4} ${h * (1.1 - lidU)}Z`} fill={haut} stroke={k} strokeWidth={r * 0.12} />}
+      </g>
+      <path d={u} fill="none" stroke={k} strokeWidth={r * (art === 'mandel' ? 0.13 : 0.19)} />
+    </g>
+  );
+};
+/** Mund aus stufenlosen Werten, Mitte 0,0, halbe Breite b */
+export const Mund: React.FC<Pick<Miene, 'bogen' | 'auf' | 'breit' | 'schief' | 'zaehne'> & {b?: number; strich?: string; lippe?: string}> = ({bogen, auf, breit, schief, zaehne, b = 34, strich, lippe}) => {
+  const id = useUid(), k = strich ?? useStil().kontur ?? '#1A1512', w = b * breit, yl = -bogen * b * 0.3 + schief * b * 0.28, yr = -bogen * b * 0.3 - schief * b * 0.28, m = bogen * b * 0.55, o = m - auf * b * 0.55, u = m + auf * b * 1.15;
+  const oben = `M${-w} ${yl}Q0 ${auf > 0.05 ? o : m} ${w} ${yr}`, ganz = `${oben}Q${w * 0.82} ${u} 0 ${u}Q${-w * 0.82} ${u} ${-w} ${yl}Z`, s = {fill: 'none', stroke: k, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+  if (auf <= 0.05) return <g>{lippe && <path d={`M${-w * 0.8} ${yl}Q0 ${m + b * 0.42} ${w * 0.8} ${yr}Q0 ${m - b * 0.16} ${-w * 0.8} ${yl}Z`} fill={lippe} />}<path d={oben} {...s} strokeWidth={b * 0.18} /></g>;
+  return <g><clipPath id={id}><path d={ganz} /></clipPath><path d={ganz} fill="#4E141D" /><g clipPath={`url(#${id})`}>{auf > 0.35 && <ellipse cx={0} cy={u} rx={w * 0.6} ry={b * 0.34} fill="#E8707C" />}{zaehne > 0 && <path d={`${oben}V${yr + b * 0.3 * zaehne}Q0 ${o + b * 0.34 * zaehne} ${-w} ${yl + b * 0.3 * zaehne}Z`} fill="#FFFDF8" />}</g><path d={ganz} {...s} stroke={lippe ?? k} strokeWidth={b * 0.16} /></g>;
+};
+export type AntlitzMass = {augen?: AugenArt; r?: number; ab?: number; mundY?: number; mundB?: number; iris?: string; brauen?: number};
+/** Augen, Brauen, Mund. Nullpunkt = Mitte zwischen den Augen */
+export const Antlitz: React.FC<AntlitzMass & {m?: Partial<Miene>; haut: string; braue?: string; lippe?: string; strich?: string}> = ({m, augen = 'voll', r = 28, ab = 46, mundY = 74, mundB = 32, iris, brauen = 1, haut, braue, lippe, strich}) => {
+  const x = {...RUHE, ...m}, k = useStil().kontur ?? '#1A1512', h = augen === 'voll' ? 1.55 : 1.15;
+  return <g>{([[-1, x.braueL], [1, x.braueR]] as const).map(([z, [hh, n]]) => <g key={z} transform={`translate(${z * ab} 0)`}><Auge art={augen} r={r} blick={x.blick} lid={x.lid} lidU={x.lidU} iris={iris} haut={haut} strich={strich} />{brauen > 0 && <path d={`M${-r * 0.95} 0Q0 ${-r * 0.42} ${r * 0.95} 0`} transform={`translate(0 ${-r * h - hh * r * 0.7}) rotate(${-n * z})`} stroke={braue ?? k} strokeWidth={r * 0.32 * brauen} fill="none" strokeLinecap="round" />}</g>)}<g transform={`translate(0 ${mundY})`}><Mund {...x} b={mundB} strich={strich} lippe={lippe} /></g></g>;
+};
+
+export type Frisur = 'kurz' | 'seite' | 'igel' | 'bob' | 'lang' | 'locken' | 'zopf' | 'dutt' | 'kranz' | 'glatt' | 'tuch' | 'keine';
+/** Ein Mensch aus Maßen. Alles außer Haut und Haar ist freiwillig. Eigene Haare oder Hüte: hinten/vorn am <Kopf> */
+export type Person = AntlitzMass & {
+  haut: string; haar: string; frisur?: Frisur; /** Breite, Höhe (1 = Normalkopf) */ b?: number; h?: number; /** 0 schmal … 1 breit */ kiefer?: number; /** 0 rund … 1 spitz */ kinn?: number; wangen?: number;
+  /** 0 Kind … 0,3 jung … 1 sehr alt */ alter?: number; nase?: {lang?: number; breit?: number; art?: 'strich' | 'knopf' | 'voll'}; ohr?: number; bart?: 'voll' | 'schnurr' | 'kinn' | 'stoppeln'; brille?: 'rund' | 'eckig' | 'halb'; brilleF?: string; tuch?: string; sprossen?: boolean; ring?: string; lippe?: string;
+};
+export const schaedel = ({b = 1, h = 1, kiefer = 0.5, kinn = 0.3, wangen = 0.3}: Pick<Person, 'b' | 'h' | 'kiefer' | 'kinn' | 'wangen'>) => {
+  const W = 112 * b, o = -132 * h, u = 130 * h, j = W * (0.42 + 0.5 * kiefer), c = mix(64, 20, kinn) * b, w = W + wangen * 12, jy = u * 0.6;
+  return `M${-W} ${-28 * h}C${-W * 1.05} ${o * 0.78} ${-W * 0.62} ${o} 0 ${o}C${W * 0.62} ${o} ${W * 1.05} ${o * 0.78} ${W} ${-28 * h}C${w} ${28 * h} ${mix(w, j, 0.45)} ${jy * 0.62} ${j} ${jy}C${j * 0.82} ${u * 0.86} ${c * 1.25} ${u} 0 ${u}C${-c * 1.25} ${u} ${-j * 0.82} ${u * 0.86} ${-j} ${jy}C${-mix(w, j, 0.45)} ${jy * 0.62} ${-w} ${28 * h} ${-W} ${-28 * h}Z`;
+};
+const LOCKEN: [number, number, number][] = [[-100, -36, 40], [-104, -84, 44], [-66, -130, 46], [-10, -150, 48], [48, -140, 46], [94, -98, 44], [104, -44, 38]];
+const hinten = (p: Person, x: number, wippe: number): React.ReactNode => {
+  const f = p.haar;
+  switch (p.frisur) {
+    case 'zopf': return <g transform={`translate(${-x * 2.8 - 10} -40) rotate(${x * 0.7 + wippe})`}><Form d="M-34 -20Q-96 40 -74 130Q-66 196 -92 236Q-30 226 -14 160Q6 80 30 10Z" f={f} /></g>;
+    case 'locken': return <g>{LOCKEN.map(([a, b, r], i) => <Form key={i} d={`M${a - r} ${b}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0Z`} f={f} />)}</g>;
+    case 'lang': return <Form d={`M-128 -30Q-140 90 -${118 + wippe} 206Q-40 232 0 214Q40 232 ${118 - wippe} 206Q140 90 128 -30Q100 -150 0 -150Q-100 -150 -128 -30Z`} f={ton(f, -0.18)} />;
+    case 'bob': return <Form d="M-130 -30Q-150 60 -122 112Q-60 128 0 116Q60 128 122 112Q150 60 130 -30Q100 -150 0 -150Q-100 -150 -130 -30Z" f={ton(f, -0.18)} />;
+    case 'dutt': return <Form d={`M${-x - 46} -176a46 44 0 1 1 92 0a46 44 0 1 1 -92 0Z`} f={f} />;
+    case 'tuch': return <Form d="M-134 -20Q-140 90 -96 150Q-60 210 0 216Q60 210 96 150Q140 90 134 -20Q104 -160 0 -160Q-104 -160 -134 -20Z" f={ton(p.tuch ?? '#4B6B8A', -0.12)} />;
+    default: return null;
+  }
+};
+const vorn = (p: Person, x: number): React.ReactNode => {
+  const f = p.haar;
+  switch (p.frisur) {
+    case 'seite': return <Form d="M-120 -6Q-134 -90 -84 -132Q-20 -176 60 -150Q130 -126 120 -2Q108 -50 88 -72Q10 -56 -60 -92Q-104 -64 -120 -6Z" f={f} />;
+    case 'kurz': return <Form d={`M-119 -14Q-128 -96 -78 -132Q0 -164 78 -132Q128 -96 119 -14Q108 -40 100 -70Q${40 + x} -92 ${x} -88Q${-50 + x} -92 -100 -70Q-108 -40 -119 -14Z`} f={f} />;
+    case 'igel': return <Form d="M-116 -30L-130 -84L-100 -92L-104 -134L-66 -126L-52 -166L-18 -140L8 -174L34 -140L72 -160L78 -122L112 -122L104 -86L130 -76L116 -30Q104 -66 84 -82Q0 -106 -84 -82Q-104 -66 -116 -30Z" f={f} />;
+    case 'bob': return <Form d={`M-126 40Q-142 -150 0 -154Q142 -150 126 40Q118 -20 104 -62Q0 -40 -104 -62Q-118 -20 -126 40Z`} f={f} />;
+    case 'lang': return <Form d={`M-126 60Q-142 -152 0 -154Q142 -152 126 60Q116 -30 ${x} -104Q-116 -30 -126 60Z`} f={f} />;
+    case 'zopf': case 'dutt': return <Form d={`M-118 0Q-134 -148 0 -154Q134 -148 118 0Q104 -52 ${70 + x * 0.6} -84Q${20 + x} -62 -40 -76Q-92 -68 -118 0Z`} f={f} />;
+    case 'glatt': return <Form d="M-116 -20Q-128 -150 0 -146Q128 -150 116 -20Q112 -70 84 -98Q0 -118 -84 -98Q-112 -70 -116 -20Z" f={f} />;
+    case 'locken': return <g>{([[-80, -98, 32], [-36, -114, 34], [12, -118, 34], [58, -106, 32], [90, -78, 26]] as const).map(([a, b, r], i) => <circle key={i} cx={a} cy={b} r={r} fill={f} />)}</g>;
+    case 'kranz': return <g><Form d="M-98 -62Q-132 -30 -124 34Q-108 34 -100 -4Z" f={f} /><Form d="M98 -62Q132 -30 124 34Q108 34 100 -4Z" f={f} /></g>;
+    case 'tuch': return <Form d={`M-128 20Q-140 -152 0 -156Q140 -152 128 20Q118 110 0 152Q-118 110 -128 20ZM-94 -10Q-90 70 0 118Q90 70 94 -10Q88 -92 0 -96Q-88 -92 -94 -10Z`} f={p.tuch ?? '#4B6B8A'} />;
+    default: return null;
+  }
+};
+const Falten: React.FC<{a: number; f: string}> = ({a, f}) => { const o = c01((a - 0.4) * 1.6); return o <= 0 ? null : <g stroke={f} strokeWidth={5} fill="none" strokeLinecap="round" opacity={o}><path d="M-52 -84Q0 -92 52 -84M-40 -68Q0 -74 40 -68" /><path d="M-70 34q22 12 40 2M70 34q-22 12 -40 2" /><path d="M-40 48Q-58 66 -54 92M40 48Q58 66 54 92" /></g>; };
+/** Kopf von vorn bis Dreiviertel. dreh −1…1 = Blick nach links/rechts, neig in Grad. Nullpunkt = Gesichtsmitte, etwa 260 hoch */
+export const Kopf: React.FC<{p: Person; m?: Partial<Miene>; dreh?: number; neig?: number; wippe?: number; hinten?: React.ReactNode; vorn?: React.ReactNode; /** haar = nur das Haar hinter Kopf und Körper, gesicht = alles davor; ohne Angabe beides */ teil?: 'haar' | 'gesicht'}> = ({p, m, dreh = 0, neig = 0, wippe = 0, teil, ...slot}) => {
+  const {b = 1, h = 1, alter = 0.3, nase = {}, ohr = 1} = p, kont = useStil().kontur, x = dreh * 34, S = ton(p.haut, -0.24), kind = c01(1 - alter / 0.3), d = schaedel(p), ey = 4 + kind * 22, W = 112 * b, na = {lang: 0.4, breit: 0.4, art: 'strich' as const, ...nase}, nl = 16 + na.lang * 34, nb = 14 + na.breit * 24, z = dreh >= 0 ? 1 : -1;
+  const haar = (n: React.ReactNode) => <g transform={`scale(${b} ${h})`}>{n}</g>, tuch = p.frisur === 'tuch';
+  if (teil === 'haar') return <g transform={`rotate(${neig})`}>{slot.hinten}{haar(hinten(p, x, wippe))}</g>;
+  return (
+    <g transform={`rotate(${neig})`}>
+      {!teil && slot.hinten}{!teil && haar(hinten(p, x, wippe))}
+      {!tuch && ohr > 0 && ([-1, 1] as const).map((s) => (s * dreh > 0.6 || p.frisur === 'lang' || p.frisur === 'bob' ? null : <g key={s} transform={`translate(${s * (W - 4) - x * 0.3} 14) scale(${s * ohr} ${ohr})`}><Form d="M-4 -30Q34 -42 34 -6Q30 34 -2 34Z" f={p.haut} />{p.ring && <circle cx={16} cy={42} r={9} fill={p.ring} stroke={kont ?? 'none'} strokeWidth={3} />}</g>))}
+      <Form d={d} f={p.haut} s={S} licht={[-18, -9]}>
+        {alter < 0.8 && <g fill="#FF6B5E" opacity={0.2 + kind * 0.12}><ellipse cx={x - 66 * b} cy={56} rx={24} ry={15} /><ellipse cx={x + 66 * b} cy={56} rx={24} ry={15} /></g>}
+        {p.bart === 'stoppeln' && <path d={`M${-W} 40Q0 ${50 * h} ${W} 40V${140 * h}H${-W}Z`} fill={p.haar} opacity={0.22} />}
+        {p.bart === 'voll' && <path d={`M${-W - 10} -10Q${-W * 0.72} 62 ${x - 40} 52Q${x} 44 ${x + 40} 52Q${W * 0.72} 62 ${W + 10} -10V${150 * h}H${-W - 10}Z`} fill={p.haar} />}
+        {p.sprossen && <g fill={S}>{[-62, -46, -30, 30, 46, 62].map((q, i) => <circle key={q} cx={x + q} cy={40 + (i % 2) * 12} r={4.5} />)}</g>}
+      </Form>
+      <g transform={`translate(${x} ${ey})`}>
+        <Falten a={alter} f={S} />
+        <Antlitz m={m} haut={p.haut} iris={p.iris} braue={p.frisur === 'keine' || tuch ? '#2A1E18' : ton(p.haar, -0.25)} augen={p.augen} r={p.r ?? 27 + kind * 5} ab={(p.ab ?? 46) * Math.sqrt(b)} mundY={(p.mundY ?? 78) * h - kind * 8} mundB={p.mundB ?? 32} brauen={p.brauen ?? 1} lippe={p.lippe} />
+        {na.art === 'strich' && <path d={`M${dreh * 8} ${30 - nl * 0.6}q${z * nb} ${nl * 0.7} 0 ${nl * 0.8}`} stroke={S} strokeWidth={8} fill="none" strokeLinecap="round" />}
+        {na.art === 'knopf' && <Form d={`M${dreh * 10 - nb * 0.7} 32a${nb * 0.7} ${nb * 0.56} 0 1 1 ${nb * 1.4} 0a${nb * 0.7} ${nb * 0.56} 0 1 1 ${-nb * 1.4} 0Z`} f={ton(p.haut, -0.06)} s={S} w={5} />}
+        {na.art === 'voll' && <Form d={`M${dreh * 12 - 7} ${-6}Q${dreh * 18 - nb * 0.5} ${nl * 0.5} ${dreh * 18 - nb} ${nl}Q${dreh * 22} ${nl + 20} ${dreh * 18 + nb} ${nl}Q${dreh * 18 + nb * 0.5} ${nl * 0.5} ${dreh * 12 + 7} -6Z`} f={ton(p.haut, 0.04)} s={S} kontur={null} />}
+        {(p.bart === 'schnurr' || p.bart === 'voll') && <Form d={`M0 ${56 * h}Q-24 ${44 * h} -58 ${66 * h}Q-40 ${84 * h} 0 ${70 * h}Q40 ${84 * h} 58 ${66 * h}Q24 ${44 * h} 0 ${56 * h}Z`} f={p.haar} w={4} />}
+        {p.bart === 'kinn' && <Form d={`M-22 ${104 * h - ey}Q0 ${96 * h - ey} 22 ${104 * h - ey}Q18 ${150 * h - ey} 0 ${152 * h - ey}Q-18 ${150 * h - ey} -22 ${104 * h - ey}Z`} f={p.haar} w={4} />}
+        {p.brille && <g fill="rgba(210,240,255,0.16)" stroke={p.brilleF ?? kont ?? '#1A1512'} strokeWidth={7}>{([-1, 1] as const).map((s) => <path key={s} d={p.brille === 'rund' ? `M${s * 49 - 38} 0a38 38 0 1 1 76 0a38 38 0 1 1 -76 0Z` : p.brille === 'halb' ? `M${s * 49 - 38} 10H${s * 49 + 38}Q${s * 49 + 34} 46 ${s * 49} 46Q${s * 49 - 34} 46 ${s * 49 - 38} 10Z` : rund(s * 49 - 39, -34, 78, 66, 16)} />)}<path d={p.brille === 'halb' ? 'M-11 12Q0 4 11 12' : 'M-10 -6Q0 -14 10 -6'} fill="none" /></g>}
+      </g>
+      {haar(vorn(p, x))}{slot.vorn}
+    </g>
+  );
+};
+/** Kopf im Profil, schaut nach rechts. Dieselbe Person, gleiche Größe */
+export const Profil: React.FC<{p: Person; m?: Partial<Miene>; neig?: number; vorn?: React.ReactNode}> = ({p, m, neig = 0, vorn: slot}) => {
+  const x = {...RUHE, ...m}, k = useStil().kontur ?? '#1A1512', {b = 1, h = 1, kinn = 0.3, kiefer = 0.5, alter = 0.3, nase = {}} = p, n = 14 + (nase.lang ?? 0.4) * 44, S = ton(p.haut, -0.24), c = 74 + kinn * 26, auf = x.auf * 16, tuch = p.frisur === 'tuch', f = p.haar;
+  const d = `M-50 84Q-122 50 -116 -36Q-108 -134 0 -134Q78 -134 88 -62Q84 -44 90 -28L${90 + n} 14Q${90 + n} 28 86 28L92 42Q96 50 88 54L${84 - auf * 0.4} ${56 + auf * 0.2}L88 ${62 + auf}Q92 ${72 + auf} 82 ${76 + auf}Q${c + 14} ${100 + auf} ${c - 14} ${116 + auf}Q24 ${122 + kiefer * 8} -4 98Q-22 84 -50 84Z`;
+  return (
+    <g transform={`rotate(${neig}) scale(${b} ${h})`}>
+      {p.frisur === 'lang' && <Form d="M-126 -30Q-150 80 -120 200Q-60 220 -30 180Q-30 60 -20 -20Z" f={ton(f, -0.18)} />}{p.frisur === 'bob' && <Form d="M-124 -30Q-150 60 -110 110Q-50 120 -10 90Q-10 20 -20 -20Z" f={ton(f, -0.18)} />}{p.frisur === 'zopf' && <Form d="M-96 -70Q-190 -40 -170 70Q-160 120 -186 150Q-120 140 -112 70Q-110 10 -76 -20Z" f={f} />}{p.frisur === 'dutt' && <Form d="M-170 -90a42 42 0 1 1 84 0a42 42 0 1 1 -84 0Z" f={f} />}
+      <Form d={d} f={p.haut} s={S} licht={[12, -8]}>{(p.bart === 'voll' || p.bart === 'stoppeln') && <path d="M-20 10Q10 60 60 40L110 60V140H-10Z" fill={f} opacity={p.bart === 'voll' ? 1 : 0.22} />}</Form>
+      {p.bart === 'schnurr' && <Form d="M94 30Q60 32 48 52Q78 54 96 44Z" f={f} w={4} />}
+      <g transform="translate(58 -20)">{x.lid > 0.9 ? <path d="M-14 2q12 8 26 0" stroke={k} strokeWidth={6} fill="none" strokeLinecap="round" /> : <><path d="M-16 6Q0 -18 20 -8L16 12Q0 16 -16 6Z" fill="#FFFDF8" stroke={k} strokeWidth={4} /><circle cx={8 + x.blick[0] * 5} cy={0 + x.blick[1] * 6} r={8} fill={k} /></>}<path d="M-18 0Q2 -9 26 0" transform={`translate(0 ${-24 - x.braueR[0] * 14}) rotate(${x.braueR[1]})`} stroke={tuch ? '#2A1E18' : ton(f, -0.25)} strokeWidth={8} fill="none" strokeLinecap="round" /></g>
+      <path d={`M88 ${55}Q${70 - x.bogen * 4} ${56 + auf * 0.3} ${58 - x.bogen * 4} ${56 - x.bogen * 14}`} stroke={k} strokeWidth={6} fill="none" strokeLinecap="round" />
+      {alter > 0.55 && <path d="M40 34Q48 50 42 68M20 -22l-14 -8M20 -10l-16 2" stroke={S} strokeWidth={5} fill="none" strokeLinecap="round" />}
+      {!tuch && <Form d="M-22 -24Q8 -34 6 2Q2 26 -20 22Z" f={p.haut} s={S} w={5} />}
+      {p.brille && <g fill="rgba(210,240,255,0.16)" stroke={p.brilleF ?? k} strokeWidth={6}><path d={rund(34, -44, 48, 48, 16)} /><path d="M34 -24H-16" fill="none" /></g>}
+      {tuch ? <Form d="M88 -62Q80 -152 -10 -152Q-130 -146 -128 -30Q-126 60 -100 150Q-30 170 40 128Q10 100 20 40Q36 -40 88 -62Z" f={p.tuch ?? '#4B6B8A'} /> : p.frisur === 'kranz' ? <Form d="M-16 -34Q-60 -56 -112 -52Q-126 10 -78 46Q-40 40 -28 14Z" f={f} /> : p.frisur && p.frisur !== 'keine' && <Form d={p.frisur === 'locken' ? 'M84 -70Q104 -120 56 -140Q40 -176 -8 -160Q-60 -182 -88 -138Q-140 -120 -130 -62Q-150 -10 -108 24Q-70 50 -46 20Q-20 0 -14 -40Q40 -40 84 -70Z' : p.frisur === 'igel' ? 'M88 -70L108 -112L66 -120L60 -162L16 -140L-20 -168L-48 -136L-96 -142L-96 -98L-132 -80L-112 -48L-126 -8L-78 34Q-40 30 -24 -36Q30 -50 88 -70Z' : 'M88 -64Q100 -148 -6 -154Q-128 -146 -128 -40Q-126 20 -80 48Q-34 46 -26 -34Q36 -40 88 -64Z'} f={f} />}
+      {slot}
+    </g>
+  );
+};
