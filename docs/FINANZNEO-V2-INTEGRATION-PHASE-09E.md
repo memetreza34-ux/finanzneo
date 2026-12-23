@@ -69,7 +69,7 @@ Die freie Szene gibt es auch als stumme Bewegungsprobe (5 s, nur auf der SSD). B
 - Gegenproben: freie Szene ohne Linie, Figur, Ort und Beleg geht durch. 14 Fehlerarten im Bildcode und 17 bei Medienrechten werden erkannt.
 - Alle älteren Shorts bekommen in der neuen Bildprüfung dasselbe Urteil wie nach der alten Regel.
 
-**Schutz alter Videos:** 28 Bilder vor der ersten und nach der letzten Änderung, gleicher Rechner, gleiche Einstellungen: vier Shorts mit je fünf Zeitpunkten, ein Cover, zwei Übersichten, drei schlichte und zwei weitere Langvideo-Stellen. **28 von 28 pixelgleich, ohne Toleranz.** Offen gesagt: Mit der üblichen Grafikeinstellung liefert Remotion schon ohne jede Änderung bei 5 bis 7 von 28 Bildern winzige Unterschiede. Der Vergleich läuft deshalb mit Software-Grafik (`swiftshader`), die sich in Wiederholungen nicht unterscheidet. Drei weitere Langvideo-Stellen waren nicht prüfbar, weil ihre Bilder nicht im Repo liegen.
+**Schutz alter Videos:** 28 Bilder vor der ersten und nach der letzten Änderung, gleicher Rechner, gleiche Einstellungen: vier Shorts mit je fünf Zeitpunkten, ein Cover, zwei Übersichten, drei schlichte und zwei weitere Langvideo-Stellen. **28 von 28 pixelgleich, ohne Toleranz.** Offen gesagt: Mit der üblichen Grafikeinstellung liefert Remotion schon ohne jede Änderung bei 5 bis 7 von 28 Bildern winzige Unterschiede. Der Vergleich läuft deshalb mit Software-Grafik (`swiftshader`). Nachtrag 09E1: Auch damit wich ein Bild gelegentlich ab, obwohl der Code gleich war. Ein abweichendes Bild wird deshalb neu gerendert und zählt nur bei exakter Gleichheit. Drei weitere Langvideo-Stellen waren nicht prüfbar, weil ihre Bilder nicht im Repo liegen.
 
 ## 7. Ehrliche Schwächen
 
