@@ -4,9 +4,9 @@
 
 ## Auftrag → Quelle
 
-- **Short (9:16, Stil „Mix 2D“):** nur [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md) (Arman, 25.11.2026).
-- **Langvideo (16:9, Stil „schlicht“):** nur [`docs/LANGVIDEO-STIL.md`](docs/LANGVIDEO-STIL.md) (Arman, 27.11.2026).
-- Stile nicht mischen. Jeder Agent darf beides komplett bauen, auch die Animation.
+- **Short (9:16):** nur [`docs/SHORTS-ANLEITUNG.md`](docs/SHORTS-ANLEITUNG.md) (Arman, 25.11.2026).
+- **Langvideo (16:9):** nur [`docs/LANGVIDEO-STIL.md`](docs/LANGVIDEO-STIL.md) (Arman, 27.11.2026).
+- Aussehen: V2 frei, klassisches „Mix 2D“ und „schlicht“ bleiben wählbar (Arman, 23.12.2026). Werkzeuge: [`docs/V2-WERKZEUGE.md`](docs/V2-WERKZEUGE.md). Jeder Agent darf beides komplett bauen, auch die Animation.
 - **Altsystem** (`reel:*`, `youtube:*`, `scene-index.json`, Seal, Pure Black, Editorial Motion V3): nur auf ausdrücklichen Auftrag. Regeln und Technik dazu stehen in `reels/PRODUKTIONSSTANDARD.md` (mit Anhang A) und `youtube/PRODUKTIONSSTANDARD.md` (mit Anhang B).
 
 ## Kanal

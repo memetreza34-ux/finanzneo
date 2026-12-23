@@ -7,10 +7,10 @@ Rangfolge und Regelarten (zwingend, Marke, kreativ): `PRODUKTION.md`.
 | Auftrag | Quelle |
 |---|---|
 | **Short, Reel, Kurzvideo (9:16)** | **`docs/SHORTS-ANLEITUNG.md`** mit `node scripts/kanal/short.mjs`. **Jeder Agent** (Claude, Codex, Antigravity, Gemini) darf Shorts komplett bauen, auch die Animation (Arman, 25.11.2026) |
-| **Langvideo (16:9)** | **`docs/LANGVIDEO-STIL.md`** (Stil „schlicht“: weiß, keine Gesichter). **Jeder Agent** darf neue Langvideos komplett bauen, auch die Animation (Arman, 27.11.2026) |
+| **Langvideo (16:9)** | **`docs/LANGVIDEO-STIL.md`** (V2 oder optional „schlicht“). **Jeder Agent** darf neue Langvideos komplett bauen, auch die Animation (Arman, 27.11.2026) |
 | Altsystem: Reels mit `scene-index.json`, Langvideos aus `youtube:create` | `reels/PRODUKTIONSSTANDARD.md` bzw. `youtube/PRODUKTIONSSTANDARD.md`; nur auf ausdrücklichen Auftrag |
 
-**Stil nicht mischen** (Arman, 27.11.2026): Shorts immer im Mix-2D-Stil (Neon-Linie, gezeichnete Figuren und Motive, wechselnde Orte und Tageszeiten), Langvideos immer im Stil „schlicht“ (weiß, keine Figuren, keine Gesichter).
+**Aussehen** (Arman, 23.12.2026): V2 ist die freie Grundlage für Shorts und Langvideos (`docs/V2-WERKZEUGE.md`). Das klassische Mix 2D und der Langvideo-Stil „schlicht“ bleiben wählbar.
 
 Nach dem Auftrag zuerst die Quelle ganz lesen, dann arbeiten. Mit Arman Deutsch, kurz und klar.
 
