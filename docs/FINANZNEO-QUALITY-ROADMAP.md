@@ -242,7 +242,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
 | 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **ABGENOMMEN – V2 als kreative Grundlage für Shorts; Longform offen** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
 | 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | **KREATIVES KONZEPT ABGENOMMEN – Longform-Nutzung und geschützte Änderungen nach Armans Freigabe** (`docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`) |
-| 09E | Umsetzung im Designsystem | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`) |
+| 09E | Umsetzung im Designsystem | **KREATIV/TECHNISCH WEITGEHEND UMGESETZT – 09E1 Korrekturen vor 08** (`docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`) |
 
 ### 09A, 23.12.2026
 Zu beurteilen ist `docs/DESIGN-REFERENZEN-PHASE-09A.md`. Am Designsystem wurde nichts geändert.
@@ -358,6 +358,17 @@ Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Bericht mit allen Regeländer
 - **Prüfer:** freies Gerüst als Standard. Gestaltung ist Hinweis. Quellen je Aussage, Medienrechte, Lesbarkeit und Platzhalter sind Fehler, mit Gegenproben.
 - **Altbestand:** 28 von 28 Bildern pixelgleich (`scripts/kanal/altbestand.mjs`).
 - **Offen:** Hände und Drehung des Kopfes, Gerüst und Schluss-Tor für Langvideos, Ertragslage am Original prüfen, ganzer V2-Short ungemessen.
+
+### Review ChatGPT zu 09E, 23.12.2026 (Stand `03e97fc3`)
+
+V2-Werkzeuge und freie Gestaltung grundsätzlich abgenommen. Bildvergleich auf Nutzer-Screenshot und Kontaktbögen K1/K4: deutlich mehr Spielraum; Werkzeugproben sind keine fertigen Szenen. Pixelgleichheit 28/28 und 295 Tests laut Claude, nicht unabhängig wiederholt. Drei Longform-Stellen nicht prüfbar. Kein kompletter V2-Produktionsnachweis.
+
+**09E1 – gezielte, unabhängig nachgestellte Fehler, vor Phase 08:**
+- `medien.mjs`: `pruefeMedien({dateien:['beleg-fremdfoto.jpg']})` gibt keine Fehler aus, nur Hinweis. Beleg-Dateinamen dürfen Rechte-/Herkunftsnachweis nicht ersetzen. Zwei verschiedene Pfade mit demselben Basename (`a/foto.jpg`, `b/foto.jpg`) werden aktuell mit einem einzigen Eintrag akzeptiert. Beide Gegenproben mit unverändertem Modul lokal in Node nachgestellt. Reale Asset-Identität/Pfade (ggf. Hash) sowie Beleg-Zuordnung eindeutig prüfen, bestehende Altproduktionen nicht rückwirkend umschreiben. Keine Lizenzfreigabe allein aus einem Dateinamen.
+- `szenen.mjs`: Eine statische Quelle mit `links={5000}` passiert die Prüfung; ebenso Untertitel und korrekt zugeordnete Quelle ausschließlich in einem `false && ...`-Zweig. Beide Fälle mit unveränderten Modulen lokal nachgestellt. Codeprüfung darf nicht als Nachweis sichtbarer Ausgabe gelten. Eindeutige statische Fehler abfangen, reale Captions/Quellen, zeitliche Zuordnung, Kontrast, App-Flächen, Überdeckungen und berechnete Layouts per verpflichtendem Sichtreview des gerenderten Stands absichern; keine universelle JSX-Regex-„KI-Bildprüfung“ bauen. Auch keine leere Wortliste als echten Untertitel ausgeben.
+- `docs/LANGVIDEO-STIL.md` erzwingt „Eine Form trägt das ganze Video“ entgegen Armans Wunsch nach freien Kombinationen und Review 09D. Stilwechsel weder Pflicht noch Verbot, nach Aussage und Kohärenz entscheiden. Widerspruch in `START-HIER.md` mit begrenzter ausdrücklicher Nutzerfreigabe beheben; Schreibschutz unverändert. Weitere unnötige Pflichtregeln (z. B. Emoji-Fehler im Bildcode) auf sachlichen Grund prüfen, nicht pauschal neue Verbote.
+- 09E1 als kleiner Korrekturcommit mit Regressionen für bestätigte Fälle und positive freie Fälle, alte Render-/Validator-Ergebnisse erhalten. Keine Änderung fertiger Produktionen, kein Merge, keine TTS/Credits. Geschützte Änderungen nur mit ausdrücklicher begrenzter Freigabe.
+- Phase 08 danach: an einem Short und einem Longform-Konzept zeigen, wie aus Skript/Quelle eine zusammenhängende Bild- und Bewegungsregie wird. Drei Welten je Thema und eine figurenlose Variante sind optionale Ideen, keine Quoten. Kein weiterer allgemeiner Bausteinkatalog; vorhandene Werkzeuge als Mittel nutzen. Langvideo-Gerüst/Schlussprüfung als offenen Punkt für 16/19 führen.
 
 ## Bearbeitungsreihenfolge
 
