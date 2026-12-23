@@ -174,23 +174,24 @@ const gruppen = (worte: Wort[], ersatz: Record<string, string>) => {
   return out.map((x, i, a) => ({...x, e: i + 1 < a.length ? Math.min(a[i + 1].s - 0.02, x.e + 0.3) : x.e + 0.8}));
 };
 /** 1–3 Wörter im Takt. gruen/rot = Schlüsselwörter klein geschrieben, ersatz = {fünfzehn: '15'} */
-export const Untertitel: React.FC<{s: number; worte: Wort[]; gruen?: string[]; rot?: string[]; ersatz?: Record<string, string>}> = ({s, worte, gruen = [], rot = [], ersatz = {}}) => {
+export const Untertitel: React.FC<{s: number; worte: Wort[]; gruen?: string[]; rot?: string[]; ersatz?: Record<string, string>; /** freie Lage und Farbe, ohne Angabe wie immer */ y?: number; g?: number; farbe?: string; akzent?: string; warn?: string; schatten?: string}> = ({s, worte, gruen = [], rot = [], ersatz = {}, y = 1408, g: gr = 74, farbe = FARBE.weiss, akzent = FARBE.neon, warn = FARBE.rot, schatten}) => {
   const alle = React.useMemo(() => gruppen(worte, ersatz), [worte, ersatz]);
   const g = alle.find((x) => s >= x.s - 0.03 && s < x.e);
   if (!g) return null;
   const laenge = g.worte.reduce((a, x) => a + (ersatz[norm(x.w)] ?? x.w).length + 1, 0);
   return (
-    <div style={{position: 'absolute', left: 40, right: 40, top: 1408, display: 'flex', whiteSpace: 'nowrap', justifyContent: 'center', gap: 20, fontFamily: FONT.body, fontWeight: 900, fontSize: Math.min(74, 1650 / laenge), lineHeight: 1.2, letterSpacing: '-0.03em'}}>
+    <div style={{position: 'absolute', left: 40, right: 40, top: y, textShadow: schatten, display: 'flex', whiteSpace: 'nowrap', justifyContent: 'center', gap: 20, fontFamily: FONT.body, fontWeight: 900, fontSize: Math.min(gr, 1650 / laenge), lineHeight: 1.2, letterSpacing: '-0.03em'}}>
       {g.worte.map((w, i) => {
         const k = rein(s, w.s - 0.03, 0.14), n = norm(w.w), punkt = /[.?!,]$/.exec(w.w)?.[0] ?? '';
-        return <span key={i} style={{opacity: k, translate: `0 ${(1 - k) * 18}px`, color: gruen.includes(n) ? FARBE.neon : rot.includes(n) ? FARBE.rot : FARBE.weiss}}>{ersatz[n] ? ersatz[n] + punkt : w.w}</span>;
+        return <span key={i} style={{opacity: k, translate: `0 ${(1 - k) * 18}px`, color: gruen.includes(n) ? akzent : rot.includes(n) ? warn : farbe}}>{ersatz[n] ? ersatz[n] + punkt : w.w}</span>;
       })}
     </div>
   );
 };
 export const Zeichen: React.FC<{s: number}> = ({s}) => <div style={{position: 'absolute', left: 0, right: 0, top: 1570, textAlign: 'center', fontFamily: FONT.body, fontWeight: 800, fontSize: 34, color: 'rgba(244,255,249,0.85)', opacity: rein(s, 0.3, 0.6)}}>finanz<span style={{color: FARBE.neon}}>neo</span></div>;
 /** Quelle klein unten. Jede Zahl und jeder Beleg braucht eine */
-export const Quelle: React.FC<{s: number; ab: number; bis: number; text: string}> = ({s, ab, bis, text}) => (s < ab || s > bis + 0.2 ? null : <div style={{position: 'absolute', left: 0, right: 0, top: 1522, textAlign: 'center', fontFamily: FONT.body, fontWeight: 600, fontSize: 25, color: 'rgba(244,255,249,0.55)', opacity: rein(s, ab, 0.3) * (1 - weg(s, bis, 0.18))}}>{text}</div>);
+/** beleg = Aussagen aus quellen.md, die diese Angabe trägt, z. B. „A1 A3“ (wird von „pruefen“ gelesen). Lage, Größe und Farbe frei, ohne Angabe wie immer */
+export const Quelle: React.FC<{s: number; ab: number; bis: number; text: string; beleg?: string; y?: number; g?: number; farbe?: string; links?: number; rechts?: number; lage?: 'left' | 'center' | 'right'}> = ({s, ab, bis, text, y = 1522, g = 25, farbe = 'rgba(244,255,249,0.55)', links = 0, rechts = 0, lage = 'center'}) => (s < ab || s > bis + 0.2 ? null : <div style={{position: 'absolute', left: links, right: rechts, top: y, textAlign: lage, fontFamily: FONT.body, fontWeight: 600, fontSize: g, color: farbe, opacity: rein(s, ab, 0.3) * (1 - weg(s, bis, 0.18))}}>{text}</div>);
 
 // ─── Ton ──────────────────────────────────────────────────────────────────────────────────────────────────
 export type KlangName = 'tick' | 'pop' | 'whoosh' | 'ding' | 'minus' | 'stempel' | 'schnipp';

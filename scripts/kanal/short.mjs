@@ -7,6 +7,8 @@ import {homedir} from 'node:os';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {geruest, pruefeWelt} from './geruest.mjs';
+import {medienOrdner, pruefeMedien} from './medien.mjs';
+import {pruefeSzene} from './szenen.mjs';
 import {ausOrdner, bericht, pruefe, VORLAGE} from './fakten.mjs';
 import {aehnliche, belegDatei, imRegister} from './themen.mjs';
 
@@ -74,7 +76,7 @@ function neu() {
   for (const x of ['_stimme/1-script', 'export']) mkdirSync(join(o, x), {recursive: true});
   mkdirSync(join('public/reels', slug), {recursive: true});
   writeFileSync(join(o, '_stimme/1-script/script.txt'), `# ${titel}\n# Thema: (das Wort, um das es geht, z. B. Fitnessstudio-Vertrag. Fällt in den ersten 3 Sätzen und danach noch mindestens 1×)\n# Faden: (EIN Satz: Frage und Antwort des ganzen Shorts)\n# Kernaussage: (was der Zuschauer danach sicher weiß: wer, ab wann, wie viel, unter welcher Voraussetzung, für wen nicht. Prüffassung für quellen.md, wird mit eigenen Worten gesprochen)\n# Geschichte: docs/STORYTELLING.md. Worauf wartet der Zuschauer?\n# Leerzeile = neuer Abschnitt (2–4 Sätze) · Zeile = Bildtakt · || Pause vor der Pointe (höchstens 4)\n# Zahlen ausschreiben (fünfzehn Cent). Zeilen mit # werden nicht gesprochen. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md\n\n`);
-  const RECHTE = '\nAlle Motive selbst gezeichnet, keine KI-Bilder. Klänge: eigener Klangbaukasten. Stimme: FinanzNeo-Kanalstimme (KI).\nKeine Anlageberatung.\n';
+  const RECHTE = '\nKeine KI-Bilder. Fotos und Clips nur mit Eintrag unter „Medienrechte“. Klänge: eigener Klangbaukasten. Stimme: FinanzNeo-Kanalstimme (KI).\nKeine Anlageberatung.\n';
   if (idee) console.log(`✓ Belege aus recherche/${idee}.md übernommen. Bei veränderlichen Angaben neu lesen, was nicht gebraucht wird, löschen`);
   writeFileSync(join(o, 'quellen.md'), `${idee ? belegDatei(idee).replace(/^# .*$/m, `# Quellen – Short „${titel}“ (aus ${idee})`) : `# Quellen – Short „${titel}“ (Stand ${iso(d)})\n\nFormat und Regeln: \`docs/FAKTEN.md\`.\n\n${VORLAGE}`}${RECHTE}`);
   // Arman, 07.12.2026: Texte zum Posten 1:1 kopierbar, ohne Markdown und ohne Beschriftungen (Publer: caption.txt ins Textfeld, titel.txt ins Titelfeld)
@@ -114,8 +116,9 @@ function bau(o) {
   if (!existsSync(join(o, 'timing.json'))) ende('timing.json fehlt. Erst: stimme');
   if (existsSync(datei) && !flagge('neu')) console.log('Short.tsx gibt es schon, bleibt unverändert.');
   else {
-    const ort = flagge('ort'), zeit = flagge('zeit'), fehlt = pruefeWelt(ort, zeit);
-    if (fehlt) { wochenblick(o, ['welt_woche.py']); ende(`Erst entscheiden, wo und wann der Short spielt (passend zur Geschichte).\n  ${fehlt}\n  Beispiel: bau ${slug} --ort kueche --zeit abend`); }
+    // Ohne --ort entsteht das freie Gerüst: keine Bühne, keine Linie, keine Figur vorgegeben
+    const ort = flagge('ort') ?? 'frei', zeit = flagge('zeit'), fehlt = pruefeWelt(ort, zeit); if (fehlt) ende(fehlt);
+    wochenblick(o, ['welt_woche.py']);
     const ab = abschnitte(o), shorts = relative(o, join(REPO, 'src/shorts')).replaceAll('\\', '/');
     writeFileSync(datei, geruest({slug, abschnitte: ab, shorts, ort, zeit}));
     console.log(`✓ ${relative(REPO, datei)} mit ${ab.length} Sinnabschnitten angelegt. Nur Zeiten und Text, die Bildideen fehlen noch`);
@@ -155,13 +158,11 @@ function pruefen(o) {
   p(existsSync(join(o, 'timing.json')) && existsSync(join('public/reels', slug, 'voiceover.wav')), 'Stimme und Wortzeiten');
   if (existsSync(join(o, '_stimme/takes.json'))) { const tk = JSON.parse(lies(join(o, '_stimme/takes.json'))); p(tk.every((x) => x.text >= 0.92), `Stimme spricht den Skripttext (schlechtester Abschnitt ${Math.min(...tk.map((x) => x.text))})`); } else p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
   const code = ['Short.tsx', 'Zeichnungen.tsx'].filter((x) => existsSync(join(o, x))).map((x) => lies(join(o, x))).join('\n');
-  p(!/PLATZHALTER/.test(code), 'keine PLATZHALTER im Code');
-  p(/<Beleg\b/.test(code), 'mindestens ein echter Beleg im Bild'); p((code.match(/<Quelle\b/g) ?? []).length >= 2, 'mindestens 2 Quellenangaben im Bild');
-  hinweis(!/<Grund\b[^>]*art="stadt"/.test(code), 'Hintergrund ist die alte Nachtstadt (<Grund art="stadt">). Passt ein Ort aus <Welt> besser zur Geschichte?');
-  hinweis(/FIGUREN\.|<Mensch\b/.test(code), 'Kein Mensch im Bild. Absicht?');
-  p(existsSync(join(o, 'Zeichnungen.tsx')), 'Zeichnungen.tsx mit neuen Motiven für diesen Short');
-  const bilder = readdirSync(join('public/reels', slug)).filter((x) => /\.(jpe?g|png|webp|mp4)$/i.test(x) && !/^beleg/i.test(x)); p(!bilder.length, `keine KI-Bilder, Fotos oder Clips${bilder.length ? `: ${bilder.join(', ')}` : ''}`);
-  p(!/[\u{1F300}-\u{1FAFF}]/u.test(code), 'keine Emojis');
+  // Alle eigenen Szenendateien prüfen, freie Shorts dürfen ihren Code aufteilen, wie sie wollen
+  const szene = pruefeSzene({code: e.alt ? code : e.code ?? code, quellen: q, alt: e.alt, zeichnungen: existsSync(join(o, 'Zeichnungen.tsx'))}), liste = (x) => x.map((y) => `\n    ✗ ${y}`).join('');
+  p(!szene.fehler.length, `Bildcode: Quellen zugeordnet, lesbar, keine Platzhalter${liste(szene.fehler)}`); szene.hinweise.forEach((x) => hinweis(false, x));
+  const medien = pruefeMedien({dateien: medienOrdner(join('public/reels', slug)), code: e.code ?? code, quellen: q, texte: Object.values(e.texte).join('\n')});
+  p(!medien.fehler.length, `Fotos und Clips mit Rechtenachweis, keine KI-Bilder${liste(medien.fehler)}`); medien.hinweise.forEach((x) => hinweis(false, x));
   p(imRegister(lies('THEMEN-REGISTER.md'), slug), 'Zeile in THEMEN-REGISTER.md (Tabelle „Register“)'); p(lies('reels/STIL-REGISTER.md').includes(slug) || new RegExp(slug.split('-')[0], 'i').test(lies('reels/STIL-REGISTER.md')), 'Zeile in reels/STIL-REGISTER.md');
   const cap = existsSync(join(o, 'export/caption.txt')) ? lies(join(o, 'export/caption.txt')) : '', tit = existsSync(join(o, 'export/titel.txt')) ? lies(join(o, 'export/titel.txt')).trim() : '';
   p(cap.length > 80 && !/PLATZHALTER|\*\*|^#+ |^[•*-] /m.test(cap) && cap.length <= 2200 && /#\S/.test(cap), `caption.txt fertig zum Kopieren (ohne Markdown, ${cap.length}/2200 Zeichen, mit Hashtags)`);
@@ -189,7 +190,8 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   neu "Titel" --slug mein-thema [--idee T14]   legt den Ordner an, mit den Belegen aus recherche/T14.md
   skript   <slug>                 prüft Skript und Fakten (✗ bei MUSS stoppt, Rest sind Hinweise)
   stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme
-  bau      <slug> --ort kueche --zeit abend   legt Short.tsx mit echten Zeiten an und meldet den Short an (--ort eigen für eigenen Hintergrund)
+  bau      <slug>                 legt Short.tsx frei an: echte Zeiten, Untertitel, Quelle, Ton, sonst nichts vorgegeben
+           --ort kueche --zeit abend   stattdessen das klassische Design mit fertigem Ort (--ort eigen: klassisch, Hintergrund selbst)
   vorschau <slug>                 kleine Vorschau und Kontaktbögen
   render   <slug>                 fertige MP4, Cover und Prüfung
   pruefen  <slug>                 nur die Schlussprüfung

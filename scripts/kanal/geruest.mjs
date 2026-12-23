@@ -5,15 +5,48 @@ export const ORTE = ['stadt', 'huegel', 'strand', 'park', 'bahnhof', 'berge', 'k
 export const ZEITEN = ['morgen', 'tag', 'abend', 'nacht'];
 
 export const pruefeWelt = (ort, zeit) => {
-  if (ort === 'eigen') return null;
-  if (!ORTE.includes(ort)) return `--ort fehlt oder ist unbekannt. Möglich: ${ORTE.join(', ')} oder eigen (selbst gezeichneter Hintergrund)`;
+  if (ort === 'eigen' || ort === 'frei') return null;
+  if (!ORTE.includes(ort)) return `--ort fehlt oder ist unbekannt. Möglich: ${ORTE.join(', ')} eigen (selbst gezeichneter Hintergrund) oder frei (nichts vorgegeben)`;
   if (!ZEITEN.includes(zeit)) return `--zeit fehlt oder ist unbekannt. Möglich: ${ZEITEN.join(', ')}`;
   return null;
+};
+
+// Freies Gerüst (Standard seit 23.12.2026): nur Zeiten, Untertitel, Quelle und Ton. Bühne, Farbe, Figuren, Bewegung und Übergänge entscheidet die Geschichte.
+const frei = ({slug, abschnitte, shorts}) => {
+  const rein = (t) => t.replaceAll('*/', '');
+  return `import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import Z from './timing.json';
+import {Quelle, Timing, Tonspur, Untertitel, useSekunde, zeiten} from '${shorts}/kern';
+
+// SHORT „${slug}“, freies Gerüst. Fakten: ./quellen.md · Werkzeuge: docs/V2-WERKZEUGE.md · Ablauf: docs/SHORTS-ANLEITUNG.md
+// Nichts am Aussehen ist vorgegeben. Fest sind nur: Quellen (beleg="A1"), Lesbarkeit, Untertitel, Ton.
+const {t, frames} = zeiten(Z as Timing);
+export const FRAMES = frames;
+
+// Zeitpunkte: t(zeile) oder t(zeile, 'wortanfang')
+${abschnitte.map((a) => `//   t(${a[0].nr})  ${rein(a.map((z) => z.text).join(' '))}`).join('\n')}
+
+export const Short: React.FC = () => {
+  const s = useSekunde();
+  return (
+    <AbsoluteFill>
+      <svg viewBox="0 0 1080 1920" width="100%" height="100%">{/* PLATZHALTER Szenen. Beispiel für einen Zeitpunkt: s >= t(${abschnitte.at(-1)[0].nr}) */}{s >= t(${abschnitte[0][0].nr}) && <g />}</svg>
+      <Quelle s={s} ab={0.4} bis={3} text="PLATZHALTER" beleg="PLATZHALTER" />
+      <Untertitel s={s} worte={Z.worte} />
+      <Tonspur ordner="reels/${slug}" worte={Z.worte} />
+    </AbsoluteFill>
+  );
+};
+
+export const Cover: React.FC = () => <AbsoluteFill>{/* PLATZHALTER Cover */}</AbsoluteFill>;
+`;
 };
 
 export function geruest({slug, abschnitte, shorts, ort, zeit}) {
   const fehler = pruefeWelt(ort, zeit);
   if (fehler) throw new Error(fehler);
+  if (ort === 'frei') return frei({slug, abschnitte, shorts});
   const eigen = ort === 'eigen', rein = (t) => t.replaceAll('*/', '');
   const satz = (a) => rein(a.map((z) => z.text).join(' '));
   const zeiten = abschnitte.map((a, i) => `  s${i}: ${i === 0 ? '-1' : `t(${a[0].nr}) - 0.2`}, // ${a.map((z) => `[${z.nr}] ${z.text}`).join(' ')}`).join('\n');
@@ -52,7 +85,7 @@ export const Short: React.FC = () => {
 ${flaeche}
 ${szenen}
       <Linie s={s} />
-      <Quelle s={s} ab={0.4} bis={3} text="Quelle: PLATZHALTER" />
+      <Quelle s={s} ab={0.4} bis={3} text="Quelle: PLATZHALTER" beleg="PLATZHALTER" />
       <Titel s={s} kapitel={KAPITEL} /><Untertitel s={s} worte={Z.worte} gruen={GRUEN} rot={ROT} ersatz={ERSATZ} /><Zeichen s={s} />
       <Tonspur ordner="reels/${slug}" worte={Z.worte} />
     </AbsoluteFill>

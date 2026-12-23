@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {medienOrdner, pruefeMedien} from './medien.mjs';
 import {sichtstand} from './sichtstand.mjs';
 import {findeZahlen, gespiegelt, rechne, vergleiche, ZEITEINHEITEN} from './zahlen.mjs';
 
@@ -295,6 +296,10 @@ Die Aussage in einem Satz.
 - Gilt: Deutschland, Jahr
 - Skript: Kernaussage
 
+## Medienrechte
+
+Nur eigene Zeichnungen, keine Fotos oder Clips.
+
 ## Freigabe
 
 Zahlen ohne Beleg: –
@@ -312,5 +317,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFileSync(p, x.quellen.replace(/^Sichtprüfung:.*$/m, () => `Sichtprüfung: ${new Date().toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric'})} ${name} ${pruefsumme(x.script, x.code, x.stand)}`)); console.log(`✓ Sichtprüfung eingetragen für Skript und ${x.umfang} Dateien (Szenen, Bauteile, Daten, Grafiken). Ändert sich eine davon, gilt sie nicht mehr.\n  Nicht erfasst: npm-Pakete, erst beim Rendern gebildete Dateinamen und ob die MP4 aus diesem Stand stammt.`);
   }
   const e = karte ? {quellen: readFileSync(ziel, 'utf8'), karte: true} : ausOrdner(ordner, {bild: an('bild') || an('gesehen')}), r = pruefe(e);
+  // Fotos und Clips: gilt für Shorts und Langvideos, ältere Produktionen bleiben, wie sie sind
+  if (e.code !== undefined && !e.alt) { const slug = basename(resolve(ordner)).replace(/^(?:reel-\d+|\d{4}-\d\d-\d\d)_/, ''), m = pruefeMedien({dateien: ['reels', 'youtube'].flatMap((x) => medienOrdner(join('public', x, slug))), code: e.code, quellen: e.quellen, texte: Object.values(e.texte).join('\n')}); r.fehler.push(...m.fehler); r.hinweise.push(...m.hinweise); }
   (an('links') ? linkHinweise(e.quellen, hole) : Promise.resolve([])).then((h) => { r.hinweise.push(...h); console.log(bericht(r)); process.exit(r.fehler.length ? 1 : 0); });
 }
