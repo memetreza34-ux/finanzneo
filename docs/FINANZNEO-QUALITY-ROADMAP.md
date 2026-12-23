@@ -238,8 +238,9 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | Teil | Inhalt | Status |
 |---|---|---|
 | 09A | Bestandsaufnahme und Referenzanalyse | **ABGENOMMEN – Analyse, keine Stilfreigabe** |
-| 09B | Designrichtungen ausarbeiten | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** |
-| 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** |
+| 09B | Designrichtungen ausarbeiten | **ABGENOMMEN – Entwürfe, keine Stilfreigabe** |
+| 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
+| 09C2 | wenige produktionsnahe Layout- und Bewegungsproben | OFFEN, nur auf Auftrag |
 | 09D | Auswahl oder Kombination durch Arman | OFFEN, nur auf Auftrag |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
@@ -280,6 +281,19 @@ Zu beurteilen sind die Bilder in `docs/DESIGN-RICHTUNGEN-PHASE-09BC.md`. Am Desi
 - Untertitel, Logo und Bedienleisten sind nicht getestet, ebenso wenig die Wirkung am Handy.
 - Drei Welten könnten wie drei Kanäle wirken.
 - Die schmale Schrift der Entwürfe ist eine Systemschrift und braucht einen freien Ersatz.
+
+### Review ChatGPT zu 09B/C, 23.12.2026 (Stand `4b690b56`)
+
+Alle fünf Vergleichstafeln A, B, C1, C2 und D im Repository visuell geprüft. Die vier MP4s auf der SSD, Ton und Tests nicht unabhängig geprüft. Entwurfsphase 09B abgenommen, 09C noch keine Stilfreigabe.
+
+- Druckwerkstatt (A2, FlowTex) hat die stärkste eigenständige redaktionelle Bildsprache; Raster, ausgeschnittene Bilder und Leerstellen tragen hier die Information. Gefahr: stets dieselben Papierkanten und Collage-Raster.
+- Farbfeld (B5) erklärt den Entscheidungswechsel am besten, wirkt in A5 und Dividende aber noch wie eine Infografik/Folie. Als Daten- und Erklärungssprache sehr sinnvoll, als vorgeschriebener Grundlook noch nicht überzeugend.
+- Modelltisch (A3, B3) bringt Raum und Material, ist teils noch Spielzeug-/Diorama-Optik. 3D nur, wenn Tiefe/Kamera/Mechanik die Erkenntnis tragen. P3 laut Bericht eher Mogelpackung; für Inflation muss der Stückpreis sichtbar steigen und das Budget konstant bleiben.
+- Dividende: Aussage „Die Dividende kommt aus der Aktie selbst“ und geometrische Kuchenmetapher vor jeder weiteren Nutzung fachlich prüfen und korrigieren; Ausschüttung, modellhafter Kursabschlag am Ex-Tag und späterer Zahlungseingang trennen. Kleingedrucktes links auf Tafel D am Rand abgeschnitten. Bei Stromkosten sechs Stunden im Beispiel exakt Gleichstand, Abschalten erst darüber günstiger, nicht „ab“ sechs; Modellannahmen klar kenntlich machen.
+- Alte Shorts haben starke Wiedererkennung und Figuren, die neuen Entwürfe füllen den Raum besser. Alte Langform ist als ruhiger Erklärmodus weiter nutzbar. Die Alt/Neu-Tafeln sind kein kontrollierter Vergleich (andere Aussagen und fehlende finale Untertitel bei Neu).
+- Noch kein Farbfeld-Standard, keine feste Themen-Welt-Zuordnung, kein verpflichtender Figurenstil und keine festgelegte Anzahl von Welten. Gemeinsame Schrift, Hierarchie, Quellen- und Zahlenkonventionen, dezentes Branding und kohärente Regie testen; Farbsemantik nicht allein über Farbe vermitteln.
+
+**Auftragsempfehlung 09C2:** maximal sechs produktionsnahe Standbilder (vier Short, zwei Long, inklusive altem Maßstab bzw. direktem Vergleich), zwei stumme 3–5-s-Proben nur wenn nötig. Gleiche Aussage im Vergleich, echte Caption/Quelle bzw. Modellhinweis/Logo und Plattform-UI-Simulation mit verkleinerter Handyansicht, freie Schrift samt Lizenz. Teste Druckwerkstatt und Modelltisch plus Farbfeld als Datenebene; alte Figuren optional dort, wo sie erklären. Einzelbilder/Kontaktbogen und tatsächliche Renderzeit dokumentieren, keine vollständigen Videos, keine TTS, keine Credits. 09D erst nach unabhängiger visueller Prüfung und Armans Entscheidung, bestehende Produktionen/Regeln nicht ändern. Kein Merge; Feature-Branch beibehalten.
 
 ## Bearbeitungsreihenfolge
 
