@@ -7,7 +7,7 @@ Die eine Seite, die sagt, **was gilt und wo es steht**. Kreative Regeln stehen n
 | Auftrag | Quelle | Werkzeug |
 |---|---|---|
 | **Short 9:16** (Reels, TikTok, YouTube Shorts) | `docs/SHORTS-ANLEITUNG.md`, dazu `docs/STORYTELLING.md`, `docs/FINANZNEO-SHORTS-STIL.md` und `docs/FINANZNEO-SKRIPT-UND-STIMME.md` | `node scripts/kanal/short.mjs` |
-| **Langvideo 16:9** | `docs/LANGVIDEO-STIL.md`, dazu `docs/STORYTELLING.md` | `src/langvideo/schlicht.tsx`, `scripts/kanal/stimme.py` |
+| **Langvideo 16:9** | `docs/LANGVIDEO-STIL.md`, dazu `docs/STORYTELLING.md` | `src/v2/`, `src/langvideo/schlicht.tsx`, `scripts/kanal/stimme.py` |
 | Altes Reel mit `scene-index.json` | `reels/PRODUKTIONSSTANDARD.md` (Altsystem) | `reel:*` |
 | Altes Langvideo aus `youtube:create` | `youtube/PRODUKTIONSSTANDARD.md` (Altsystem) | `youtube:*` |
 
@@ -18,7 +18,7 @@ Altsystem heißt: bleibt lauffähig und geprüft, wird aber nur auf ausdrücklic
 1. Was Arman im aktuellen Auftrag sagt
 2. Diese Datei und die Schutzregeln in `AGENTS.md`
 3. Die Quelle des Formats (Tabelle oben). Innerhalb einer Quelle gilt die jüngere, datierte Entscheidung
-4. Der Code: Maße, Zonen und Farben gelten so, wie sie in den Bausteinen stehen
+4. Der Code: Maße, Zonen und Farben der klassischen Bausteine gelten so, wie sie im Code stehen, wenn man sie benutzt
 5. Alles andere (Analysen, Pläne, Altsystem) ist Nachschlagewerk
 
 Wer einen Widerspruch findet, ändert die Quelle und löscht die überholte Aussage. Keine zweite Datei mit einer neuen Fassung anlegen.
@@ -27,7 +27,7 @@ Wer einen Widerspruch findet, ändert die Quelle und löscht die überholte Auss
 
 | | A Technisch zwingend | B Markenidentität | C Kreative Entscheidung |
 |---|---|---|---|
-| **Was** | Quellen und Fakten, Format, Ton, Lesbarkeit, feste Zonen ohne Überlappung, Kanalstimme, Dateien und Rechte | Mix 2D mit Neon-Linie im Short, schlicht im Langvideo, keine KI-Bilder im Short, einfache direkte Sprache | Hook, Bauplan, Szenenzahl, Tempo, Metapher, Ort, Figur, Kamera, Übergang, Formulierungen |
+| **Was** | Quellen und Fakten, Format, Ton, richtige Maße und Mengen, Lesbarkeit ohne Überlappung, Kanalstimme, Dateien, Nutzungsrechte für Fotos und Medien | V2 als freie, selbst gezeichnete Welt (klassisches Mix 2D und „schlicht“ bleiben wählbar), keine KI-Bilder bis Phase 12, einfache direkte Sprache | Hook, Bauplan, Szenenzahl, Tempo, Metapher, Bühne, Farben, Kontur, Linie, Ort, Figur, Diagramm, Kamera, Übergang, Formulierungen |
 | **Prüfung** | harter Fehler, Abgabe gestoppt | harter Fehler, wo eindeutig messbar, sonst Sichtprüfung | Hinweis. Darf mit Grund übergangen werden |
 | **Ändern** | nur mit Test | nur Arman | jeder Agent, pro Video |
 
@@ -45,7 +45,7 @@ Richtwerte aus C (zum Beispiel Wörter im ersten Satz, Prüfpunkte, Zahl der Mot
 
 ## Google Flow
 
-Neue Shorts und schlichte Langvideos brauchen keine Flow-Bilder. Wird Flow auf Auftrag benutzt: zuerst `flow_status`, Bilder kosten 0 Credits, jedes Bild selbst ansehen. **Videoclips (Arman, 16.11.2026):** pro Reel bis 2 Clips und höchstens 25 Credits, pro Langvideo bis 6 Clips und höchstens 80 Credits, darüber vorher fragen. Clips nie für Zahlen, Charts oder Belege, keine echten Personen als KI-Video, kein Text im Clip.
+Neue Shorts und Langvideos brauchen keine Flow-Bilder, KI-Bilder kommen frühestens nach Phase 12. Wird Flow auf Auftrag benutzt: zuerst `flow_status`, Bilder kosten 0 Credits, jedes Bild selbst ansehen. **Videoclips (Arman, 16.11.2026):** pro Reel bis 2 Clips und höchstens 25 Credits, pro Langvideo bis 6 Clips und höchstens 80 Credits, darüber vorher fragen. Clips nie für Zahlen, Charts oder Belege, keine echten Personen als KI-Video, kein Text im Clip.
 
 ## Laufende Verbesserung
 

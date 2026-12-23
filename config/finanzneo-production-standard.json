@@ -6,18 +6,18 @@
   "formate": {
     "short": {
       "status": "aktiv",
-      "name": "Short 9:16, Stil Mix 2D",
+      "name": "Short 9:16, freie V2-Welt oder klassisch Mix 2D",
       "quelle": "docs/SHORTS-ANLEITUNG.md",
       "regeln": ["docs/FINANZNEO-SHORTS-STIL.md", "docs/FINANZNEO-SKRIPT-UND-STIMME.md"],
-      "code": ["scripts/kanal/short.mjs", "src/shorts/kern.tsx", "src/shorts/welt.tsx", "src/shorts/figuren.tsx", "src/shorts/bewegung.tsx"],
+      "code": ["scripts/kanal/short.mjs", "src/shorts/kern.tsx", "src/shorts/welt.tsx", "src/shorts/figuren.tsx", "src/shorts/bewegung.tsx", "src/v2/form.tsx", "src/v2/rechnen.ts", "scripts/kanal/szenen.mjs", "scripts/kanal/medien.mjs"],
       "pruefung": "node scripts/kanal/short.mjs pruefen <slug>"
     },
     "langvideo": {
       "status": "aktiv",
-      "name": "Langvideo 16:9, Stil schlicht",
+      "name": "Langvideo 16:9, V2 oder schlicht",
       "quelle": "docs/LANGVIDEO-STIL.md",
       "regeln": [],
-      "code": ["src/langvideo/schlicht.tsx", "scripts/kanal/stimme.py", "scripts/kanal/pruefen.sh"],
+      "code": ["src/v2/form.tsx", "src/langvideo/schlicht.tsx", "scripts/kanal/stimme.py", "scripts/kanal/pruefen.sh"],
       "pruefung": "scripts/kanal/pruefen.sh <video.mp4> <ordner> (kein eigenes Gerüst und kein Schluss-Gate, siehe Roadmap)"
     },
     "alt-reel": {
@@ -71,13 +71,14 @@
       "pruefung": "npm run youtube:ready, youtube:render"
     }
   },
-  "gemeinsam": ["docs/CONTENT-SCOPE.md", "docs/STORYTELLING.md", "docs/FAKTEN.md", "docs/REPOSITORY-SCHUTZ.md", "docs/REEL-REGRESSION-GUARD.md"],
+  "gemeinsam": ["docs/CONTENT-SCOPE.md", "docs/STORYTELLING.md", "docs/FAKTEN.md", "docs/V2-WERKZEUGE.md", "docs/REPOSITORY-SCHUTZ.md", "docs/REEL-REGRESSION-GUARD.md"],
   "steuerung": ["docs/FINANZNEO-QUALITY-ROADMAP.md"],
   "nachschlagen": [
     "docs/DESIGN-REFERENZEN-PHASE-09A.md",
     "docs/DESIGN-RICHTUNGEN-PHASE-09BC.md",
     "docs/FINANZNEO-V2-PHASE-09C2.md",
     "docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md",
+    "docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md",
     "docs/HOOK-WERKSTATT-2026-12-22.md",
     "docs/SKRIPT-WERKSTATT-2026-12-22.md",
     "docs/STORYTELLING-WERKSTATT-2026-12-22.md",

@@ -104,9 +104,9 @@ Wiedererkennbare Merkmale, keine Pflichtliste. Was zum Thema nicht passt, fällt
 2. **Ein konkreter Fall:** Eine Person, ein Gegenstand, ein Ort oder ein Betrag macht das Thema greifbar. Ein durchlaufender Geldbetrag ist nur dann sinnvoll, wenn er die Erklärung verbessert.
 3. **Gerechnet und belegt:** Man sieht, woher die Zahl kommt. Rechenweg oder Vergleich im Bild, Quelle klein dazu, echter Beleg mit Marker, wo es einen gibt.
 4. **Fair im Urteil:** Der Grund der anderen Seite und die Grenze der Aussage kommen vor.
-5. **Farbe bedeutet Geld:** Grün heißt Gewinn oder Zufluss, Rot heißt Verlust oder null, der Marker heißt „hier steht es“. Die Farben gibt es in beiden Baukästen schon. Genaue Regeln folgen in Phase 09.
+5. **Farbe bedeutet Geld:** Grün heißt Gewinn oder Zufluss, Rot heißt Verlust oder null, der Marker heißt „hier steht es“. Trägt eine Farbe in einem Video eine Bedeutung, behält sie die bis zum Schluss. Welche Farbe das ist, entscheidet das Video (Phase 09E).
 
-**Bisher freigegebener Stand, für neue Entwürfe offen.** Short ist Mix 2D mit Neon-Linie, Figuren und Humor. Langvideo ist schlicht, ohne Figuren und Gesichter (Arman, 26. und 27.11.2026). Tempo, Länge, Layout und Dramaturgie regelt jedes Format selbst.
+**Stand seit 23.12.2026.** V2 ist die Grundlage für Shorts und wird auch für Langvideos weiterentwickelt. Das klassische Mix 2D und der schlichte Langvideo-Stil bleiben wählbar. Tempo, Länge, Layout und Dramaturgie regelt jedes Format selbst.
 
 ## Kreative Freiheit
 

@@ -242,7 +242,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
 | 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **ABGENOMMEN – V2 als kreative Grundlage für Shorts; Longform offen** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
 | 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | **KREATIVES KONZEPT ABGENOMMEN – Longform-Nutzung und geschützte Änderungen nach Armans Freigabe** (`docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`) |
-| 09E | Umsetzung im Designsystem | OFFEN |
+| 09E | Umsetzung im Designsystem | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`) |
 
 ### 09A, 23.12.2026
 Zu beurteilen ist `docs/DESIGN-REFERENZEN-PHASE-09A.md`. Am Designsystem wurde nichts geändert.
@@ -348,6 +348,16 @@ Designidentität, Integrationsplan, vom Nutzer gezeigte Vergleichstafel und M1-K
 - Technische Qualitäts-/Fakten-/Quellen-/Rechte-/Readiness-/Schreibschutzprüfungen nicht abschwächen. Kreative Helfer optional; kein hartes Pflichtlayout, keine Pflichtmotive/Quoten. Quellen auch für freie Szenen maschinenprüfbar und einer Aussage zugeordnet; Foto-/Cliprechte bei Zulassung als zwingender Nachweis, nicht als bloßer Hinweis. Tests für freie Szenen sowie gezielt fehlerhafte Quellen, Rechte, Formate, Platzhalter und Altbestand.
 - Vor Änderungen an geschützten Regeln, Validatoren, Scaffoldern und Tests die begrenzte ausdrückliche Nutzerfreigabe einholen; `AGENTS.md`/`CLAUDE.md` nur betroffene Stil-/Routingzeilen, niemals die Schutzregeln. Fotos/Archivmaterial (nur rechtlich nutzbar und belegt) als Option empfohlen; bis Nutzerentscheidung bisherige Einschränkungen beibehalten. KI-Bilder als Option erst bei späterem Bedarf (Phase 12); keine Generation jetzt.
 - Kein vollständiges Video, keine TTS, keine Credits, kein Merge. Erforderliche lokale technische Vorschauen in Sandbox; keine neuen fertigen Szenen in der Bibliothek. 09E-Review vor Phase 08.
+
+### 09E, 23.12.2026
+
+Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Bericht mit allen Regeländerungen und Gründen: `docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`.
+
+- **Entscheidungen Arman:** V2 ist Grundlage für Shorts und wird für Langvideos weiterentwickelt, „schlicht“ und das klassische Mix 2D bleiben wählbar. Fotos und Archivbilder mit Mehrwert und Rechtenachweis, KI-Bilder erst Phase 12.
+- **Werkzeuge:** `src/v2/` (Flächen und Licht, Gesichter, Hände, Körper, Räume, Daten als Form), Übersicht `docs/V2-WERKZEUGE.md`. Keine neuen Pakete, keine fertigen Szenen.
+- **Prüfer:** freies Gerüst als Standard. Gestaltung ist Hinweis. Quellen je Aussage, Medienrechte, Lesbarkeit und Platzhalter sind Fehler, mit Gegenproben.
+- **Altbestand:** 28 von 28 Bildern pixelgleich (`scripts/kanal/altbestand.mjs`).
+- **Offen:** Hände und Drehung des Kopfes, Gerüst und Schluss-Tor für Langvideos, Ertragslage am Original prüfen, ganzer V2-Short ungemessen.
 
 ## Bearbeitungsreihenfolge
 

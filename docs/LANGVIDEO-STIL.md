@@ -1,20 +1,20 @@
-# FinanzNeo-Langvideos: Stil „schlicht“ (Arman, 26.11.2026)
+# FinanzNeo-Langvideos: V2 oder „schlicht“
 
-**Für jeden Agenten** (Claude, Codex, Antigravity, Gemini). Jeder darf neue Langvideos in diesem Stil komplett bauen, auch die Animation (Arman, 27.11.2026). Für neue Langvideos gilt diese Datei **vor** den älteren Regeln (Flow-Bilder, Bildmix-Vertrag, 3 Phasen, Motion-Seal, Opus-Monopol).
+**Für jeden Agenten** (Claude, Codex, Antigravity, Gemini). Jeder darf neue Langvideos komplett bauen, auch die Animation (Arman, 27.11.2026). Für neue Langvideos gilt diese Datei **vor** den älteren Regeln (Flow-Bilder, Bildmix-Vertrag, 3 Phasen, Motion-Seal, Opus-Monopol).
 
-## Welcher Stil wofür (Arman, 27.11.2026)
-| Format | Stil | Quelle |
+## Zwei Darstellungsformen (Arman, 23.12.2026)
+| Form | Aussehen | Wann |
 |---|---|---|
-| **Langvideo 16:9** | **schlicht**: weiß, Wörter, Zahlen, Fluent-2D-Bilder, keine Gesichter | diese Datei |
-| **Short 9:16** | **Mix-2D**: Neon-Linie, selbst gezeichnete Figuren und Motive mit Humor, wechselnde Orte und Tageszeiten | `docs/SHORTS-ANLEITUNG.md` |
+| **V2** | gezeichnete oder datenbasierte Welt, eigene Orte, auf Wunsch Figuren und Gesichter, Fotos und Archivbilder mit Rechtenachweis | Grundlage, wird weiterentwickelt. Werkzeuge: `docs/V2-WERKZEUGE.md`, Entwürfe: `docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md` |
+| **schlicht** | weiße Fläche, große Wörter und Zahlen, 2D-Bilder, Diagramme, echte Belege | optional, wenn Ruhe und Lesbarkeit mehr helfen als eine Welt. Bausteine unten, unverändert |
 
-Nicht mischen. Der schlichte Stil wurde am 27.11.2026 als Short getestet (`reels/2026-11-23_bis_2026-11-29/_alt-muster-und-tests/muster-schlicht-short/`): Arman findet für Shorts den alten Mix-2D-Stil besser. Figuren und Gesichter gehören nie ins Langvideo.
+Die Wahl trifft die Geschichte. Eine Form trägt das ganze Video, nicht jedes Video wechselt hin und her. Für beide gilt fest: richtige Zahlen und Maße, Quelle mit Stand, lesbare Schrift, Rechte für Fotos (`docs/FAKTEN.md`), Kanalstimme, 1920×1080 mit 30 Bildern/s.
+Bis 23.12.2026 war „schlicht“ Pflicht und Figuren waren in Langvideos verboten.
 
-## Grundsatz
-Sehr einfach wie Finanzbär, aber mit guter Bewegung. **Keine Figuren, keine Gesichter, keine Landschaft.**
-Weiße Fläche, große Wörter und Zahlen, schlichte 2D-Bilder, Diagramme, echte Belege.
+## Grundsatz für „schlicht“
+Sehr einfach wie Finanzbär, aber mit guter Bewegung: weiße Fläche, große Wörter und Zahlen, schlichte 2D-Bilder, Diagramme, echte Belege. In dieser Form ohne Figuren, Gesichter und Landschaft, sonst verliert sie ihre Ruhe.
 
-## Bausteine (`src/langvideo/schlicht.tsx`, importieren, nicht kopieren)
+## Bausteine für „schlicht“ (`src/langvideo/schlicht.tsx`, importieren, nicht kopieren)
 | Baustein | Wofür |
 |---|---|
 | `Folie` | eine Aussage pro Folie, kommt von unten, langsame Kamerafahrt |
@@ -39,9 +39,9 @@ Ergebnis: `_stimme/voiceover.wav` und `youtube/<projekt>/timing.json` (Wortzeite
 1. Thema: Themenprüfung, Bildprobe, Formatwahl und Vorrecherche nach `THEMEN-REGISTER.md`. Ein Langvideo braucht Ursachen, die aufeinander aufbauen, sonst wird es ein Short. Fakten: Belege nach `docs/FAKTEN.md` in `youtube/<projekt>/quellen.md` (aus `recherche/Txx.md` kopieren oder neu anlegen). Keine Zahl aus dem Gedächtnis.
 2. Geschichte: Bauplan nach `docs/STORYTELLING.md`, „Im Langvideo“. Zwischen je zwei Kapiteln steht „und deshalb“ oder „aber dann“, sonst ist es eine Liste. Das Versprechen des Einstiegs wird zuerst weitergeführt, nicht vertagt. Skript `youtube/<projekt>/_stimme/1-script/script.txt`: eine Zeile = ein Bildtakt, Leerzeile = Sinnabschnitt, `||` = Pause vor Pointe, Kapitelnummern sprechen nur bei einer echten Liste („8 Änderungen“, dann „Kapitel eins: …“ als eigene Zeile). Bei einer zusammenhängenden Geschichte reicht die Nummer im Bild. Schreiben nach den acht Schritten in `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, mit demselben Kopf. Danach `python3 scripts/kanal/skript_pruefen.py <script.txt>` (erkennt Langvideos am Pfad).
 3. Stimme (siehe oben), währenddessen Folien bauen. `stimme.py` prüft zuerst die Fakten und spricht nicht, solange ein harter Fehler offen ist.
-4. `youtube/<projekt>/Video.tsx`: Zeiten nur aus `timing.json`, nie geschätzt. Je Zeile eine Folie oder ein Schritt in einer Folie; jede Folie zeigt sofort etwas (nie leere Fläche). In `src/root/YouTubeCompositions.tsx` als 1920×1080, 30 fps eintragen.
+4. `youtube/<projekt>/Video.tsx`: Zeiten nur aus `timing.json`, nie geschätzt. In „schlicht“ je Zeile eine Folie oder ein Schritt in einer Folie, in V2 frei. Nie eine leere Fläche ohne Absicht. Werden Daten zur Form, lesen Figur, Messlinie, Kurve und Zahl denselben Wert ab (`ablesen()`). In `src/root/YouTubeCompositions.tsx` als 1920×1080, 30 fps eintragen.
 5. Vorschau: Standbilder mit `--scale=0.25`, Kontaktbogen wirklich als Bild ansehen. Dann voller Render mit `TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp npx remotion render …` nach `youtube/<projekt>/export/`, danach `scripts/kanal/pruefen.sh <video.mp4> out/<projekt>-pruefung`. Zum Schluss `node scripts/kanal/fakten.mjs youtube/<projekt> --bild --links` und die Sichtprüfung aus `docs/FAKTEN.md`. Ohne ✓ keine Abgabe.
-6. Thumbnail dunkel mit 2D-Bildern, 3–4 Wörter, eine Zahl (`Cover.tsx`).
+6. Thumbnail (`Cover.tsx`): ein starkes Motiv, wenige Wörter, klein noch lesbar. Aussehen frei.
 7. Arman MP4 und Thumbnail zeigen. Nicht veröffentlichen, nicht mergen; Commit und Push nur, wenn Arman es sagt (Repo ist öffentlich).
 
-**Maßstab:** `youtube/2026-11-26_girokonto-schlicht/` (6:26), von Arman am 26.11.2026 freigegeben („Ja, passt“). Neue Langvideos so bauen, ohne neue Stilsuche.
+**Maßstab für „schlicht“:** `youtube/2026-11-26_girokonto-schlicht/` (6:26), von Arman am 26.11.2026 freigegeben („Ja, passt“). Ein ganzes V2-Langvideo gibt es noch nicht.

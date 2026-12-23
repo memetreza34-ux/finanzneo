@@ -100,6 +100,35 @@ Danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`. Der Eintrag gi
 
 Nicht erfasst sind npm-Pakete, Dateinamen, die erst beim Rendern entstehen, die Eintragung in `src/root` und ob die MP4 aus diesem Stand stammt. `short.mjs pruefen` vergleicht dafür die Änderungszeiten, bei Langvideos ist das Handarbeit.
 
+## Medienrechte (Pflicht für jedes Foto, Archivbild und jeden Clip)
+
+Seit 23.12.2026 sind echte Fotos erlaubt, wenn sie mehr zeigen als eine Zeichnung. Der Nachweis steht in `quellen.md`, ein Eintrag je Datei:
+
+```
+## Medienrechte
+
+### M1 · boerse.jpg
+- Urheber: Name, wie er genannt werden will
+- Fundstelle: https://… (Seite der Datei, nicht die Bildersuche)
+- Lizenz: CC BY 4.0
+- Personen: keine
+- Mehrwert: zeigt den echten Handelssaal
+- Stand: 23.12.2026
+```
+
+- **Lizenz:** CC0, gemeinfrei, CC BY, CC BY-SA, Pexels, Pixabay, Unsplash, eigene Aufnahme, Agenturlizenz, schriftliche Genehmigung, Pressematerial. NC und ND gehen nicht. Bei den letzten drei zusätzlich `Nachweis:`.
+- **CC BY** verlangt den Namen im Bild oder in der Caption.
+- **Personen:** „keine“, „nicht erkennbar“, „Einwilligung …“ oder „Zeitgeschichte …“ mit Grund.
+- Ausschnitte der Quelle selbst heißen `beleg-….png` und brauchen nur die Quellenangabe. KI-Bilder sind noch nicht freigegeben.
+
+`fakten.mjs --bild` (Shorts und Langvideos) und `short.mjs pruefen` stoppen bei fehlenden oder unklaren Angaben. Ob ein Eintrag wahr ist, kann das Werkzeug nicht wissen.
+
+## Zinsen und Bankerträge
+
+- Zwei Zinssätze mit verschiedenen Laufzeiten ergeben einen **Abstand in Prozentpunkten**, keine Gewinnspanne. Das steht sichtbar dabei.
+- Aus dem Zinsabstand folgt kein Zinsüberschuss und aus dem Zinsüberschuss kein Gewinn. Anteile immer mit Bezugsgröße und Jahr nennen („Zinsüberschuss, 64 von 100 € der operativen Erträge, alle Banken 2025, gerundet“).
+- Vor der Produktion Originalquelle, Beschreibung der Datenreihe (Kundengruppe, Laufzeit, Neugeschäft oder Bestand) und vorläufige Werte prüfen.
+
 ## Was das Werkzeug nicht sieht
 
 - Fehler, die in Wert, Zitat und Skript gleich sind. Nur `--links` kann das bemerken, und nur bei lesbaren Webseiten, nicht bei PDF

@@ -25,7 +25,7 @@ Vorbilder zum Nachsehen, nie umbauen:
 | 2 | Ordner anlegen | `node scripts/kanal/short.mjs neu "Titel" --slug mein-thema` |
 | 3 | Fakten, Skript | `… skript mein-thema` |
 | 4 | Stimme | `… stimme mein-thema` |
-| 5 | Szenen bauen | `… bau mein-thema --ort kueche --zeit abend`, dann `Short.tsx` und `Zeichnungen.tsx` |
+| 5 | Szenen bauen | `… bau mein-thema`, dann `Short.tsx` (und eigene Dateien daneben) |
 | 6 | Ansehen, verbessern | `… vorschau mein-thema` (mehrmals) |
 | 7 | Fertig rendern und prüfen | `… render mein-thema` |
 | 8 | Arman zeigen | MP4 und Cover nennen. **Nicht veröffentlichen, nicht mergen** |
@@ -46,30 +46,33 @@ Idee aus dem Vorrat in `THEMEN-REGISTER.md` nehmen oder über einen der Fundwege
 Immer die Kanalstimme. **Nie eine andere Stimme, Referenz oder Engine**, auch nicht als Notlösung. Danach die Abschnitte in der Ausgabe ansehen: `text` unter 0,95 heißt, ein Wort wurde falsch gesprochen. Dann Satz umformulieren oder `--take <Abschnitt>:<Take>`. Die Stimme braucht einen Mac mit Apple-Grafikchip. In einer Cloud-Sandbox geht sie nicht: Skript fertig machen, anhalten und Arman sagen, dass Schritt 4 lokal laufen muss.
 
 ### Schritt 5: Szenen
-Zuerst entscheiden, **wo und wann der Short spielt**: `bau <slug> --ort kueche --zeit abend` (oder `--ort eigen` für einen selbst gezeichneten Hintergrund). Ohne Angabe zeigt `bau`, was in dieser Woche noch frei ist. Das Gerüst enthält nur Zeiten und den gesprochenen Text je Abschnitt, bewusst **keine** Beispielmotive, Zahlen oder Klänge.
+`bau <slug>` legt seit 23.12.2026 ein **freies Gerüst** an: echte Zeiten, Untertitel, Quelle und Ton. Bühne, Linie, Figur, Diagramm, Farben und Übergänge sind nicht vorgegeben, die Welt entsteht aus der Geschichte. Was fest ist und was frei, steht oben in `docs/FINANZNEO-SHORTS-STIL.md`. Wer bewusst klassisch bauen will: `bau <slug> --ort kueche --zeit abend` oder `--ort eigen`.
 
-Vor dem Zeichnen pro Abschnitt den Platzhalter „Sichtbare Veränderung“ beantworten: Was ist am Ende dieses Satzes anders zu sehen als am Anfang? Erst dann Motiv und Bewegung wählen. Abschnitte sind Sinnabschnitte, keine Schnittvorgabe: Szenen dürfen zusammengelegt oder geteilt werden. An den zwei oder drei Stellen, an denen der Zuschauer etwas versteht, zusätzlich „Sprache und Bild zusammen planen“ aus `docs/STORYTELLING.md`: Bild, Schrift und Stimme sagen nicht dreimal dasselbe.
+Vor dem Zeichnen pro Abschnitt fragen: Was ist am Ende dieses Satzes anders zu sehen als am Anfang? Erst dann Motiv und Bewegung wählen. Abschnitte sind Sinnabschnitte, keine Schnittvorgabe: Szenen dürfen zusammengelegt oder geteilt werden. An den zwei oder drei Stellen, an denen der Zuschauer etwas versteht, zusätzlich „Sprache und Bild zusammen planen“ aus `docs/STORYTELLING.md`: Bild, Schrift und Stimme sagen nicht dreimal dasselbe.
 
-- **Erstes Bild:** Der zentrale Gegenstand ist ab Bild 0 da. Die erste Szene beginnt deshalb im Gerüst bei `-1`. Das erste Motiv nicht mit `Auf` aus dem Boden wachsen lassen, sondern sofort etwas mit ihm tun. Beim Ansehen Bild 0 einzeln prüfen: Erkennt man ohne Titel, worum es geht?
-- **Bausteine:** `src/shorts/kern.tsx` (Linie, Szene, Auf, Zahl, Titel, Untertitel, Quelle, Beleg, LinienChart, Klang, Tonspur; `Grund` nur noch als leere Fläche für eigene Hintergründe). Nicht kopieren, importieren.
-- **Orte, Menschen, Bewegung:** `src/shorts/welt.tsx` (`<Welt ort zeit wetter>`), `src/shorts/figuren.tsx` (`<Mensch {...FIGUREN.name}>`) und `src/shorts/bewegung.tsx` (Kamera, Schwenk, Springtext, Flugbahn, Objekt3D). Regeln in `docs/FINANZNEO-SHORTS-STIL.md`, Abschnitt „Welten und Bewegung“.
-- **Motive:** `src/shorts/motive.tsx`, Bilder in `docs/shorts/motive.png`. Wiederverwenden ist gut, aber jeder Short bekommt **eigene neue Motive** in `Zeichnungen.tsx` (Richtwert drei). Danach in `motive.tsx` und `Katalog.tsx` nachtragen und `… motive` laufen lassen.
-- **Neue Motive zeichnen:** SVG-Komponente, Nullpunkt Mitte unten, Kontur `F.k` mit 6 px, zwei Schattentöne, ein Glanzstrich, einzelne Teile beweglich über Props. Höchstens 730 px hoch und 1000 px breit. Grün = gut oder Bank, Rot = schlecht, Amber = Geld und Licht. Mindestens ein Motiv hat Augen und eine Stimmung.
+- **Erstes Bild:** Der zentrale Gegenstand ist ab Bild 0 da. Das erste Motiv nicht mit `Auf` aus dem Boden wachsen lassen, sondern sofort etwas mit ihm tun. Beim Ansehen Bild 0 einzeln prüfen: Erkennt man ohne Titel, worum es geht?
+- **V2-Werkzeuge:** `src/v2/`, Übersicht in `docs/V2-WERKZEUGE.md`: Flächen und Licht, Gesichter, Hände, Körper mit Gelenken, Räume, Querschnitte, Füllstände, Verwandlung, Papier, Kamera, Übergänge. Farbe, Kontur und Proportion immer pro Video wählen, nicht die Beispiele abschreiben.
+- **Quellen im Bild:** `<Quelle s ab bis text="Quelle: …" beleg="A1 A2" />`. Jede geprüfte Aussage aus `quellen.md` braucht eine Angabe, mindestens 1,5 s zu sehen. Lage, Größe und Farbe sind frei (`y`, `g`, `farbe`, `lage`), ebenso bei `<Untertitel>`.
+- **Fotos, Archivbilder, Clips:** erlaubt, wenn sie mehr zeigen als eine Zeichnung. Vorher Eintrag unter „Medienrechte“ (`docs/FAKTEN.md`), sonst stoppt `pruefen`.
+- **Klassische Bausteine:** `src/shorts/kern.tsx` (Linie, Szene, Auf, Zahl, Titel, Untertitel, Quelle, Beleg, LinienChart, Klang, Tonspur; `Grund` nur noch als leere Fläche für eigene Hintergründe). Nicht kopieren, importieren.
+- **Fertige Orte, Menschen, Bewegung:** `src/shorts/welt.tsx` (`<Welt ort zeit wetter>`), `src/shorts/figuren.tsx` (`<Mensch {...FIGUREN.name}>`) und `src/shorts/bewegung.tsx` (Kamera, Schwenk, Springtext, Flugbahn, Objekt3D). Näheres in `docs/FINANZNEO-SHORTS-STIL.md`, Abschnitt „Fertige Welten und Bewegung“.
+- **Motive:** `src/shorts/motive.tsx`, Bilder in `docs/shorts/motive.png`. Wiederverwenden ist erlaubt, eigene Motive sind meist besser. Fertige Szenen kommen nicht in die Bibliothek, sonst werden sie zur Schablone.
+- **Motive zeichnen:** SVG-Komponente, Nullpunkt Mitte unten, einzelne Teile beweglich über Props. Im klassischen Design: Kontur `F.k` mit 6 px, zwei Schattentöne, höchstens 730 px hoch und 1000 px breit. Bei mehreren Kopien im selben Bild Kennungen mit `useUid()` bilden, sonst greift die falsche Maske.
 - **Zeitpunkte nur aus der Stimme:** `t(zeile, 'wortanfang')`, nie geschätzte Sekunden. Bewegung passiert auf dem Wort.
-- **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Bewegung **erklärt** den Satz. Richtwert alle 1–2 Sekunden, Ruhe ist erlaubt, wenn der Zuschauer gerade etwas liest oder versteht. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
-- **Beleg:** mindestens ein echter Ausschnitt (Gesetz, Behörde, Statistik) als `public/reels/<slug>/beleg-….png`, ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
-- **Chart:** echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet.
+- **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Bewegung **erklärt** den Satz. Ruhe ist erlaubt, wenn der Zuschauer gerade etwas liest oder versteht. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
+- **Beleg:** empfohlen, wo er die Aussage stärkt: ein echter Ausschnitt (Gesetz, Behörde, Statistik) als `public/reels/<slug>/beleg-….png`, ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
+- **Daten als Bild:** ein Diagramm ist keine Pflicht. Wenn, dann echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet. Wird eine Form aus Daten gebaut (`src/v2/rechnen.ts`), lesen Figur, Linie, Kurve und Zahl denselben Wert ab. Zinsen mit verschiedenen Laufzeiten sind ein Abstand, keine Gewinnspanne.
 - **Finale:** löst ein, was der Anfang geöffnet hat (Möglichkeiten in `docs/STORYTELLING.md`, „Im Short“). Ein Folge-Satz ist keine Pflicht, und wenn, dann mit eigenem Grund.
-- **Cover:** ein Motiv-Vergleich, 3–6 Wörter, eine Zahl. Muss ohne Ton verständlich sein.
+- **Cover:** ein starkes Motiv, wenige Wörter. Muss ohne Ton verständlich sein.
 
 ### Schritt 6: Ansehen (Pflicht)
 Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sagt das und gibt den Short als „ungeprüft“ ab.
 
-- [ ] Überlappt irgendwo etwas? Zahl, Titel, Motiv und Wort haben feste Zonen.
-- [ ] Ist die Bühne irgendwo länger als 0,5 s leer oder die Zahl-Zone länger als 1,2 s?
+- [ ] Überlappt irgendwo etwas, das man lesen muss?
+- [ ] Ist irgendwo ungewollt nichts zu sehen?
 - [ ] Versteht man jede Szene ohne Ton in einer Sekunde?
-- [ ] Genau ein Motiv (oder ein klarer Vergleich) und eine Zahl pro Moment?
-- [ ] Steht alles auf der Linie, nichts schwebt oder ist abgeschnitten?
+- [ ] Weiß man in jedem Moment, wohin man schauen soll?
+- [ ] Steht alles auf etwas, nichts schwebt oder ist ungewollt abgeschnitten?
 - [ ] Stimmt das Bild mit den Zahlen überein? Die sieben Punkte „Sichtprüfung“ in `docs/FAKTEN.md`, danach `node scripts/kanal/fakten.mjs <ordner> --gesehen "Name"`
 - [ ] Text: keine Tippfehler, Umlaute richtig, nichts ragt über den Rand.
 - [ ] Sieht es anders aus als die letzten fünf Shorts (`reels/STIL-REGISTER.md`)?
@@ -78,10 +81,10 @@ Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sag
 `render` bricht bei PLATZHALTERn ab und prüft am Ende Ton, Format, Quellen, Register und Verbotenes. Erst wenn alles ✓ ist: Register auf „fertig, wartet auf Freigabe“, Zeile in `reels/STIL-REGISTER.md`, `export/caption.txt` und `export/titel.txt` ausfüllen, Arman die MP4 nennen. In der Meldung ehrlich sagen, was nicht geprüft wurde. Commit und Push nur, wenn Arman es sagt: Das Repo ist öffentlich.
 
 ## Was Arman nicht will (gelernt, nicht diskutieren)
-- den weißen Langvideo-Stil „schlicht“ (`docs/LANGVIDEO-STIL.md`) im Short: am 27.11.2026 getestet, Arman findet für Shorts den Mix-2D-Stil besser. Schlicht nur für Langvideos
-- KI-Bilder, echte Fotos, Emojis, 3D-Emoji-Look, App-UI mit Karten und Pillen („KI-Slop“)
+- den weißen Langvideo-Stil „schlicht“ (`docs/LANGVIDEO-STIL.md`) im Short: am 27.11.2026 getestet, Arman findet für Shorts die gezeichnete Welt besser
+- KI-Bilder, Fotos ohne Mehrwert oder ohne Rechte, Emojis, 3D-Emoji-Look, App-UI mit Karten und Pillen („KI-Slop“)
 - überlappende Teile, zu viel Text gleichzeitig, kleine Schrift, leere Flächen
-- Vorlagen-Gefühl: Kein Video darf wie das vorige aussehen. Fester Kern ja, aber neue Motive, neuer Hintergrund, eigene Animationen
+- Vorlagen-Gefühl: Kein Video darf wie das vorige aussehen. Eigene Motive, eigener Ort, eigene Animationen
 - federndes Aufploppen ohne Sinn, reine Ein- und Ausblendungen als „Animation“
 - Belege so herangezoomt, dass man den Satz nicht ganz lesen kann
 - Untertitel zu weit unten (App-Leisten verdecken sie)
@@ -89,11 +92,11 @@ Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sag
 - Avatar oder Sprecherfigur
 - Dateien auf dem Mac-Speicher statt auf der SSD
 
-Was er mag: Neon-Linie als Erkennungszeichen, wechselnde Orte und Menschen, selbst gezeichnete 2D-Motive mit Humor (Motte in der Geldbörse, schlafendes Geldbündel), eine große Zahl im Takt, echte Belege, klare Geschichte.
+Was er mag: wechselnde Orte und Menschen, selbst gezeichnete Motive mit Humor (Motte in der Geldbörse, schlafendes Geldbündel), eine große Zahl im Takt, echte Belege, klare Geschichte. Die Neon-Linie gehört zum klassischen Design und ist keine Pflicht mehr.
 
 ## Grenzen
 - `package.json`, `package-lock.json`, `AGENTS.md`, `CLAUDE.md`, `src/brand/`, `scripts/lib/` und Validatoren sind geschützt: nicht ändern. Ein Short braucht dort nichts.
-- `src/shorts/kern.tsx` ändert alle künftigen Shorts. Nur ergänzen, nie bestehende Zonen oder Werte ändern, und danach einen vorhandenen Short testweise rendern.
+- `src/shorts/kern.tsx` ändert auch alte Shorts. Nur ergänzen, nie bestehende Standardwerte ändern. Danach muss `node scripts/kanal/altbestand.mjs vergleichen <vorher> <nachher>` pixelgleich sein (vorher mit `erfassen` aufnehmen).
 - Alte Shorts nicht anfassen.
 - Prüfungen nicht abschwächen, um ✓ zu bekommen.
 
