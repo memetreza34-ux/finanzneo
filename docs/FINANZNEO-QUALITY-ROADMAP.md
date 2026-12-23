@@ -242,7 +242,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
 | 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **ABGENOMMEN – V2 als kreative Grundlage für Shorts; Longform offen** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
 | 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | **KREATIVES KONZEPT ABGENOMMEN – Longform-Nutzung und geschützte Änderungen nach Armans Freigabe** (`docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`) |
-| 09E | Umsetzung im Designsystem | **KREATIV/TECHNISCH WEITGEHEND UMGESETZT – 09E1 UMGESETZT, EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`) |
+| 09E | Umsetzung im Designsystem | **ABGENOMMEN – Integration mit dokumentierten Grenzen** (`docs/FINANZNEO-V2-INTEGRATION-PHASE-09E.md`) |
 
 ### 09A, 23.12.2026
 Zu beurteilen ist `docs/DESIGN-REFERENZEN-PHASE-09A.md`. Am Designsystem wurde nichts geändert.
