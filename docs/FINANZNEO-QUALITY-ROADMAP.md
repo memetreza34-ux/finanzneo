@@ -237,9 +237,9 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 
 | Teil | Inhalt | Status |
 |---|---|---|
-| 09A | Bestandsaufnahme und Referenzanalyse | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** |
+| 09A | Bestandsaufnahme und Referenzanalyse | **ABGENOMMEN – Analyse, keine Stilfreigabe** |
 | 09B | Designrichtungen ausarbeiten | OFFEN, nur auf Auftrag |
-| 09C | kostenlose lokale Standbildvergleiche | OFFEN |
+| 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | OFFEN |
 | 09D | Auswahl oder Kombination durch Arman | OFFEN |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
@@ -250,6 +250,14 @@ Zu beurteilen ist `docs/DESIGN-REFERENZEN-PHASE-09A.md`. Am Designsystem wurde n
 - Die Shorts bewegen sich genug, wirken aber gleich: feste Bühne, Halbtotale, drei Textebenen, Austausch statt Verwandlung.
 - Die stärksten Vorbilder führen einen Gegenstand durch das ganze Video.
 - Die nötige Technik ist weitgehend installiert und kaum benutzt. Neue Programme sind nicht nötig.
+
+**Review ChatGPT, 23.12.2026 (Stand `d33e50c6`)**
+- Dokument und Skriptkorrektur stichprobenartig geprüft. Referenzvideos und 247 Tests nicht unabhängig vollständig wiederholt. Analyse abgenommen, Stilwahl bleibt offen.
+- 09B: sechs Richtungen ausarbeiten und auf konkrete vergleichbare Szenen anwenden. Lebendes Diagramm und Leitgegenstand als mögliche Prinzipien über mehrere Welten verstehen; maximal zwei Welten, ein Leitgegenstand, feste Farben oder zwei Stilwechsel sind keine Pflicht. Alte Shorts und das Langvideo „schlicht“ als separate Ausgangsmaßstäbe erhalten.
+- Vergleichsthemen für die erste Runde: Inflation und negative Strompreise. Zusätzlich zwei kurze Entwürfe für die Eignung bei Aktien/Dividende und Finanzskandal (nur belegte Sachverhalte). Bei der späteren Auswahl Short und Longform getrennt beurteilen.
+- Eigene Fotos, gemeinfreie oder passend lizenzierte Bilder erlaubt. KI-Bilder bei nachgewiesenem Nutzen als Option in Phase 12, keine Generierung jetzt.
+- Zusätzliche Referenzkandidaten: [Caitlin Cadieux, Vox/Netflix Money, Explained](https://www.caitcadieux.com/projects/vox-money-explained), [Rogier Klomp, Animating Economics](https://klomp.tv/animating-economics), [Mauricio Motion, Next Best Dollar](https://www.mauriciomotion.com/work/money-guide). Projektseiten gefunden, Bewegung und Ton noch nicht unabhängig beurteilt.
+- 09B bleibt Planung ohne Produktion. Für 09C sind nach dem entsprechenden Auftrag einzelne kostenlose lokale Standbilder und kleine stumme 3–5-s-Bewegungsproben der aussichtsreichsten Varianten sinnvoll. Diese technischen Designproben sind keine Shorts, fertigen Videos, Sprachaufnahmen oder kostenpflichtigen Generierungen. Die allgemeine Produktionssperre bleibt bestehen.
 
 **Offene Risiken**
 - Referenzen nur in stummen Ausschnitten gesehen; Instagram, TikTok und Behance nicht untersucht.
