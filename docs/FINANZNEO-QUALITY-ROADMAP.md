@@ -204,7 +204,9 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 
 ## Phase 04 — Skriptsystem
 
-**Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND**
+**Status: ABGENOMMEN – redaktioneller Ablauf, keine Produktionsfreigabe**
+
+23.12.2026 · Review zu `add95935`. Isolierte Probe von voraussetzungen.py erkennt fehlende Bedingung, aber Berlin → Hamburg bei gleichem Satzbau bleibt im Modul grün. Vor Stimme Bedingungen inhaltlich vergleichen. 30 Wörter und 12 Zahlen als Warnungen empfohlen. L2 zuerst. Phase 09 startet mit kostenfreien lokalen Designvergleichen, keine Video- oder Tonproduktion.
 
 22.12.2026 · Zu beurteilen sind die Texte in `docs/SKRIPT-WERKSTATT-2026-12-22.md`: 16 Textproben, acht Humorpaare, zwei Longform-Konzepte mit Übergängen und vier Vergleiche mit freigegebenen Videos.
 
