@@ -240,7 +240,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09A | Bestandsaufnahme und Referenzanalyse | **ABGENOMMEN – Analyse, keine Stilfreigabe** |
 | 09B | Designrichtungen ausarbeiten | **ABGENOMMEN – Entwürfe, keine Stilfreigabe** |
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
-| 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | OFFEN, neuer Auftrag statt alter Empfehlung |
+| 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
 | 09D | Auswahl oder Kombination durch Arman | OFFEN, nur auf Auftrag |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
@@ -304,6 +304,15 @@ Alle fünf Vergleichstafeln A, B, C1, C2 und D im Repository visuell geprüft. D
 - Alle Finanzthemen abdecken; Orte, Handlung und Darstellung aus der konkreten Aussage auswählen, nicht aus einem festen Themen-Welt-Schema. 3D, Farbfeld, Druckwerkstatt und Belege als optionale Mittel in der bisherigen Sprache, sofern integriert und erklärungsstark.
 - 09C2 neu: vorhandene freigegebene Szenen und ungenutzte Bausteine im Repo prüfen; zwei konkrete alte Short-Szenen mit gleicher Aussage als Vorher/Nachher verbessern, weitere unterschiedliche Themen und eine Longform-Übertragung getrennt testen (insgesamt maximal sechs neue Stills und zwei lokale stumme 3–5-s-Proben). Produktionsnahe Typografie, Quellen, Caption und Handy-Safe-Zones prüfen. Alte Longform „schlicht“ separat als Maßstab erhalten. Fachliche Korrekturpunkte aus früherem Review bleiben bestehen.
 - Keine vollständige Produktion, keine TTS, keine Credits, kein Merge oder Umbau aktiver Produktionen. 09D/09E erst nach Sichtung und Entscheidung. Keine neuen Regeln allein wegen der Entwürfe.
+
+### 09C2, 23.12.2026
+
+Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Zu beurteilen sind die Bilder in `docs/FINANZNEO-V2-PHASE-09C2.md`. Produktionen, `src/shorts/` und Stilregeln sind unverändert, nichts ist freigegeben.
+
+- **Analyse:** sechs alte Shorts angesehen. Zeichenstil, Humor und Figuren tragen. Monoton sind Bühne, Kameraentfernung, Nachtgrün, drei Textebenen und die Ein- und Ausfahrt. Welten, Menschen und Bewegungsbausteine vom 21.12. stecken in keinem fertigen Short.
+- **Gebaut:** zwei alte Szenen mit gleicher Aussage neu (Inflation, Geldautomat), drei neue Themen (Aktie, Wirecard, Pizza-Kalkulation), ein Langvideo-Bild (Bank im Querschnitt), zwei stumme Proben mit 4,6 s und 4,9 s.
+- **Einschätzung:** Die alte Welt ist entwicklungsfähig genug. Das Langvideo-Bild ist das schwächste.
+- **Offen:** unabhängiger Blick, ganzer Short in dieser Dichte, Langvideo gegen „schlicht“ bei gleicher Aussage, Korrekturen zu Dividende und Strom.
 
 ## Bearbeitungsreihenfolge
 
