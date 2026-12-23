@@ -241,7 +241,7 @@ Vorgaben aus dem Review: Der wörtliche Regelsatz darf in Phase 05 gelockert wer
 | 09B | Designrichtungen ausarbeiten | **ABGENOMMEN – Entwürfe, keine Stilfreigabe** |
 | 09C | kostenlose lokale Design- und kurze stumme Bewegungsproben | **GEPRÜFT – Nachschärfung vor Stilfreigabe erforderlich** |
 | 09C2 | bisherige Mix-2D-Bildwelt gezielt ausbauen (Armans Richtungsentscheidung) | **ABGENOMMEN – V2 als kreative Grundlage für Shorts; Longform offen** (`docs/FINANZNEO-V2-PHASE-09C2.md`) |
-| 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`) |
+| 09D | Flexible V2-Designidentität für Shorts; Longform separat vergleichen | **KREATIVES KONZEPT ABGENOMMEN – Longform-Nutzung und geschützte Änderungen nach Armans Freigabe** (`docs/FINANZNEO-DESIGNIDENTITAET-PHASE-09D.md`) |
 | 09E | Umsetzung im Designsystem | OFFEN |
 
 ### 09A, 23.12.2026
@@ -336,6 +336,18 @@ Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Alles steht in `docs/FINANZNE
 - **Langvideo:** drei zusammenhängende Bilder mit echten Bundesbank-Zahlen, Vergleich mit „schlicht“ bei gleicher Aussage, eine stumme Probe von 5 s. Empfehlung: „schlicht“ behalten, V2-Szenen an den Verständnisstellen.
 - **Plan für 09E:** vorhandene Bausteine erweitern, keine neue Sammlung, alte Shorts pixelgleich.
 - **Offen:** Langvideo-Richtung, Fotos als Beleg, KI-Bilder, Freigabe für Zeilen in geschützten Dateien.
+
+### Review ChatGPT zu 09D, 23.12.2026 (Stand `f2ae9a4e`)
+
+Designidentität, Integrationsplan, vom Nutzer gezeigte Vergleichstafel und M1-Kontaktbogen geprüft. MP4, Bundesbank-Originaldaten und 247 Tests nicht unabhängig vollständig geprüft. Flexible Identität als Konzept abgenommen; Longform-V2 plus schlichte Erklärgrafiken empfohlen, Armans konkrete Entscheidung steht noch aus.
+
+- L2 ist die stärkste neue Idee: Daten sind der Raum, nicht Dekoration. Die drei Bilder sind ein Fortschritt gegenüber dem Kinderbuch-Entwurf. L1 und L3 sind nützlich, keine Pflichtstile. Lichtstimmungen, Lesbarkeit und ruhige, klare Datenbilder flexibel einsetzen; nicht in jedem Video zwischen schlicht/V2 wechseln.
+- Fachliches vor Produktion: Vergleich von Durchschnittszinsen unterschiedlicher Laufzeiten/Produkte klar als solcher beschriften, nicht als persönliche Vertragskonditionen oder Gewinnspanne. Headline „Von diesem Abstand lebt die Bank“ ist ohne sichtbare Einordnung zu stark: Zinsüberschuss und tatsächliche Marge nicht mit diesem ausgewählten Abstand gleichsetzen. L3 Nenner „operative Erträge“, gerundete Branchenaggregate und Zeitraum nennen; „64 € aus Zinsen“ als Zinsüberschuss präzisieren, Rest vor Steuern. Keine suggerierte direkte Ableitung aus L2. Quellen und Einschränkungen gehören lesbar zur Aussage; Originaltabelle und Serienmetadaten vor Produktion gegenprüfen.
+- M1: Die Endzahl 3,7 ist im Kontaktbogen vorhanden, die Bewegungsfolge ist plausibel. Figur und Messlinie stehen nicht immer am selben x; visuell eindeutige Zuordnung zum selben Monatswert prüfen. Lesbare Kurvenlegende und Zeit-/Wertbezug auch während der Fahrt erhalten. Aus Kontaktbogen kein Urteil über tatsächliche Bewegungsflüssigkeit.
+- 09E empfohlen in kleinen überprüfbaren Commits. Vor Beginn baseline aus demselben Renderumfeld und Schutzstatus erfassen. Pixelgleiche Alt-Frames aus mindestens drei repräsentativen Shorts nachweisen (mehrere Zeitpunkte); bei echter Nichtdeterministik Abweichungen offen ausweisen statt Toleranzen willkürlich zu erhöhen. Alte Longform-Layouts und Altsystem unverändert halten.
+- Technische Qualitäts-/Fakten-/Quellen-/Rechte-/Readiness-/Schreibschutzprüfungen nicht abschwächen. Kreative Helfer optional; kein hartes Pflichtlayout, keine Pflichtmotive/Quoten. Quellen auch für freie Szenen maschinenprüfbar und einer Aussage zugeordnet; Foto-/Cliprechte bei Zulassung als zwingender Nachweis, nicht als bloßer Hinweis. Tests für freie Szenen sowie gezielt fehlerhafte Quellen, Rechte, Formate, Platzhalter und Altbestand.
+- Vor Änderungen an geschützten Regeln, Validatoren, Scaffoldern und Tests die begrenzte ausdrückliche Nutzerfreigabe einholen; `AGENTS.md`/`CLAUDE.md` nur betroffene Stil-/Routingzeilen, niemals die Schutzregeln. Fotos/Archivmaterial (nur rechtlich nutzbar und belegt) als Option empfohlen; bis Nutzerentscheidung bisherige Einschränkungen beibehalten. KI-Bilder als Option erst bei späterem Bedarf (Phase 12); keine Generation jetzt.
+- Kein vollständiges Video, keine TTS, keine Credits, kein Merge. Erforderliche lokale technische Vorschauen in Sandbox; keine neuen fertigen Szenen in der Bibliothek. 09E-Review vor Phase 08.
 
 ## Bearbeitungsreihenfolge
 
