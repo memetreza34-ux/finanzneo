@@ -21,7 +21,8 @@ ZIEL_WPM = 175          # fertiges Voiceover mit Pausen; seit 07.12.2026 (Armans
 LAGE_HZ = 118           # Stimmlage der Kanalstimme (Referenz 121 Hz, freigegebener Short 113 Hz)
 TEMPO = (1.0, 1.16)     # ein Faktor für das ganze Skript, sonst gehen schnelle und langsame Stellen verloren; mehr hört man
 KLANG_WEICH = ('highpass=f=70,equalizer=f=220:t=q:w=1.1:g=-1.5,equalizer=f=3000:t=q:w=1.0:g=1.8,treble=f=8500:g=0.8,'
-              'deesser=i=0.3:m=0.5:f=0.5,acompressor=threshold=-22dB:ratio=2:attack=18:release=220:makeup=1.4')   # Standard seit 29.11.2026
+              'deesser=i=0.3:m=0.5:f=0.5,acompressor=threshold=-22dB:ratio=2:attack=18:release=220:makeup=1.4')   # nur bei --fluessig
+# Standard: Arman hat am 24.12.2026 im Hörvergleich diese Kette gewählt (A Original), nicht die weiche
 KLANG = ('highpass=f=70,equalizer=f=220:t=q:w=1.1:g=-2,equalizer=f=3200:t=q:w=0.9:g=3.2,treble=f=8500:g=1.2,'
          'deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=2.4:attack=8:release=140:makeup=1.6')
 RAUM = [0.0]          # Pegel des Raumrauschens; Pausen werden damit gefüllt statt mit digitaler Stille

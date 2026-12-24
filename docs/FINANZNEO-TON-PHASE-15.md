@@ -42,7 +42,7 @@ Die freigegebene Stimme bleibt unverändert.
 
 Was im Text hilft: Aufzählung statt drei Einzelsätzen, eine echte Frage, ein Doppelpunkt vor dem Ergebnis, Nebensatz vor Hauptsatz. Das sind Möglichkeiten für Phase 16, keine Regeln. Der Zielwert „höchstens 65 % gleicher Bogen“ in `stimme_messen.py` ist nie per Hörtest bestätigt worden.
 
-**Fund im Code:** `KLANG_WEICH` heißt im Kommentar „Standard seit 29.11.2026“. Seit dem Wechsel auf „natürlich“ am 07.12. läuft die Stimme aber wieder durch die härtere Kette, weil die sanfte nur an `--fluessig` hängt. Ob Arman genau diesen Klang freigegeben hat, ist nicht belegt. Deshalb nicht geändert, sondern als Hörprobe `stimme-a` gegen `stimme-b`.
+**Fund im Code:** `KLANG_WEICH` heißt im Kommentar „Standard seit 29.11.2026“. Seit dem Wechsel auf „natürlich“ am 07.12. läuft die Stimme aber wieder durch die härtere Kette, weil die sanfte nur an `--fluessig` hängt. Ob Arman genau diesen Klang freigegeben hat, ist nicht belegt. Deshalb als Hörprobe `stimme-a` gegen `stimme-b`. **Entschieden am 24.12.2026: Arman wählt A, das Original.** Die bisherige Kette bleibt Standard, nur der Kommentar im Code ist berichtigt.
 
 **Zweiter Fund:** Der Befehl `whisper` startet auf diesem Mac gerade nicht, weil `python3` nicht mehr auf Version 3.14 zeigt. `stimme.py` braucht ihn. Mit `python3.14 /opt/homebrew/bin/whisper` läuft er. Vor der nächsten Produktion beheben.
 
@@ -127,7 +127,7 @@ Außerdem fehlen Musikstücke. `musik.py` bräuchte echte Varianten, nicht nur e
 - Nachbesserung aus Phase 14: `leseruhe` rechnet mit allen vier Ecken und ihrer Bewegung. Das Beispiel aus dem Review ist als Test drin. Die Lesezeit im Gesetz bleibt bei 2,4 Sekunden.
 - Keine neue Sprachausgabe: Beim Zusammenbau der Stimmprobe war das Sprachmodell gesperrt, vorher und nachher 26 Aufnahmen.
 - Bestehende Produktionen nur gelesen.
-- **Offen:** Hörurteil von Arman, echter Handytest, Rechte der Stimmvorlage, sanfte oder harte Klangkette, `whisper`-Befehl.
+- **Offen:** Hörurteil von Arman zu den übrigen Proben, echter Handytest, Rechte der Stimmvorlage, `whisper`-Befehl.
 
 ## 9. Vorschläge für Phase 16
 

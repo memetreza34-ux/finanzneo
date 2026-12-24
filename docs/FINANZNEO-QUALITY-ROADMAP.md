@@ -511,7 +511,7 @@ Status: UMGESETZT – EXTERNE PRÜFUNG UND HÖRURTEIL AUSSTEHEND. Bericht: `docs
 - 19 Shorts und 2 Langvideos gemessen. Lautheit in Ordnung; eintönig sind drei Musikstücke, sieben Klänge und der immer gleich fallende Satzbogen.
 - Neu: `src/v2/ton.ts`. Stimme, Klangbibliothek und alte Videos unverändert.
 - Fünf Vergleichsproben mit gleichem Bild, nur aus vorhandenem Material.
-- Offen: Claude kann nicht hören, Arman muss urteilen. Rechte der Stimmvorlage, Klangkette der Stimme und der `whisper`-Befehl sind zu klären. Phase 16 erst nach externer Prüfung.
+- Offen: Claude kann nicht hören, Arman muss urteilen. Stimme entschieden: A Original bleibt (24.12.2026). Rechte der Stimmvorlage und der `whisper`-Befehl sind zu klären. Phase 16 erst nach externer Prüfung.
 
 ## Bearbeitungsreihenfolge
 
