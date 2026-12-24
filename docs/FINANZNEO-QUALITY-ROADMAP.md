@@ -485,6 +485,16 @@ Status: **GESTALTERISCH ABGENOMMEN (Arman); technisch für Phase 14 freigegeben,
 - Nvidia-Fund: Claude meldet einen abweichenden Schlusskurs am 07.12.2026. Vor nächster Produktion ORIGINALDATEN, Skript, Bildcode und fertige MP4 prüfen; ggf. separate Korrekturentscheidung von Arman einholen. Kein stilles Umschreiben alter freigegebener Videos, Daten oder Belege. Wirecard-Originalmitteilungen, Quellenrechte und mobile Lesbarkeit bleiben offen; keine Produktionsfreigabe.
 - **Phase 14 – Schnitt, Übergänge, Kamera:** Vorhandene Kamera-/Übergangswerkzeuge und `zwischenlage` prüfen und gezielt ergänzen. Kurze lokale Ausschnitte in bevorzugter Welt: z. B. Zahlen/Chart als ruhige Einstellung, Dokumentdetail mit Ausschnittsfahrt, räumliche Szene mit Perspektivwechsel oder motiviertem Match Cut/hartem Schnitt. Bewegungsgrund ist Verständnis; keine Pflicht zu Kamera, Effekt, Figuren, Mindestzahl an Schnitten oder einheitlichem Übergang. Bildinhalt, Werte, Untertitel, Quellen, App-Sicherheitsflächen und räumliche Kontinuität über Einstellungsgrenzen prüfen. Wirklich in Echtzeit ansehen, soweit möglich; andernfalls offen benennen. Vorher/Nachher zeigen. Keine vollständige Produktion, TTS, Credits oder Merge. Nur Arbeitsbranch; Phase 15 nach Review.
 
+## Phase 14: Schnitt, Übergänge und Kameraführung
+
+Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Bericht: `docs/FINANZNEO-KAMERA-PHASE-14.md`, Bildfolgen: `docs/bilder/phase-14/`.
+
+- Neu: `src/v2/kamera.ts` (anhalten, durchfahren, Tiefe, folgen, harte Schnitte, Match Cut, Lesezeit). Vorhandene Werkzeuge unverändert.
+- Sechs stumme Proben, drei hoch und drei quer, jede auch mit stehender Kamera zum Vergleich. Keine Pflicht zu Fahrt oder Effekt.
+- Nachbesserungen aus dem Phase-13-Review erledigt und getestet.
+- Nvidia-Fund geprüft: Aussage und genannte Zahlen des Shorts stimmen, nur der letzte Kurvenpunkt ohne Beschriftung liegt etwa 7 Pixel zu tief. Nichts geändert, Entscheidung liegt bei Arman.
+- Offen: Echtzeit-Eindruck, Stummtest, Handytest, Cum-Ex-Urteil im Original. Phase 15 erst nach externer Prüfung.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -508,7 +518,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 11 | Individuelle Animationen und Metaphern: **ABGENOMMEN – optionale Werkzeuge, keine Produktionsfreigabe** (`docs/FINANZNEO-FIGUREN-PHASE-11.md`) | Körper und Übergaben gelöst; Stummtest fehlt, Kleidung noch schlicht | `src/v2/leib.tsx`, `src/v2/spiel.ts` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation: **ABGENOMMEN für Weiterarbeit – Nachbesserungen vor Produktion** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
-| 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |
+| 14 | Schnitt, Übergänge und Kameraführung: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |

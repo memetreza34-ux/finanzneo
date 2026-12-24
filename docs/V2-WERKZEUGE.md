@@ -59,12 +59,26 @@ s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
 | `src/v2/daten.ts` | `runde`, `schreibe` (sagt, ob gerundet wurde), `rundungsprobe`, `veraenderung`, `satzwechsel` (Prozentpunkte), `bruecke` (Umsatz bis Gewinn, prüft die Summe), `achse`, `zeitachse`, `tag`, `datum`, `zeitreihe` (Lücken, Index), `verlauf` |
 | `src/v2/dokument.tsx` | `setze` und `Wortlaut` (Text in Zeilen), `finde` (Rechtecke einer Fundstelle), `auszug` (kürzt nur wörtlich, mit […]), `mitlesen`, `huelle`, `einpassen`, `zwischenlage`, `lageKasten`, `lesbar`, `Bildausschnitt` (Teil eines echten Belegbilds) |
 
-- `verlauf().stand` ist immer ein echter Messwert. Nur ihn als Zahl zeigen, nie die Lage der Spitze zwischen zwei Tagen.
+- `verlauf().stand` ist immer ein echter Messwert, `messpunkt` sein Ort. Zahl, Datum und Marker dort zeigen. `spitze` läuft zwischen zwei Tagen weiter. Mit `{raste: true}` fallen beide zusammen.
+- `veraenderung().noetig` ist `null` bei Totalverlust. `index()` vergleicht Entwicklungen in der jeweiligen Währung, nicht die Rendite in Euro.
+- `auszug` und `finde` prüfen gegen den übergebenen Text, nicht gegen das Original im Netz.
 - `achse` beginnt bei null. `ausschnitt: true` erlaubt einen Ausschnitt, dann im Bild sagen. `laenge()` bricht dort ab: Balken brauchen die Null.
 - Fehlender Wert: `null` übergeben oder `luecke` in Tagen setzen. Die Linie reißt ab, statt zu raten.
 - Der jüngste Kurs aus einer Abfrage während des Handels ist kein Schlusskurs. Vor Gebrauch gegen eine zweite Quelle prüfen.
 - `textbreite` kennt Inter in 400, 600, 700 und 800 (`src/v2/inter-breiten.json`, einmal im Browser gemessen). Andere Schrift: neu messen.
 - Schon vorhanden und weiter richtig: `ablesen` (zwei Reihen), `anteile`, `seiteFuer`, `verteile`, `teileStrom` (Geldflüsse), `Querschnitt`, `Papier`, für Webseiten-Belege `BelegVisual`.
+
+**Kamera und Schnitt (Phase 14).** Rechnet Orte und Ausschnitte. Ob ein Video eine Fahrt, einen harten Schnitt oder nichts davon braucht, entscheidet das Video.
+
+| Datei | Werkzeuge |
+|---|---|
+| `src/v2/kamera.ts` | `blickfahrt` (Stationen mit `halt` und `durch`), `blickZwischen`, `blickAuf`, `sicht`, `aufBild`, `sichtfeld`, `ebene` und `durchfahrt` (echte Tiefe), `folge` (Kamera begleitet ein Ding), `einstellung` (harte Schnitte), `anschluss` (Match Cut), `leseruhe` (Lesezeit während der Fahrt) |
+
+- `sicht(blick, mitte)` gehört als `transform` um die Welt. Schrift, die nicht mitwachsen soll, liegt daneben und nimmt `aufBild`.
+- `ebene`: Jede Ebene so zeichnen, wie sie bei `z = 1` aussehen soll. Kommt `null`, ist die Kamera daran vorbei.
+- `anschluss().fehler` über 0,1: Die Formen sind zu verschieden, der Schnitt springt sichtbar.
+- Perspektive wechseln: bei `schraeg` den Wert `hoch` von 1 (von oben) auf etwa 0,45 laufen lassen.
+- `fahrt` bleibt für bestehende Szenen. Beispiele: `docs/bilder/phase-14/`.
 
 ## Gut zu wissen
 - `Stil` umschließt eine Szene: `<Stil kontur={null} licht={[-40, 0]}>`. Eine einzelne Form darf abweichen.
