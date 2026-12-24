@@ -13,7 +13,8 @@ export const textbreite = (s: string, g: number, dick: Dick = 400) => { const t 
 
 // ─── Wortlaut ─────────────────────────────────────────────────────────────────────────────────────────────
 const glatt = (s: string) => s.replace(/\s+/g, ' ').trim();
-/** Kürzen, ohne den Sinn zu fälschen: Jede Stelle muss wörtlich und in dieser Reihenfolge im Original stehen. Auslassungen werden als […] sichtbar */
+/** Kürzen, ohne den Sinn zu fälschen: Jede Stelle muss wörtlich und in dieser Reihenfolge im Original stehen. Auslassungen werden als […] sichtbar.
+ *  Geprüft wird nur gegen den übergebenen Text. Ob der selbst stimmt, aktuell ist und die Kürzung den Zusammenhang wahrt, prüft ein Mensch am Original */
 export const auszug = (original: string, stellen: string[]) => { const o = glatt(original); let ab = 0, aus = ''; stellen.forEach((roh, i) => { const s = glatt(roh), j = o.indexOf(s, ab); if (!s || j < 0) throw new Error(`auszug(): „${s}“ steht so nicht (oder nicht in dieser Reihenfolge) im Original`); const dazwischen = o.slice(ab, j).trim() !== ''; aus += `${i ? ' ' : ''}${dazwischen ? '[…] ' : ''}${s}`; ab = j + s.length; }); return o.slice(ab).trim() ? `${aus} […]` : aus; };
 export type Satzspiegel = {zeilen: {text: string; x: number; y: number; b: number; ab: number}[]; g: number; dick: Dick; hoehe: number; text: string; /** Rechtecke der Fundstelle, eines je Zeile. Wirft, wenn der Wortlaut fehlt oder mehrfach vorkommt (dann treffer angeben) */ finde: (wort: string, treffer?: number) => Kasten[]};
 /** Text in Zeilen setzen. y der ersten Grundlinie = y + g. Bricht nur zwischen Wörtern um */

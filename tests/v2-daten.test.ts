@@ -20,7 +20,7 @@ test('Rundungsprobe meldet, wenn gerundete Teile nicht aufgehen', () => {
 });
 test('Prozent und Prozentpunkte werden nicht verwechselt', () => {
   const s = satzwechsel(3.3, 2.6); nah(s.punkte, -0.7); nah(s.prozent!, -21.2121, 1e-3); assert.equal(s.text, '−0,7\u00A0Prozentpunkte'); assert.equal(satzwechsel(2, 3, 0).text, '+1\u00A0Prozentpunkt'); assert.equal(satzwechsel(0, 2).prozent, null); assert.equal(satzwechsel(-0.5, 2).prozent, null);
-  const v = veraenderung(200, 100); assert.deepEqual([v.prozent, v.noetig, v.faktor], [-50, 100, 0.5]); assert.throws(() => veraenderung(0, 5)); assert.throws(() => veraenderung(-3, 5));
+  const v = veraenderung(200, 100); assert.deepEqual([v.prozent, v.noetig, v.faktor], [-50, 100, 0.5]); assert.equal(veraenderung(100, 0).noetig, null); assert.equal(veraenderung(100, 0).prozent, -100); assert.equal(veraenderung(100, 100).noetig, 0); assert.equal(veraenderung(100, 130).noetig, 0); assert.throws(() => veraenderung(0, 5)); assert.throws(() => veraenderung(-3, 5));
 });
 test('Brücke kommt beim echten Ergebnis an oder wirft', () => {
   const b = bruecke(4432.2, [-2995.3, -968.8], 468.1); assert.equal(b.length, 2); nah(b[0].bis, 1436.9, 1e-6); assert.throws(() => bruecke(100, [-30], 60));
@@ -44,7 +44,15 @@ test('Lücken bleiben Lücken: nicht null, nicht verbunden, nicht erfunden', () 
 test('Verlauf: die genannte Zahl ist in jedem Zwischenbild ein echter Messwert, die Spitze liegt auf der Strecke', () => {
   const r = zeitreihe([['2026-10-05', 238.9], ['2026-10-06', 239.24], ['2026-10-09', 229.28], ['2026-10-12', 226.32]]), echt = new Set(r.werte);
   for (let t = tag('2026-10-05'); t <= tag('2026-10-13'); t += 0.05) { const v = verlauf(r, t, (x) => x * 10, (w) => 1000 - w); assert.ok(echt.has(v.stand!.wert)); assert.ok(v.stand!.tag <= t + 1e-9); nah(v.spitze![0], Math.min(t, tag('2026-10-12')) * 10, 1e-6); }
-  assert.equal(verlauf(r, tag('2026-10-01'), (x) => x, (x) => x).stand, null); assert.deepEqual(r.index('2026-10-05')[0].wert, 100); assert.throws(() => r.index('2026-10-07'));
+  assert.equal(verlauf(r, tag('2026-10-01'), (x) => x, (x) => x).stand, null); assert.equal(r.index('2026-10-05').alle[0].wert, 100); assert.throws(() => r.index('2026-10-07'));
+});
+test('Verlauf mit raste: Linie, Marker, Datum und Zahl sind derselbe Messpunkt', () => {
+  const r = zeitreihe([['2026-10-05', 238.9], ['2026-10-06', 239.24], ['2026-10-09', 229.28]]), sx = (x: number) => x * 10, sy = (w: number) => 1000 - w;
+  for (let t = tag('2026-10-05'); t <= tag('2026-10-10'); t += 0.1) { const v = verlauf(r, t, sx, sy, {raste: true}); assert.deepEqual(v.spitze, v.messpunkt); assert.deepEqual(v.messpunkt, [sx(v.stand!.tag), sy(v.stand!.wert)]); }
+  const w = verlauf(r, tag('2026-10-07'), sx, sy); assert.notDeepEqual(w.spitze, w.messpunkt); assert.equal(w.stand!.wert, 239.24);
+});
+test('Index auf 100 behält Datenlücken', () => {
+  const i = zeitreihe([['2026-01', 50], ['2026-02', null], ['2026-03', 75]]).index('2026-01'); assert.deepEqual(i.stuecke.map((s) => s.map((m) => Math.round(m.wert))), [[100], [150]]); assert.equal(verlauf(i, tag('2026-02'), (x) => x, (w) => w).inLuecke, true);
 });
 
 const AO = '(2) Die Festsetzungsfrist beträgt: 1. ein Jahr für Verbrauchsteuern und Verbrauchsteuervergütungen, 2. vier Jahre für Steuern und Steuervergütungen, die keine Steuern oder Steuervergütungen im Sinne der Nummer 1 sind.';

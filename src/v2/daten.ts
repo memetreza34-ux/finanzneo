@@ -13,8 +13,8 @@ export const schreibe = (wert: number, einheit: Einheit = '', {stellen = 0, plus
 export const rundungsprobe = (teile: number[], stellen = 0) => { const einzeln = teile.map((t) => runde(t, stellen)), summe = runde(teile.reduce((a, b) => a + b, 0), stellen); return {einzeln, summe, differenz: runde(einzeln.reduce((a, b) => a + b, 0) - summe, stellen)}; };
 
 // ─── Veränderung ──────────────────────────────────────────────────────────────────────────────────────────
-/** Von alt nach neu. prozent bezieht sich immer auf alt (nur sinnvoll über null). noetig = Anstieg in Prozent, der einen Verlust wieder ausgleicht */
-export const veraenderung = (alt: number, neu: number) => { if (!(alt > 0) || !Number.isFinite(neu)) throw new Error('veraenderung(): Prozent brauchen einen Ausgangswert über null'); return {absolut: neu - alt, prozent: (neu / alt - 1) * 100, faktor: neu / alt, noetig: neu > 0 && neu < alt ? (alt / neu - 1) * 100 : 0}; };
+/** Von alt nach neu. prozent bezieht sich immer auf alt (nur sinnvoll über null). noetig = Anstieg in Prozent, der einen Verlust wieder ausgleicht: 0 ohne Verlust, null bei Totalverlust, denn von null führt kein Prozentsatz zurück */
+export const veraenderung = (alt: number, neu: number) => { if (!(alt > 0) || !Number.isFinite(neu)) throw new Error('veraenderung(): Prozent brauchen einen Ausgangswert über null'); return {absolut: neu - alt, prozent: (neu / alt - 1) * 100, faktor: neu / alt, noetig: neu >= alt ? 0 : neu > 0 ? (alt / neu - 1) * 100 : null}; };
 /** Zwei Prozentsätze vergleichen: 3 % → 2 % sind −1 Prozentpunkt, aber −33 %. text nennt immer Prozentpunkte */
 export const satzwechsel = (alt: number, neu: number, stellen = 1) => { const p = neu - alt, s = schreibe(p, '', {stellen, plus: true}); return {punkte: p, prozent: alt > 0 ? (neu / alt - 1) * 100 : null, text: `${s.text}\u00A0${Math.abs(s.wert) === 1 ? 'Prozentpunkt' : 'Prozentpunkte'}`}; };
 /** Treppe vom Anfang zum Ende (Umsatz → Kosten → Gewinn). Prüft, dass die Schritte wirklich beim Ende ankommen */
@@ -52,13 +52,14 @@ export const zeitreihe = (roh: (readonly [string, number | null])[], {luecke = I
   const stuecke: Messung[][] = [[]]; let vor = -Infinity, letzter = -Infinity;
   for (const [d, w] of roh) { const t = tag(d); if (t <= vor) throw new Error(`zeitreihe(): ${d} ist doppelt oder nicht der Reihe nach`); vor = t; if (w === null) { if (stuecke[stuecke.length - 1].length) stuecke.push([]); continue; } if (!Number.isFinite(w)) throw new Error(`zeitreihe(): ${d} hat keinen gültigen Wert`); if (t - letzter > luecke && stuecke[stuecke.length - 1].length) stuecke.push([]); stuecke[stuecke.length - 1].push({datum: d, tag: t, wert: w}); letzter = t; }
   const s = stuecke.filter((x) => x.length), alle = s.flat(); if (!alle.length) throw new Error('zeitreihe(): keine Werte');
-  return {stuecke: s, alle, werte: alle.map((m) => m.wert), hoch: alle.reduce((a, m) => (m.wert > a.wert ? m : a)), tief: alle.reduce((a, m) => (m.wert < a.wert ? m : a)), /** Alles auf 100 am Basistag. Erst damit sind Kurse in Euro und Dollar vergleichbar */ index: (basis: string) => { const b = alle.find((m) => m.datum === basis); if (!b || !(b.wert > 0)) throw new Error(`index(): am ${basis} gibt es keinen Wert über null`); return alle.map((m) => ({...m, wert: (m.wert / b.wert) * 100})); }};
+  return {stuecke: s, alle, werte: alle.map((m) => m.wert), hoch: alle.reduce((a, m) => (m.wert > a.wert ? m : a)), tief: alle.reduce((a, m) => (m.wert < a.wert ? m : a)), /** Alles auf 100 am Basistag, Lücken bleiben Lücken. Vergleicht die Entwicklung jeder Reihe in ihrer eigenen Währung. Was ein Anleger in Euro verdient hätte, zeigt das nicht (Wechselkurs fehlt) */ index: (basis: string) => { const b = alle.find((m) => m.datum === basis); if (!b || !(b.wert > 0)) throw new Error(`index(): am ${basis} gibt es keinen Wert über null`); const st = s.map((q) => q.map((m) => ({...m, wert: (m.wert / b.wert) * 100}))); return {stuecke: st, alle: st.flat()}; }};
 };
-/** Reihe bis zu einem Tag zeichnen. linien = ein Stück je zusammenhängendem Abschnitt, die Spitze läuft weich mit. stand = letzter echter Wert (nur der gehört als Zahl ins Bild), inLuecke = hier gibt es gerade keinen */
-export const verlauf = (reihe: Pick<ReturnType<typeof zeitreihe>, 'stuecke'>, bis: number, sx: (tag: number) => number, sy: (wert: number) => number) => {
+/** Reihe bis zu einem Tag zeichnen. linien = ein Stück je zusammenhängendem Abschnitt. stand = letzter echter Wert, messpunkt = sein Ort im Bild: Marker, Datum und Zahl gehören dorthin.
+ *  spitze läuft zwischen zwei Messungen weich weiter und ist dort kein Messwert. raste = Linie endet am letzten echten Wert, dann ist spitze = messpunkt. inLuecke = hier gibt es gerade keinen Wert */
+export const verlauf = (reihe: Pick<ReturnType<typeof zeitreihe>, 'stuecke'>, bis: number, sx: (tag: number) => number, sy: (wert: number) => number, {raste = false}: {raste?: boolean} = {}) => {
   const linien: P[][] = [], punkt = (m: Messung): P => [sx(m.tag), sy(m.wert)]; let stand: Messung | null = null, spitze: P | null = null, inLuecke = true;
   for (const s of reihe.stuecke) { if (s[0].tag > bis) break; const l: P[] = []; inLuecke = false;
-    for (let i = 0; i < s.length; i++) { const m = s[i]; if (m.tag <= bis) { l.push(punkt(m)); stand = m; continue; } const v = s[i - 1], k = (bis - v.tag) / (m.tag - v.tag), a = punkt(v), b = punkt(m); l.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); break; }
+    for (let i = 0; i < s.length; i++) { const m = s[i]; if (m.tag <= bis) { l.push(punkt(m)); stand = m; continue; } if (raste) break; const v = s[i - 1], k = (bis - v.tag) / (m.tag - v.tag), a = punkt(v), b = punkt(m); l.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); break; }
     spitze = l[l.length - 1]; linien.push(l); if (s[s.length - 1].tag < bis) inLuecke = true; }
-  return {linien, stand, spitze, inLuecke};
+  return {linien, stand, messpunkt: stand && punkt(stand), spitze, inLuecke};
 };

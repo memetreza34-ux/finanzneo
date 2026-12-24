@@ -10,7 +10,7 @@ import {useT} from '../kern';
 const R = zeitreihe((vpi as [string, number][]).filter(([d]) => d >= '2020-01'), {luecke: 32}), Z = zeitachse('2020-01', '2026-11', [130, 850]), A = achse(R.werte, [1130, 520], {ausschnitt: true, von: 95, bis: 130}), am = (d: string) => R.alle.find((m) => m.datum === d)!, JETZT = am('2026-11'), VOR = am('2025-11'), JAHR = veraenderung(VOR.wert, JETZT.wert), W = satzwechsel(3.3, 2.6);
 const T = '#1D2B3A', BLAU = '#1F5FA8', ROT = '#C8402F';
 export const Preise: React.FC = () => {
-  const t = useT(), v = verlauf(R, lauf(t, 0.4, 2.8, Z.von, Z.bis), Z.x, A.p), s = v.stand!, k = lauf(t, 3.4, 4), z = lauf(t, 4, 4.6), x0 = Z.x(VOR.tag), x1 = Z.x(JETZT.tag), y0 = A.p(VOR.wert), y1 = A.p(JETZT.wert);
+  const t = useT(), v = verlauf(R, lauf(t, 0.4, 2.8, Z.von, Z.bis), Z.x, A.p, {raste: true}), s = v.stand!, k = lauf(t, 3.4, 4), z = lauf(t, 4, 4.6), x0 = Z.x(VOR.tag), x1 = Z.x(JETZT.tag), y0 = A.p(VOR.wert), y1 = A.p(JETZT.wert);
   return (
     <Bild grund="#F3EEE2">
       <rect width={1080} height={1920} fill="#F3EEE2" />
