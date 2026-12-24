@@ -454,12 +454,19 @@ Zu beurteilen ist `docs/FINANZNEO-MOTION-PHASE-10.md` mit den Tafeln in `docs/bi
 
 ## Phase 11: Figuren und Handlungen in der V2-Welt
 
-**UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (23.12.2026). Bericht: `docs/FINANZNEO-FIGUREN-PHASE-11.md`, Bildfolgen: `docs/bilder/phase-11/`.
+**ABGENOMMEN – optionale technische Werkzeuge, keine Produktionsfreigabe.** (Review 24.12.2026). Bericht: `docs/FINANZNEO-FIGUREN-PHASE-11.md`, Bildfolgen: `docs/bilder/phase-11/`.
 
 - Bildwelt aus 09C2 beibehalten, kein Stilwechsel. Verbessert sind Körper, Griff, Gewicht und Reaktion.
 - Neu: `src/v2/leib.tsx` und `src/v2/spiel.ts`, 11 Tests. `Figur` und bestehende Produktionen unverändert, keine neuen Pakete.
 - Drei stumme Proben: Schlüssel mit Schuldenband, Geldautomat, Ratenkauf (quer).
 - Offen: Stummtest mit unbeteiligter Person, reichere Kleidung, Sitzen und Profil.
+
+### Review ChatGPT zu Phase 11 (24.12.2026, Stand `9f9a60c9`)
+
+- GitHub-Vergleich gegen `2872282d`: zwei Commits, neue Körper-/Zeitwerkzeuge, 11 Testfälle, Sandbox und Dokumentation; keine bestehenden Videos und kein alter Figurenbaustein geändert. Bericht, Werkzeugcode und Tests gelesen. 358 Tests laut Claude grün; nicht unabhängig ausgeführt. Bildfolgen nur anhand der verkleinerten Nutzerscreenshots beurteilt, keine Echtzeit- oder Stummtest-Abnahme.
+- **Armans Klarstellung:** FinanzNeo bleibt in der bevorzugten, weiterentwickelten Bildwelt aus 09C2/09D. Figuren, Gesichter, vermenschlichte Objekte, Hände, Mimik, Neon-Grün und Kontur sind Ausdrucksmöglichkeiten, keine Pflichtelemente. Ein vollständiges Video darf ohne Figuren und Gesichter auskommen. Keine feste Bühne, keine Pflichtquote, keine Pflicht zu verschiedenen Stilen. Thema, Erzählung und Erklärwert bestimmen Ort, Gegenstände, Perspektive, Bewegung und Darstellung. Die Vielfalt betrifft die Inszenierung innerhalb der eigenen Bildsprache, nicht beliebige Stilwechsel.
+- Körper-/Handwerkzeuge bei Bedarf einsetzen; keine weitere Figurenphase oder zusätzliche Figurenproben allein um der Technik willen. Vor Verwendung in einer echten Produktion: Beträge durchgehend lesbar halten, den Nein-Moment korrekt synchronisieren, Kleidung und Konturen bei Nahaufnahme prüfen. Bekannte Grenzen (Sitzen, Profil, Echtzeitwirkung) bleiben dokumentiert. Die Erbschafts-Faktenlücken bleiben offen.
+- **Phase 13:** Datenvisualisierung und Dokumentanimation, vorhandene Werkzeuge zuerst nutzen. Echte Belege, Daten und verständliche Verwandlungen in der FinanzNeo-Welt; Figuren und Hände nur wenn hilfreich. Kurze lokale Proben in Hoch- und Querformat, keine vollständigen Videos, keine TTS/Credits. Achsen, Einheiten, Zeitraum, Bezugsgröße, Prozent vs. Prozentpunkte, Rundung, fehlende Werte und Zwischenstände prüfen; Zahlen und sichtbare Maße aus derselben Rechnung. Belegrechte, erkennbare Modellrechnungen, lesbare Quellen und App-Sicherheitsflächen erhalten. Keine neue Diagrammschablone oder weitere Stilwelt als Pflicht. Kamera/Schnitt bleibt 14, Ton 15. Nur Arbeitsbranch, kein Merge.
 
 ## Bearbeitungsreihenfolge
 
@@ -481,7 +488,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 |---|---|---|---|
 | 08 | Visuelle Regie und Storyboard: **ABGENOMMEN – Regiekonzept, keine Produktionsfreigabe** (`docs/FINANZNEO-VISUELLE-REGIE-PHASE-08.md`) | zwischen Skript und Code fehlt ein geprüfter Bildplan; das Gerüst fragt bisher nur danach; Aufteilung in gesprochen, Bild, Bewegung, Geräusch, entfällt steht für sechs Themen in der Skript-Werkstatt, Abschnitt 5 | `scripts/kanal/geruest.mjs` |
 | 10 | Motion-Graphics-Bibliothek: **ABGENOMMEN – technische Werkzeuge, Proben keine Stilfreigabe** (`docs/FINANZNEO-MOTION-PHASE-10.md`) | vier Werkzeuge, noch in keinem ganzen Video erprobt; Stapeln und Kippen fehlen | `src/v2/menge.tsx`, `verbindung.tsx`, `rechnung.tsx`, `wandel.tsx` |
-| 11 | Individuelle Animationen und Metaphern: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-FIGUREN-PHASE-11.md`) | Körper und Übergaben gelöst; Stummtest fehlt, Kleidung noch schlicht | `src/v2/leib.tsx`, `src/v2/spiel.ts` |
+| 11 | Individuelle Animationen und Metaphern: **ABGENOMMEN – optionale Werkzeuge, keine Produktionsfreigabe** (`docs/FINANZNEO-FIGUREN-PHASE-11.md`) | Körper und Übergaben gelöst; Stummtest fehlt, Kleidung noch schlicht | `src/v2/leib.tsx`, `src/v2/spiel.ts` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |
