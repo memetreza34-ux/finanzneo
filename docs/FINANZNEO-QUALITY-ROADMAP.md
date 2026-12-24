@@ -503,6 +503,16 @@ Status: **ABGENOMMEN für Weiterarbeit – Arman gefällt die Richtung; kleine t
 - Nvidia: laut Bericht falscher unbeschrifteter Kurvenpunkt, obwohl Quellenzeile Schlusskurse verspricht. Nicht verharmlosen, nicht still ändern. Fehler als offen festhalten; bei Wiederverwendung oder Neu-Render zuerst Quelle, Daten und Bild korrigieren. Umgang mit bereits veröffentlichtem MP4 entscheidet Arman; keine Änderung ohne Freigabe. Cum-Ex-Original und andere offene Sach-/Rechtefragen vor Produktion prüfen.
 - **Phase 15 – Stimme, Musik, Sounddesign:** Bestehende freigegebene Stimme und Audio-Bibliothek erhalten. Zuerst tatsächlich anhören bzw. verfügbare Dateien analysieren; Rechte und Nutzung, Lautheit, Sprachverständlichkeit, Pausen, Dynamik, Synchronisation und Wiederholungen prüfen. Klang darf Bildhandlungen unterstützen, muss aber nicht jeden Schnitt markieren. Musik, Effekte, Atmos und Stille je nach Inhalt, keine Zwangsformel. Sachliche, ernste Themen nicht durch Effekte trivialisieren. Vergleich weniger kurzer lokaler Ausschnitte mit identischem Bild und vorhandenem autorisiertem Ton: Original, zurückhaltend, ggf. stärker, mit dokumentiertem Pegel und realer Hörprüfung soweit möglich. Fehlende Hörprüfung offen benennen. Keine fremden geschützten Tracks beschaffen; ausschließlich vorhandenes freigegebenes Material, keine neue TTS, keine Credits, keine ganze Produktion und kein Merge. Bei fehlendem Material stumm lassen und Bedarf dokumentieren. Phase 16 erst nach Review.
 
+## Phase 15: Stimme, Musik und Sounddesign
+
+Status: UMGESETZT – EXTERNE PRÜFUNG UND HÖRURTEIL AUSSTEHEND. Bericht: `docs/FINANZNEO-TON-PHASE-15.md`, Klangbilder: `docs/bilder/phase-15/`.
+
+- Nachbesserung aus Phase 14 erledigt: `leseruhe` rechnet mit allen vier Ecken, Beispiel aus dem Review als Test.
+- 19 Shorts und 2 Langvideos gemessen. Lautheit in Ordnung; eintönig sind drei Musikstücke, sieben Klänge und der immer gleich fallende Satzbogen.
+- Neu: `src/v2/ton.ts`. Stimme, Klangbibliothek und alte Videos unverändert.
+- Fünf Vergleichsproben mit gleichem Bild, nur aus vorhandenem Material.
+- Offen: Claude kann nicht hören, Arman muss urteilen. Rechte der Stimmvorlage, Klangkette der Stimme und der `whisper`-Befehl sind zu klären. Phase 16 erst nach externer Prüfung.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -527,7 +537,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation: **ABGENOMMEN für Weiterarbeit – Nachbesserungen vor Produktion** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung: **ABGENOMMEN für Weiterarbeit, keine Produktionsfreigabe** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
-| 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
+| 15 | Stimme, Musik und Sounddesign: **UMGESETZT – EXTERNE PRÜFUNG UND HÖRURTEIL AUSSTEHEND** (`docs/FINANZNEO-TON-PHASE-15.md`) | drei Musikstücke und sieben Klänge für alles; echte Geräusche fehlen; Rechte der Stimmvorlage offen | `src/v2/ton.ts`, `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |

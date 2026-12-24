@@ -80,6 +80,16 @@ s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
 - Perspektive wechseln: bei `schraeg` den Wert `hoch` von 1 (von oben) auf etwa 0,45 laufen lassen.
 - `fahrt` bleibt für bestehende Szenen. Beispiele: `docs/bilder/phase-14/`.
 
+**Ton (Phase 15).** Rechnet Zeitpunkte und Lautstärken. Ob ein Video Musik, einen Klang oder gar nichts davon braucht, entscheidet das Video.
+
+| Datei | Werkzeuge |
+|---|---|
+| `src/v2/ton.ts` | `einsatz` (lauteste Stelle auf dem Bildmoment), `reihe` (gleiche Dinge klingen nie ganz gleich), `musikVerlauf` (Musik nur in Teilen des Videos), `stille`, `luecke` (nächste Sprechpause), `tonblick` (Dichte und Wiederholung auf einen Blick) |
+
+- `rate` ändert Tempo und Tonhöhe zusammen. Remotions `playbackRate` hält die Tonhöhe, dort zusätzlich `toneFrequency` setzen und das Ergebnis anhören.
+- `stempel` und `minus` sind auf kleinen Lautsprechern kaum zu hören.
+- `musik.py` kennt drei Stücke. Ein anderer `--seed` macht kein neues daraus.
+
 ## Gut zu wissen
 - `Stil` umschließt eine Szene: `<Stil kontur={null} licht={[-40, 0]}>`. Eine einzelne Form darf abweichen.
 - `MIENEN`, `GRIFFE`, `POSEN` sind Startpunkte. Eigene Werte sind normale Objekte: `{...POSEN.steht, neig: 12}`.
