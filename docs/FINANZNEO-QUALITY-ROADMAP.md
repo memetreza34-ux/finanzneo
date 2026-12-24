@@ -470,12 +470,20 @@ Zu beurteilen ist `docs/FINANZNEO-MOTION-PHASE-10.md` mit den Tafeln in `docs/bi
 
 ## Phase 13: Daten und Dokumente
 
-Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Bericht: `docs/FINANZNEO-DATEN-PHASE-13.md`, Bildfolgen: `docs/bilder/phase-13/`.
+Status: **GESTALTERISCH ABGENOMMEN (Arman); technisch für Phase 14 freigegeben, kleine Nachbesserungen offen.** Bericht: `docs/FINANZNEO-DATEN-PHASE-13.md`, Bildfolgen: `docs/bilder/phase-13/`.
 
 - Bildwelt aus 09C2/09D beibehalten, keine Figuren in den Proben, keine neue Pflichtregel.
 - Neu: `src/v2/daten.ts` und `src/v2/dokument.tsx`, 13 Tests. Bestehende Diagramme, Belege und Produktionen unverändert, keine neuen Pakete.
 - Sechs stumme Proben: Aktie, Steuerfrist, Unternehmen, ETF, Inflation, Wirecard. Drei hoch, drei quer.
 - Gefunden: Ein gespeicherter Nvidia-Kurs (07.12.2026) ist kein Schlusskurs. Details im Bericht.
+
+### Review ChatGPT zu Phase 13 (24.12.2026, Stand `2e002a5a`)
+
+- Arman findet die Proben insgesamt ziemlich gut. Der Kontrast zwischen der gestalteten Platinen-Szene und der bewusst schlichten Inflationsgrafik ist erwünscht: freie Inszenierung in der eigenen FinanzNeo-Bildsprache, nicht sechs Pflichtstile. Figuren bleiben optional.
+- GitHub-Vergleich gegen `03d70476`: zwei Commits, zusätzliche Daten-/Dokumentwerkzeuge und Tests, Sandbox und Doku; keine alten Produktionen geändert. Bericht, Werkzeugcode, Tests und ausgewählte Szenen gelesen. 371 grüne Tests laut Claude, nicht unabhängig ausgeführt. Sichturteil anhand des geteilten Screenshots, keine Echtzeitabnahme aller sechs Clips.
+- Kleine technische Nachbesserungen vor bzw. zu Beginn von 14: `veraenderung(100, 0).noetig` liefert bisher irreführend 0; bei Totalverlust ist kein endlicher prozentualer Anstieg definiert (explizit nicht berechenbar, Test und Verwendung prüfen). `index()` darf Datenlücken nicht verlieren; Basis-100-Vergleich verschiedener Währungen ist nur Vergleich der jeweiligen lokalen Kursentwicklung, keine währungsbereinigte Anlegerrendite. Bei der animierten Kurslinie ist `spitze` interpoliert, `stand` dagegen der letzte echte Messwert; Marker, Datum und beschrifteter Kurs dürfen keinen erfundenen Schlusskurs suggerieren. Für die Schlusskursmarkierung denselben Messpunkt nutzen oder die Animation klar unterscheiden. Zitatabgleich gegen übergebenen Text ist keine automatische Prüfung des Originals oder des Kontexts.
+- Nvidia-Fund: Claude meldet einen abweichenden Schlusskurs am 07.12.2026. Vor nächster Produktion ORIGINALDATEN, Skript, Bildcode und fertige MP4 prüfen; ggf. separate Korrekturentscheidung von Arman einholen. Kein stilles Umschreiben alter freigegebener Videos, Daten oder Belege. Wirecard-Originalmitteilungen, Quellenrechte und mobile Lesbarkeit bleiben offen; keine Produktionsfreigabe.
+- **Phase 14 – Schnitt, Übergänge, Kamera:** Vorhandene Kamera-/Übergangswerkzeuge und `zwischenlage` prüfen und gezielt ergänzen. Kurze lokale Ausschnitte in bevorzugter Welt: z. B. Zahlen/Chart als ruhige Einstellung, Dokumentdetail mit Ausschnittsfahrt, räumliche Szene mit Perspektivwechsel oder motiviertem Match Cut/hartem Schnitt. Bewegungsgrund ist Verständnis; keine Pflicht zu Kamera, Effekt, Figuren, Mindestzahl an Schnitten oder einheitlichem Übergang. Bildinhalt, Werte, Untertitel, Quellen, App-Sicherheitsflächen und räumliche Kontinuität über Einstellungsgrenzen prüfen. Wirklich in Echtzeit ansehen, soweit möglich; andernfalls offen benennen. Vorher/Nachher zeigen. Keine vollständige Produktion, TTS, Credits oder Merge. Nur Arbeitsbranch; Phase 15 nach Review.
 
 ## Bearbeitungsreihenfolge
 
@@ -499,7 +507,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 10 | Motion-Graphics-Bibliothek: **ABGENOMMEN – technische Werkzeuge, Proben keine Stilfreigabe** (`docs/FINANZNEO-MOTION-PHASE-10.md`) | vier Werkzeuge, noch in keinem ganzen Video erprobt; Stapeln und Kippen fehlen | `src/v2/menge.tsx`, `verbindung.tsx`, `rechnung.tsx`, `wandel.tsx` |
 | 11 | Individuelle Animationen und Metaphern: **ABGENOMMEN – optionale Werkzeuge, keine Produktionsfreigabe** (`docs/FINANZNEO-FIGUREN-PHASE-11.md`) | Körper und Übergaben gelöst; Stummtest fehlt, Kleidung noch schlicht | `src/v2/leib.tsx`, `src/v2/spiel.ts` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
-| 13 | Datenvisualisierung und Dokumentanimation: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
+| 13 | Datenvisualisierung und Dokumentanimation: **ABGENOMMEN für Weiterarbeit – Nachbesserungen vor Produktion** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
