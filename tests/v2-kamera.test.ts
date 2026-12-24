@@ -40,3 +40,10 @@ test('Leseruhe zählt nur ruhige, große, ganz sichtbare Schrift', () => {
   const st = [{t: 0, x: 540, y: 960, z: 1}, {t: 1, halt: 2, x: 540, y: 960, z: 2}, {t: 4, x: 540, y: 960, z: 1}], text = {x: 440, y: 900, b: 200, h: 30}, feld = {x: 0, y: 0, b: 1080, h: 1920}, b = (t: number) => blickfahrt(t, st);
   const r = leseruhe(b, M, text, feld, {von: 0, bis: 4, hoehe: 24}); assert.ok(r.sekunden > 2 && r.sekunden < 2.9, String(r.sekunden)); assert.equal(leseruhe(b, M, text, feld, {von: 0, bis: 4, hoehe: 10}).sekunden, 0);
 });
+test('Leseruhe rechnet mit allen vier Ecken, auch gedreht', () => {
+  const text = {x: 40, y: 40, b: 20, h: 10}, fest = (dreh: number) => () => ({x: 0, y: 0, z: 1, dreh}), o = {von: 0, bis: 1, hoehe: 40}, feld = {x: 0, y: 0, b: 100, h: 100};
+  assert.equal(leseruhe(fest(180), [50, 50], text, feld, o).sekunden, 0); // echte Ecke bei x = −10, früher als sichtbar gezählt
+  assert.equal(leseruhe(fest(180), [50, 50], text, {x: -20, y: -20, b: 140, h: 140}, o).sekunden, 1); assert.equal(leseruhe(fest(90), [50, 50], text, feld, o).sekunden, 0);
+  const lang = {x: 0, y: 0, b: 400, h: 30}, dreht = (t: number) => ({x: 0, y: 0, z: 1, dreh: t * 20}), weit = {x: -900, y: -900, b: 1800, h: 1800}; // linke obere Ecke steht still, das Textende schwingt mit etwa 140 px/s
+  const r = leseruhe(dreht, [0, 0], lang, weit, o); assert.equal(r.sekunden, 0); assert.ok(Math.abs(r.schnellste - (Math.hypot(400, 30) * 20 * Math.PI) / 180) < 1, String(r.schnellste));
+});

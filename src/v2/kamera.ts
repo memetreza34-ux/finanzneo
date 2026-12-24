@@ -56,9 +56,12 @@ export const einstellung = (t: number, ab: number[], ende: number) => { ab.forEa
 /** Match Cut: Blick der neuen Szene, bei dem ihr Ding genau dort und so groß steht wie das alte Ding im letzten Bild. alt = Kasten im Bild, neu = Kasten in der neuen Welt. fehler = Abweichung der Seitenverhältnisse, über 0,1 springt die Form sichtbar */
 export const anschluss = (alt: Kasten, neu: Kasten, mitte: P): Blick & {fehler: number} => ({...blickAuf(neu, alt, mitte), dreh: 0, fehler: Math.abs(Math.log(alt.b / alt.h / (neu.b / neu.h)))});
 
-/** Bleibt ein Text während der Fahrt lesbar? feld = Bereich ohne Bedienfelder. Zählt die Zeit am Stück, in der er ganz im Feld, groß genug und langsam genug ist. Kontrolle, keine Vorschrift */
+/** Bleibt ein Text während der Fahrt lesbar? feld = Bereich ohne Bedienfelder. Zählt die Zeit am Stück, in der er ganz im Feld, groß genug und langsam genug ist. Hilfswert, ersetzt nicht den Blick auf das Bild: Ob kopfstehender oder verdeckter Text lesbar ist, weiß er nicht */
 export const leseruhe = (blick: (t: number) => Blick, mitte: P, text: Kasten, feld: Kasten, {von, bis, hoehe, min = 34, tempo = 60, fps = 30}: {von: number; bis: number; /** Schriftgröße in der Welt */ hoehe: number; min?: number; /** px je Sekunde */ tempo?: number; fps?: number}) => {
-  let am = 0, best = 0, schnell = 0; const lage = (t: number): Kasten => { const b = blick(t), a = aufBild(b, mitte, [text.x, text.y]); return {x: a[0], y: a[1], b: text.b * b.z, h: text.h * b.z}; };
-  for (let i = Math.round(von * fps); i < Math.round(bis * fps); i++) { const t = i / fps, a = lage(t), b = lage(t + 1 / fps), v = Math.max(Math.hypot(b.x - a.x, b.y - a.y), Math.hypot(b.x + b.b - a.x - a.b, b.y + b.h - a.y - a.h)) * fps, da = innen(a, feld); if (da) schnell = Math.max(schnell, v); if (da && v <= tempo && blick(t).z * hoehe >= min) { am++; best = Math.max(best, am); } else am = 0; }
+  // Alle vier Ecken einzeln: Bei gedrehter Kamera liegt der Text sonst scheinbar im Feld, obwohl eine Ecke hinausragt
+  const ecken = (t: number) => { const b = blick(t); return ([[0, 0], [1, 0], [1, 1], [0, 1]] as P[]).map(([u, v]) => aufBild(b, mitte, [text.x + u * text.b, text.y + v * text.h])); };
+  const drin = (e: P[]) => e.every(([x, y]) => x >= feld.x - 1e-6 && y >= feld.y - 1e-6 && x <= feld.x + feld.b + 1e-6 && y <= feld.y + feld.h + 1e-6);
+  let am = 0, best = 0, schnell = 0;
+  for (let i = Math.round(von * fps); i < Math.round(bis * fps); i++) { const t = i / fps, a = ecken(t), b = ecken(t + 1 / fps), v = Math.max(...a.map((p, j) => Math.hypot(b[j][0] - p[0], b[j][1] - p[1]))) * fps, da = drin(a); if (da) schnell = Math.max(schnell, v); if (da && v <= tempo && blick(t).z * hoehe >= min) { am++; best = Math.max(best, am); } else am = 0; }
   return {sekunden: best / fps, schnellste: schnell};
 };
