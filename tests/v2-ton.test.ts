@@ -21,6 +21,8 @@ test('Musik: aus ohne Feld, leise unter Sprache, lauter in der Lücke, weiche R�
 test('Stille: vorher und nachher normal, dazwischen null', () => { assert.equal(stille(1, 2, 3), 1); assert.equal(stille(2, 2, 3), 0); assert.equal(stille(2.5, 2, 3), 0); assert.equal(stille(3.2, 2, 3), 1); assert.ok(stille(1.94, 2, 3) > 0.2 && stille(1.94, 2, 3) < 0.8); });
 test('Lücke: nur wo der Klang wirklich zwischen die Wörter passt', () => {
   assert.equal(luecke(2.2, W, 0.3), 2.2); assert.equal(luecke(1.9, W, 0.3), 2); assert.ok(Math.abs(luecke(3.05, W, 0.3)! - 2.7) < 1e-9); assert.equal(luecke(1.42, W, 0.2), null); assert.equal(luecke(3.9, W, 5), 3.9); assert.equal(luecke(0.5, [], 1), 0.5);
+  // Vor dem Filmanfang ist kein Platz (Review Phase 15)
+  assert.equal(luecke(0, [{s: 0.1, e: 0.5}], 0.3), null); assert.equal(luecke(0.1, [{s: 0.1, e: 0.5}], 0.1), 0); assert.equal(luecke(-0.2, [], 0.3), 0);
 });
 test('Überblick zählt richtig und kommt mit leerer Liste zurecht', () => {
   const b = tonblick([einsatz('minus', 1.2, 0.2), einsatz('whoosh', 2.5, 0.2), einsatz('whoosh', 3.2, 0.2)], W, 6); assert.equal(b.jeMinute, 30); assert.equal(b.haeufigster!.n, 'whoosh'); assert.equal(b.aufSprache, 2); assert.deepEqual(b.handyLeise, ['minus']);

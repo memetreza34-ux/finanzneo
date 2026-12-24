@@ -15,12 +15,13 @@ export type Feld = {von: number; bis: number; unter?: number; frei?: number; ein
 export const musikVerlauf = (s: number, worte: Wort[], felder: Feld[]) => Math.max(0, ...felder.map(({von, bis, unter = 0.045, frei = 0.13, ein = 0.6, aus = 0.6}) => (s < von || s > bis ? 0 : weich((s - von) / ein) * weich((bis - s) / aus) * musikPegel(s, worte, unter, frei))));
 /** Faktor für bewusste Stille: 1 = normal, 0 = still. Auf Musik und Atmosphäre anwenden, die Stimme bleibt */
 export const stille = (s: number, von: number, bis: number, rampe = 0.12) => (s <= von - rampe || s >= bis + rampe ? 1 : s < von ? 1 - weich((s - von + rampe) / rampe) : s > bis ? weich((s - bis) / rampe) : 0);
-/** Nächste Sprechlücke zum Bildmoment, in die ein Klang der angegebenen Länge passt. null = keine in der Nähe, dann leiser, kürzer oder weglassen */
+/** Nächste Sprechlücke zum Bildmoment, in die ein Klang der angegebenen Länge passt. Nie vor dem Filmanfang. null = keine in der Nähe, dann leiser, kürzer oder weglassen */
 export const luecke = (moment: number, worte: Wort[], laenge: number, weite = 0.4): number | null => {
-  const frei = [{s: -Infinity, e: worte[0]?.s ?? Infinity}, ...worte.map((w, i) => ({s: w.e, e: worte[i + 1]?.s ?? Infinity}))].filter((l) => l.e - l.s >= laenge && l.e > l.s).map((l) => Math.min(l.e - laenge, Math.max(l.s, moment))).filter((x) => Math.abs(x - moment) <= weite);
+  const frei = [{s: 0, e: worte[0]?.s ?? Infinity}, ...worte.map((w, i) => ({s: w.e, e: worte[i + 1]?.s ?? Infinity}))].filter((l) => l.e - l.s >= laenge && l.e > l.s).map((l) => Math.min(l.e - laenge, Math.max(l.s, moment))).filter((x) => Math.abs(x - moment) <= weite);
   return frei.length ? frei.reduce((a, b) => (Math.abs(b - moment) < Math.abs(a - moment) ? b : a)) : null;
 };
-/** Überblick zum Gegenhören, kein Urteil: Dichte, häufigster Klang, wie viele Einsätze Sprache treffen, welche das Handy kaum wiedergibt */
+/** Überblick zum Gegenhören, kein Urteil: Dichte, häufigster Klang, Klänge, die das Handy kaum wiedergibt.
+ *  aufSprache zählt nur, ob die lauteste Stelle in ein Wort fällt, nicht wie lange der Klang die Stimme überlappt. 0 heißt also nicht: Sprache ungestört */
 export const tonblick = (e: Einsatz[], worte: Wort[], dauer: number) => {
   const zahl = new Map<string, number>(); for (const x of e) zahl.set(x.n, (zahl.get(x.n) ?? 0) + 1);
   const oft = [...zahl].sort((a, b) => b[1] - a[1])[0], moment = (x: Einsatz) => x.ab + (KLANG[x.n]?.spitze ?? 0) / (x.rate ?? 1);
