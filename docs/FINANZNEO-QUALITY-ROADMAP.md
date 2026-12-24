@@ -521,6 +521,16 @@ Status: **TECHNISCH ABGENOMMEN für Phase 16; Originalstimme A von Arman bestät
 - Vor nächster echter Produktion: Whisper-Start prüfen und beheben, Nutzungsbedingungen und Herkunft der Stimmvorlage (Google-KI-Stimme) sowie Musik-/Klangrechte dokumentieren; keine pauschale Rechtefreigabe aus der Herkunft ableiten. Kein Wechsel der Stimme ohne Arman. Falls Rechte nicht geklärt werden können, Produktion mit betroffener Stimme nicht freigeben. Neue Medien nur bei Bedarf aus eigenem/freigegebenem Bestand; keine Credits oder neuen Aufnahmen in dieser Phase.
 - **Phase 16 – Longform-Dramaturgie:** Bestehende Langvideos und die sechs Baupläne in STORYTELLING sowie die Konzepte zu negativen Strompreisen aus 04/08 lesen. Ziel 5–10 Minuten als Orientierungswert, Länge nach Inhalt. Entwickle wenige unterschiedliche, konkret ausgearbeitete Themenkonzepte (z. B. Unternehmen/Wirtschaft, Finanzmechanismus, belegter Fall), mit Kernaussage, Zuschauerfrage, Kapitelübergängen, Erklärfortschritt, Quellenlücken, Bildregie, Tempo und Tonplanung. Zeige für zwei ausgewählte Konzepte einen ausgearbeiteten Einstieg und eine zusammenhängende Text-/Storyboard-Sequenz; keine vollständige Produktion und keine TTS. Prüfe, wann ein Kapitel die Frage weiterentwickelt, statt Listen oder wiederholte Hooks zu erzwingen. Erhalte freigegebene Stimme und eigene Bildsprache; schlichte Grafiken und Figuren jeweils optional. Keine neue Handlungs-, Satzlängen- oder Kapitelpflicht. Keine Video-/Audio-Generierung, Credits oder Merge; nur Arbeitsbranch. Phase 17 nach Review.
 
+## Phase 16: Longform-Dramaturgie
+
+Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Bericht: `docs/FINANZNEO-LONGFORM-PHASE-16.md`, Storyboards: `docs/bilder/phase-16/`.
+
+- Nachbesserung aus Phase 15 erledigt: `luecke` liefert nie eine Zeit vor dem Filmanfang, Test ergänzt; Grenze von `tonblick` im Kommentar genannt.
+- Fertige Langvideos und fünf ältere Skripte ausgewertet. Hauptschwäche: Der Einstieg verspricht etwas, danach wird vertagt oder aufgezählt.
+- Drei Konzepte: SAP und die 37 Milliarden (T31), FlowTex (T32), Fitnessstudio (T33). Die ersten beiden mit Aufbau, Einstiegstext und Storyboard.
+- Storyboards sind Standbilder. Kein Video, keine Stimme, keine Credits. Keine neue Regel für Kapitel, Satzlänge oder Form.
+- Offen: Armans Urteil, Kursdaten und Strafurteil prüfen. Phase 17 erst nach externer Prüfung.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -546,7 +556,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 13 | Datenvisualisierung und Dokumentanimation: **ABGENOMMEN für Weiterarbeit – Nachbesserungen vor Produktion** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung: **ABGENOMMEN für Weiterarbeit, keine Produktionsfreigabe** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign: **ABGENOMMEN für Weiterarbeit – übrige Hörurteile offen** (`docs/FINANZNEO-TON-PHASE-15.md`) | drei Musikstücke und sieben Klänge für alles; echte Geräusche fehlen; Rechte der Stimmvorlage offen | `src/v2/ton.ts`, `scripts/kanal/stimme.py` |
-| 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
+| 16 | Longform-Dramaturgie: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-LONGFORM-PHASE-16.md`) | zwei Konzepte als Text und Standbilder ausgearbeitet, noch kein ganzes Video im V2-Look | `docs/LANGVIDEO-STIL.md`, `docs/STORYTELLING.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Kreative und technische Qualitätskontrolle | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |

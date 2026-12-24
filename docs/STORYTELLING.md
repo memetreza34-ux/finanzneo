@@ -150,7 +150,7 @@ Unterschiedlich ist jeweils, **was von Kapitel zu Kapitel weiterwandert**.
 | **Parallelvergleich** | der Vorsprung | T14: hundert Euro aus dem Pfandhaus oder aus dem Dispo | Erste Woche: beide haben das Geld → *wer durfte überhaupt?* → Prüfung hier, Uhr dort → drei Monate: Pfand kostet ein Mehrfaches → *und wenn keiner zurückzahlt?* → hier ist die Uhr weg und Schluss, dort läuft es weiter → welcher Kredit der teurere ist, hängt davon ab, ob man zurückzahlt |
 | **Reise durch ein System** | der Gegenstand | T16: Was passiert mit einer Wohnung, die keiner erben will? | Tür verschlossen → *wer hat den Schlüssel?* → Erben sagen Nein → *und wenn alle Nein sagen?* → Gericht sucht → der Staat kann nicht ablehnen → *was macht ein Amt mit einer Wohnung?* → Verkauf, Gläubiger, Leerstand → warum das Erbe trotzdem selten ein Geschenk ist |
 
-Der Bauplan ist frei wählbar und muss im Video nicht genannt werden.
+Der Bauplan ist frei wählbar und muss im Video nicht genannt werden. Zwei ausgearbeitete Beispiele mit Text und Storyboard: `docs/FINANZNEO-LONGFORM-PHASE-16.md`.
 
 ## Der Einstieg
 

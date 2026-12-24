@@ -147,6 +147,8 @@ Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status:
 | T08 | Der Burger und das Grundstück | Verdient eine Fast-Food-Kette an Burgern oder an Miete? | Die Zentrale kann Vermieterin ihrer eigenen Filialen sein | Die Filiale wird angehoben, darunter liegt der Mietvertrag | Langvideo | mittel | Börsenpflichtbericht, Firmengeschichte | Idee |
 | T09 | Wer versichert die Versicherung? | Wer zahlt, wenn ein Sturm für eine Versicherung zu groß ist? | Ein Risiko wird weiterverkauft, bis es klein genug ist | Schirm unter Schirm unter Schirm, der Regen verteilt sich | Langvideo | mittel | Geschäftsberichte, Aufsicht, Schadenstatistik | Idee |
 | T10 | Milliarden für eine Voreinstellung | Warum bezahlt ein Suchdienst einen Handyhersteller? | Verkauft wird deine Bequemlichkeit | Ein Schalter im Handy, an dem ein Geldrohr hängt; niemand legt ihn um | Short | mittel | Gerichtsurteil, Prozessunterlagen, Pflichtberichte | Idee |
+| T32 | Dieselbe Maschine (FlowTex) | Warum konnten sie nicht aufhören? | Jede erfundene Maschine braucht eine Rate, und die Rate braucht die nächste Maschine | Ein Bohrgerät mit Schramme taucht an drei Orten mit drei Nummern auf | Langvideo | hoch | Fachaufsatz, Gerichtsurteile, Zeitungsarchiv | vorrecherchiert |
+| T33 | Was, wenn alle kommen? | Warum verkauft ein Fitnessstudio mehr Verträge, als Leute hineinpassen? | Du führst das Studio: Der Preis geht nur auf, weil nicht alle gleichzeitig trainieren (anders als Nr. 16: dort die Kündigung) | Ein Studio im Schnitt, die Tür geht auf und hört nicht auf | Langvideo | mittel | Branchenverband, Studie, eigene Rechnung | Idee |
 
 ### 3 Bank, Kredit und Alltagsgeld
 
@@ -187,8 +189,11 @@ Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status:
 | T28 | Der Trade für einen Euro | Wer bezahlt, wenn dein Aktienkauf fast nichts kostet? | Eine Geldquelle wurde verboten, der Preis blieb trotzdem | Hinter dem App-Knopf steht ein Tresen; das Rohr dahinter wird zugeschweißt, ein zweites geht auf | Short | hoch | EU-Verordnung, Aufsicht, Preisverzeichnisse | Idee |
 | T29 | Der letzte in der Schlange | Was ist eine Aktie wert, wenn die Firma pleite ist? | Eigentümer kommen als Letzte dran, gehandelt wird trotzdem weiter | Eine Schlange vor einer Kasse, jeder nimmt etwas mit, am Ende stehst du | Short | mittel | Insolvenzordnung, Börse, Fallakte | Idee |
 | T30 | Tausend Münzwerfer | Ist der beste Fonds gut oder hatte er Glück? | Bei genug Teilnehmern gewinnt immer jemand oft hintereinander | Ein Stadion wirft Münzen, nach jeder Runde setzen sich die Verlierer | Short | mittel | eigene Rechnung, Fondsstudien | Idee |
+| T31 | Wo sind die Milliarden hin? | Wer hat das Geld, wenn eine Firma an einem Tag 37 Milliarden an Börsenwert verliert? | Der Preis aus wenigen Geschäften wird auf alle Aktien übertragen | Ein Feld aus 1.168 Punkten, 16 werden gehandelt, alle wechseln die Farbe | Langvideo | mittel | Kursdaten, Pflichtbericht, Börse | vorrecherchiert |
 
 ## Vorrecherche: fünf Favoriten
+
+T31 und T32 kamen am 24.12.2026 mit der Langvideo-Phase dazu (`docs/FINANZNEO-LONGFORM-PHASE-16.md`).
 
 Quellen gelesen und Karten korrigiert am 22.12.2026. Es sind Themenkarten, keine Skripte. Die Belege stehen nur in `recherche/` und wandern mit `short.mjs neu … --idee T14` ins Video.
 
@@ -231,6 +236,20 @@ Quellen gelesen und Karten korrigiert am 22.12.2026. Es sind Themenkarten, keine
 **Belege:** `recherche/T12.md` (sieben Aussagen, Bundesbank und Bank of England)
 **Gegencheck:** „Geld aus dem Nichts“ ist Clickbait und lockt Verschwörungserzählungen an. Die Grenzen sind die halbe Geschichte, deshalb Langvideo. Verschwinden darf im Bild nur die Tilgung, nicht der Zins.
 **Offen:** Ein durchgerechneter Beispielkredit.
+
+### T31 Wo sind die Milliarden hin?
+
+**Kernaussage:** Der Börsenwert ist der letzte Preis mal alle Aktien. Er kann um 37 Milliarden fallen, ohne dass jemand 37 Milliarden bekommt.
+**Belege:** `recherche/T31.md`
+**Gegencheck:** „Nur Papier“ wäre falsch. Wer verkaufen muss, verliert echtes Geld, und der Preis steht für Erwartungen an Gewinne.
+**Offen:** Kursdaten gegen die Deutsche Börse prüfen, aktuelle Quelle zum Kredit auf Aktien.
+
+### T32 Dieselbe Maschine (FlowTex)
+
+**Kernaussage:** Ein Betrug, der seine Raten mit neuen Verkäufen bezahlt, muss immer schneller wachsen und kann nicht anhalten.
+**Belege:** `recherche/T32.md`
+**Gegencheck:** Die Firma hatte echte Technik und knapp 300 echte Maschinen. Prüfern und Beamten keine Absicht unterstellen.
+**Offen:** Strafurteil beschaffen, Schaden und Strafmaß sind je Quelle verschieden.
 
 ### Nicht unter den fünf
 
