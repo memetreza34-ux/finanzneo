@@ -505,13 +505,21 @@ Status: **ABGENOMMEN für Weiterarbeit – Arman gefällt die Richtung; kleine t
 
 ## Phase 15: Stimme, Musik und Sounddesign
 
-Status: UMGESETZT – EXTERNE PRÜFUNG UND HÖRURTEIL AUSSTEHEND. Bericht: `docs/FINANZNEO-TON-PHASE-15.md`, Klangbilder: `docs/bilder/phase-15/`.
+Status: **TECHNISCH ABGENOMMEN für Phase 16; Originalstimme A von Arman bestätigt, übrige Hörurteile und Produktionsprüfungen offen.** Bericht: `docs/FINANZNEO-TON-PHASE-15.md`, Klangbilder: `docs/bilder/phase-15/`.
 
 - Nachbesserung aus Phase 14 erledigt: `leseruhe` rechnet mit allen vier Ecken, Beispiel aus dem Review als Test.
 - 19 Shorts und 2 Langvideos gemessen. Lautheit in Ordnung; eintönig sind drei Musikstücke, sieben Klänge und der immer gleich fallende Satzbogen.
 - Neu: `src/v2/ton.ts`. Stimme, Klangbibliothek und alte Videos unverändert.
 - Fünf Vergleichsproben mit gleichem Bild, nur aus vorhandenem Material.
 - Offen: Claude kann nicht hören, Arman muss urteilen. Stimme entschieden: A Original bleibt (24.12.2026). Rechte der Stimmvorlage und der `whisper`-Befehl sind zu klären. Phase 16 erst nach externer Prüfung.
+
+### Review ChatGPT zu Phase 15 (24.12.2026, Stand `a5f7945a`)
+
+- GitHub-Compare gegen `90f238f4`: vier Commits, zusätzliche Ton-Helfer, Sandbox, Tests und Dokumentation; im Produktions-Stimmcode nur Kommentar/Erklärung korrigiert, keine alten Videos verändert. Bericht, Ton-Helfer, Mischskript und Tests gelesen. Tests nicht selbst ausgeführt, Tonproben liegen lokal auf SSD und wurden von ChatGPT nicht gehört. Die vier Eckpunkte in `leseruhe` sind im Code korrigiert.
+- Arman hat Stimme A (Original) gewählt. Dieselbe Stimme und Klangkette bleiben unverändert Standard. Für Paket und Cum-Ex sind B anhand der Beschreibung sinnvolle erste Hörkandidaten (gezielte Handlungsklänge und Stille, keine Überladung); das ist keine Hörentscheidung oder Freigabe. Alle übrigen Klangvarianten bleiben optional bis zu Armans Urteil. Musik und Effekte nicht für jedes Video vorschreiben.
+- Kleine technische Nachbesserung: `luecke(0,[{s:0.1,e:0.5}],0.3)` kann bisher -0.2 s liefern, weil die erste Lücke bei -Infinity beginnt. Keine negative Einsatzzeit zulassen; falls kein gültiges Intervall in der Nähe existiert, null liefern. Test ergänzen. `tonblick` misst nur den Spitzenzeitpunkt gegen Sprache, nicht tatsächliche Überlappungsdauer; Kennzahl nicht als Beweis für störungsfreie Sprache verwenden. Peak nach finalem Kodieren statt ausschließlich im Vormix prüfen (Phase 19).
+- Vor nächster echter Produktion: Whisper-Start prüfen und beheben, Nutzungsbedingungen und Herkunft der Stimmvorlage (Google-KI-Stimme) sowie Musik-/Klangrechte dokumentieren; keine pauschale Rechtefreigabe aus der Herkunft ableiten. Kein Wechsel der Stimme ohne Arman. Falls Rechte nicht geklärt werden können, Produktion mit betroffener Stimme nicht freigeben. Neue Medien nur bei Bedarf aus eigenem/freigegebenem Bestand; keine Credits oder neuen Aufnahmen in dieser Phase.
+- **Phase 16 – Longform-Dramaturgie:** Bestehende Langvideos und die sechs Baupläne in STORYTELLING sowie die Konzepte zu negativen Strompreisen aus 04/08 lesen. Ziel 5–10 Minuten als Orientierungswert, Länge nach Inhalt. Entwickle wenige unterschiedliche, konkret ausgearbeitete Themenkonzepte (z. B. Unternehmen/Wirtschaft, Finanzmechanismus, belegter Fall), mit Kernaussage, Zuschauerfrage, Kapitelübergängen, Erklärfortschritt, Quellenlücken, Bildregie, Tempo und Tonplanung. Zeige für zwei ausgewählte Konzepte einen ausgearbeiteten Einstieg und eine zusammenhängende Text-/Storyboard-Sequenz; keine vollständige Produktion und keine TTS. Prüfe, wann ein Kapitel die Frage weiterentwickelt, statt Listen oder wiederholte Hooks zu erzwingen. Erhalte freigegebene Stimme und eigene Bildsprache; schlichte Grafiken und Figuren jeweils optional. Keine neue Handlungs-, Satzlängen- oder Kapitelpflicht. Keine Video-/Audio-Generierung, Credits oder Merge; nur Arbeitsbranch. Phase 17 nach Review.
 
 ## Bearbeitungsreihenfolge
 
@@ -537,7 +545,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation: **ABGENOMMEN für Weiterarbeit – Nachbesserungen vor Produktion** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung: **ABGENOMMEN für Weiterarbeit, keine Produktionsfreigabe** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
-| 15 | Stimme, Musik und Sounddesign: **UMGESETZT – EXTERNE PRÜFUNG UND HÖRURTEIL AUSSTEHEND** (`docs/FINANZNEO-TON-PHASE-15.md`) | drei Musikstücke und sieben Klänge für alles; echte Geräusche fehlen; Rechte der Stimmvorlage offen | `src/v2/ton.ts`, `scripts/kanal/stimme.py` |
+| 15 | Stimme, Musik und Sounddesign: **ABGENOMMEN für Weiterarbeit – übrige Hörurteile offen** (`docs/FINANZNEO-TON-PHASE-15.md`) | drei Musikstücke und sieben Klänge für alles; echte Geräusche fehlen; Rechte der Stimmvorlage offen | `src/v2/ton.ts`, `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
