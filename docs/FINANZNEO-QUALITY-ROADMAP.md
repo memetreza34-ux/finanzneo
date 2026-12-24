@@ -468,6 +468,15 @@ Zu beurteilen ist `docs/FINANZNEO-MOTION-PHASE-10.md` mit den Tafeln in `docs/bi
 - Körper-/Handwerkzeuge bei Bedarf einsetzen; keine weitere Figurenphase oder zusätzliche Figurenproben allein um der Technik willen. Vor Verwendung in einer echten Produktion: Beträge durchgehend lesbar halten, den Nein-Moment korrekt synchronisieren, Kleidung und Konturen bei Nahaufnahme prüfen. Bekannte Grenzen (Sitzen, Profil, Echtzeitwirkung) bleiben dokumentiert. Die Erbschafts-Faktenlücken bleiben offen.
 - **Phase 13:** Datenvisualisierung und Dokumentanimation, vorhandene Werkzeuge zuerst nutzen. Echte Belege, Daten und verständliche Verwandlungen in der FinanzNeo-Welt; Figuren und Hände nur wenn hilfreich. Kurze lokale Proben in Hoch- und Querformat, keine vollständigen Videos, keine TTS/Credits. Achsen, Einheiten, Zeitraum, Bezugsgröße, Prozent vs. Prozentpunkte, Rundung, fehlende Werte und Zwischenstände prüfen; Zahlen und sichtbare Maße aus derselben Rechnung. Belegrechte, erkennbare Modellrechnungen, lesbare Quellen und App-Sicherheitsflächen erhalten. Keine neue Diagrammschablone oder weitere Stilwelt als Pflicht. Kamera/Schnitt bleibt 14, Ton 15. Nur Arbeitsbranch, kein Merge.
 
+## Phase 13: Daten und Dokumente
+
+Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Bericht: `docs/FINANZNEO-DATEN-PHASE-13.md`, Bildfolgen: `docs/bilder/phase-13/`.
+
+- Bildwelt aus 09C2/09D beibehalten, keine Figuren in den Proben, keine neue Pflichtregel.
+- Neu: `src/v2/daten.ts` und `src/v2/dokument.tsx`, 13 Tests. Bestehende Diagramme, Belege und Produktionen unverändert, keine neuen Pakete.
+- Sechs stumme Proben: Aktie, Steuerfrist, Unternehmen, ETF, Inflation, Wirecard. Drei hoch, drei quer.
+- Gefunden: Ein gespeicherter Nvidia-Kurs (07.12.2026) ist kein Schlusskurs. Details im Bericht.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
@@ -490,7 +499,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 10 | Motion-Graphics-Bibliothek: **ABGENOMMEN – technische Werkzeuge, Proben keine Stilfreigabe** (`docs/FINANZNEO-MOTION-PHASE-10.md`) | vier Werkzeuge, noch in keinem ganzen Video erprobt; Stapeln und Kippen fehlen | `src/v2/menge.tsx`, `verbindung.tsx`, `rechnung.tsx`, `wandel.tsx` |
 | 11 | Individuelle Animationen und Metaphern: **ABGENOMMEN – optionale Werkzeuge, keine Produktionsfreigabe** (`docs/FINANZNEO-FIGUREN-PHASE-11.md`) | Körper und Übergaben gelöst; Stummtest fehlt, Kleidung noch schlicht | `src/v2/leib.tsx`, `src/v2/spiel.ts` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
-| 13 | Datenvisualisierung und Dokumentanimation | Beleg und Chart vorhanden, Ehrlichkeit der Achsen nur Textregel | `src/shorts/kern.tsx` |
+| 13 | Datenvisualisierung und Dokumentanimation: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung | Standard-Szene fährt immer rechts rein und links raus | `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |

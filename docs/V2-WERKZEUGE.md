@@ -52,6 +52,20 @@ s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
 - `ausgleich` braucht kleine Werte: 0.1 ist deutlicher Zug, 0.4 schwere Last. `haelt: false` heißt, die Figur müsste umfallen oder einen Schritt machen.
 - Unterschiedliche Menschen über die Maße (`k`): Größe, Kopf, Bauch, Schulter, Beinlänge. Nicht nur über die Farbe.
 
+**Daten und Dokumente (Phase 13).** Rechnen und finden, aber nichts vorgeben: Ob daraus eine Linie, eine Landebahn oder Kinositze werden, entscheidet die Szene.
+
+| Datei | Werkzeuge |
+|---|---|
+| `src/v2/daten.ts` | `runde`, `schreibe` (sagt, ob gerundet wurde), `rundungsprobe`, `veraenderung`, `satzwechsel` (Prozentpunkte), `bruecke` (Umsatz bis Gewinn, prüft die Summe), `achse`, `zeitachse`, `tag`, `datum`, `zeitreihe` (Lücken, Index), `verlauf` |
+| `src/v2/dokument.tsx` | `setze` und `Wortlaut` (Text in Zeilen), `finde` (Rechtecke einer Fundstelle), `auszug` (kürzt nur wörtlich, mit […]), `mitlesen`, `huelle`, `einpassen`, `zwischenlage`, `lageKasten`, `lesbar`, `Bildausschnitt` (Teil eines echten Belegbilds) |
+
+- `verlauf().stand` ist immer ein echter Messwert. Nur ihn als Zahl zeigen, nie die Lage der Spitze zwischen zwei Tagen.
+- `achse` beginnt bei null. `ausschnitt: true` erlaubt einen Ausschnitt, dann im Bild sagen. `laenge()` bricht dort ab: Balken brauchen die Null.
+- Fehlender Wert: `null` übergeben oder `luecke` in Tagen setzen. Die Linie reißt ab, statt zu raten.
+- Der jüngste Kurs aus einer Abfrage während des Handels ist kein Schlusskurs. Vor Gebrauch gegen eine zweite Quelle prüfen.
+- `textbreite` kennt Inter in 400, 600, 700 und 800 (`src/v2/inter-breiten.json`, einmal im Browser gemessen). Andere Schrift: neu messen.
+- Schon vorhanden und weiter richtig: `ablesen` (zwei Reihen), `anteile`, `seiteFuer`, `verteile`, `teileStrom` (Geldflüsse), `Querschnitt`, `Papier`, für Webseiten-Belege `BelegVisual`.
+
 ## Gut zu wissen
 - `Stil` umschließt eine Szene: `<Stil kontur={null} licht={[-40, 0]}>`. Eine einzelne Form darf abweichen.
 - `MIENEN`, `GRIFFE`, `POSEN` sind Startpunkte. Eigene Werte sind normale Objekte: `{...POSEN.steht, neig: 12}`.
