@@ -470,7 +470,7 @@ Zu beurteilen ist `docs/FINANZNEO-MOTION-PHASE-10.md` mit den Tafeln in `docs/bi
 
 ## Phase 13: Daten und Dokumente
 
-Status: **GESTALTERISCH ABGENOMMEN (Arman); technisch für Phase 14 freigegeben, kleine Nachbesserungen offen.** Bericht: `docs/FINANZNEO-DATEN-PHASE-13.md`, Bildfolgen: `docs/bilder/phase-13/`.
+Status: **ABGENOMMEN (Arman); technische Nachbesserungen laut Code-Review zu Phase 14 umgesetzt. Produktionsprüfungen offen.** Bericht: `docs/FINANZNEO-DATEN-PHASE-13.md`, Bildfolgen: `docs/bilder/phase-13/`.
 
 - Bildwelt aus 09C2/09D beibehalten, keine Figuren in den Proben, keine neue Pflichtregel.
 - Neu: `src/v2/daten.ts` und `src/v2/dokument.tsx`, 13 Tests. Bestehende Diagramme, Belege und Produktionen unverändert, keine neuen Pakete.
@@ -487,13 +487,21 @@ Status: **GESTALTERISCH ABGENOMMEN (Arman); technisch für Phase 14 freigegeben,
 
 ## Phase 14: Schnitt, Übergänge und Kameraführung
 
-Status: UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND. Bericht: `docs/FINANZNEO-KAMERA-PHASE-14.md`, Bildfolgen: `docs/bilder/phase-14/`.
+Status: **ABGENOMMEN für Weiterarbeit – Arman gefällt die Richtung; kleine technische Nachbesserung und Produktionsprüfungen offen.** Bericht: `docs/FINANZNEO-KAMERA-PHASE-14.md`, Bildfolgen: `docs/bilder/phase-14/`.
 
 - Neu: `src/v2/kamera.ts` (anhalten, durchfahren, Tiefe, folgen, harte Schnitte, Match Cut, Lesezeit). Vorhandene Werkzeuge unverändert.
 - Sechs stumme Proben, drei hoch und drei quer, jede auch mit stehender Kamera zum Vergleich. Keine Pflicht zu Fahrt oder Effekt.
 - Nachbesserungen aus dem Phase-13-Review erledigt und getestet.
 - Nvidia-Fund geprüft: Aussage und genannte Zahlen des Shorts stimmen, nur der letzte Kurvenpunkt ohne Beschriftung liegt etwa 7 Pixel zu tief. Nichts geändert, Entscheidung liegt bei Arman.
 - Offen: Echtzeit-Eindruck, Stummtest, Handytest, Cum-Ex-Urteil im Original. Phase 15 erst nach externer Prüfung.
+
+### Review ChatGPT zu Phase 14 (24.12.2026, Stand `bd86b657`)
+
+- Arman: „sieht gut aus“. GitHub-Compare gegen `ec95bb52` zeigt drei Commits, zusätzliche Kamera-Werkzeuge, Sandbox, Dokumentation und Tests sowie Korrekturen der V2-Datenwerkzeuge; keine Änderungen an alten Produktionen. Bericht, Kamera-Code und Tests sowie Phase-13-Korrekturen gelesen. 380 grüne Tests laut Claude, nicht unabhängig ausgeführt. Die Clips nicht selbst abgespielt.
+- Phase-13-Korrekturen im Code und ihren Gegenproben bestätigt: Totalverlust, Index mit Lücken, lokaler Währungsbezug, Messpunkt statt interpoliertem Schlusskurs. Kein erneuter Ausbau nötig.
+- Kleine Nachbesserung: `leseruhe` in `src/v2/kamera.ts` transformiert lediglich die linke obere Ecke und addiert ungedrehte Breite/Höhe. Bei Drehung kann die errechnete Box fälschlich innerhalb der App-Sicherheitsfläche liegen. Alle vier Ecken transformieren und Bewegung aller Ecken berücksichtigen; falsche Freigabe mit Test ausschließen oder Drehungen explizit als nicht automatisch prüfbar markieren. Beispiel: Bildmitte [50,50], Blick x=0,y=0,z=1,dreh=180, Text x=40,y=40,b=20,h=10; echte Ecke x=-10, berechnete Box bisher x=10…30. Lesedauer bleibt Hilfswert, keine automatische Sichtfreigabe.
+- Nvidia: laut Bericht falscher unbeschrifteter Kurvenpunkt, obwohl Quellenzeile Schlusskurse verspricht. Nicht verharmlosen, nicht still ändern. Fehler als offen festhalten; bei Wiederverwendung oder Neu-Render zuerst Quelle, Daten und Bild korrigieren. Umgang mit bereits veröffentlichtem MP4 entscheidet Arman; keine Änderung ohne Freigabe. Cum-Ex-Original und andere offene Sach-/Rechtefragen vor Produktion prüfen.
+- **Phase 15 – Stimme, Musik, Sounddesign:** Bestehende freigegebene Stimme und Audio-Bibliothek erhalten. Zuerst tatsächlich anhören bzw. verfügbare Dateien analysieren; Rechte und Nutzung, Lautheit, Sprachverständlichkeit, Pausen, Dynamik, Synchronisation und Wiederholungen prüfen. Klang darf Bildhandlungen unterstützen, muss aber nicht jeden Schnitt markieren. Musik, Effekte, Atmos und Stille je nach Inhalt, keine Zwangsformel. Sachliche, ernste Themen nicht durch Effekte trivialisieren. Vergleich weniger kurzer lokaler Ausschnitte mit identischem Bild und vorhandenem autorisiertem Ton: Original, zurückhaltend, ggf. stärker, mit dokumentiertem Pegel und realer Hörprüfung soweit möglich. Fehlende Hörprüfung offen benennen. Keine fremden geschützten Tracks beschaffen; ausschließlich vorhandenes freigegebenes Material, keine neue TTS, keine Credits, keine ganze Produktion und kein Merge. Bei fehlendem Material stumm lassen und Bedarf dokumentieren. Phase 16 erst nach Review.
 
 ## Bearbeitungsreihenfolge
 
@@ -518,7 +526,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 11 | Individuelle Animationen und Metaphern: **ABGENOMMEN – optionale Werkzeuge, keine Produktionsfreigabe** (`docs/FINANZNEO-FIGUREN-PHASE-11.md`) | Körper und Übergaben gelöst; Stummtest fehlt, Kleidung noch schlicht | `src/v2/leib.tsx`, `src/v2/spiel.ts` |
 | 12 | KI-Bildwelt und Google-Flow-Prompts | beide aktiven Stile verzichten auf KI-Bilder; zuerst klären, ob und wo sie gebraucht werden | `PRODUKTION.md` |
 | 13 | Datenvisualisierung und Dokumentanimation: **ABGENOMMEN für Weiterarbeit – Nachbesserungen vor Produktion** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
-| 14 | Schnitt, Übergänge und Kameraführung: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
+| 14 | Schnitt, Übergänge und Kameraführung: **ABGENOMMEN für Weiterarbeit, keine Produktionsfreigabe** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign | Stimme freigegeben; Klänge ohne Regie-Regel | `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie | sechs Baupläne in `docs/STORYTELLING.md`, noch an keinem ganzen Video erprobt; zwei Konzepte zu negativen Strompreisen in der Skript-Werkstatt, Abschnitt 6; gesprochene „Kapitel eins: …“-Zeilen auf Listenwirkung prüfen | `docs/LANGVIDEO-STIL.md` |
 | 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
