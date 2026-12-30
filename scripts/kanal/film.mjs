@@ -9,9 +9,10 @@ export const OHNE_QUELLE = ['Rechnung', 'Einschätzung', 'Hypothese', 'Unbestät
 export const slugAus = (o) => basename(resolve(o)).replace(/^(?:reel-\d+|\d{4}-\d\d-\d\d)_/, '');
 /** „3,2–6,0 s“ → [3.2, 6], sonst null */
 export const imBild = (t) => { const m = /^(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)\s*s?$/.exec(String(t ?? '').trim()); return m ? [m[1], m[2]].map((x) => Number(x.replace(',', '.'))) : null; };
-const zeitfelder = (quellen) => (quellen.match(/^(?:### A\d+|- Im Bild:.*)/gm) ?? []).join('\n');
-/** Gilt für genau diese MP4 und genau diese Zeiten */
-export const filmmarke = (film, quellen) => `Film [${createHash('sha256').update(`${film.hash}\n${zeitfelder(quellen)}`).digest('hex').slice(0, 12)}]`;
+// Alles, was beim Ansehen verglichen wird: Quellen, Aussagen, Werte, Zeiten und Rechte. Die Freigabezeilen selbst zählen nicht, reine Leerzeichen auch nicht
+const gesehenes = (quellen) => quellen.replace(/^Sichtprüfung:.*$/gm, '').replace(/[ \t]+/g, ' ').replace(/ ?\n\s*/g, '\n').trim();
+/** Gilt für genau diese MP4 und genau diese quellen.md */
+export const filmmarke = (film, quellen) => `Film [${createHash('sha256').update(`${film.hash}\n${gesehenes(quellen)}`).digest('hex').slice(0, 12)}]`;
 const skriptzeilen = (script) => script.split('\n').map((z) => z.trim()).filter((z) => z && !z.startsWith('#') && !/^\[.*\]$/.test(z)).map((z) => z.replace(/\|+/g, ' ').replace(/\s+/g, ' ').trim());
 /** Wann wird ein Satz gesprochen? null, wenn Skript und Zeiten nicht zusammenpassen */
 export const sprechzeit = (script, zeilen, satz) => { const z = skriptzeilen(script), i = z.findIndex((x) => x.includes(satz)); return i < 0 || z.length !== zeilen?.length ? null : [zeilen[i].s, zeilen[i].e]; };

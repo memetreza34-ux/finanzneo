@@ -71,7 +71,7 @@
       "pruefung": "npm run youtube:ready, youtube:render"
     }
   },
-  "gemeinsam": ["docs/CONTENT-SCOPE.md", "docs/STORYTELLING.md", "docs/FAKTEN.md", "docs/V2-WERKZEUGE.md", "docs/REPOSITORY-SCHUTZ.md", "docs/REEL-REGRESSION-GUARD.md"],
+  "gemeinsam": ["docs/CONTENT-SCOPE.md", "docs/STORYTELLING.md", "docs/FAKTEN.md", "docs/QUALITAETSKONTROLLE.md", "docs/V2-WERKZEUGE.md", "docs/REPOSITORY-SCHUTZ.md", "docs/REEL-REGRESSION-GUARD.md"],
   "steuerung": ["docs/FINANZNEO-QUALITY-ROADMAP.md"],
   "nachschlagen": [
     "docs/DESIGN-REFERENZEN-PHASE-09A.md",

@@ -10,6 +10,7 @@ import {geruest, pruefeWelt} from './geruest.mjs';
 import {medienOrdner, pruefeMedien} from './medien.mjs';
 import {pruefeSzene} from './szenen.mjs';
 import {ausOrdner, bericht, pruefe, VORLAGE} from './fakten.mjs';
+import {abnahmeBericht, nimmAb} from './abnahme.mjs';
 import {aehnliche, belegDatei, imRegister} from './themen.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -41,7 +42,9 @@ function umgebung() {
   const zeilen = []; const p = (ok, t, hilfe) => zeilen.push([ok, t, hilfe]);
   p(Number(process.versions.node.split('.')[0]) >= 20, `Node ${process.versions.node}`, 'Node 20.19 oder neuer installieren');
   p(existsSync('node_modules/remotion'), 'node_modules', 'npm ci');
-  for (const x of ['ffmpeg', 'ffprobe', 'whisper', 'python3']) p(da(x), x, x === 'whisper' ? 'brew install openai-whisper' : `brew install ${x === 'ffprobe' ? 'ffmpeg' : x}`);
+  for (const x of ['ffmpeg', 'ffprobe', 'python3']) p(da(x), x, `brew install ${x === 'ffprobe' ? 'ffmpeg' : x}`);
+  // whisper kann da sein und trotzdem nicht starten, wenn sich das Standard-Python geändert hat. stimme.py sucht sich dann das passende
+  const kann = (c, a) => spawnSync(c, a, {stdio: 'ignore', timeout: 60000}).status === 0, w = da('whisper') && (kann('whisper', ['--help']) || ['3.15', '3.14', '3.13', '3.12', '3.11'].some((v) => kann(`python${v}`, ['-c', 'import importlib.util,sys; sys.exit(importlib.util.find_spec("whisper") is None)']))); p(w, 'whisper startet', da('whisper') ? 'brew reinstall openai-whisper' : 'brew install openai-whisper');
   const h = tts(); p(!!h, `Stimme: ${h ?? 'nicht gefunden'}`, 'SSD anschließen: hdiutil attach -nobrowse /Volumes/T7/FinanzNeo-Arbeit.sparsebundle · Einrichtung: youtube/_kanal/stimme/README.md');
   if (h) p(existsSync(join(h, 'hf/hub/models--mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16')), 'Stimm-Modell Qwen3-TTS 1.7B', 'siehe youtube/_kanal/stimme/README.md');
   p(existsSync('public/kanal/klang/musik.wav'), 'Klänge und Musik', 'python3 scripts/kanal/klangbaukasten.py public/kanal/klang');
@@ -148,7 +151,7 @@ function rendern(o) {
   lauf('ffmpeg', ['-v', 'error', '-y', '-i', roh, '-c:v', 'copy', '-af', `loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,aresample=48000`, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ziel]);
   console.log(`✓ ${relative(REPO, ziel)} und cover.png`); return pruefen(o);
 }
-function pruefen(o) {
+async function pruefen(o) {
   fertigGebaut(o);
   const F = [], H = []; const p = (ok, t) => F.push([ok, t]), hinweis = (ok, t) => { if (!ok) H.push(t); }; const slug = slugVon(o), mp4 = join(o, 'export', `${slug}.mp4`);
   p(lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true, still: true}).status === 0, 'Skript ohne MUSS-Fehler');
@@ -169,12 +172,14 @@ function pruefen(o) {
   p(tit.length > 5 && tit.length <= 100 && !/PLATZHALTER|\*\*/.test(tit) && !tit.includes('\n'), `titel.txt eine Zeile, höchstens 100 Zeichen (${tit.length})`);
   if (existsSync(mp4)) {
     const s = JSON.parse(lauf('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], {still: true}).stdout), v = s.streams.find((x) => x.codec_type === 'video'), dauer = Number(s.format.duration);
-    p(v.width === 1080 && v.height === 1920 && v.r_frame_rate === '30/1', `1080×1920, 30 Bilder/s`); p(dauer >= 25 && dauer <= 80, `Länge ${dauer.toFixed(1)} s (25–80)`);
+    p(v.width === 1080 && v.height === 1920 && v.r_frame_rate === '30/1', `1080×1920, 30 Bilder/s`); p(dauer <= 180, `Länge ${dauer.toFixed(1)} s (über 180 s ist es bei YouTube kein Short mehr)`); hinweis(dauer >= 25 && dauer <= 80, `Länge ${dauer.toFixed(1)} s liegt außerhalb der üblichen 25 bis 80 s. Trägt die Geschichte das?`);
     const e = lauf('ffmpeg', ['-nostats', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], {still: true}).stderr, I = Number(/I:\s+(-?[\d.]+) LUFS/g.exec(e.slice(e.lastIndexOf('Summary')))?.[1]), T = Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(e.slice(e.lastIndexOf('Summary')))?.[1]);
     p(Math.abs(I + 16) <= 0.7 && T <= -1, `Lautheit ${I} LUFS, Spitze ${T} dB`);
     const b = lauf('ffmpeg', ['-nostats', '-i', mp4, '-vf', 'blackdetect=d=0.15:pix_th=0.05', '-an', '-f', 'null', '-'], {still: true}).stderr; p(!/black_start/.test(b), 'keine schwarzen Bilder');
     const spaeter = bildDateien.filter((x) => statSync(x).mtimeMs > statSync(mp4).mtimeMs); p(!spaeter.length, `MP4 ist neuer als der Code${spaeter.length ? ` (danach geändert: ${spaeter.map((x) => relative(REPO, x)).join(', ')})` : ''}`);
     lauf('zsh', ['scripts/kanal/pruefen.sh', mp4, join('out', slug, 'pruef')], {darf: true, still: true}); console.log(`Kontaktbögen zum Ansehen: out/${slug}/pruef/`);
+    // Der Film selbst: Bildfehler, Ton, Abgleich mit der Aufnahme, Schrift, Rechte
+    const film = await nimmAb(o); p(!film.fehler && !film.befunde.some((b) => b.art === 'fehler'), 'Schlussprüfung am fertigen Film (Einzelheiten oben)'); console.log(`\n${abnahmeBericht(film)}`);
   } else p(false, 'MP4 in export/');
   p(existsSync(join(o, 'export/cover.png')), 'cover.png');
   console.log(''); F.forEach(([ok, x]) => console.log(`${ok ? '✓' : '✗'} ${x}`)); const n = F.filter((x) => !x[0]).length;
@@ -198,4 +203,4 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   pruefen  <slug>                 nur die Schlussprüfung
   motive                          Motiv-Katalog neu zeichnen`;
 const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
-if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) mit[befehl](ordnerAus(rest[0])); else console.log(HILFE);
+if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) await mit[befehl](ordnerAus(rest[0])); else console.log(HILFE);

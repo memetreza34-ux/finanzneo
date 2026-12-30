@@ -1,0 +1,67 @@
+{
+  "_hinweis": "Woher Stimme, Musik und Geräusche des Kanals kommen. Geprüft von scripts/kanal/abnahme.mjs. status: geklaert | offen. Offen bleibt offen, bis jemand die Bedingungen gelesen und den Nachweis eingetragen hat. Regeln: docs/QUALITAETSKONTROLLE.md",
+  "stimme": {
+    "name": "Kanalstimme (Original A)",
+    "werkzeug": "Qwen3-TTS, Apache 2.0, lokal",
+    "vorlage": "youtube/_kanal/stimme/referenz-alte-stimme.wav",
+    "sha256": "fe28b6bda485cc117d4f0d07e76ccb11ba7e2dbcd07740a204bc57f36d1a818d",
+    "status": "offen",
+    "offen": "Die Vorlage ist eine Google-KI-Stimme. Ihre Nutzungsbedingungen wurden nie geprüft. Vor Veröffentlichung oder Monetarisierung klären",
+    "kennzeichnung": "KI-erzeugt, steht in der Beschreibung"
+  },
+  "klaenge": [
+    {
+      "datei": "kanal/klang/ding.wav",
+      "sha256": "ba569abc3b7bbf40fd2567b502240da0d8f6d4aea93cdc65884707832b50bf94",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    },
+    {
+      "datei": "kanal/klang/minus.wav",
+      "sha256": "63dc3d0f5b315ea09867e5ac49deea1b503b974b43749074c2254beff3af5dcd",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    },
+    {
+      "datei": "kanal/klang/musik.wav",
+      "sha256": "d0e3400ac123e47fe6208587ca877d19426a045d1e0e6327d8fbbde5ab73927d",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    },
+    {
+      "datei": "kanal/klang/pop.wav",
+      "sha256": "3675564ec3943c0bc8adc9c9f1a03fab79abb621708d01d3bd42941992e4c77f",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    },
+    {
+      "datei": "kanal/klang/schnipp.wav",
+      "sha256": "0b0cc1c2ecf16417116fc935dc9c41517f76767949ce35247ba8e486b37b34f9",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    },
+    {
+      "datei": "kanal/klang/stempel.wav",
+      "sha256": "539fb818cbb976c21184bd05779180c10a3bf7db3ff1b2f2914fb360fb639e81",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    },
+    {
+      "datei": "kanal/klang/tick.wav",
+      "sha256": "773b1dfe72b5e618dd6138256a3170df072e27b9a03e31d44658cde6f613c3f1",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    },
+    {
+      "datei": "kanal/klang/whoosh.wav",
+      "sha256": "b411bf27b211d01dac6da680722bc92b39e6c186fe9a4c4894448f94a2f4189d",
+      "herkunft": "selbst erzeugt mit scripts/kanal/klangbaukasten.py",
+      "status": "geklaert"
+    }
+  ],
+  "eigeneMusik": {
+    "datei": "musik.wav",
+    "herkunft": "je Video selbst erzeugt mit scripts/kanal/musik.py",
+    "nachweis": "Zeile mit musik.py in quellen.md"
+  }
+}

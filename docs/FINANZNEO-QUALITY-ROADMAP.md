@@ -565,13 +565,25 @@ Status: **INHALTLICH FREIGEGEBEN (30.12.2026).** Bericht: `docs/FINANZNEO-WERKZE
 
 ## Phase 17B: Raumprobe
 
-Status: **PROBEN FERTIG – VISUELLE FREIGABE AUSSTEHEND.** Bericht: `docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`, Tafeln: `docs/bilder/phase-17b/`.
+Status: **VISUELL FREIGEGEBEN (30.12.2026).** Bericht: `docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`, Tafeln: `docs/bilder/phase-17b/`.
 
 - FlowTex, Geldautomat, Fraport und Kredit je als A bisher, B besseres 2D und C Raum mit three.js. Sieben stumme Clips.
 - Einschätzung: Genauere 2D-Zeichnung bringt am meisten. Raum lohnt bei FlowTex, bei Diagrammen nicht.
 - Alles in `sandbox/raum-17b/`, nichts als Standard übernommen, nichts installiert.
 - Archivsuche als Konzept beschrieben. Earshot: Lizenz passt laut Projekt, Hörurteil fehlt.
-- Offen: Armans Urteil über die Bilder. Phase 19 erst danach.
+- Freigabe: Besonders überzeugend sind FlowTex C, Geldautomat B, Fraport B und Kredit B. Die Techniken sind zusätzliche Möglichkeiten, keine Schablonen. Das Thema entscheidet.
+
+## Phase 19: Qualitätskontrolle
+
+Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Regeln und Grenzen: `docs/QUALITAETSKONTROLLE.md`.
+
+- **Befund:** Die vorhandenen Tests prüfen vor allem Regeln, Code und Texte, viele davon das Altsystem. Am fertigen Film wurden nur Format, Länge, Lautheit und längeres Schwarz gemessen. Für Langvideos gab es keine gesammelte Schlussprüfung.
+- **Neu:** `abnahme.mjs` für beide Formate, Tonrechte-Verzeichnis, `fehlerproben.mjs`, Archivsuche ohne Download.
+- **Nachweis:** Von 27 eingebauten Fehlern fand die alte Dateiprüfung 8. Die neue findet alle 27, nach Nachbesserung an diesen Fällen. Das beweist nicht, dass sie jeden anderen Fehler findet.
+- **Bestand:** 18 fertige Shorts gemessen. Gegen die im Film benutzte Aufnahme kein Synchronfehler bei 16; zwei ältere haben im Ordner eine andere Aufnahme.
+- **Fund:** Mehrere alte Shorts zeigen Zahlen, die weder im Skript noch in `quellen.md` stehen (z. B. Dispozins 12,46 %). Nichts geändert.
+- **Behoben:** `whisper` startet wieder. Die Sichtprüfung verfällt jetzt, wenn sich `quellen.md` inhaltlich ändert. 25 bis 80 s ist bei Shorts nur noch ein Hinweis, hart ist erst 180 s.
+- **Offen:** Rechte der Stimmvorlage, Hörurteil, Überlagerungen und Kontrast, Nvidia-Kurvenpunkt, Fakten T31 bis T33. Phase 20 erst nach der Prüfung.
 
 ## Bearbeitungsreihenfolge
 
@@ -601,9 +613,9 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 16 | Longform-Dramaturgie: **KONZEPTIONELL FREIGEGEBEN** (`docs/FINANZNEO-LONGFORM-PHASE-16.md`) | zwei Konzepte als Text und Standbilder ausgearbeitet, noch kein ganzes Video im V2-Look | `docs/LANGVIDEO-STIL.md`, `docs/STORYTELLING.md` |
 | 17 | Titel und Thumbnails: **GESTALTERISCH FREIGEGEBEN** (`docs/FINANZNEO-TITELBILD-PHASE-17.md`) | Wirkung bei Zuschauern nicht gemessen, alte Cover unverändert | `scripts/kanal/schaufenster.mjs` |
 | 17A | Externe Skills, MCPs und Werkzeuge: **INHALTLICH FREIGEGEBEN** (`docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`) | nichts installiert | – |
-| 17B | Raumprobe: **PROBEN FERTIG – VISUELLE FREIGABE AUSSTEHEND** (`docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`) | in voller Länge und mit Stimme nicht erprobt | `sandbox/raum-17b/` |
+| 17B | Raumprobe: **VISUELL FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`) | in voller Länge und mit Stimme nicht erprobt | `sandbox/raum-17b/` |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
-| 19 | Kreative und technische Qualitätskontrolle | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
+| 19 | Qualitätskontrolle: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/QUALITAETSKONTROLLE.md`) | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung | – | alle |
 | 21 | Erste gemeinsame Testproduktion | nur nach Armans Freigabe | – |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

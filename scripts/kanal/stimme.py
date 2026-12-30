@@ -6,7 +6,7 @@ Gleiche Kanalstimme wie bisher (youtube/_kanal/stimme/), aber anders geführt:
 - mehrere Takes je Abschnitt; gewählt wird nach Messwerten (Text stimmt, Melodie, Tempo, keine Hänger)
 - Regie im Skript:  |  kurze Pause · ||  Pause vor der Pointe · Zeile = Bildtakt · Leerzeile = neuer Abschnitt
 - Klangkette: Entdröhnen, Klarheit, De-Esser, Kompressor, −16 LUFS / −1,5 dBTP"""
-import argparse, difflib, importlib.util, json, re, subprocess, sys, zlib
+import argparse, difflib, glob, importlib.util, json, os, re, shutil, subprocess, sys, zlib
 from pathlib import Path
 import numpy as np, soundfile as sf
 
@@ -57,9 +57,19 @@ def lies_skript(p):
         if ws: ab.append(ws)
     return ab
 
+def whisper_befehl():
+    """Der Befehl „whisper“ startet mit dem neuesten Python, installiert ist er aber für ein bestimmtes. Deshalb das passende suchen."""
+    w = shutil.which('whisper')
+    if not w: sys.exit('✗ whisper fehlt. brew install openai-whisper')
+    for p in [None, *sorted({q for d in os.environ.get('PATH', '').split(os.pathsep) for q in glob.glob(os.path.join(d, 'python3.*')) if re.fullmatch(r'python3\.\d+', os.path.basename(q))}, key=lambda q: -int(q.rsplit('.', 1)[1]))]:
+        if p is None:
+            if subprocess.run([w, '--help'], capture_output=True).returncode == 0: return [w]
+        elif subprocess.run([p, '-c', 'import importlib.util,sys; sys.exit(importlib.util.find_spec("whisper") is None)'], capture_output=True).returncode == 0: return [p, w]
+    sys.exit('✗ whisper ist da, aber kein Python kann es starten. brew reinstall openai-whisper')
+
 def whisper(dateien, ziel):
     if not dateien: return
-    r = subprocess.run(['whisper', *map(str, dateien), '--model', 'small', '--language', 'de', '--word_timestamps', 'True', '--output_format', 'json', '--fp16', 'False', '--output_dir', str(ziel)], capture_output=True, text=True)
+    r = subprocess.run([*whisper_befehl(), *map(str, dateien), '--model', 'small', '--language', 'de', '--word_timestamps', 'True', '--output_format', 'json', '--fp16', 'False', '--output_dir', str(ziel)], capture_output=True, text=True)
     if r.returncode: sys.exit('✗ Whisper: ' + r.stderr[-300:])
 
 def woerter_aus(js):
