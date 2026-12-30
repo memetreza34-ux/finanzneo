@@ -545,19 +545,29 @@ Vor einer echten Produktion des jeweiligen Themas zu klären. Bis dahin sind die
 
 ## Phase 17: Titel und Thumbnails
 
-Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Bericht: `docs/FINANZNEO-TITELBILD-PHASE-17.md`, Tafeln: `docs/bilder/phase-17/`.
+Status: **GESTALTERISCH FREIGEGEBEN (30.12.2026).** SAP B und FlowTex B bevorzugt, beide keine feste Vorlage. Bericht: `docs/FINANZNEO-TITELBILD-PHASE-17.md`, Tafeln: `docs/bilder/phase-17/`.
 
 - 19 Short-Cover, 7 Thumbnails und die Titel ausgewertet. 18 von 19 Covern haben denselben Aufbau, Ursache war die Vorgabe im Gerüst.
 - Fehler behoben: Die Vorgabe für den Covertext lag auf der Schnittkante des Instagram-Profils (6 alte Cover angeschnitten, 9 knapp). Gilt für neue Shorts, alte bleiben unverändert.
 - Neu ist nur `scripts/kanal/schaufenster.mjs`: zeigt Bild und Titel in echter Größe neben den letzten eigenen. Keine Prüfung, keine Sperre.
 - Proben: SAP und FlowTex je A/B/C mit Titel, drei Short-Cover gegen das Original. Nur Standbilder.
-- Offen: Armans Urteil, Wirkung bei Zuschauern. Phase 19 erst nach externer Prüfung.
+- Offen: Wirkung bei Zuschauern.
+
+## Phase 17A: Externe Skills, MCPs und Werkzeuge
+
+Status: **BERICHT FERTIG – ENTSCHEIDUNG AUSSTEHEND.** Bericht: `docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`.
+
+- Alle Kandidaten geprüft, dazu rund 25 weitere. „agents-video-editing-skills“ gibt es unter diesem Namen nicht. Nichts installiert.
+- Größter möglicher Sprung: gezeichnete Figuren und Gegenstände im echten 3D-Raum mit three.js, das schon installiert ist. In unserer Bildwelt noch nicht erprobt.
+- Die iart-ai-Pakete liefern Denkfragen, kein neues Können. Installierte Remotion-Pakete sind kaum genutzt.
+- Lücken: Raum, natürliche Geräusche, Karten, Archivsuche mit Rechtenachweis, Prüfung auf Schnittfehler.
+- Offen: Entscheidung über die drei Pakete im Bericht. Phase 19 erst danach.
 
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
 
-**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 19 → 20 → 21 → 22**
+**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 19 → 20 → 21 → 22**
 
 - Fakten (07), Dramaturgie (05) und Hooks (06) kommen vor dem Skriptsystem (04), das sie zusammenfasst.
 - Designidentität (09) vor visueller Regie (08), Wiederholungen vermeiden (18) vor dem Ausbau der Bibliothek (10).
@@ -579,7 +589,8 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 14 | Schnitt, Übergänge und Kameraführung: **ABGENOMMEN für Weiterarbeit, keine Produktionsfreigabe** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign: **ABGENOMMEN für Weiterarbeit – übrige Hörurteile offen** (`docs/FINANZNEO-TON-PHASE-15.md`) | drei Musikstücke und sieben Klänge für alles; echte Geräusche fehlen; Rechte der Stimmvorlage offen | `src/v2/ton.ts`, `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie: **KONZEPTIONELL FREIGEGEBEN** (`docs/FINANZNEO-LONGFORM-PHASE-16.md`) | zwei Konzepte als Text und Standbilder ausgearbeitet, noch kein ganzes Video im V2-Look | `docs/LANGVIDEO-STIL.md`, `docs/STORYTELLING.md` |
-| 17 | Titel und Thumbnails: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-TITELBILD-PHASE-17.md`) | Wirkung bei Zuschauern nicht gemessen, alte Cover unverändert | `scripts/kanal/schaufenster.mjs` |
+| 17 | Titel und Thumbnails: **GESTALTERISCH FREIGEGEBEN** (`docs/FINANZNEO-TITELBILD-PHASE-17.md`) | Wirkung bei Zuschauern nicht gemessen, alte Cover unverändert | `scripts/kanal/schaufenster.mjs` |
+| 17A | Externe Skills, MCPs und Werkzeuge: **BERICHT FERTIG – ENTSCHEIDUNG AUSSTEHEND** (`docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`) | nichts installiert, Raumtechnik noch nicht erprobt | – |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Kreative und technische Qualitätskontrolle | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung | – | alle |
