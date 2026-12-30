@@ -165,7 +165,8 @@ async function pruefen(o) {
   if (e.alt && !/^## Kernaussagen/m.test(q)) p((q.match(/https?:\/\//g) ?? []).length >= 2 && (q.match(/^\|/gm) ?? []).length >= 5, 'quellen.md: mindestens 3 Aussagen und 2 Links (altes Format, Inhalt nicht geprüft)');
   else { p(!fakten.fehler.length, `Fakten ohne Widerspruch (sagt nichts über die Wahrheit der Quellen)${fakten.fehler.map((x) => `\n    ✗ ${x}`).join('')}`); fakten.hinweise.forEach((x) => hinweis(false, `Fakten: ${x}`)); }
   p(existsSync(join(o, 'timing.json')) && existsSync(join(OEFFENTLICH(o), 'voiceover.wav')), 'Stimme und Wortzeiten'); if (!e.alt) p(e.woerter > 0, `Untertitel haben Wörter (${e.woerter} in timing.json)`);
-  if (existsSync(join(o, '_stimme/takes.json'))) { const tk = JSON.parse(lies(join(o, '_stimme/takes.json'))); if (!lang) p(tk.every((x) => x.text >= 0.92), `Stimme spricht den Skripttext (schlechtester Abschnitt ${Math.min(...tk.map((x) => x.text))})`); } else p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
+  // Unter 0,80 Fehler, bis 0,92 Hörprüfung durch einen Menschen: beides in nimmAb
+  if (!existsSync(join(o, '_stimme/takes.json'))) p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
   const code = ['Short.tsx', 'Zeichnungen.tsx'].filter((x) => existsSync(join(o, x))).map((x) => lies(join(o, x))).join('\n');
   // Alle eigenen Szenendateien prüfen, freie Shorts dürfen ihren Code aufteilen, wie sie wollen
   const szene = lang ? {fehler: [], hinweise: []} : pruefeSzene({code: e.alt ? code : e.code ?? code, quellen: q, alt: e.alt, zeichnungen: existsSync(join(o, 'Zeichnungen.tsx')), dauer: e.ende ? e.ende + 1.7 : undefined}), liste = (x) => x.map((y) => `\n    ✗ ${y}`).join('');

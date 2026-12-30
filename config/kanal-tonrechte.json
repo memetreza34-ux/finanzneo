@@ -1,12 +1,14 @@
 {
-  "_hinweis": "Woher Stimme, Musik und Geräusche des Kanals kommen. Geprüft von scripts/kanal/abnahme.mjs. status: geklaert | offen. Offen bleibt offen, bis jemand die Bedingungen gelesen und den Nachweis eingetragen hat. Regeln: docs/QUALITAETSKONTROLLE.md",
+  "_hinweis": "Woher Stimme, Musik und Geräusche des Kanals kommen. Geprüft von scripts/kanal/abnahme.mjs. status: geklaert | offen. Offen bleibt offen, bis ein Nachweis der Nutzungsrechte eingetragen ist. Eine persönliche Zustimmung ist keiner. Regeln: docs/QUALITAETSKONTROLLE.md",
   "stimme": {
     "name": "Kanalstimme (Original A)",
     "werkzeug": "Qwen3-TTS, Apache 2.0, lokal",
     "vorlage": "youtube/_kanal/stimme/referenz-alte-stimme.wav",
     "sha256": "fe28b6bda485cc117d4f0d07e76ccb11ba7e2dbcd07740a204bc57f36d1a818d",
     "status": "offen",
-    "offen": "Die Vorlage ist eine Google-KI-Stimme. Ihre Nutzungsbedingungen wurden nie geprüft. Vor Veröffentlichung oder Monetarisierung klären",
+    "herkunft": "Sehr wahrscheinlich Google Vids, Funktion AI Voiceover, als MP4 exportiert (Metadaten der Originaldateien). Von Arman noch nicht bestätigt. Daraus 16,95 s als Vorlage, lokal nachgebildet, ohne Training",
+    "geprueft": "30.12.2026: Google-Nutzungsbedingungen, Google-Workspace-Sonderbedingungen, Richtlinie zu verbotener KI-Nutzung (auch Fassung ab 05.01.2027), Vids-Hilfe. Befund: youtube/_kanal/stimme/README.md, Abschnitt Nutzungsrechte",
+    "offen": "Die Vorlage stammt aus einem Google-KI-Werkzeug. Keine ausdrückliche Erlaubnis für die Nachbildung gefunden, eine Klausel spricht eher dagegen. Schriftliche Auskunft nötig, eine persönliche Zustimmung reicht nicht",
     "kennzeichnung": "KI-erzeugt, steht in der Beschreibung"
   },
   "klaenge": [

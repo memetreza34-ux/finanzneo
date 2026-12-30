@@ -42,7 +42,22 @@ Feste Stimme: Referenz, Modell und Einstellungen stehen im Repo, die Seeds werde
 
 **Nicht verwechseln:** Die neu entworfenen Stimmen vom 01./02.11. (VoiceDesign A–I) hat Arman verworfen („klingt komisch“). Ausgetauscht wird die Stimme nur bewusst: neue Referenz + neue `id` in `stimme.json` + Eintrag in `VERBESSERUNGEN.md`.
 
-**Rechtlich offen (vor der Monetarisierung klären):** Die Referenz stammt aus einer Google-KI-Stimme. Googles [Generative AI Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy) nennt das Nachbauen ihrer Stimmen nicht ausdrücklich. Die Produktbedingungen des genutzten Google-Werkzeugs wurden aber nicht geprüft, und es ist unbekannt, ob der Stimme ein echter Sprecher zugrunde liegt. Die Apache-2.0-Lizenz deckt nur das Modell ab, nicht die Referenz. Sichere Alternative: Referenz durch Armans eigene Stimme ersetzen (10–20 s sauber eingesprochen, Text dazu).
+## Nutzungsrechte: offen (geprüft am 30.12.2026)
+
+**Kurz:** Die Stimme bleibt, wie sie ist. Eine Erlaubnis für ihren Weg ist aber nicht belegt. Bis dahin sperrt `config/kanal-tonrechte.json` jede endgültige Freigabe. Das ist ein Leseergebnis, keine Rechtsberatung.
+
+**Herkunft:** Die Originaldateien sind MP4 mit weißer Fläche, Mono-Ton in 24 kHz und dem Vermerk `encoder=Google`. Das passt zu Google Vids, Funktion „AI Voiceover“, als Video exportiert. Bewiesen ist es nicht. Daraus wurden 16,95 s Vorlage, die Qwen3-TTS bei jedem Satz lokal nachbildet. Es wurde kein Modell trainiert.
+
+| Offizielle Quelle | Was sie für uns heißt |
+|---|---|
+| [Google-Nutzungsbedingungen](https://policies.google.com/terms?hl=en&gl=DE), gültig seit 30.07.2026 | Google beansprucht selbst erzeugte Inhalte nicht. KI-Inhalte der Dienste dürfen aber nicht zur Entwicklung von Modellen oder verwandter KI-Technik dienen. Ob eine Stimmvorlage darunter fällt, steht dort nicht |
+| [Workspace-Sonderbedingungen](https://workspace.google.com/terms/service-terms/?hl=en), 12.4, nur bei Firmenkonto | Verboten als wesentliche Zutat für konkurrierende Modelle. Enger gefasst, unser Fall bleibt ungeregelt |
+| [Richtlinie zu verbotener KI-Nutzung](https://policies.google.com/terms/generative-ai/use-policy/update?hl=en), Fassung ab 05.01.2027 | Nennt das Nachbilden von Teilen der Dienste. Ob eine Stimme dazu zählt, ist offen. Herkunft nicht verschleiern: unser KI-Hinweis in der Beschreibung bleibt Pflicht |
+| [Vids-Hilfe zum Voiceover](https://support.google.com/docs/answer/15070345?hl=en) und [zu KI-Clips](https://support.google.com/docs/answer/16143507?hl=en) | Kein Wort zu kommerzieller Nutzung oder Nachbildung der Stimme. Clips und Bilder sind nur für Vids gedacht, Voiceover ist dort nicht genannt |
+
+**Nicht vermischen:** Ein direkt in Vids erzeugtes Voiceover zu veröffentlichen ist eine andere Frage als die Stimme außerhalb nachzubilden. Offen ist vor allem das Zweite. Apache 2.0 deckt nur das Modell ab, nicht die Vorlage.
+
+**Was klärt es:** 1. Arman bestätigt Produkt und Kontoart (privat oder Workspace). 2. Schriftliche Auskunft von Google oder einer Fachanwaltskanzlei. Eine persönliche Zustimmung ersetzt das nicht. Kommt keine Erlaubnis, liegt als Ausweg die Anleitung für eine eigene Aufnahme in `eigene-aufnahme/`. Nichts davon wurde umgesetzt.
 
 ## Einrichtung (einmalig, außerhalb des Repos)
 

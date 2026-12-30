@@ -28,6 +28,7 @@ DU = {'du', 'dir', 'dich', 'dein', 'deine', 'deinem', 'deinen', 'deiner', 'deins
 JARGON = ['marge', 'quartal', 'liquidität', 'rendite', 'volatil', 'thesaurier', 'portfolio', 'diversifi', 'emittent', 'basispunkt', 'bonität', 'spread', 'allokation', 'fazilität', 'nominal', 'inflationsbereinig', 'vorabpauschale', 'dividendenrendite', 'annuität']
 FUELL = ['eigentlich', 'grundsätzlich', 'quasi', 'sozusagen', 'im grunde', 'letztendlich', 'gewissermaßen', 'des weiteren', 'darüber hinaus']
 VERBOTEN = [r'in diesem video', r'heute zeige ich', r'wusstest du', r'hallo und', r'willkommen zu', r'bleib dran', r'das erfährst du', r'es ist wichtig zu', r'zusammenfassend', r'die antwort wird dich']
+if not laengen: sys.exit('✗ script.txt enthält noch keinen gesprochenen Satz. Zeilen mit # werden nicht gesprochen')
 muss, rat = [], []
 ok = lambda b, t, ziel: ziel.append(('✓' if b else '✗', t))
 

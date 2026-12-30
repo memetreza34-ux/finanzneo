@@ -5,6 +5,8 @@ Diese Datei reicht, um einen FinanzNeo-Short von der Idee bis zur MP4 zu bauen. 
 **So startet Arman einen Agenten** (Ordner `/Users/arman/FinanzNeo-Claud` öffnen, dann einfügen):
 > Bau einen neuen FinanzNeo-Short. Lies zuerst `docs/SHORTS-ANLEITUNG.md` ganz und halte dich genau daran. Thema: … (oder: wähle selbst). Zeig mir am Ende MP4 und Cover, nichts veröffentlichen.
 
+**Bis zur Zusammenführung** liegen alle Verbesserungen nur auf dem Branch `improvement/finanzneo-quality-v4` (Ordner `/Volumes/FinanzNeo-Arbeit/worktrees/quality-v4`). Fehlt `docs/V2-WERKZEUGE.md`, ist der Stand veraltet: anhalten und es sagen.
+
 Fehlt diese Datei oder `scripts/kanal/short.mjs`, bist du im falschen Ordner oder Branch (es gibt ältere Kopien des Repos, z. B. unter `Documents/ChatGPT/Finanzneo`). Dann anhalten und es sagen.
 
 Vorbilder zum Nachsehen, nie umbauen:
@@ -43,7 +45,7 @@ Idee aus dem Vorrat in `THEMEN-REGISTER.md` nehmen oder über einen der Fundwege
 - Keine Anlageberatung, keine Markennamen schlechtmachen.
 
 ### Schritt 4: Stimme
-Immer die Kanalstimme. **Nie eine andere Stimme, Referenz oder Engine**, auch nicht als Notlösung. Danach die Abschnitte in der Ausgabe ansehen: `text` unter 0,95 heißt, ein Wort wurde falsch gesprochen. Dann Satz umformulieren oder `--take <Abschnitt>:<Take>`. Die Stimme braucht einen Mac mit Apple-Grafikchip. In einer Cloud-Sandbox geht sie nicht: Skript fertig machen, anhalten und Arman sagen, dass Schritt 4 lokal laufen muss.
+Immer die Kanalstimme. **Nie eine andere Stimme, Referenz oder Engine**, auch nicht als Notlösung. Danach die Abschnitte in der Ausgabe ansehen: `text` unter 0,95 heißt, ein Wort wurde falsch gesprochen. Dann Satz umformulieren oder `--take <Abschnitt>:<Take>`. Von 0,80 bis unter 0,92 muss am Ende ein Mensch die Stelle nachhören, sonst bleibt der Film gesperrt (`docs/QUALITAETSKONTROLLE.md`). Die Stimme braucht einen Mac mit Apple-Grafikchip. In einer Cloud-Sandbox geht sie nicht: Skript fertig machen, anhalten und Arman sagen, dass Schritt 4 lokal laufen muss.
 
 ### Schritt 5: Szenen
 `bau <slug>` legt seit 23.12.2026 ein **freies Gerüst** an: echte Zeiten, Untertitel, Quelle und Ton. Bühne, Linie, Figur, Diagramm, Farben und Übergänge sind nicht vorgegeben, die Welt entsteht aus der Geschichte. Was fest ist und was frei, steht oben in `docs/FINANZNEO-SHORTS-STIL.md`. Wer bewusst klassisch bauen will: `bau <slug> --ort kueche --zeit abend` oder `--ort eigen`.
@@ -51,7 +53,7 @@ Immer die Kanalstimme. **Nie eine andere Stimme, Referenz oder Engine**, auch ni
 Vor dem Zeichnen pro Abschnitt fragen: Was ist am Ende dieses Satzes anders zu sehen als am Anfang? Erst dann Motiv und Bewegung wählen. Abschnitte sind Sinnabschnitte, keine Schnittvorgabe: Szenen dürfen zusammengelegt oder geteilt werden. An den zwei oder drei Stellen, an denen der Zuschauer etwas versteht, zusätzlich „Sprache und Bild zusammen planen“ aus `docs/STORYTELLING.md`: Bild, Schrift und Stimme sagen nicht dreimal dasselbe.
 
 - **Erstes Bild:** Der zentrale Gegenstand ist ab Bild 0 da. Das erste Motiv nicht mit `Auf` aus dem Boden wachsen lassen, sondern sofort etwas mit ihm tun. Beim Ansehen Bild 0 einzeln prüfen: Erkennt man ohne Titel, worum es geht?
-- **V2-Werkzeuge:** `src/v2/`, Übersicht in `docs/V2-WERKZEUGE.md`: Flächen und Licht, Gesichter, Hände, Körper mit Gelenken, Räume, Querschnitte, Füllstände, Verwandlung, Papier, Kamera, Übergänge. Farbe, Kontur und Proportion immer pro Video wählen, nicht die Beispiele abschreiben.
+- **V2-Werkzeuge:** `src/v2/`, Übersicht in `docs/V2-WERKZEUGE.md`: Flächen und Licht, Gesichter, Hände, Körper mit Gelenken, Räume, Querschnitte, Füllstände, Verwandlung, Papier, Daten, Dokumente, Kamera, Übergänge, Ton und einzelne Raumszenen. Farbe, Kontur und Proportion immer pro Video wählen, nicht die Beispiele abschreiben.
 - **Quellen im Bild:** `<Quelle s ab bis text="Quelle: …" beleg="A1 A2" />`. Jede geprüfte Aussage aus `quellen.md` braucht eine Angabe, mindestens 1,5 s zu sehen. Lage, Größe und Farbe sind frei (`y`, `g`, `farbe`, `lage`), ebenso bei `<Untertitel>`.
 - **Fotos, Archivbilder, Clips:** erlaubt, wenn sie mehr zeigen als eine Zeichnung. Vorher Eintrag unter „Medienrechte“ (`docs/FAKTEN.md`), sonst stoppt `pruefen`.
 - **Klassische Bausteine:** `src/shorts/kern.tsx` (Linie, Szene, Auf, Zahl, Titel, Untertitel, Quelle, Beleg, LinienChart, Klang, Tonspur; `Grund` nur noch als leere Fläche für eigene Hintergründe). Nicht kopieren, importieren.
@@ -60,6 +62,8 @@ Vor dem Zeichnen pro Abschnitt fragen: Was ist am Ende dieses Satzes anders zu s
 - **Motive zeichnen:** SVG-Komponente, Nullpunkt Mitte unten, einzelne Teile beweglich über Props. Im klassischen Design: Kontur `F.k` mit 6 px, zwei Schattentöne, höchstens 730 px hoch und 1000 px breit. Bei mehreren Kopien im selben Bild Kennungen mit `useUid()` bilden, sonst greift die falsche Maske.
 - **Zeitpunkte nur aus der Stimme:** `t(zeile, 'wortanfang')`, nie geschätzte Sekunden. Bewegung passiert auf dem Wort.
 - **Bewegung:** Glatt mit 30 Bildern/s, Schwung über `schwung`, Wege über `lauf`. Bewegung **erklärt** den Satz. Ruhe ist erlaubt, wenn der Zuschauer gerade etwas liest oder versteht. Beispiele: Eisblock schmilzt genau auf 22 %, Linie springt auf „zwölf“, Schloss fällt auf den Knopf.
+- **Musik und Geräusche:** eigene Musik je Video mit `~/finanzneo-tts/.venv/bin/python scripts/kanal/musik.py public/reels/<slug>/musik.wav --stimmung spannung|ruhig|hell --sekunden 60` (nur wenn sie der Geschichte hilft), Einsätze und Lautstärke mit `src/v2/ton.ts`. In `quellen.md` „Musik: eigene Musik (musik.py)“ eintragen.
+- **Archivbild suchen:** `node scripts/kanal/archiv.mjs "Suchwörter"`, lädt nichts herunter (`docs/QUALITAETSKONTROLLE.md`).
 - **Beleg:** empfohlen, wo er die Aussage stärkt: ein echter Ausschnitt (Gesetz, Behörde, Statistik) als Datei in `public/reels/<slug>/`, mit Eintrag unter „Medienrechte“ (Lizenz „amtliches Werk“ oder „Zitat“), ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
 - **Daten als Bild:** ein Diagramm ist keine Pflicht. Wenn, dann echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet. Wird eine Form aus Daten gebaut (`src/v2/rechnen.ts`), lesen Figur, Linie, Kurve und Zahl denselben Wert ab. Zinsen mit verschiedenen Laufzeiten sind ein Abstand, keine Gewinnspanne.
 - **Finale:** löst ein, was der Anfang geöffnet hat (Möglichkeiten in `docs/STORYTELLING.md`, „Im Short“). Ein Folge-Satz ist keine Pflicht, und wenn, dann mit eigenem Grund.

@@ -21,6 +21,6 @@ export const pruefeTonrechte = ({dateien, quellen = '', caption = '', verzeichni
     fehler.push(`${d}: kein Rechtenachweis. Eintrag „### M1 · ${d}“ unter „Medienrechte“ in quellen.md anlegen`);
   }
   if (fremd.length) { const m = pruefeMedien({dateien: fremd.map((d) => join(wurzel, d)), code: fremd.map((d) => `'${d}'`).join('\n'), quellen, texte: caption}); fehler.push(...m.fehler); hinweise.push(...m.hinweise); }
-  if (stimme) { const s = verzeichnis.stimme; if (s.status !== 'geklaert' || !s.nachweis) offen.push(`Stimme: ${s.status === 'geklaert' ? 'steht auf „geklaert“, aber ohne „nachweis“ (Bedingungen mit Link und Datum oder Armans Entscheidung mit Datum)' : s.offen}`); if (caption && !/KI-?(?:erzeugt|Stimme|generiert)|Stimme:\s*KI/i.test(caption)) hinweise.push('Beschreibung sagt nicht, dass die Stimme KI-erzeugt ist'); }
+  if (stimme) { const s = verzeichnis.stimme; const belegt = /https?:\/\/|schriftliche (?:Auskunft|Erlaubnis)|Lizenzvertrag|eigene Aufnahme/i.test(s.nachweis ?? ''); if (s.status !== 'geklaert' || !belegt) offen.push(`Stimme: ${s.status === 'geklaert' ? 'steht auf „geklaert“, aber ohne gültigen „nachweis“ (Bedingungen mit Link, schriftliche Auskunft oder Erlaubnis, Lizenzvertrag, eigene Aufnahme). Eine persönliche Zustimmung reicht nicht' : s.offen}`); if (caption && !/KI-?(?:erzeugt|Stimme|generiert)|Stimme:\s*KI/i.test(caption)) hinweise.push('Beschreibung sagt nicht, dass die Stimme KI-erzeugt ist'); }
   return {fehler, hinweise, offen};
 };

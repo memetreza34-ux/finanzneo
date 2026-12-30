@@ -9,7 +9,7 @@
       "name": "Short 9:16, freie V2-Welt oder klassisch Mix 2D",
       "quelle": "docs/SHORTS-ANLEITUNG.md",
       "regeln": ["docs/FINANZNEO-SHORTS-STIL.md", "docs/FINANZNEO-SKRIPT-UND-STIMME.md"],
-      "code": ["scripts/kanal/short.mjs", "src/shorts/kern.tsx", "src/shorts/welt.tsx", "src/shorts/figuren.tsx", "src/shorts/bewegung.tsx", "src/v2/form.tsx", "src/v2/rechnen.ts", "scripts/kanal/szenen.mjs", "scripts/kanal/medien.mjs", "scripts/kanal/film.mjs"],
+      "code": ["scripts/kanal/short.mjs", "src/shorts/kern.tsx", "src/shorts/welt.tsx", "src/shorts/figuren.tsx", "src/shorts/bewegung.tsx", "src/v2/form.tsx", "src/v2/rechnen.ts", "scripts/kanal/szenen.mjs", "scripts/kanal/medien.mjs", "scripts/kanal/film.mjs", "scripts/kanal/abnahme.mjs", "scripts/kanal/tonrechte.mjs"],
       "pruefung": "node scripts/kanal/short.mjs pruefen <slug>"
     },
     "langvideo": {
@@ -17,8 +17,8 @@
       "name": "Langvideo 16:9, V2 oder schlicht",
       "quelle": "docs/LANGVIDEO-STIL.md",
       "regeln": [],
-      "code": ["src/v2/form.tsx", "src/langvideo/schlicht.tsx", "scripts/kanal/stimme.py", "scripts/kanal/pruefen.sh"],
-      "pruefung": "scripts/kanal/pruefen.sh <video.mp4> <ordner> (kein eigenes Gerüst und kein Schluss-Gate, siehe Roadmap)"
+      "code": ["src/v2/form.tsx", "src/langvideo/schlicht.tsx", "scripts/kanal/stimme.py", "scripts/kanal/short.mjs", "scripts/kanal/abnahme.mjs", "scripts/kanal/tonrechte.mjs", "scripts/kanal/pruefen.sh"],
+      "pruefung": "node scripts/kanal/short.mjs pruefen youtube/<projekt> (kein eigenes Gerüst)"
     },
     "alt-reel": {
       "status": "abgeloest",
@@ -90,6 +90,7 @@
     "docs/FINANZNEO-TITELBILD-PHASE-17.md",
     "docs/FINANZNEO-WERKZEUGE-PHASE-17A.md",
     "docs/FINANZNEO-RAUMPROBE-PHASE-17B.md",
+    "docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md",
     "docs/HOOK-WERKSTATT-2026-12-22.md",
     "docs/SKRIPT-WERKSTATT-2026-12-22.md",
     "docs/STORYTELLING-WERKSTATT-2026-12-22.md",

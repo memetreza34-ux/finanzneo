@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Schlussprüfung am fertigen Film, für Shorts und Langvideos. Regeln und Grenzen: docs/QUALITAETSKONTROLLE.md
 //   node scripts/kanal/abnahme.mjs <ordner oder video.mp4> [--stumm] [--ohne-text] [--json datei]
-// ✗ nachweisbarer Fehler · – nicht geprüft · ○ Rechte offen, entscheidet Arman · ⚠ auffällig, kann Absicht sein · 👁 beurteilt nur ein Mensch
+//   node scripts/kanal/abnahme.mjs <ordner> --gehoert "Name"   trägt ein, dass ein Mensch die auffälligen Abschnitte angehört hat
+// ✗ nachweisbarer Fehler · – nicht geprüft · ○ Rechte offen, brauchen einen Nachweis · ⚠ auffällig, kann Absicht sein · 👁 beurteilt nur ein Mensch
 // Rückgabe: 0 bestanden · 1 Fehler · 2 unvollständig geprüft · 3 Rechte offen. Fakten und Bildrechte prüft zusätzlich: short.mjs pruefen
+import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -23,29 +25,39 @@ export const mitAbsicht = (befunde, liste) => { const bewusst = []; return {befu
 /** Nur „bestanden“ ist ein Erfolg. Was nicht geprüft wurde oder ungeklärt ist, zählt nie als bestanden */
 export const RUECKGABE = {bestanden: 0, fehler: 1, unvollstaendig: 2, rechte: 3};
 export const urteil = (r) => (r.fehler || !r.befunde || r.befunde.some((b) => b.art === 'fehler') ? 'fehler' : r.ungeprueft.length ? 'unvollstaendig' : r.offen.length ? 'rechte' : 'bestanden');
+const SPRECHWORT = (z) => z && !z.startsWith('#') && !/^\[.*\]$/.test(z) && z.split(/\s+/).some((w) => !/^\|+$/.test(w));
+/** Anfang und Ende jedes Skriptabschnitts im Ton, gezählt wie in stimme.py (Leerzeile trennt) */
+export const abschnittszeiten = (script, worte) => { let n = 0; return script.trim().split(/\n\s*\n/).flatMap((b) => { const von = n; n += b.split('\n').map((z) => z.trim()).filter(SPRECHWORT).length; const w = worte.filter((x) => x.zeile >= von && x.zeile < n); return n > von ? [w.length ? [w[0].s, w.at(-1).e] : null] : []; }); };
+/** Gilt für genau diese Aufnahme und genau diesen Sprechtext */
+export const hoermarke = (aufnahme, script) => `Aufnahme [${createHash('sha256').update(aufnahme).update(buchstaben(script.replace(/^#.*$/gm, ''))).digest('hex').slice(0, 12)}]`;
+export const gehoert = (quellen, marke) => /^Hörprüfung:[ \t]*(\S.*)$/m.exec(quellen)?.[1].split(/(?=Aufnahme \[)/).at(-1)?.trim() === marke;
 const buchstaben = (t) => t.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
 /** Gehören Skript, Wortzeiten und Aufnahme zusammen? takes.json schreibt nur stimme.py, sie belegt die Kanalstimme */
-export const pruefeSprachstand = ({script, worte = [], takes}) => {
+export const pruefeSprachstand = ({script, worte = [], takes, bestaetigt = false}) => {
   const F = (text) => ({art: 'fehler', bereich: 'Synchronisation', text}), befunde = [], ungeprueft = [], gesprochen = script.split('\n').map((z) => z.trim()).filter((z) => z && !z.startsWith('#') && !/^\[.*\]$/.test(z)).join('');
   if (!buchstaben(gesprochen)) ungeprueft.push('Abgleich mit dem Skript: script.txt fehlt oder ist leer'); if (!worte.length) ungeprueft.push('Abgleich mit den Wortzeiten: timing.json fehlt oder ist leer');
   if (buchstaben(gesprochen) && worte.length && buchstaben(gesprochen) !== buchstaben(worte.map((w) => w.w).join(''))) befunde.push(F('Skript wurde nach der Sprachaufnahme geändert: script.txt und timing.json haben verschiedene Wörter'));
   if (!takes?.length) ungeprueft.push('Herkunft der Stimme: _stimme/takes.json fehlt, die Kanalstimme ist nicht belegt'); else {
-    // Ausgeschriebene Zahlen drücken den Wert auch bei richtiger Stimme: ein freigegebenes Langvideo liegt bei 0,87. Bei Shorts bleibt short.mjs bei 0,92 hart
-    const t = Math.min(...takes.map((x) => x.text ?? 0)), wo = takes.filter((x) => (x.text ?? 0) < 0.92).map((x) => x.abschnitt + 1).join(', '); if (t < 0.8) befunde.push(F(`Stimme spricht nicht den Skripttext (Abschnitt ${wo}, Übereinstimmung ${t})`)); else if (t < 0.92) befunde.push({...F(`Abschnitt ${wo} nachhören: Spricht die Stimme genau das Skript? (Übereinstimmung ${t})`), art: 'warnung'});
+    // Ausgeschriebene Zahlen drücken den Wert auch bei richtiger Stimme, ein freigegebenes Langvideo liegt bei 0,87. Ob es stimmt, hört nur ein Mensch
+    const t = Math.min(...takes.map((x) => x.text ?? 0)), wo = takes.filter((x) => (x.text ?? 0) < 0.92).map((x) => x.abschnitt + 1).join(', '); if (t < 0.8) befunde.push(F(`Stimme spricht nicht den Skripttext (Abschnitt ${wo}, Übereinstimmung ${t})`)); else if (t < 0.92 && !bestaetigt) {
+      const zeiten = abschnittszeiten(script, worte), z = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      ungeprueft.push(`Hörprüfung: ${takes.filter((x) => (x.text ?? 0) < 0.92).map((x) => `Abschnitt ${x.abschnitt + 1}${zeiten[x.abschnitt] ? ` bei ${z(zeiten[x.abschnitt][0])}–${z(zeiten[x.abschnitt][1])}` : ''} (${x.text})`).join(', ')}. Ein Mensch hört nach, ob die Stimme genau das Skript spricht, dann: abnahme.mjs <ordner> --gehoert "Name"`);
+    }
   }
   return {befunde, ungeprueft};
 };
 
+const aufnahmeVon = (o, orte) => [...orte.map((x) => join(x, 'voiceover.wav')), join(o, '_stimme/voiceover.wav')].find(existsSync);
 export const nimmAb = async (ziel, {stumm = false, ohneText = false} = {}) => {
   const einzeln = /\.(mp4|mov|webm)$/i.test(ziel), o = einzeln ? null : resolve(ziel), film = einzeln ? {pfad: resolve(ziel)} : filmAus(o); if (film.fehler) return {fehler: film.fehler, status: 'fehler'};
   const l = (p) => (o && existsSync(join(o, p)) ? readFileSync(join(o, p), 'utf8') : ''), slug = o ? slugAus(o) : basename(ziel).replace(/\.\w+$/, ''), offen = [], ungeprueft = [];
   let wurzel = o ?? REPO; while (!existsSync(join(wurzel, 'package.json')) && dirname(wurzel) !== wurzel) wurzel = dirname(wurzel);
-  const oeffentlich = ['reels', 'youtube'].map((x) => join(wurzel, 'public', x, slug)).filter(existsSync), stimme = o && [...oeffentlich.map((x) => join(x, 'voiceover.wav')), join(o, '_stimme/voiceover.wav')].find(existsSync);
+  const oeffentlich = ['reels', 'youtube'].map((x) => join(wurzel, 'public', x, slug)).filter(existsSync), stimme = o && aufnahmeVon(o, oeffentlich);
   const m = await messeFilm(film.pfad, {stimme, stumm, quer: o && /[\\/](?:reels|youtube)[\\/]/.test(o) ? /[\\/]youtube[\\/]/.test(o) : undefined}), befunde = [...m.befunde], quellen = l('quellen.md'), script = l('_stimme/1-script/script.txt'), titel = l('export/titel.txt'), caption = l('export/caption.txt'), worte = l('timing.json') ? JSON.parse(l('timing.json')).worte ?? [] : [];
   if (!o) ungeprueft.push('Einzelne Datei: nur Bild und Ton gemessen. Skript, Stimme, Quellen, Cover und Rechte brauchen den Ordner');
   if (stumm) ungeprueft.push('Ton und Stimme (--stumm)'); else if (o && !stimme) ungeprueft.push('Abgleich mit der Sprachaufnahme: keine voiceover.wav gefunden');
   if (o && !stumm) {
-    const s = pruefeSprachstand({script, worte, takes: l('_stimme/takes.json') ? JSON.parse(l('_stimme/takes.json')) : null}); befunde.push(...s.befunde); ungeprueft.push(...s.ungeprueft); if (stimme && worte.length) befunde.push(...pruefeWortzeiten(tonLesen(stimme, 16000), worte, 16000).befunde);
+    const s = pruefeSprachstand({script, worte, takes: l('_stimme/takes.json') ? JSON.parse(l('_stimme/takes.json')) : null, bestaetigt: Boolean(stimme) && gehoert(quellen, hoermarke(readFileSync(stimme), script))}); befunde.push(...s.befunde); ungeprueft.push(...s.ungeprueft); if (stimme && worte.length) befunde.push(...pruefeWortzeiten(tonLesen(stimme, 16000), worte, 16000).befunde);
     const roh = join(o, '_stimme/voiceover.wav'); if (stimme && stimme !== roh && existsSync(roh) && !readFileSync(stimme).equals(readFileSync(roh))) befunde.push({art: 'warnung', bereich: 'Synchronisation', text: 'In public/ und in _stimme/ liegen zwei verschiedene Aufnahmen. Geprüft wurde die aus public/'});
   }
   if (o) for (const [t, n] of [[quellen, 'quellen.md'], [titel, 'export/titel.txt'], [caption, 'export/caption.txt']]) if (!t.trim()) ungeprueft.push(`${n} fehlt oder ist leer`);
@@ -75,7 +87,7 @@ export const abnahmeBericht = (r) => {
   if (r.fehler) return `✗ ${r.fehler}`; const f = r.befunde.filter((b) => b.art === 'fehler'), w = r.befunde.filter((b) => b.art === 'warnung'), m = r.messung, z = [`── Schlussprüfung ${basename(r.film)} (${(m.dauer ?? 0).toFixed(1)} s) ──`];
   if (m.lufs) z.push(`Ton ${m.lufs} LUFS, Spitze ${m.spitze} dB${Number.isFinite(m.abgleich?.abstand) ? `, Stimme ${m.abgleich.abstand.toFixed(0)} dB über Musik, Versatz ${Math.round(m.abgleich.versatz * 1000)} ms` : ''}`);
   const block = (kopf, liste, zeichen) => { if (liste.length) z.push('', kopf, ...liste.map((b) => `${zeichen} ${typeof b === 'string' ? b : `${b.bereich}: ${b.text}${zeit(b)}`}`)); };
-  block('Fehler, müssen weg:', f, '✗'); block('Auffällig, kann Absicht sein:', w, '⚠'); block('Als Absicht eingetragen:', r.bewusst.map((b) => `${b.text}${zeit(b)}: ${b.grund}`), '·'); block('Offen, entscheidet Arman vor der Veröffentlichung:', r.offen, '○'); block('Nicht geprüft, deshalb keine Abnahme:', r.ungeprueft, '–');
+  block('Fehler, müssen weg:', f, '✗'); block('Auffällig, kann Absicht sein:', w, '⚠'); block('Als Absicht eingetragen:', r.bewusst.map((b) => `${b.text}${zeit(b)}: ${b.grund}`), '·'); block('Rechte offen, Nachweis nötig vor der Veröffentlichung:', r.offen, '○'); block('Nicht geprüft, deshalb keine Abnahme:', r.ungeprueft, '–');
   z.push('', 'Das beurteilt nur ein Mensch:', ...ANSEHEN.map((x) => `👁 ${x}`), '', {
     fehler: `✗ NICHT FERTIG: ${f.length} Fehler`, unvollstaendig: `– NICHT ABGENOMMEN: ${r.ungeprueft.length}× nicht geprüft. Kein gefundener Fehler heißt hier nicht fehlerfrei`,
     rechte: `○ NICHT FREI: technisch kein Fehler gefunden, aber ${r.offen.length}× Rechte offen`, bestanden: '✓ Film ohne nachweisbaren Fehler. Das heißt nicht, dass das Video gut oder richtig ist',
@@ -83,6 +95,13 @@ export const abnahmeBericht = (r) => {
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const a = process.argv.slice(2), i = a.indexOf('--json'), datei = i >= 0 ? a.splice(i, 2)[1] : null, ziel = a.find((x) => !x.startsWith('--')); if (!ziel || !existsSync(ziel) || (statSync(ziel).isFile() && !/\.(mp4|mov|webm)$/i.test(ziel))) { console.log('Aufruf: node scripts/kanal/abnahme.mjs <ordner oder video.mp4> [--stumm] [--ohne-text] [--json datei]'); process.exit(1); }
+  const a = process.argv.slice(2), i = a.indexOf('--json'), datei = i >= 0 ? a.splice(i, 2)[1] : null, ziel = a.find((x) => !x.startsWith('--')); if (!ziel || !existsSync(ziel) || (statSync(ziel).isFile() && !/\.(mp4|mov|webm)$/i.test(ziel))) { console.log('Aufruf: node scripts/kanal/abnahme.mjs <ordner oder video.mp4> [--stumm] [--ohne-text] [--json datei] [--gehoert "Name"]'); process.exit(1); }
+  if (a.includes('--gehoert')) {
+    const name = a[a.indexOf('--gehoert') + 1], o = resolve(ziel), q = join(o, 'quellen.md'), s = join(o, '_stimme/1-script/script.txt'), t = join(o, '_stimme/takes.json'), wav = aufnahmeVon(o, ['reels', 'youtube'].map((x) => join(REPO, 'public', x, slugAus(o))));
+    if (!name || name.startsWith('--') || !wav || ![q, s, t].every(existsSync)) { console.log('✗ Name, voiceover.wav, script.txt, takes.json oder quellen.md fehlt'); process.exit(1); }
+    if (JSON.parse(readFileSync(t, 'utf8')).some((x) => (x.text ?? 0) < 0.8)) { console.log('✗ Unter 0,80 hilft kein Nachhören: Abschnitt neu sprechen'); process.exit(1); }
+    const alt = readFileSync(q, 'utf8'), zeile = `Hörprüfung: ${new Date().toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric'})} ${name} ${hoermarke(readFileSync(wav), readFileSync(s, 'utf8'))}`;
+    writeFileSync(q, /^Hörprüfung:.*$/m.test(alt) ? alt.replace(/^Hörprüfung:.*$/m, () => zeile) : `${alt.trimEnd()}\n${zeile}\n`); console.log(`✓ ${zeile}\n  Gilt nur für diese Aufnahme und diesen Text.`); process.exit(0);
+  }
   mkdirSync(TMP, {recursive: true}); nimmAb(ziel, {stumm: a.includes('--stumm'), ohneText: a.includes('--ohne-text')}).then((r) => { if (datei) writeFileSync(datei, JSON.stringify(r, null, 1)); console.log(abnahmeBericht(r)); process.exit(RUECKGABE[r.status]); });
 }

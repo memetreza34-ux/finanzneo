@@ -575,7 +575,7 @@ Status: **VISUELL FREIGEGEBEN (30.12.2026).** Bericht: `docs/FINANZNEO-RAUMPROBE
 
 ## Phase 19: Qualitätskontrolle
 
-Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Regeln und Grenzen: `docs/QUALITAETSKONTROLLE.md`.
+Status: **ABGENOMMEN (30.12.2026), samt Nachbesserung, auf Grundlage des Berichts.** Regeln und Grenzen: `docs/QUALITAETSKONTROLLE.md`.
 
 - **Befund:** Die vorhandenen Tests prüfen vor allem Regeln, Code und Texte, viele davon das Altsystem. Am fertigen Film wurden nur Format, Länge, Lautheit und längeres Schwarz gemessen. Für Langvideos gab es keine gesammelte Schlussprüfung.
 - **Neu:** `abnahme.mjs` für beide Formate, Tonrechte-Verzeichnis, `fehlerproben.mjs`, Archivsuche ohne Download.
@@ -584,7 +584,17 @@ Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Regeln und Grenzen: `docs
 - **Fund:** Mehrere alte Shorts zeigen Zahlen, die weder im Skript noch in `quellen.md` stehen (z. B. Dispozins 12,46 %). Nichts geändert.
 - **Behoben:** `whisper` startet wieder. Die Sichtprüfung verfällt jetzt, wenn sich `quellen.md` inhaltlich ändert. 25 bis 80 s ist bei Shorts nur noch ein Hinweis, hart ist erst 180 s.
 - **Nachtrag nach der Prüfung durch ChatGPT:** Die Prüfung konnte vorher irreführend bestehen: ohne Texterkennung, ohne Sprachaufnahme und mit offenen Rechten endete sie mit Erfolg. Jetzt gilt nur vollständig geprüft, fehlerfrei und geklärt als bestanden. `short.mjs render` und `pruefen` gelten auch für Langvideos. Ein neuer Film heißt `NOCH-NICHT-FREI_…`, bis alles besteht. Nachgestellt an einer gekürzten Kopie des Langvideos `aenderungen-2027`: 12 gestörte Fälle blieben gesperrt, die saubere Kopie kam durch. Einen echten Langvideo-Render gab es dabei nicht, er war durch die vorhandene MP4 ersetzt.
-- **Offen:** Rechte der Stimmvorlage (sperren jetzt jeden neuen Film), Hörurteil, Überlagerungen und Kontrast, Nvidia-Kurvenpunkt, Fakten T31 bis T33. Phase 20 erst nach der Prüfung.
+- **Offen:** Rechte der Stimmvorlage (sperren jetzt jeden neuen Film), Hörurteil, Überlagerungen und Kontrast, Nvidia-Kurvenpunkt, Fakten T31 bis T33.
+
+## Phase 20: Gesamtsystemprüfung
+
+Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Bericht und Produktionsplan: `docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`.
+
+- **Ablauf:** Anlegen, Skript, Gerüst, Musik, Raumszene und Schlussprüfung in einer Kopie durchgespielt. Fünf Lücken in Anleitungen und Register geschlossen, einen Absturz bei leerem Skript behoben. Kein neues Werkzeug.
+- **Fund:** Der bisherige Produktionsordner steht auf einem alten Branch ohne alle Verbesserungen. Phase 21 deshalb ab `improvement/finanzneo-quality-v4`.
+- **Hörprüfung:** 0,80 bis unter 0,92 sperrt bei beiden Formaten, bis ein Mensch genau diese Aufnahme gehört hat.
+- **Stimmrechte:** Google-Bedingungen gelesen, keine ausdrückliche Erlaubnis für die Nachbildung. Bleibt offen. Eine persönliche Zustimmung gilt nicht mehr als Nachweis.
+- **Vorbereitet:** Shorts T16, T06, T12 mit fertigem Text in `docs/phase-21/`. Langvideos T31, T32 mit Aufbau, Einstieg und Titelbild, ganzer Sprechtext fehlt noch.
 
 ## Bearbeitungsreihenfolge
 
@@ -616,7 +626,7 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 17A | Externe Skills, MCPs und Werkzeuge: **INHALTLICH FREIGEGEBEN** (`docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`) | nichts installiert | – |
 | 17B | Raumprobe: **VISUELL FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`) | in voller Länge und mit Stimme nicht erprobt | `sandbox/raum-17b/` |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
-| 19 | Qualitätskontrolle: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/QUALITAETSKONTROLLE.md`) | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
-| 20 | Gesamtsystemprüfung | – | alle |
+| 19 | Qualitätskontrolle: **ABGENOMMEN (30.12.2026)** (`docs/QUALITAETSKONTROLLE.md`) | CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
+| 20 | Gesamtsystemprüfung: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`) | Stimmrechte offen, Produktionsordner veraltet | alle |
 | 21 | Erste gemeinsame Testproduktion | nur nach Armans Freigabe | – |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

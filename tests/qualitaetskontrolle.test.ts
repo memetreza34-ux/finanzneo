@@ -4,7 +4,7 @@ import {mkdirSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {test} from 'node:test';
-import {absichten, abnahmeBericht, mitAbsicht, pruefeSprachstand, RUECKGABE, urteil} from '../scripts/kanal/abnahme.mjs';
+import {abschnittszeiten, absichten, abnahmeBericht, gehoert, hoermarke, mitAbsicht, pruefeSprachstand, RUECKGABE, urteil} from '../scripts/kanal/abnahme.mjs';
 import {ausCommons, entwurf, lizenz} from '../scripts/kanal/archiv.mjs';
 import {filmAus, filmmarke, SPERRE} from '../scripts/kanal/film.mjs';
 import {bildmesser, pruefeBild, pruefeDatei, pruefeTon, pruefeWortzeiten, vergleicheStimme} from '../scripts/kanal/filmtechnik.mjs';
@@ -100,8 +100,17 @@ test('Urteil: nicht geprüft und ungeklärte Rechte zählen nie als bestanden', 
 });
 test('Sprachstand: geändertes Skript, fehlende Zeiten und fehlende Herkunft', () => {
   const worte = [{w: 'Dein', s: 0, e: 0.3}, {w: 'Geld.', s: 0.3, e: 0.8}], p = (x: object) => pruefeSprachstand({script: '# Kopf\nDein || Geld.', worte, takes: [{abschnitt: 0, text: 0.97}], ...x});
-  assert.deepEqual(p({}), {befunde: [], ungeprueft: []}); assert.equal(p({script: 'Mein Geld.'}).befunde[0].art, 'fehler'); assert.equal(p({takes: [{abschnitt: 0, text: 0.5}]}).befunde[0].art, 'fehler'); assert.equal(p({takes: [{abschnitt: 0, text: 0.87}]}).befunde[0].art, 'warnung');
+  assert.deepEqual(p({}), {befunde: [], ungeprueft: []}); assert.equal(p({script: 'Mein Geld.'}).befunde[0].art, 'fehler'); assert.equal(p({takes: [{abschnitt: 0, text: 0.5}]}).befunde[0].art, 'fehler');
   for (const x of [{script: ''}, {worte: []}, {takes: null}]) assert.equal(p(x).ungeprueft.length, 1);
+});
+test('Hörprüfung: 0,80 bis 0,92 sperrt, bis ein Mensch genau diese Aufnahme gehört hat', () => {
+  const script = '# Kopf\n\nDein || Geld.\n||\n\nIst weg.', worte = [{w: 'Dein', s: 0, e: 0.3, zeile: 0}, {w: 'Geld.', s: 0.3, e: 0.8, zeile: 0}, {w: 'Ist', s: 61, e: 61.4, zeile: 1}, {w: 'weg.', s: 61.4, e: 62, zeile: 1}], p = (text: number, bestaetigt = false) => pruefeSprachstand({script, worte, takes: [{abschnitt: 0, text: 1}, {abschnitt: 1, text}], bestaetigt});
+  assert.deepEqual(abschnittszeiten(script, worte), [[0, 0.8], [61, 62]]);
+  for (const x of [0.8, 0.87, 0.919]) { assert.equal(p(x).ungeprueft.length, 1); assert.match(p(x).ungeprueft[0], /Abschnitt 2 bei 1:01–1:02/); assert.equal(p(x, true).ungeprueft.length, 0); }
+  assert.equal(p(0.92).ungeprueft.length, 0); assert.equal(p(0.79, true).befunde[0].art, 'fehler');
+  const wav = Buffer.from('ton'), m = hoermarke(wav, script), q = `Sichtprüfung: offen\nHörprüfung: 30.12.2026 Name ${m}\n`;
+  assert.ok(gehoert(q, m)); for (const x of ['', 'Hörprüfung: offen', 'Hörprüfung: 30.12.2026 Name']) assert.ok(!gehoert(x, m)); assert.ok(!gehoert(q, hoermarke(Buffer.from('anders'), script))); assert.ok(!gehoert(q, hoermarke(wav, 'Anderer Text')));
+  assert.equal(filmmarke({hash: 'x'}, q), filmmarke({hash: 'x'}, 'Sichtprüfung: offen\n'));
 });
 test('Wortzeiten: richtige Aufnahme passt, fremde fällt auf', () => {
   const s = sprache(15), h: {w: string; s: number; e: number}[] = []; let an = -1; for (let i = 0; i < 1500; i++) { let m = 0; for (let j = i * 160; j < (i + 1) * 160; j++) m = Math.max(m, Math.abs(s[j])); if (m > 0.01 && an < 0) an = i; if ((m <= 0.01 || i === 1499) && an >= 0) { h.push({w: 'x', s: an / 100, e: i / 100}); an = -1; } }
@@ -109,7 +118,7 @@ test('Wortzeiten: richtige Aufnahme passt, fremde fällt auf', () => {
 });
 test('Stimme „geklärt“ ohne Nachweis bleibt offen, nur voiceover.wav gilt als Kanalstimme', () => {
   const v = JSON.parse(readFileSync('config/kanal-tonrechte.json', 'utf8')), p = (stimme: object, dateien: string[] = []) => pruefeTonrechte({dateien, verzeichnis: {...v, stimme: {...v.stimme, ...stimme}}});
-  assert.equal(p({status: 'geklaert'}).offen.length, 1); assert.equal(p({status: 'geklaert', nachweis: 'Bedingungen gelesen am 01.01.2027'}).offen.length, 0); assert.equal(p({}, ['reels/x/voiceover.mp3', 'reels/x/vo-fremd.wav']).fehler.length, 2);
+  assert.equal(p({status: 'geklaert'}).offen.length, 1); assert.equal(p({status: 'geklaert', nachweis: 'https://example.org/bedingungen, gelesen am 01.01.2027'}).offen.length, 0); assert.equal(p({status: 'geklaert', nachweis: 'Arman hat am 01.01.2027 zugestimmt'}).offen.length, 1); assert.equal(p({}, ['reels/x/voiceover.mp3', 'reels/x/vo-fremd.wav']).fehler.length, 2);
 });
 test('Gesperrter Film geht dem alten fertigen vor', (t) => {
   if (spawnSync('ffmpeg', ['-version']).status !== 0) return t.skip('ffmpeg fehlt'); mkdirSync('out', {recursive: true}); const o = mkdtempSync(join('out', 'sperre-')), slug = o.split('/').pop(); mkdirSync(join(o, 'export'));

@@ -1,0 +1,21 @@
+# Auf welchem Konto fehlt dein Kredit?
+# Thema: Kredit
+# Faden: Auf welchem Konto fehlt das Geld aus deinem Kredit? Auf keinem, denn das Guthaben entsteht zusammen mit deiner Schuld.
+# Handlung: Auf einem leeren Blatt entstehen zwei gleiche Zeilen, und beim Tilgen verschwinden beide wieder.
+# Kernaussage: Vergibt eine Bank einen Kredit, entsteht das Guthaben neu, zusammen mit der Schuld. Mit der Tilgung verschwindet beides wieder, die Zinsen nicht.
+
+Du bekommst einen Kredit über zehntausend Euro, und das Geld ist auf deinem Konto.
+Auf welchem Konto fehlt es jetzt?
+
+Wir schauen zuerst bei den Sparern deiner Bank nach. Dort steht überall noch derselbe Betrag wie vorher.
+
+Die Bank hat nämlich nur zwei Zeilen geschrieben.
+In der einen steht, dass du ihr zehntausend Euro schuldest. In der anderen steht, dass sie dir zehntausend Euro schuldet, und das ist dein Guthaben.
+Dieses Geld lag vorher nirgendwo. Es ist zusammen mit deiner Schuld entstanden.
+
+Beliebig oft kann die Bank das aber nicht machen.
+Kaufst du davon ein Auto und der Händler ist bei einer anderen Bank, dann braucht deine Bank für die Überweisung Guthaben bei der Zentralbank. Sich Geld zu besorgen kostet sie etwas, und die Aufsicht setzt ihr Grenzen.
+
+Und wenn du den Kredit zurückzahlst? Dann bekommt kein Sparer etwas wieder, denn es hat ihm ja nichts gefehlt.
+Mit jeder Tilgung schrumpfen beide Zeilen, || bis am Ende keine mehr da ist.
+Nur die Zinsen verschwinden nicht. Die verdient die Bank.

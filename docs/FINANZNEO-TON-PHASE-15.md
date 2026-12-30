@@ -52,7 +52,7 @@ Was im Text hilft: Aufzählung statt drei Einzelsätzen, eine echte Frage, ein D
 |---|---|---|
 | 7 Klänge und Kanalmusik in `public/kanal/klang/` | `klangbaukasten.py`, reine Rechnung. Neu gerechnet: alle 8 Dateien Bit für Bit gleich | eigenes Werk, keine fremden Aufnahmen |
 | 8 Musikdateien in `public/reels/*/musik.wav` | `musik.py`, reine Rechnung. Nachgerechnet: Übereinstimmung 97 bis 100 % | wie oben |
-| Stimme der Shorts | Qwen3-TTS, Apache 2.0, lokal | **offen:** Vorlage ist eine Google-KI-Stimme. Bedingungen des Werkzeugs nie geprüft, siehe `youtube/_kanal/stimme/README.md`. Vor der Monetarisierung klären |
+| Stimme der Shorts | Qwen3-TTS, Apache 2.0, lokal | **offen:** Vorlage ist eine Google-KI-Stimme. Bedingungen am 30.12.2026 gelesen, keine Erlaubnis gefunden: `youtube/_kanal/stimme/README.md` |
 | `public/sounds/` | leer, nur Anleitung | nichts vorhanden |
 
 „Eigenes Werk“ ist die technische Herkunft, keine Rechtsberatung.

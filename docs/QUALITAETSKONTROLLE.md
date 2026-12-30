@@ -1,6 +1,6 @@
 # Qualitätskontrolle am fertigen Film
 
-Gilt für Shorts und Langvideos. Stand 30.12.2026 (Phase 19, externe Prüfung steht aus).
+Gilt für Shorts und Langvideos. Stand 30.12.2026 (Phase 19 abgenommen, Hörprüfung aus Phase 20 ergänzt).
 
 ```bash
 node scripts/kanal/short.mjs render <slug oder youtube/projekt>
@@ -21,7 +21,19 @@ Ein neuer Film heißt in `export/` zuerst `NOCH-NICHT-FREI_<slug>.mp4`. Erst wen
 
 `node scripts/kanal/abnahme.mjs <ordner oder video.mp4>` misst nur den Film. Eine einzelne MP4 kann dort nie bestehen, weil Skript, Stimme und Rechte fehlen.
 
-**Rechte der Stimme:** Sie stehen in `config/kanal-tonrechte.json` auf „offen“ und sperren deshalb jeden neuen Film. Geklärt gelten sie erst mit `status: "geklaert"` und einem `nachweis` (gelesene Bedingungen mit Link und Datum oder Armans Entscheidung mit Datum). Das trägt nur ein Agent ein, dem Arman es gesagt hat.
+**Rechte der Stimme:** Sie stehen in `config/kanal-tonrechte.json` auf „offen“ und sperren deshalb jeden neuen Film. Geklärt gelten sie erst mit `status: "geklaert"` und einem `nachweis` (Bedingungen mit Link, schriftliche Auskunft oder Erlaubnis, Lizenzvertrag oder eigene Aufnahme). Eine persönliche Zustimmung ersetzt keine Nutzungsrechte. Stand der Prüfung: `youtube/_kanal/stimme/README.md`.
+
+## Hörprüfung der Stimme
+
+`_stimme/takes.json` sagt je Abschnitt, wie gut die gesprochenen Wörter zum Skript passen.
+
+| Wert | Folge |
+|---|---|
+| ab 0,92 | in Ordnung |
+| 0,80 bis unter 0,92 | gesperrt, bis ein Mensch die Stelle gehört hat. Der Bericht nennt Abschnitt und Zeit. Oft sind es nur ausgeschriebene Zahlen |
+| unter 0,80 | Fehler. Neu sprechen, Nachhören hilft nicht |
+
+Nach dem Anhören: `node scripts/kanal/abnahme.mjs <ordner> --gehoert "Name"`. Der Eintrag steht in `quellen.md` und gilt nur für genau diese Aufnahme und diesen Text. **Ein Agent trägt ihn nur ein, wenn ein Mensch gesagt hat, dass er die Stellen gehört hat und sie stimmen.**
 
 ## Vier Arten von Meldungen
 
@@ -29,7 +41,7 @@ Ein neuer Film heißt in `export/` zuerst `NOCH-NICHT-FREI_<slug>.mp4`. Erst wen
 |---|---|---|
 | ✗ Fehler | nachweisbar kaputt | muss weg |
 | ⚠ Hinweis | auffällig, kann Absicht sein | ansehen und entscheiden |
-| ○ offen | Rechte ungeklärt | Arman entscheidet vor der Veröffentlichung |
+| ○ offen | Rechte ungeklärt | Nachweis nötig vor der Veröffentlichung |
 | 👁 Mensch | Verständlichkeit, Klang, Geschmack | wird nie automatisch bewertet |
 
 **Bewusste Ausnahme:** in `quellen.md` unter `## Absicht` eintragen, zum Beispiel `- 12,0–12,8 s: Schwarzblende vor der Pointe`. Das gilt für Bild, Schnitt, Bewegung und Ton, nie für Export, Rechte oder Synchronisation.

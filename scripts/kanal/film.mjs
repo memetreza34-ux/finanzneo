@@ -10,7 +10,7 @@ export const slugAus = (o) => basename(resolve(o)).replace(/^(?:reel-\d+|\d{4}-\
 /** „3,2–6,0 s“ → [3.2, 6], sonst null */
 export const imBild = (t) => { const m = /^(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)\s*s?$/.exec(String(t ?? '').trim()); return m ? [m[1], m[2]].map((x) => Number(x.replace(',', '.'))) : null; };
 // Alles, was beim Ansehen verglichen wird: Quellen, Aussagen, Werte, Zeiten und Rechte. Die Freigabezeilen selbst zählen nicht, reine Leerzeichen auch nicht
-const gesehenes = (quellen) => quellen.replace(/^Sichtprüfung:.*$/gm, '').replace(/[ \t]+/g, ' ').replace(/ ?\n\s*/g, '\n').trim();
+const gesehenes = (quellen) => quellen.replace(/^(?:Sicht|Hör)prüfung:.*$/gm, '').replace(/[ \t]+/g, ' ').replace(/ ?\n\s*/g, '\n').trim();
 /** Gilt für genau diese MP4 und genau diese quellen.md */
 export const filmmarke = (film, quellen) => `Film [${createHash('sha256').update(`${film.hash}\n${gesehenes(quellen)}`).digest('hex').slice(0, 12)}]`;
 const skriptzeilen = (script) => script.split('\n').map((z) => z.trim()).filter((z) => z && !z.startsWith('#') && !/^\[.*\]$/.test(z)).map((z) => z.replace(/\|+/g, ' ').replace(/\s+/g, ' ').trim());

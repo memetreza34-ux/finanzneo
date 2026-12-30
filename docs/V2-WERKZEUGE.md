@@ -90,6 +90,12 @@ s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
 - `stempel` und `minus` sind auf kleinen Lautsprechern kaum zu hören.
 - `musik.py` kennt drei Stücke. Ein anderer `--seed` macht kein neues daraus.
 
+**Raum mit three.js (Phase 17B).** Für einzelne Einstellungen, in denen Größe, Menge oder Ort die Aussage tragen, etwa eine Halle oder eine Startbahn. Nicht für Diagramme. Oft ist die genauere 2D-Zeichnung stärker.
+
+- Bausteine zum Kopieren in den Videoordner, nicht importieren: `sandbox/raum-17b/buehne.tsx` (Kamera, Kontur, Licht) und `teile.tsx` (Kästen, Walzen, Drehkörper, SVG im Raum). Modelle dort sind Beispiele.
+- Rendern mit `--gl=angle`, das macht `short.mjs` schon. Dauert je Clip etwa drei- bis fünfmal so lang wie 2D. In voller Länge noch nicht erprobt.
+- Vergleich und Grenzen: `docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`.
+
 ## Gut zu wissen
 - `Stil` umschließt eine Szene: `<Stil kontur={null} licht={[-40, 0]}>`. Eine einzelne Form darf abweichen.
 - `MIENEN`, `GRIFFE`, `POSEN` sind Startpunkte. Eigene Werte sind normale Objekte: `{...POSEN.steht, neig: 12}`.
