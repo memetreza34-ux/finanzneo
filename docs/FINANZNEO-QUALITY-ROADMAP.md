@@ -523,13 +523,35 @@ Status: **TECHNISCH ABGENOMMEN für Phase 16; Originalstimme A von Arman bestät
 
 ## Phase 16: Longform-Dramaturgie
 
-Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Bericht: `docs/FINANZNEO-LONGFORM-PHASE-16.md`, Storyboards: `docs/bilder/phase-16/`.
+Status: **KONZEPTIONELL FREIGEGEBEN (Arman, 30.12.2026).** Fakten und Rechte sind damit nicht freigegeben, siehe Liste unten. Bericht: `docs/FINANZNEO-LONGFORM-PHASE-16.md`, Storyboards: `docs/bilder/phase-16/`.
 
 - Nachbesserung aus Phase 15 erledigt: `luecke` liefert nie eine Zeit vor dem Filmanfang, Test ergänzt; Grenze von `tonblick` im Kommentar genannt.
 - Fertige Langvideos und fünf ältere Skripte ausgewertet. Hauptschwäche: Der Einstieg verspricht etwas, danach wird vertagt oder aufgezählt.
 - Drei Konzepte: SAP und die 37 Milliarden (T31), FlowTex (T32), Fitnessstudio (T33). Die ersten beiden mit Aufbau, Einstiegstext und Storyboard.
 - Storyboards sind Standbilder. Kein Video, keine Stimme, keine Credits. Keine neue Regel für Kapitel, Satzlänge oder Form.
-- Offen: Armans Urteil, Kursdaten und Strafurteil prüfen. Phase 17 erst nach externer Prüfung.
+
+### Offene Fakten- und Rechteprüfungen aus Phase 16
+
+Vor einer echten Produktion des jeweiligen Themas zu klären. Bis dahin sind die Zahlen Arbeitsstand.
+
+- [ ] **T31 SAP:** Kurse und Handelsvolumen mit der Deutschen Börse abgleichen.
+- [ ] **T31 SAP:** Quartalsmitteilung im Original lesen (Cloud-Wachstum 25 oder 26 %).
+- [ ] **T31 SAP:** aktuelle Quelle zu Krediten auf Aktien (bisher test.de von 2013) und Angaben zu Mitarbeiteraktien.
+- [ ] **T32 FlowTex:** Strafurteil des LG Mannheim beschaffen. Schaden (3 bis 4,9 Mrd. DM) und Strafe (11 bis 12 Jahre) sind in den Quellen uneinheitlich.
+- [ ] **T32 FlowTex:** Buch von Heck direkt prüfen. Persönlichkeitsrechte klären, Szenen als „nachgestellt“ kennzeichnen.
+- [ ] **T33 Fitnessstudio:** deutsche Besuchszahlen und Kosten eines Studios belegen.
+- [ ] **Alle:** Rechte an Stimmvorlage (Google-KI-Stimme), Musik und Klängen dokumentieren.
+- [ ] **Alle:** `whisper`-Start beheben, er läuft bisher nur über `python3.14`.
+
+## Phase 17: Titel und Thumbnails
+
+Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Bericht: `docs/FINANZNEO-TITELBILD-PHASE-17.md`, Tafeln: `docs/bilder/phase-17/`.
+
+- 19 Short-Cover, 7 Thumbnails und die Titel ausgewertet. 18 von 19 Covern haben denselben Aufbau, Ursache war die Vorgabe im Gerüst.
+- Fehler behoben: Die Vorgabe für den Covertext lag auf der Schnittkante des Instagram-Profils (6 alte Cover angeschnitten, 9 knapp). Gilt für neue Shorts, alte bleiben unverändert.
+- Neu ist nur `scripts/kanal/schaufenster.mjs`: zeigt Bild und Titel in echter Größe neben den letzten eigenen. Keine Prüfung, keine Sperre.
+- Proben: SAP und FlowTex je A/B/C mit Titel, drei Short-Cover gegen das Original. Nur Standbilder.
+- Offen: Armans Urteil, Wirkung bei Zuschauern. Phase 19 erst nach externer Prüfung.
 
 ## Bearbeitungsreihenfolge
 
@@ -556,8 +578,8 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 13 | Datenvisualisierung und Dokumentanimation: **ABGENOMMEN für Weiterarbeit – Nachbesserungen vor Produktion** (`docs/FINANZNEO-DATEN-PHASE-13.md`) | Achsen, Lücken und Prozentpunkte rechnen jetzt Werkzeuge; Stummtest fehlt | `src/v2/daten.ts`, `src/v2/dokument.tsx` |
 | 14 | Schnitt, Übergänge und Kameraführung: **ABGENOMMEN für Weiterarbeit, keine Produktionsfreigabe** (`docs/FINANZNEO-KAMERA-PHASE-14.md`) | Fertige Videos haben fast keinen Schnitt und immer denselben Ausschnitt; Echtzeit-Eindruck offen | `src/v2/kamera.ts`, `src/shorts/kern.tsx` |
 | 15 | Stimme, Musik und Sounddesign: **ABGENOMMEN für Weiterarbeit – übrige Hörurteile offen** (`docs/FINANZNEO-TON-PHASE-15.md`) | drei Musikstücke und sieben Klänge für alles; echte Geräusche fehlen; Rechte der Stimmvorlage offen | `src/v2/ton.ts`, `scripts/kanal/stimme.py` |
-| 16 | Longform-Dramaturgie: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-LONGFORM-PHASE-16.md`) | zwei Konzepte als Text und Standbilder ausgearbeitet, noch kein ganzes Video im V2-Look | `docs/LANGVIDEO-STIL.md`, `docs/STORYTELLING.md` |
-| 17 | Titel und Thumbnails | Short-Cover und Langvideo-Thumbnail ohne gemeinsame Prüfung | wie 16 |
+| 16 | Longform-Dramaturgie: **KONZEPTIONELL FREIGEGEBEN** (`docs/FINANZNEO-LONGFORM-PHASE-16.md`) | zwei Konzepte als Text und Standbilder ausgearbeitet, noch kein ganzes Video im V2-Look | `docs/LANGVIDEO-STIL.md`, `docs/STORYTELLING.md` |
+| 17 | Titel und Thumbnails: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-TITELBILD-PHASE-17.md`) | Wirkung bei Zuschauern nicht gemessen, alte Cover unverändert | `scripts/kanal/schaufenster.mjs` |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Kreative und technische Qualitätskontrolle | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung | – | alle |

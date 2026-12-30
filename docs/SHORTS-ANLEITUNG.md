@@ -63,7 +63,7 @@ Vor dem Zeichnen pro Abschnitt fragen: Was ist am Ende dieses Satzes anders zu s
 - **Beleg:** empfohlen, wo er die Aussage stärkt: ein echter Ausschnitt (Gesetz, Behörde, Statistik) als Datei in `public/reels/<slug>/`, mit Eintrag unter „Medienrechte“ (Lizenz „amtliches Werk“ oder „Zitat“), ganze Passage lesbar, Marker über dem Kern. Wortlaut nie ändern.
 - **Daten als Bild:** ein Diagramm ist keine Pflicht. Wenn, dann echte Zahlen in einer JSON-Datei neben dem Short, Quelle und Zeitraum im Bild, Achse ehrlich beschriftet. Wird eine Form aus Daten gebaut (`src/v2/rechnen.ts`), lesen Figur, Linie, Kurve und Zahl denselben Wert ab. Zinsen mit verschiedenen Laufzeiten sind ein Abstand, keine Gewinnspanne.
 - **Finale:** löst ein, was der Anfang geöffnet hat (Möglichkeiten in `docs/STORYTELLING.md`, „Im Short“). Ein Folge-Satz ist keine Pflicht, und wenn, dann mit eigenem Grund.
-- **Cover:** ein starkes Motiv, wenige Wörter. Muss ohne Ton verständlich sein.
+- **Cover:** ein starkes Motiv, wenige Wörter. Muss ohne Ton verständlich sein. Bild und Titel ergänzen sich, statt dasselbe zu sagen. Instagram zeigt im Profil nur y 240 bis 1680. Hilfreich, keine Pflicht: `node scripts/kanal/schaufenster.mjs cover.png="Titel"` zeigt beides klein neben den letzten Covern.
 
 ### Schritt 6: Ansehen (Pflicht)
 Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sagt das und gibt den Short als „ungeprüft“ ab.

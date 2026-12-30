@@ -10,7 +10,7 @@ import {Zeile} from './kern';
 // „Dieselbe Maschine“ FlowTex, Zahlen: recherche/T32.md. Nummern auf den Schildern sind erfunden
 const K = '#03110B', GELB = '#F2B134';
 /** Bohrgerät auf Lkw, etwa 760 × 360, Nullpunkt = Boden Mitte. leer = nur auf dem Papier. Die Schramme an der Tür ist auf jedem Bild dieselbe */
-const Bohrer: React.FC<{x: number; y: number; g?: number; nr?: string; leer?: boolean; f?: string}> = ({x, y, g = 1, nr, leer, f = GELB}) => {
+export const Bohrer: React.FC<{x: number; y: number; g?: number; nr?: string; leer?: boolean; f?: string}> = ({x, y, g = 1, nr, leer, f = GELB}) => {
   if (leer) return <g transform={`translate(${x} ${y}) scale(${g})`} fill="none" stroke="#5B4A33" strokeWidth={Math.max(9, 2.6 / g)} strokeLinejoin="round" strokeLinecap="round" opacity={0.75}><path d="M230 -72H-370V-150H230" /><path d="M-360 -178L250 -342L262 -300L-348 -136Z" /><path d="M230 -72V-276H336L382 -170V-72Z" />{[-280, -170, 300].map((r) => <circle key={r} cx={r} cy={-46} r={44} />)}</g>;
   return <g transform={`translate(${x} ${y}) scale(${g})`}>
     <ellipse cy={2} rx={420} ry={22} fill={K} opacity={0.3} />

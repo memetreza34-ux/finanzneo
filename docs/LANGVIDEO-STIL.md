@@ -41,7 +41,7 @@ Ergebnis: `_stimme/voiceover.wav` und `youtube/<projekt>/timing.json` (Wortzeite
 3. Stimme (siehe oben), währenddessen Folien bauen. `stimme.py` prüft zuerst die Fakten und spricht nicht, solange ein harter Fehler offen ist.
 4. `youtube/<projekt>/Video.tsx`: Zeiten nur aus `timing.json`, nie geschätzt. In „schlicht“ je Zeile eine Folie oder ein Schritt in einer Folie, in V2 frei. Nie eine leere Fläche ohne Absicht. Werden Daten zur Form, lesen Figur, Messlinie, Kurve und Zahl denselben Wert ab (`ablesen()`). In `src/root/YouTubeCompositions.tsx` als 1920×1080, 30 fps eintragen.
 5. Vorschau: Standbilder mit `--scale=0.25`, Kontaktbogen wirklich als Bild ansehen. Dann voller Render mit `TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp npx remotion render …` nach `youtube/<projekt>/export/`, danach `scripts/kanal/pruefen.sh <video.mp4> out/<projekt>-pruefung`. Zum Schluss die Sichtprüfung am fertigen Film nach `docs/FAKTEN.md` (`--sicht`, ansehen, `--gesehen "Name"`), dann `node scripts/kanal/fakten.mjs youtube/<projekt> --bild --links`. Ohne ✓ keine Abgabe.
-6. Thumbnail (`Cover.tsx`): ein starkes Motiv, wenige Wörter, klein noch lesbar. Aussehen frei.
+6. Thumbnail (`Cover.tsx`): ein starkes Motiv, wenige Wörter, klein noch lesbar. Aussehen frei. Bild und Titel ergänzen sich, und der Einstieg löst beides früh ein. Klein ansehen: `node scripts/kanal/schaufenster.mjs thumbnail.png="Titel"`.
 7. Arman MP4 und Thumbnail zeigen. Nicht veröffentlichen, nicht mergen; Commit und Push nur, wenn Arman es sagt (Repo ist öffentlich).
 
 **Maßstab für „schlicht“:** `youtube/2026-11-26_girokonto-schlicht/` (6:26), von Arman am 26.11.2026 freigegeben („Ja, passt“). Ein ganzes V2-Langvideo gibt es noch nicht.
