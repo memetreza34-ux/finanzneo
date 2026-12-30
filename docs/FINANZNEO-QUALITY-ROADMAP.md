@@ -555,19 +555,29 @@ Status: **GESTALTERISCH FREIGEGEBEN (30.12.2026).** SAP B und FlowTex B bevorzug
 
 ## Phase 17A: Externe Skills, MCPs und Werkzeuge
 
-Status: **BERICHT FERTIG – ENTSCHEIDUNG AUSSTEHEND.** Bericht: `docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`.
+Status: **INHALTLICH FREIGEGEBEN (30.12.2026).** Bericht: `docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`.
 
 - Alle Kandidaten geprüft, dazu rund 25 weitere. „agents-video-editing-skills“ gibt es unter diesem Namen nicht. Nichts installiert.
 - Größter möglicher Sprung: gezeichnete Figuren und Gegenstände im echten 3D-Raum mit three.js, das schon installiert ist. In unserer Bildwelt noch nicht erprobt.
 - Die iart-ai-Pakete liefern Denkfragen, kein neues Können. Installierte Remotion-Pakete sind kaum genutzt.
 - Lücken: Raum, natürliche Geräusche, Karten, Archivsuche mit Rechtenachweis, Prüfung auf Schnittfehler.
-- Offen: Entscheidung über die drei Pakete im Bericht. Phase 19 erst danach.
+- Folge: Die Raumtechnik wird in Phase 17B erprobt, vor Phase 19.
+
+## Phase 17B: Raumprobe
+
+Status: **PROBEN FERTIG – VISUELLE FREIGABE AUSSTEHEND.** Bericht: `docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`, Tafeln: `docs/bilder/phase-17b/`.
+
+- FlowTex, Geldautomat, Fraport und Kredit je als A bisher, B besseres 2D und C Raum mit three.js. Sieben stumme Clips.
+- Einschätzung: Genauere 2D-Zeichnung bringt am meisten. Raum lohnt bei FlowTex, bei Diagrammen nicht.
+- Alles in `sandbox/raum-17b/`, nichts als Standard übernommen, nichts installiert.
+- Archivsuche als Konzept beschrieben. Earshot: Lizenz passt laut Projekt, Hörurteil fehlt.
+- Offen: Armans Urteil über die Bilder. Phase 19 erst danach.
 
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
 
-**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 19 → 20 → 21 → 22**
+**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 17B → 19 → 20 → 21 → 22**
 
 - Fakten (07), Dramaturgie (05) und Hooks (06) kommen vor dem Skriptsystem (04), das sie zusammenfasst.
 - Designidentität (09) vor visueller Regie (08), Wiederholungen vermeiden (18) vor dem Ausbau der Bibliothek (10).
@@ -590,7 +600,8 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 15 | Stimme, Musik und Sounddesign: **ABGENOMMEN für Weiterarbeit – übrige Hörurteile offen** (`docs/FINANZNEO-TON-PHASE-15.md`) | drei Musikstücke und sieben Klänge für alles; echte Geräusche fehlen; Rechte der Stimmvorlage offen | `src/v2/ton.ts`, `scripts/kanal/stimme.py` |
 | 16 | Longform-Dramaturgie: **KONZEPTIONELL FREIGEGEBEN** (`docs/FINANZNEO-LONGFORM-PHASE-16.md`) | zwei Konzepte als Text und Standbilder ausgearbeitet, noch kein ganzes Video im V2-Look | `docs/LANGVIDEO-STIL.md`, `docs/STORYTELLING.md` |
 | 17 | Titel und Thumbnails: **GESTALTERISCH FREIGEGEBEN** (`docs/FINANZNEO-TITELBILD-PHASE-17.md`) | Wirkung bei Zuschauern nicht gemessen, alte Cover unverändert | `scripts/kanal/schaufenster.mjs` |
-| 17A | Externe Skills, MCPs und Werkzeuge: **BERICHT FERTIG – ENTSCHEIDUNG AUSSTEHEND** (`docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`) | nichts installiert, Raumtechnik noch nicht erprobt | – |
+| 17A | Externe Skills, MCPs und Werkzeuge: **INHALTLICH FREIGEGEBEN** (`docs/FINANZNEO-WERKZEUGE-PHASE-17A.md`) | nichts installiert | – |
+| 17B | Raumprobe: **PROBEN FERTIG – VISUELLE FREIGABE AUSSTEHEND** (`docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`) | in voller Länge und mit Stimme nicht erprobt | `sandbox/raum-17b/` |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Kreative und technische Qualitätskontrolle | für Langvideos gibt es nur die Skriptprüfung (Phase 04); CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung | – | alle |
