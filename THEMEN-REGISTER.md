@@ -41,6 +41,7 @@
 | 25 | 2026-12-20 | Reel | Gutschein geschenkt: Wie lange gilt er? (3 Jahre ab Jahresende, Pleite-Risiko) | Verbraucherrecht / Gesetz | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-05_gutschein-3-jahre |
 | 26 | 2026-12-20 | Reel | Online bestellt: 14 Tage ab Erhalt (Widerruf erklären, Knopf „Vertrag widerrufen“) | Verbraucherrecht / Gesetz | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-06_widerruf-online |
 | 27 | 2026-12-20 | Reel | Homeoffice-Pauschale: 6 € pro Tag (max. 1.260 €, lohnt erst über 1.230 €) | Steuern | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale |
+| 28 | 2026-12-30 | Short | Das Erbe, das keiner will (T16) | Erbe / Gesetz | Neu | in Arbeit, Testfassung ohne Stimme (Phase 21) | reels/2026-12-28_bis_2027-01-03/reel-01_erbe |
 
 ### Einordnung nach Themenwelten
 

@@ -588,13 +588,20 @@ Status: **ABGENOMMEN (30.12.2026), samt Nachbesserung, auf Grundlage des Bericht
 
 ## Phase 20: Gesamtsystemprüfung
 
-Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Bericht und Produktionsplan: `docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`.
+Status: **TECHNISCH FREIGEGEBEN (30.12.2026).** Bericht und Produktionsplan: `docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`.
 
 - **Ablauf:** Anlegen, Skript, Gerüst, Musik, Raumszene und Schlussprüfung in einer Kopie durchgespielt. Fünf Lücken in Anleitungen und Register geschlossen, einen Absturz bei leerem Skript behoben. Kein neues Werkzeug.
 - **Fund:** Der bisherige Produktionsordner steht auf einem alten Branch ohne alle Verbesserungen. Phase 21 deshalb ab `improvement/finanzneo-quality-v4`.
 - **Hörprüfung:** 0,80 bis unter 0,92 sperrt bei beiden Formaten, bis ein Mensch genau diese Aufnahme gehört hat.
 - **Stimmrechte:** Google-Bedingungen gelesen, keine ausdrückliche Erlaubnis für die Nachbildung. Bleibt offen. Eine persönliche Zustimmung gilt nicht mehr als Nachweis.
 - **Vorbereitet:** Shorts T16, T06, T12 mit fertigem Text in `docs/phase-21/`. Langvideos T31, T32 mit Aufbau, Einstieg und Titelbild, ganzer Sprechtext fehlt noch.
+
+## Phase 21: Erste Testproduktion
+
+Status: **Short 1 von 5 UMGESETZT – BEWERTUNG AUSSTEHEND.** Protokoll: `reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`.
+
+- **Film:** „Das Erbe, das keiner will“ (T16), Bild, Musik, Geräusche, Untertitel, Titelbild und Texte fertig. Keine Stimme, weil die Rechte an der Stimmvorlage offen sind. Wortzeiten sind geschätzt.
+- **Nicht begonnen:** die übrigen vier Testvideos.
 
 ## Bearbeitungsreihenfolge
 
@@ -627,6 +634,6 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 17B | Raumprobe: **VISUELL FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-RAUMPROBE-PHASE-17B.md`) | in voller Länge und mit Stimme nicht erprobt | `sandbox/raum-17b/` |
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Qualitätskontrolle: **ABGENOMMEN (30.12.2026)** (`docs/QUALITAETSKONTROLLE.md`) | CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
-| 20 | Gesamtsystemprüfung: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`) | Stimmrechte offen, Produktionsordner veraltet | alle |
-| 21 | Erste gemeinsame Testproduktion | nur nach Armans Freigabe | – |
+| 20 | Gesamtsystemprüfung: **TECHNISCH FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`) | Stimmrechte offen, Produktionsordner veraltet | alle |
+| 21 | Erste gemeinsame Testproduktion: Short 1 „Das Erbe, das keiner will“ als Fassung ohne Stimme **UMGESETZT – BEWERTUNG AUSSTEHEND** (`reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`), die anderen vier erst danach | Stimmrechte offen | – |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |
