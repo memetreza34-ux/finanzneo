@@ -1,11 +1,13 @@
 // Schlussprüfung am fertigen Film: Jeder Test baut den Fehler, den die Prüfung finden soll, und das Gegenstück, bei dem sie still bleiben muss.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {test} from 'node:test';
-import {absichten, mitAbsicht} from '../scripts/kanal/abnahme.mjs';
+import {absichten, abnahmeBericht, mitAbsicht, pruefeSprachstand, RUECKGABE, urteil} from '../scripts/kanal/abnahme.mjs';
 import {ausCommons, entwurf, lizenz} from '../scripts/kanal/archiv.mjs';
-import {filmmarke} from '../scripts/kanal/film.mjs';
-import {bildmesser, pruefeBild, pruefeDatei, pruefeTon, vergleicheStimme} from '../scripts/kanal/filmtechnik.mjs';
+import {filmAus, filmmarke, SPERRE} from '../scripts/kanal/film.mjs';
+import {bildmesser, pruefeBild, pruefeDatei, pruefeTon, pruefeWortzeiten, vergleicheStimme} from '../scripts/kanal/filmtechnik.mjs';
 import {pruefeMedien} from '../scripts/kanal/medien.mjs';
 import {deutsch, pruefeTexte, pruefeVersprechen} from '../scripts/kanal/sehtext.mjs';
 import {pruefeTonrechte} from '../scripts/kanal/tonrechte.mjs';
@@ -87,4 +89,29 @@ test('Archivsuche: nur gemeinfrei, CC0 und CC BY, und der Entwurf sperrt die Abg
   for (const [a, b] of [['CC BY 4.0', 'CC BY 4.0'], ['CC0', 'CC0'], ['Public domain', 'Public Domain'], ['pdm', 'Public Domain'], ['CC BY-SA 4.0', null], ['by-nc', null], ['CC BY-ND 2.0', null], ['Fair use', null], ['', null], ['by', null]]) assert.equal(lizenz(a), b, String(a)); assert.equal(lizenz('by', '2.0'), 'CC BY 2.0');
   const seite = (l: string) => ({query: {pages: {1: {title: 'File:Börse.jpg', imageinfo: [{mime: 'image/jpeg', width: 2000, height: 1000, descriptionurl: 'https://commons.wikimedia.org/wiki/File:B.jpg', extmetadata: {LicenseShortName: {value: l}, Artist: {value: '<a href="x">Erika Muster</a>'}}}]}}}}); assert.equal(ausCommons(seite('CC BY-SA 3.0')).length, 0); const [k] = ausCommons(seite('CC BY 3.0')); assert.equal(k.urheber, 'Erika Muster');
   const q = entwurf(k, 'reels/x/boerse.jpg'); assert.ok(pruefeMedien({dateien: ['public/reels/x/boerse.jpg'], code: "'reels/x/boerse.jpg'", quellen: q, texte: 'Foto: Erika Muster'}).fehler.length > 0);
+});
+
+test('Urteil: nicht geprüft und ungeklärte Rechte zählen nie als bestanden', () => {
+  const r = (x: object) => ({befunde: [] as B[], ungeprueft: [] as string[], offen: [] as string[], bewusst: [], film: 'x.mp4', messung: {dauer: 30}, ...x}), f = {art: 'fehler', bereich: 'Bild', text: 'schwarz'}, w = {...f, art: 'warnung'};
+  for (const [x, soll] of [[{}, 'bestanden'], [{befunde: [w]}, 'bestanden'], [{offen: ['Stimme']}, 'rechte'], [{ungeprueft: ['Schrift'], offen: ['Stimme']}, 'unvollstaendig'], [{befunde: [f], ungeprueft: ['Schrift']}, 'fehler']] as const) {
+    const status = urteil(r(x)), text = abnahmeBericht({...r(x), status}); assert.equal(status, soll); assert.equal(RUECKGABE[status as keyof typeof RUECKGABE] === 0, soll === 'bestanden'); assert.equal(text.includes('✓'), soll === 'bestanden');
+  }
+  assert.equal(urteil({fehler: 'keine MP4'} as never), 'fehler');
+});
+test('Sprachstand: geändertes Skript, fehlende Zeiten und fehlende Herkunft', () => {
+  const worte = [{w: 'Dein', s: 0, e: 0.3}, {w: 'Geld.', s: 0.3, e: 0.8}], p = (x: object) => pruefeSprachstand({script: '# Kopf\nDein || Geld.', worte, takes: [{abschnitt: 0, text: 0.97}], ...x});
+  assert.deepEqual(p({}), {befunde: [], ungeprueft: []}); assert.equal(p({script: 'Mein Geld.'}).befunde[0].art, 'fehler'); assert.equal(p({takes: [{abschnitt: 0, text: 0.5}]}).befunde[0].art, 'fehler'); assert.equal(p({takes: [{abschnitt: 0, text: 0.87}]}).befunde[0].art, 'warnung');
+  for (const x of [{script: ''}, {worte: []}, {takes: null}]) assert.equal(p(x).ungeprueft.length, 1);
+});
+test('Wortzeiten: richtige Aufnahme passt, fremde fällt auf', () => {
+  const s = sprache(15), h: {w: string; s: number; e: number}[] = []; let an = -1; for (let i = 0; i < 1500; i++) { let m = 0; for (let j = i * 160; j < (i + 1) * 160; j++) m = Math.max(m, Math.abs(s[j])); if (m > 0.01 && an < 0) an = i; if ((m <= 0.01 || i === 1499) && an >= 0) { h.push({w: 'x', s: an / 100, e: i / 100}); an = -1; } }
+  assert.deepEqual(pruefeWortzeiten(s, h, RATE).befunde, []); assert.equal(pruefeWortzeiten(sprache(15, 77), h, RATE).befunde.length, 1); assert.equal(pruefeWortzeiten(new Float32Array(15 * RATE), h, RATE).befunde.length, 1);
+});
+test('Stimme „geklärt“ ohne Nachweis bleibt offen, nur voiceover.wav gilt als Kanalstimme', () => {
+  const v = JSON.parse(readFileSync('config/kanal-tonrechte.json', 'utf8')), p = (stimme: object, dateien: string[] = []) => pruefeTonrechte({dateien, verzeichnis: {...v, stimme: {...v.stimme, ...stimme}}});
+  assert.equal(p({status: 'geklaert'}).offen.length, 1); assert.equal(p({status: 'geklaert', nachweis: 'Bedingungen gelesen am 01.01.2027'}).offen.length, 0); assert.equal(p({}, ['reels/x/voiceover.mp3', 'reels/x/vo-fremd.wav']).fehler.length, 2);
+});
+test('Gesperrter Film geht dem alten fertigen vor', (t) => {
+  if (spawnSync('ffmpeg', ['-version']).status !== 0) return t.skip('ffmpeg fehlt'); mkdirSync('out', {recursive: true}); const o = mkdtempSync(join('out', 'sperre-')), slug = o.split('/').pop(); mkdirSync(join(o, 'export'));
+  try { for (const n of ['', SPERRE]) assert.equal(spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=s=64x64:d=0.2', join(o, 'export', `${n}${slug}.mp4`)]).status, 0); assert.ok(filmAus(o).pfad?.includes(SPERRE)); } finally { rmSync(o, {recursive: true}); }
 });

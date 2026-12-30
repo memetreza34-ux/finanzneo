@@ -583,7 +583,8 @@ Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND.** Regeln und Grenzen: `docs
 - **Bestand:** 18 fertige Shorts gemessen. Gegen die im Film benutzte Aufnahme kein Synchronfehler bei 16; zwei ältere haben im Ordner eine andere Aufnahme.
 - **Fund:** Mehrere alte Shorts zeigen Zahlen, die weder im Skript noch in `quellen.md` stehen (z. B. Dispozins 12,46 %). Nichts geändert.
 - **Behoben:** `whisper` startet wieder. Die Sichtprüfung verfällt jetzt, wenn sich `quellen.md` inhaltlich ändert. 25 bis 80 s ist bei Shorts nur noch ein Hinweis, hart ist erst 180 s.
-- **Offen:** Rechte der Stimmvorlage, Hörurteil, Überlagerungen und Kontrast, Nvidia-Kurvenpunkt, Fakten T31 bis T33. Phase 20 erst nach der Prüfung.
+- **Nachtrag nach der Prüfung durch ChatGPT:** Die Prüfung konnte vorher irreführend bestehen: ohne Texterkennung, ohne Sprachaufnahme und mit offenen Rechten endete sie mit Erfolg. Jetzt gilt nur vollständig geprüft, fehlerfrei und geklärt als bestanden. `short.mjs render` und `pruefen` gelten auch für Langvideos. Ein neuer Film heißt `NOCH-NICHT-FREI_…`, bis alles besteht. Nachgestellt an einer gekürzten Kopie des Langvideos `aenderungen-2027`: 12 gestörte Fälle blieben gesperrt, die saubere Kopie kam durch. Einen echten Langvideo-Render gab es dabei nicht, er war durch die vorhandene MP4 ersetzt.
+- **Offen:** Rechte der Stimmvorlage (sperren jetzt jeden neuen Film), Hörurteil, Überlagerungen und Kontrast, Nvidia-Kurvenpunkt, Fakten T31 bis T33. Phase 20 erst nach der Prüfung.
 
 ## Bearbeitungsreihenfolge
 

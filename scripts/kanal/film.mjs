@@ -17,8 +17,10 @@ const skriptzeilen = (script) => script.split('\n').map((z) => z.trim()).filter(
 /** Wann wird ein Satz gesprochen? null, wenn Skript und Zeiten nicht zusammenpassen */
 export const sprechzeit = (script, zeilen, satz) => { const z = skriptzeilen(script), i = z.findIndex((x) => x.includes(satz)); return i < 0 || z.length !== zeilen?.length ? null : [zeilen[i].s, zeilen[i].e]; };
 
+/** So heißt ein Film, bis alles geprüft und geklärt ist. Erst short.mjs pruefen gibt ihm den fertigen Namen */
+export const SPERRE = 'NOCH-NICHT-FREI_';
 export const filmAus = (o) => {
-  const e = join(o, 'export'), alle = existsSync(e) ? readdirSync(e).filter((x) => x.endsWith('.mp4') && !x.startsWith('._')) : [], n = alle.includes(`${slugAus(o)}.mp4`) ? `${slugAus(o)}.mp4` : alle.length === 1 ? alle[0] : null;
+  const e = join(o, 'export'), alle = existsSync(e) ? readdirSync(e).filter((x) => x.endsWith('.mp4') && !x.startsWith('._')) : [], n = alle.includes(`${SPERRE}${slugAus(o)}.mp4`) ? `${SPERRE}${slugAus(o)}.mp4` : alle.includes(`${slugAus(o)}.mp4`) ? `${slugAus(o)}.mp4` : alle.length === 1 ? alle[0] : null;
   if (!n) return {fehler: alle.length ? `mehrere MP4 in export/, keine heißt ${slugAus(o)}.mp4` : 'keine MP4 in export/'};
   const pfad = join(e, n), dauer = Number(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pfad], {encoding: 'utf8'}).stdout);
   return dauer > 0 ? {pfad, dauer, hash: createHash('sha256').update(readFileSync(pfad)).digest('hex')} : {fehler: `${n} ist nicht lesbar (ffprobe)`};

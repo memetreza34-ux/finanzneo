@@ -15,7 +15,7 @@ export const leser = (tmp) => {
   return spawnSync('swiftc', ['-O', '-module-cache-path', join(tmp, 'swift-cache'), QUELLE, '-o', p], {encoding: 'utf8', env: {...process.env, TMPDIR: tmp}}).status === 0 ? p : null;
 };
 export const unbekannt = (programm, text) => { try { return JSON.parse(spawnSync(programm, ['--text'], {input: text, encoding: 'utf8'}).stdout); } catch { return null; } };
-const lies = (programm, dateien) => new Promise((gut) => { const p = spawn(programm, dateien); let t = ''; p.stdout.on('data', (d) => { t += d; }); p.on('close', () => gut(t.trim().split('\n').filter(Boolean).map((z) => JSON.parse(z)))); });
+const lies = (programm, dateien) => new Promise((gut) => { const p = spawn(programm, dateien); let t = ''; p.stdout.on('data', (d) => { t += d; }); p.on('error', () => gut([])); p.on('close', () => { try { gut(t.trim().split('\n').filter(Boolean).map((z) => JSON.parse(z))); } catch { gut([]); } }); }); // Fehlende Bilder zählt abnahme.mjs nach
 /** @returns {Promise<{t: number, zeilen: {t: string, x: number, y: number, b: number, h: number, c: number}[]}[]>} */
 export const filmtexte = async (programm, film, {schritt = 1, ziel}) => {
   rmSync(ziel, {recursive: true, force: true}); mkdirSync(ziel, {recursive: true}); spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', film, '-an', '-vf', `select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,${schritt - 0.01})'`, '-fps_mode', 'passthrough', '-q:v', '3', join(ziel, '%04d.jpg')]);

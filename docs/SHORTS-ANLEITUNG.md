@@ -78,7 +78,7 @@ Jeden Kontaktbogen wirklich als Bild öffnen. Wer keine Bilder ansehen kann, sag
 - [ ] Sieht es anders aus als die letzten fünf Shorts (`reels/STIL-REGISTER.md`)?
 
 ### Schritt 7 und 8: Abgabe
-`render` bricht bei PLATZHALTERn ab und prüft am Ende Ton, Format, Quellen, Register und Verbotenes. Erst wenn alles ✓ ist: Register auf „fertig, wartet auf Freigabe“, Zeile in `reels/STIL-REGISTER.md`, `export/caption.txt` und `export/titel.txt` ausfüllen, Arman die MP4 nennen. In der Meldung ehrlich sagen, was nicht geprüft wurde. Commit und Push nur, wenn Arman es sagt: Das Repo ist öffentlich.
+`render` bricht bei PLATZHALTERn ab und prüft am Ende Ton, Format, Quellen, Register und Verbotenes. Die MP4 heißt `NOCH-NICHT-FREI_…`, bis `pruefen` ohne offenen Punkt durchläuft (`docs/QUALITAETSKONTROLLE.md`). Erst wenn alles ✓ ist: Register auf „fertig, wartet auf Freigabe“, Zeile in `reels/STIL-REGISTER.md`, `export/caption.txt` und `export/titel.txt` ausfüllen, Arman die MP4 nennen. In der Meldung ehrlich sagen, was nicht geprüft wurde. Commit und Push nur, wenn Arman es sagt: Das Repo ist öffentlich.
 
 ## Was Arman nicht will (gelernt, nicht diskutieren)
 - den weißen Langvideo-Stil „schlicht“ (`docs/LANGVIDEO-STIL.md`) im Short: am 27.11.2026 getestet, Arman findet für Shorts die gezeichnete Welt besser

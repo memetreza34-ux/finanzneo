@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Ein Befehl für alle Agenten (Claude, Codex, Antigravity …): FinanzNeo-Short von der Idee bis zur MP4.
+// Ein Befehl für alle Agenten (Claude, Codex, Antigravity …): FinanzNeo-Short von der Idee bis zur MP4. Bei Langvideos: skript, render, pruefen.
 // Anleitung: docs/SHORTS-ANLEITUNG.md      node scripts/kanal/short.mjs hilfe
 import {spawnSync} from 'node:child_process';
-import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -10,7 +10,8 @@ import {geruest, pruefeWelt} from './geruest.mjs';
 import {medienOrdner, pruefeMedien} from './medien.mjs';
 import {pruefeSzene} from './szenen.mjs';
 import {ausOrdner, bericht, pruefe, VORLAGE} from './fakten.mjs';
-import {abnahmeBericht, nimmAb} from './abnahme.mjs';
+import {abnahmeBericht, nimmAb, RUECKGABE} from './abnahme.mjs';
+import {filmAus, slugAus, SPERRE} from './film.mjs';
 import {aehnliche, belegDatei, imRegister} from './themen.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -29,11 +30,16 @@ const ordnerAus = (a) => {
   if (existsSync(join(REPO, a, '_stimme'))) return resolve(REPO, a);
   if (existsSync(join(a, '_stimme'))) return resolve(a);
   for (const w of readdirSync('reels').filter((x) => /^\d{4}-/.test(x)).sort().reverse()) for (const r of readdirSync(join('reels', w))) if (r.replace(/^reel-\d+_/, '') === a) return resolve(REPO, 'reels', w, r);
-  return ende(`Kein Short „${a}“ gefunden`);
+  for (const r of readdirSync('youtube').filter((x) => /^\d{4}-/.test(x)).sort().reverse()) if (slugAus(r) === a && existsSync(join('youtube', r, '_stimme'))) return resolve(REPO, 'youtube', r);
+  return ende(`Kein Short und kein Langvideo „${a}“ gefunden`);
 };
-const slugVon = (o) => basename(o).replace(/^reel-\d+_/, '');
+const slugVon = slugAus, istLang = (o) => /^youtube[\\/]/.test(relative(REPO, o)), HAUPT = (o) => (istLang(o) ? 'Video.tsx' : 'Short.tsx'), OEFFENTLICH = (o) => join('public', istLang(o) ? 'youtube' : 'reels', slugVon(o)), COVER = (o) => (istLang(o) ? 'thumbnail.png' : 'cover.png');
 const pascal = (s) => s.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('').replace(/[^A-Za-z0-9]/g, '');
-const idVon = (o) => `Short-${slugVon(o)}`;
+// Langvideos stehen von Hand in src/root/YouTubeCompositions.tsx: Name der Composition, deren Bauteil aus diesem Ordner kommt
+const idVon = (o) => {
+  if (!istLang(o)) return `Short-${slugVon(o)}`; const t = readFileSync('src/root/YouTubeCompositions.tsx', 'utf8'), teile = [...t.matchAll(/import \{([^}]+)\} from '([^']+)'/g)].filter((m) => m[2].endsWith(`youtube/${basename(o)}/Video`)).flatMap((m) => m[1].split(',').map((x) => x.trim().split(/ as /).pop()));
+  const id = [...t.matchAll(/<Composition\b[^>]*>/g)].map((m) => [/\bid="([^"]+)"/.exec(m[0])?.[1], /component=\{(\w+)\}/.exec(m[0])?.[1]]).find((x) => teile.includes(x[1]))?.[0]; return id ?? ende(`Kein Eintrag für ${basename(o)}/Video in src/root/YouTubeCompositions.tsx`);
+};
 const lies = (p) => readFileSync(p, 'utf8');
 const abschnitte = (o) => { let n = 0; return lies(join(o, '_stimme/1-script/script.txt')).trim().split(/\n\s*\n/).map((b) => b.split('\n').map((z) => z.trim()).filter((z) => z && !z.startsWith('#') && !/^\[.*\]$/.test(z)).map((z) => ({nr: n++, text: z.replace(/\|+/g, '').replace(/\s+/g, ' ').trim()}))).filter((a) => a.length); };
 const branch = () => spawnSync('git', ['branch', '--show-current'], {encoding: 'utf8'}).stdout.trim();
@@ -140,53 +146,56 @@ function vorschau(o) {
   lauf('npx', ['remotion', 'still', 'src/index.ts', `${idVon(o)}-Cover`, join(aus, 'cover.png'), '--scale=0.5', '--gl=angle', '--log=error']);
   console.log(`✓ ${aus}/vorschau.mp4 und Kontaktbögen (alle 0,4 s ein Bild). JETZT JEDEN BOGEN ANSEHEN:\n${readdirSync(aus).filter((x) => x.endsWith('.png')).map((x) => `  ${aus}/${x}`).join('\n')}\nCheckliste: docs/SHORTS-ANLEITUNG.md, Schritt 6`);
 }
-const fertigGebaut = (o) => existsSync(join(o, 'Short.tsx')) || ende('Short.tsx fehlt. Erst: bau');
+const fertigGebaut = (o) => existsSync(join(o, HAUPT(o))) || ende(`${HAUPT(o)} fehlt${istLang(o) ? '' : '. Erst: bau'}`);
 function rendern(o) {
   fertigGebaut(o);
-  if (/PLATZHALTER/.test(lies(join(o, 'Short.tsx')))) ende('Short.tsx enthält noch PLATZHALTER');
-  typen(); const aus = join('out', slugVon(o)), roh = join(aus, 'roh.mp4'), ziel = join(o, 'export', `${slugVon(o)}.mp4`); mkdirSync(aus, {recursive: true});
-  lauf('npx', ['remotion', 'still', 'src/index.ts', `${idVon(o)}-Cover`, join(o, 'export/cover.png'), '--gl=angle', '--log=error']);
+  if (/PLATZHALTER/.test(lies(join(o, HAUPT(o))))) ende(`${HAUPT(o)} enthält noch PLATZHALTER`);
+  typen(); const aus = join('out', slugVon(o)), roh = join(aus, 'roh.mp4'), ziel = join(o, 'export', `${SPERRE}${slugVon(o)}.mp4`); for (const x of [aus, join(o, 'export')]) mkdirSync(x, {recursive: true});
+  lauf('npx', ['remotion', 'still', 'src/index.ts', `${idVon(o)}-Cover`, join(o, 'export', COVER(o)), '--gl=angle', '--log=error']);
   lauf('npx', ['remotion', 'render', 'src/index.ts', idVon(o), roh, '--concurrency=4', '--gl=angle', '--crf=17', '--log=error']);
   const m = JSON.parse(/\{[^{}]*\}/g.exec(lauf('ffmpeg', ['-hide_banner', '-nostats', '-i', roh, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], {still: true}).stderr.split('[Parsed_loudnorm').pop())[0]);
   lauf('ffmpeg', ['-v', 'error', '-y', '-i', roh, '-c:v', 'copy', '-af', `loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,aresample=48000`, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ziel]);
-  console.log(`✓ ${relative(REPO, ziel)} und cover.png`); return pruefen(o);
+  console.log(`✓ ${relative(REPO, ziel)} und ${COVER(o)}. Den fertigen Namen bekommt der Film erst, wenn die Prüfung besteht`); return pruefen(o);
 }
 async function pruefen(o) {
   fertigGebaut(o);
-  const F = [], H = []; const p = (ok, t) => F.push([ok, t]), hinweis = (ok, t) => { if (!ok) H.push(t); }; const slug = slugVon(o), mp4 = join(o, 'export', `${slug}.mp4`);
+  const F = [], H = []; const p = (ok, t) => F.push([ok, t]), hinweis = (ok, t) => { if (!ok) H.push(t); }; const slug = slugVon(o), lang = istLang(o), gefunden = filmAus(o), mp4 = gefunden.pfad ?? ''; let film;
   p(lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true, still: true}).status === 0, 'Skript ohne MUSS-Fehler');
-  const e = ausOrdner(o, {bild: true}), q = e.quellen, fakten = pruefe(e), bildDateien = e.alt ? [join(o, 'Short.tsx')] : e.dateien;
+  const e = ausOrdner(o, {bild: true}), q = e.quellen, fakten = pruefe(e), bildDateien = e.alt ? [join(o, HAUPT(o))] : e.dateien;
   if (e.alt && !/^## Kernaussagen/m.test(q)) p((q.match(/https?:\/\//g) ?? []).length >= 2 && (q.match(/^\|/gm) ?? []).length >= 5, 'quellen.md: mindestens 3 Aussagen und 2 Links (altes Format, Inhalt nicht geprüft)');
   else { p(!fakten.fehler.length, `Fakten ohne Widerspruch (sagt nichts über die Wahrheit der Quellen)${fakten.fehler.map((x) => `\n    ✗ ${x}`).join('')}`); fakten.hinweise.forEach((x) => hinweis(false, `Fakten: ${x}`)); }
-  p(existsSync(join(o, 'timing.json')) && existsSync(join('public/reels', slug, 'voiceover.wav')), 'Stimme und Wortzeiten'); if (!e.alt) p(e.woerter > 0, `Untertitel haben Wörter (${e.woerter} in timing.json)`);
-  if (existsSync(join(o, '_stimme/takes.json'))) { const tk = JSON.parse(lies(join(o, '_stimme/takes.json'))); p(tk.every((x) => x.text >= 0.92), `Stimme spricht den Skripttext (schlechtester Abschnitt ${Math.min(...tk.map((x) => x.text))})`); } else p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
+  p(existsSync(join(o, 'timing.json')) && existsSync(join(OEFFENTLICH(o), 'voiceover.wav')), 'Stimme und Wortzeiten'); if (!e.alt) p(e.woerter > 0, `Untertitel haben Wörter (${e.woerter} in timing.json)`);
+  if (existsSync(join(o, '_stimme/takes.json'))) { const tk = JSON.parse(lies(join(o, '_stimme/takes.json'))); if (!lang) p(tk.every((x) => x.text >= 0.92), `Stimme spricht den Skripttext (schlechtester Abschnitt ${Math.min(...tk.map((x) => x.text))})`); } else p(false, 'takes.json (Stimme mit short.mjs stimme erzeugen)');
   const code = ['Short.tsx', 'Zeichnungen.tsx'].filter((x) => existsSync(join(o, x))).map((x) => lies(join(o, x))).join('\n');
   // Alle eigenen Szenendateien prüfen, freie Shorts dürfen ihren Code aufteilen, wie sie wollen
-  const szene = pruefeSzene({code: e.alt ? code : e.code ?? code, quellen: q, alt: e.alt, zeichnungen: existsSync(join(o, 'Zeichnungen.tsx')), dauer: e.ende ? e.ende + 1.7 : undefined}), liste = (x) => x.map((y) => `\n    ✗ ${y}`).join('');
-  p(!szene.fehler.length, `Bildcode: Quellen zugeordnet, lesbar, keine Platzhalter${liste(szene.fehler)}`); szene.hinweise.forEach((x) => hinweis(false, x));
-  const medien = pruefeMedien({dateien: medienOrdner(join('public/reels', slug)), code: e.code ?? code, quellen: q, texte: Object.values(e.texte).join('\n'), alt: e.alt});
+  const szene = lang ? {fehler: [], hinweise: []} : pruefeSzene({code: e.alt ? code : e.code ?? code, quellen: q, alt: e.alt, zeichnungen: existsSync(join(o, 'Zeichnungen.tsx')), dauer: e.ende ? e.ende + 1.7 : undefined}), liste = (x) => x.map((y) => `\n    ✗ ${y}`).join('');
+  if (!lang) p(!szene.fehler.length, `Bildcode: Quellen zugeordnet, lesbar, keine Platzhalter${liste(szene.fehler)}`); szene.hinweise.forEach((x) => hinweis(false, x));
+  const medien = pruefeMedien({dateien: medienOrdner(OEFFENTLICH(o)), code: e.code ?? code, quellen: q, texte: Object.values(e.texte).join('\n'), alt: e.alt});
   p(!medien.fehler.length, `Fotos und Clips mit Rechtenachweis, keine KI-Bilder${liste(medien.fehler)}`); medien.hinweise.forEach((x) => hinweis(false, x));
-  p(imRegister(lies('THEMEN-REGISTER.md'), slug), 'Zeile in THEMEN-REGISTER.md (Tabelle „Register“)'); p(lies('reels/STIL-REGISTER.md').includes(slug) || new RegExp(slug.split('-')[0], 'i').test(lies('reels/STIL-REGISTER.md')), 'Zeile in reels/STIL-REGISTER.md');
+  p(imRegister(lies('THEMEN-REGISTER.md'), slug), 'Zeile in THEMEN-REGISTER.md (Tabelle „Register“)'); if (!lang) p(lies('reels/STIL-REGISTER.md').includes(slug) || new RegExp(slug.split('-')[0], 'i').test(lies('reels/STIL-REGISTER.md')), 'Zeile in reels/STIL-REGISTER.md');
   const cap = existsSync(join(o, 'export/caption.txt')) ? lies(join(o, 'export/caption.txt')) : '', tit = existsSync(join(o, 'export/titel.txt')) ? lies(join(o, 'export/titel.txt')).trim() : '';
-  p(cap.length > 80 && !/PLATZHALTER|\*\*|^#+ |^[•*-] /m.test(cap) && cap.length <= 2200 && /#\S/.test(cap), `caption.txt fertig zum Kopieren (ohne Markdown, ${cap.length}/2200 Zeichen, mit Hashtags)`);
+  p(cap.length > 80 && !/PLATZHALTER|\*\*|^#+ |^[•*-] /m.test(cap) && cap.length <= (lang ? 5000 : 2200) && (lang || /#\S/.test(cap)), `caption.txt fertig zum Kopieren (ohne Markdown, ${cap.length}/${lang ? 5000 : 2200} Zeichen${lang ? '' : ', mit Hashtags'})`);
   p(tit.length > 5 && tit.length <= 100 && !/PLATZHALTER|\*\*/.test(tit) && !tit.includes('\n'), `titel.txt eine Zeile, höchstens 100 Zeichen (${tit.length})`);
   if (existsSync(mp4)) {
     const s = JSON.parse(lauf('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], {still: true}).stdout), v = s.streams.find((x) => x.codec_type === 'video'), dauer = Number(s.format.duration);
-    p(v.width === 1080 && v.height === 1920 && v.r_frame_rate === '30/1', `1080×1920, 30 Bilder/s`); p(dauer <= 180, `Länge ${dauer.toFixed(1)} s (über 180 s ist es bei YouTube kein Short mehr)`); hinweis(dauer >= 25 && dauer <= 80, `Länge ${dauer.toFixed(1)} s liegt außerhalb der üblichen 25 bis 80 s. Trägt die Geschichte das?`);
+    p(v?.width === (lang ? 1920 : 1080) && v.height === (lang ? 1080 : 1920) && v.r_frame_rate === '30/1', `${lang ? '1920×1080' : '1080×1920'}, 30 Bilder/s`); if (!lang) p(dauer <= 180, `Länge ${dauer.toFixed(1)} s (über 180 s ist es bei YouTube kein Short mehr)`); hinweis(lang || (dauer >= 25 && dauer <= 80), `Länge ${dauer.toFixed(1)} s liegt außerhalb der üblichen 25 bis 80 s. Trägt die Geschichte das?`);
     const e = lauf('ffmpeg', ['-nostats', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], {still: true}).stderr, I = Number(/I:\s+(-?[\d.]+) LUFS/g.exec(e.slice(e.lastIndexOf('Summary')))?.[1]), T = Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(e.slice(e.lastIndexOf('Summary')))?.[1]);
     p(Math.abs(I + 16) <= 0.7 && T <= -1, `Lautheit ${I} LUFS, Spitze ${T} dB`);
     const b = lauf('ffmpeg', ['-nostats', '-i', mp4, '-vf', 'blackdetect=d=0.15:pix_th=0.05', '-an', '-f', 'null', '-'], {still: true}).stderr; p(!/black_start/.test(b), 'keine schwarzen Bilder');
     const spaeter = bildDateien.filter((x) => statSync(x).mtimeMs > statSync(mp4).mtimeMs); p(!spaeter.length, `MP4 ist neuer als der Code${spaeter.length ? ` (danach geändert: ${spaeter.map((x) => relative(REPO, x)).join(', ')})` : ''}`);
     lauf('zsh', ['scripts/kanal/pruefen.sh', mp4, join('out', slug, 'pruef')], {darf: true, still: true}); console.log(`Kontaktbögen zum Ansehen: out/${slug}/pruef/`);
     // Der Film selbst: Bildfehler, Ton, Abgleich mit der Aufnahme, Schrift, Rechte
-    const film = await nimmAb(o); p(!film.fehler && !film.befunde.some((b) => b.art === 'fehler'), 'Schlussprüfung am fertigen Film (Einzelheiten oben)'); console.log(`\n${abnahmeBericht(film)}`);
-  } else p(false, 'MP4 in export/');
-  p(existsSync(join(o, 'export/cover.png')), 'cover.png');
+    film = await nimmAb(o); p(film.status !== 'fehler', 'Schlussprüfung am fertigen Film (Einzelheiten oben)'); p(!film.ungeprueft?.length, `Alle Prüfungen sind gelaufen${film.ungeprueft?.length ? ` (${film.ungeprueft.length} nicht, siehe oben)` : ''}`); console.log(`\n${abnahmeBericht(film)}`);
+  } else p(false, `MP4 in export/ (${gefunden.fehler})`);
+  p(existsSync(join(o, 'export', COVER(o))), COVER(o));
   console.log(''); F.forEach(([ok, x]) => console.log(`${ok ? '✓' : '✗'} ${x}`)); const n = F.filter((x) => !x[0]).length;
   if (H.length) console.log(`\nHinweise (kein Stopp, aber lesen):\n${H.map((x) => `⚠ ${x}`).join('\n')}`);
-  wochenblick(o);
+  if (!lang) wochenblick(o);
   if (!e.alt && existsSync(mp4)) console.log(`\nSichtprüfung am Film: „Im Bild“-Zeiten in quellen.md eintragen, dann node scripts/kanal/fakten.mjs ${relative(REPO, o)} --sicht, ansehen, --gesehen "Name"`);
-  console.log(n ? `\n✗ ${n} offen` : '\n✓ Technisch fertig. Jetzt Kontaktbögen ansehen und den Short Arman zur Freigabe zeigen. Nicht veröffentlichen.'); process.exitCode = n ? 1 : 0;
+  // Der Name in export/ sagt, ob der Film fertig ist. Nur hier wird er freigegeben, und nur ohne jeden offenen Punkt
+  const frei = !n && film?.status === 'bestanden', gesperrt = basename(mp4).startsWith(SPERRE); if (frei && gesperrt) renameSync(mp4, join(o, 'export', `${slug}.mp4`));
+  console.log(n ? `\n✗ NICHT FERTIG: ${n} offen` : frei ? `\n✓ Technisch fertig: export/${slug}.mp4. Jetzt Kontaktbögen ansehen und den Film Arman zur Freigabe zeigen. Nicht veröffentlichen.` : `\n○ NICHT FREI: technisch ohne Fehler, aber Rechte offen:\n${film.offen.map((x) => `  ○ ${x}`).join('\n')}\nZeigen darf man den Film Arman, veröffentlichen nicht.`);
+  if (!frei && gesperrt) console.log(`Der Film heißt weiter ${basename(mp4)}.`); process.exitCode = n ? 1 : RUECKGABE[film.status];
 }
 function motive() { mkdirSync('docs/shorts', {recursive: true}); lauf('npx', ['remotion', 'still', 'src/index.ts', 'ShortsMotivkatalog', 'docs/shorts/motive.png', '--gl=angle', '--log=error']); console.log('✓ docs/shorts/motive.png'); }
 
@@ -199,8 +208,10 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   bau      <slug>                 legt Short.tsx frei an: echte Zeiten, Untertitel, Quelle, Ton, sonst nichts vorgegeben
            --ort kueche --zeit abend   stattdessen das klassische Design mit fertigem Ort (--ort eigen: klassisch, Hintergrund selbst)
   vorschau <slug>                 kleine Vorschau und Kontaktbögen
-  render   <slug>                 fertige MP4, Cover und Prüfung
-  pruefen  <slug>                 nur die Schlussprüfung
+  render   <slug>                 MP4, Cover und Prüfung. Heißt NOCH-NICHT-FREI_…, bis alles besteht
+  pruefen  <slug>                 nur die Schlussprüfung, gibt den fertigen Namen frei
+                                  render, pruefen und skript gehen auch mit Langvideos (youtube/<projekt>)
   motive                          Motiv-Katalog neu zeichnen`;
 const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
-if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) await mit[befehl](ordnerAus(rest[0])); else console.log(HILFE);
+const nurShort = (o) => istLang(o) && ['stimme', 'bau', 'vorschau'].includes(befehl) && ende(`${befehl} gibt es hier nur für Shorts. Langvideo: docs/LANGVIDEO-STIL.md, Ablauf. Danach render und pruefen`);
+if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) { const o = ordnerAus(rest[0]); nurShort(o); await mit[befehl](o); } else console.log(HILFE);

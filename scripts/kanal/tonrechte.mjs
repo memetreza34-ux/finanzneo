@@ -14,13 +14,13 @@ export const pruefeTonrechte = ({dateien, quellen = '', caption = '', verzeichni
   const fehler = [], hinweise = [], offen = [], eintraege = medienLesen(quellen), fremd = [];
   for (const d of dateien) {
     const p = join(wurzel, d), name = d.split('/').pop(), k = verzeichnis.klaenge.find((x) => x.datei === d);
-    if (/^(?:voiceover|vo)\b/.test(name)) continue;
+    if (name === 'voiceover.wav') continue; // Herkunft prüft abnahme.mjs über takes.json
     if (k) { if (existsSync(p) && hash(p) !== k.sha256) fehler.push(`${d} ist nicht mehr die eingetragene Datei. Herkunft prüfen und config/kanal-tonrechte.json anpassen`); else if (k.status !== 'geklaert') offen.push(`${d}: ${k.offen ?? 'Rechte offen'}`); continue; }
     if (eintraege.some((e) => d === e.datei || d.endsWith(`/${e.datei}`))) { fremd.push(d); continue; }
     if (name === verzeichnis.eigeneMusik.datei) { if (!/musik\.py|klangbaukasten|eigener Klangbaukasten/i.test(quellen)) hinweise.push(`${d}: Herkunft der Musik steht nicht in quellen.md. Selbst erzeugt? Dann „Musik: eigene Musik (musik.py)“ eintragen`); continue; }
     fehler.push(`${d}: kein Rechtenachweis. Eintrag „### M1 · ${d}“ unter „Medienrechte“ in quellen.md anlegen`);
   }
   if (fremd.length) { const m = pruefeMedien({dateien: fremd.map((d) => join(wurzel, d)), code: fremd.map((d) => `'${d}'`).join('\n'), quellen, texte: caption}); fehler.push(...m.fehler); hinweise.push(...m.hinweise); }
-  if (stimme) { if (verzeichnis.stimme.status !== 'geklaert') offen.push(`Stimme: ${verzeichnis.stimme.offen}`); if (caption && !/KI-?(?:erzeugt|Stimme|generiert)|Stimme:\s*KI/i.test(caption)) hinweise.push('Beschreibung sagt nicht, dass die Stimme KI-erzeugt ist'); }
+  if (stimme) { const s = verzeichnis.stimme; if (s.status !== 'geklaert' || !s.nachweis) offen.push(`Stimme: ${s.status === 'geklaert' ? 'steht auf „geklaert“, aber ohne „nachweis“ (Bedingungen mit Link und Datum oder Armans Entscheidung mit Datum)' : s.offen}`); if (caption && !/KI-?(?:erzeugt|Stimme|generiert)|Stimme:\s*KI/i.test(caption)) hinweise.push('Beschreibung sagt nicht, dass die Stimme KI-erzeugt ist'); }
   return {fehler, hinweise, offen};
 };

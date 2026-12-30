@@ -3,12 +3,27 @@
 Gilt für Shorts und Langvideos. Stand 30.12.2026 (Phase 19, externe Prüfung steht aus).
 
 ```bash
-node scripts/kanal/abnahme.mjs <ordner oder video.mp4>
+node scripts/kanal/short.mjs render <slug oder youtube/projekt>
 ```
 
-Bei Shorts läuft sie in `short.mjs pruefen` und `render` mit. Bei Langvideos nach dem Rendern von Hand starten.
+`render` und `pruefen` gelten für Shorts und Langvideos. Die Schlussprüfung läuft darin automatisch mit, dazu Fakten, Bildrechte, Texte und Register.
 
-## Vier Arten von Ergebnissen
+## Wann ein Film fertig ist
+
+Ein neuer Film heißt in `export/` zuerst `NOCH-NICHT-FREI_<slug>.mp4`. Erst wenn nichts mehr offen ist, benennt `short.mjs pruefen` ihn in `<slug>.mp4` um. Nie von Hand umbenennen. Danach entscheidet Arman.
+
+| Ergebnis | Rückgabe | Bedeutung |
+|---|---|---|
+| ✓ Technisch fertig | 0 | alles geprüft, kein Fehler, Rechte geklärt |
+| ✗ Nicht fertig | 1 | Fehler gefunden, oder eine Prüfung ist nicht gelaufen |
+| – Nicht abgenommen | 2 | nur bei `abnahme.mjs`: etwas wurde nicht geprüft, zum Beispiel ohne Texterkennung |
+| ○ Nicht frei | 3 | technisch in Ordnung, aber Rechte offen. Zeigen ja, veröffentlichen nein |
+
+`node scripts/kanal/abnahme.mjs <ordner oder video.mp4>` misst nur den Film. Eine einzelne MP4 kann dort nie bestehen, weil Skript, Stimme und Rechte fehlen.
+
+**Rechte der Stimme:** Sie stehen in `config/kanal-tonrechte.json` auf „offen“ und sperren deshalb jeden neuen Film. Geklärt gelten sie erst mit `status: "geklaert"` und einem `nachweis` (gelesene Bedingungen mit Link und Datum oder Armans Entscheidung mit Datum). Das trägt nur ein Agent ein, dem Arman es gesagt hat.
+
+## Vier Arten von Meldungen
 
 | Zeichen | Bedeutung | Folge |
 |---|---|---|
@@ -27,13 +42,13 @@ Bei Shorts läuft sie in `short.mjs pruefen` und `render` mit. Bei Langvideos na
 | Bild, Schnitt | schwarze und leere Bilder, kurz aufblitzende fremde Bilder, Teile, die kurz verschwinden | fließende Fehler und falsche Motive nicht |
 | Bewegung | Stillstand ab 2 s, Ruckeln durch doppelte Bilder | gute Kameraführung ist nicht messbar |
 | Ton | Lautheit, Übersteuerung, einseitig, gegenphasig, Aussetzer, hartes Ende | natürlicher Klang nicht |
-| Synchronisation | findet die Sprachaufnahme im Film wieder, misst Versatz und Abstand zur Musik | braucht `voiceover.wav`. Ob die Aufnahme dem Skript folgt, prüft `stimme.py` |
+| Synchronisation | findet die Aufnahme im Film wieder, misst Versatz und Abstand zur Musik. Skript, Wortzeiten und Aufnahme müssen zusammengehören | eine Aufnahme mit fast gleichem Rhythmus fiele nicht auf |
 | Zahlen im Bild | liest sie aus dem Film, vergleicht mit Skript und Quellen | nur Hinweis. Eine belegte Zahl an der falschen Stelle fällt nicht auf |
 | Lesbarkeit | sehr kleine Schrift, Text am Rand, fehlende Untertitel | Überlagerungen und wenig Kontrast nicht |
 | Sprache, Titel, Cover | unbekannte Wörter, Zahlen in Titel und Cover ohne Gegenstück im Video | Grammatik und falsches Versprechen ohne Zahl nicht |
 | Rechte | Ton: `config/kanal-tonrechte.json` oder Eintrag in `quellen.md`. Bilder: `docs/FAKTEN.md` | ob ein Eintrag wahr ist, weiß das Werkzeug nicht |
 
-Texterkennung und Wörterbuch laufen nur auf dem Mac. Fehlen sie, steht das im Bericht unter „Hier nicht geprüft“.
+Texterkennung und Wörterbuch laufen nur auf dem Mac. Fehlen sie oder lesen sie nicht alle Bilder, gibt es keine Abnahme.
 
 ## Prüfung der Prüfung
 
