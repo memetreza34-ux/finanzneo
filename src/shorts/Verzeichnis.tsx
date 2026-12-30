@@ -21,6 +21,7 @@ import {Short as Gutschein3Jahre, Cover as Gutschein3JahreCover, FRAMES as Gutsc
 import {Short as WiderrufOnline, Cover as WiderrufOnlineCover, FRAMES as WiderrufOnlineFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-06_widerruf-online/Short';
 import {Short as HomeofficePauschale, Cover as HomeofficePauschaleCover, FRAMES as HomeofficePauschaleFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale/Short';
 import {Short as Erbe, Cover as ErbeCover, FRAMES as ErbeFrames} from '../../reels/2026-12-28_bis_2027-01-03/reel-01_erbe/Short';
+import {Short as Flughafen, Cover as FlughafenCover, FRAMES as FlughafenFrames} from '../../reels/2026-12-28_bis_2027-01-03/reel-02_flughafen/Short';
 // </importe>
 
 type Eintrag = {id: string; video: React.FC; cover: React.FC; frames: number};
@@ -43,6 +44,7 @@ export const SHORTS: Eintrag[] = [
   {id: 'Short-widerruf-online', video: WiderrufOnline, cover: WiderrufOnlineCover, frames: WiderrufOnlineFrames},
   {id: 'Short-homeoffice-pauschale', video: HomeofficePauschale, cover: HomeofficePauschaleCover, frames: HomeofficePauschaleFrames},
   {id: 'Short-erbe', video: Erbe, cover: ErbeCover, frames: ErbeFrames},
+  {id: 'Short-flughafen', video: Flughafen, cover: FlughafenCover, frames: FlughafenFrames},
   // </liste>
 ];
 export const ShortsCompositions: React.FC = () => (

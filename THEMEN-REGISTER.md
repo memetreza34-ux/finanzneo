@@ -42,6 +42,7 @@
 | 26 | 2026-12-20 | Reel | Online bestellt: 14 Tage ab Erhalt (Widerruf erklären, Knopf „Vertrag widerrufen“) | Verbraucherrecht / Gesetz | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-06_widerruf-online |
 | 27 | 2026-12-20 | Reel | Homeoffice-Pauschale: 6 € pro Tag (max. 1.260 €, lohnt erst über 1.230 €) | Steuern | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale |
 | 28 | 2026-12-30 | Short | Das Erbe, das keiner will (T16) | Erbe / Gesetz | Neu | in Arbeit, Testfassung ohne Stimme von Arman freigegeben 30.12.2026, Stimme und Rechte offen | reels/2026-12-28_bis_2027-01-03/reel-01_erbe |
+| 29 | 2026-12-30 | Short | Flughafen ohne Läden (T06, Beispiel Fraport) | Unternehmen / Fremde Kasse | Neu | in Arbeit, Testfassung ohne Stimme, wartet auf Bewertung | reels/2026-12-28_bis_2027-01-03/reel-02_flughafen |
 
 ### Einordnung nach Themenwelten
 

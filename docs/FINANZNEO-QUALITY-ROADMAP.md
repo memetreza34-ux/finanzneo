@@ -598,7 +598,7 @@ Status: **TECHNISCH FREIGEGEBEN (30.12.2026).** Bericht und Produktionsplan: `do
 
 ## Phase 21: Erste Testproduktion
 
-Status: **Short 1 von 5: Testfassung ohne Stimme von Arman freigegeben (30.12.2026).** Fertig zur Veröffentlichung erst mit Stimme und geklärten Rechten. Protokoll: `reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`.
+Status: **Short 1 von 5: Testfassung ohne Stimme von Arman freigegeben (30.12.2026).** Fertig zur Veröffentlichung erst mit Stimme und geklärten Rechten. **Short 2 „Flughafen ohne Läden“ (T06): Testfassung ohne Stimme umgesetzt, Bewertung ausstehend**, Protokoll in `reels/2026-12-28_bis_2027-01-03/reel-02_flughafen/PROTOKOLL.md`. Protokoll: `reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`.
 
 - **Film:** „Das Erbe, das keiner will“ (T16), Bild, Musik, Geräusche, Untertitel, Titelbild und Texte fertig. Keine Stimme, weil die Rechte an der Stimmvorlage offen sind. Wortzeiten sind geschätzt.
 - **Nicht begonnen:** die übrigen vier Testvideos.
