@@ -9,7 +9,7 @@ import {anfang, kette, licht, lager, ohneTuer, rechnung, schluss, suche, Szenenb
 import {Ton} from './ton';
 
 // SHORT „Das Erbe, das keiner will“. Ein Hausflur als Bühne: Jeder Erbe ist eine Tür, die zufällt und danach unter Tapete verschwindet. Nur das Land hat keine.
-// Fakten: ./quellen.md · Zeiten: timing.json (ohne Stimme geschätzt, zeit-schaetzung.py) · Ton: ton.tsx, klang.py
+// Fakten: ./quellen.md · Zeiten: timing.json (echte Sprechzeiten, stimme.py) · Ton: ton.tsx, klang.py
 const {t, frames, ende} = zeiten(Z as Timing);
 export const FRAMES = frames;
 export const T: Zeitplan = {

@@ -44,3 +44,11 @@ Karls Wohnung rollt als Umzugsgut von Tür zu Tür, die Schulden hängen als rot
 - Die Einstellung mit dem NEIN-Zettel (rund 19 bis 22 s) steht verhältnismäßig ruhig.
 - Quellenzeilen sind klein. Lesbar in Originalgröße, auf dem Handy zu prüfen.
 - Der Fisch trägt den Humor allein. Ob das genügt, entscheidet erst die Fassung mit Stimme.
+
+## Nachtrag 30.12.2026: Fassung mit Stimme
+- Auf Armans Anweisung vom 30.12.2026 mit der bisherigen Kanalstimme eingesprochen (`stimme.py`, 3 bis 5 Takes je Abschnitt). **Die Rechte an der Vorlage sind weiter offen, die Veröffentlichungssperre bleibt unverändert.** Die Stimmdatei liegt nur auf der SSD, nicht im Git.
+- Die Stimme sprach etwa ein Viertel schneller als geschätzt. Sie wurde nicht gebremst; `../pausen.py` setzt Ruhe dort, wo das Bild Zeit braucht (`_stimme/pausen.json`).
+- Film jetzt 60,1 s, −16 LUFS, Stimme 17 dB über der Musik. Messwert außerhalb des Ziels: 75 % der Sätze enden mit gleichem Fall (Ziel höchstens 65 %), Betonung also etwas gleichförmig. Armans Freigabe („Passt so“) galt der Fassung ohne Stimme.
+- Endmischung per Spracherkennung gegen das Skript gelesen: Text vollständig verständlich. **Von keinem Menschen angehört.**
+- Die Fassung ohne Stimme liegt weiter auf der SSD.
+- Musik neu gerechnet: `klang.py public/reels/erbe 60.1 28.35 33.65`

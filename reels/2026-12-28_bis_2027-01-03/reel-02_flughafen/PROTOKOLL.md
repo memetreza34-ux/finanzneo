@@ -29,3 +29,11 @@ Ein Modellflughafen auf der Werkbank. „Wegnehmen“ passiert wörtlich: Läden
 - Quellenzeilen und die zweite Zeile auf der Buchseite sind am Handy klein.
 - Alle Zahlen stammen von Fraport selbst. Für eigene Geschäftszahlen üblich, eine unabhängige Quelle gibt es nicht.
 - Beide Shorts dieser Woche nutzen dieselbe Raumtechnik mit Tuschelinie. Welt, Farben und Ton sind verschieden, beim dritten sollte auch die Technik wechseln.
+
+## Nachtrag 30.12.2026: Fassung mit Stimme
+- Auf Armans Anweisung vom 30.12.2026 mit der bisherigen Kanalstimme eingesprochen (`stimme.py`, 3 bis 5 Takes je Abschnitt). **Die Rechte an der Vorlage sind weiter offen, die Veröffentlichungssperre bleibt unverändert.** Die Stimmdatei liegt nur auf der SSD, nicht im Git.
+- Die Stimme sprach etwa ein Viertel schneller als geschätzt. Sie wurde nicht gebremst; `../pausen.py` setzt Ruhe dort, wo das Bild Zeit braucht (`_stimme/pausen.json`).
+- Film jetzt 62,1 s, −16 LUFS, Stimme 15 dB über der Musik. Der letzte Abschnitt (0:55 bis 1:00) wurde automatisch zur Hörprüfung markiert.
+- Endmischung per Spracherkennung gegen das Skript gelesen: Text vollständig verständlich. **Von keinem Menschen angehört.**
+- Die Fassung ohne Stimme liegt weiter auf der SSD.
+- Musik neu gerechnet: `klang.py public/reels/flughafen 62.1 52.5 54.9`

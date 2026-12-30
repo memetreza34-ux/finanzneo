@@ -6,8 +6,8 @@ import {Feld, musikVerlauf} from '../../../src/v2/ton';
 import {GELD} from './szenen';
 
 // TON. Wartehallen-Musik wie im Duty-free. Sie bricht ab, sobald sich die Tür für niemanden öffnet, und kommt mit den Flugzeugen zurück.
-// STIMME erst auf true, wenn voiceover.wav da ist: Dann läuft die Musik leise unter der Sprache.
-export const STIMME = false;
+// STIMME: Musik läuft leise unter der Sprache. false = Fassung ohne Stimme.
+export const STIMME = true;
 const {t, ende} = zeiten(Z as Timing), M = STIMME ? {unter: 0.05, frei: 0.14} : {unter: 0.38, frei: 0.46}, V = STIMME ? 0.5 : 1;
 const laeden = t(1, 'läden'), park = t(1, 'parkhäuser'), buero = t(1, 'büros'), hebt = t(2, 'hebt'), buch = t(3), zahl = t(3, 'neunhundert'), ohne = t(4, 'läden'), fehlt = t(4, 'fehlt'), drei = t(6, 'drei'), koepfe = t(6, 'köpfe'), also = t(7), flieg = t(7, 'flugzeuge'), schranke = t(8, 'parkhaus') + 0.35, still = t(8, 'es') - 0.35, neun = t(9), gut = t(9, 'gut'), aber = t(9, 'aber') - 0.05, weg = t(9, 'wegwollen');
 const FELDER: Feld[] = [{von: 1.5, bis: still, ein: 0.5, aus: 0.05, ...M}, {von: neun - 0.3, bis: 999, ein: 0.3, ...M}];
@@ -25,6 +25,7 @@ const aus = (s: number) => lauf(s, ende + 0.7, ende + 1.6, 1, 0);
 export const Ton: React.FC = () => {
   const {fps} = useVideoConfig(), a = (n: string) => staticFile(`reels/flughafen/${n}.wav`), summ = (s: number) => lauf(s, t(8, 'laden') - 0.5, t(8, 'laden'), 0, 0.05) + lauf(s, still, still + 0.2, 0, 0.12) - lauf(s, neun - 0.35, neun - 0.2, 0, 0.17);
   return <>
+    {STIMME && <Audio src={a('voiceover')} />}
     <Audio src={a('musik')} volume={(f) => musikVerlauf(f / fps, STIMME ? Z.worte : [], FELDER) * aus(f / fps)} />
     <Audio src={a('summen')} loop volume={(f) => Math.max(0, summ(f / fps)) * V} />
     {KLAENGE.map(([n, ab, v, rate = 1], i) => <Sequence key={i} from={Math.max(0, Math.round(ab * fps))} layout="none"><Audio src={a(n)} volume={(f) => v * V * aus(Math.max(0, ab) + f / fps)} playbackRate={rate} /></Sequence>)}

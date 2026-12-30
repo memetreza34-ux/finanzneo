@@ -8,7 +8,7 @@ import {anfang, buecher, bueroWeg, gast, GELD, keiner, ladenWeg, parkWeg, regale
 import {Ton} from './ton';
 
 // SHORT „Flughafen ohne Läden“. Ein Modellflughafen auf der Werkbank: Teile werden herausgezogen und wieder eingesteckt.
-// Fakten: ./quellen.md · Zeiten: timing.json (ohne Stimme geschätzt, zeit-schaetzung.py) · Ton: ton.tsx, klang.py
+// Fakten: ./quellen.md · Zeiten: timing.json (echte Sprechzeiten, stimme.py) · Ton: ton.tsx, klang.py
 const {t, frames, ende} = zeiten(Z as Timing);
 export const FRAMES = frames;
 export const T: Zeitplan = {

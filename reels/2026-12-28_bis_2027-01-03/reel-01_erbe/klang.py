@@ -83,6 +83,6 @@ def bau(von, bis, versatz, voll):
         if sch % 2 and voll: lege(L, hf, a2, .035); lege(RR, hf, a2, .05)
         if sch in (0, 4): lege(L, schl, a2, .3); lege(RR, schl, a2, .3)
         i += 1; a = von + i * B / 2
-bau(1.2, 8.9, 0, False); bau(9.3, DUNKEL, 0, True); bau(LICHT, DAUER - 3.6, 4, True)
+bau(1.2, 6.9, 0, False); bau(7.3, DUNKEL, 0, True); bau(LICHT, DAUER - 3.6, 4, True)
 g = glocke(74, 2.4); lege(L, zupf(38, 1.4, .25), DAUER - 2.0, .7); lege(RR, zupf(38, 1.4, .25), DAUER - 2.0, .7); lege(L, g, DAUER - 2.0, .1); lege(RR, g, DAUER - 2.0, .13)
 m = np.stack([hall(L, .8, .16)[:int(DAUER * SR)], hall(RR, .8, .16)[:int(DAUER * SR)]], 1); schreib('musik', np.tanh(m * 1.1), .8); print('fertig', len(list(ziel.glob('*.wav'))))

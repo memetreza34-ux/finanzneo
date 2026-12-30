@@ -83,7 +83,7 @@ Gibt es keinen Verwandten, Ehe- oder Lebenspartner, erbt das Land des letzten Wo
 - Quelle: Q1, § 1936
 - Gilt: Deutschland, in Kraft, Stand 22.12.2026
 - Grenze: gilt für die gesetzliche Erbfolge; ein Testament geht vor
-- Im Bild: 39,0–44,0 s
+- Im Bild: 32,7–36,1 s
 
 ### A2 · Gesetz · geprüft
 Der Staat kann als gesetzlicher Erbe nicht ausschlagen.
@@ -92,7 +92,7 @@ Der Staat kann als gesetzlicher Erbe nicht ausschlagen.
 - Zitat: Der Fiskus kann die ihm als gesetzlichem Erben angefallene Erbschaft nicht ausschlagen
 - Gilt: Deutschland, in Kraft, Stand 22.12.2026
 - Grenze: nur als gesetzlicher Erbe, nicht wenn er im Testament steht
-- Im Bild: 44,6–48,5 s
+- Im Bild: 36,4–40,0 s
 
 ### A3 · Gesetz · geprüft
 Andere Erben haben für die Ausschlagung sechs Wochen, danach gilt das Erbe als angenommen.
@@ -101,19 +101,19 @@ Andere Erben haben für die Ausschlagung sechs Wochen, danach gilt das Erbe als 
 - Zitat: nur binnen sechs Wochen
 - Gilt: Deutschland, in Kraft, Stand 22.12.2026
 - Grenze: ab Kenntnis; mit Auslandsbezug sechs Monate (Abs. 3). Kein Rechtsrat
-- Im Bild: 16,0–19,1 s
+- Im Bild: 12,8–16,2 s
 
 ### A4 · Gesetz · geprüft
 Wer ausschlägt, zählt rechtlich so, als hätte er nicht gelebt. Dann ist der Nächste dran.
 - Quelle: Q4, § 1953 Abs. 1 und 2
 - Gilt: Deutschland, in Kraft, Stand 22.12.2026
-- Im Bild: 19,7–32,6 s
+- Im Bild: 16,5–27,8 s
 
 ### A5 · Gesetz · geprüft
 Bevor der Staat als Erbe gilt, sucht das Nachlassgericht nach anderen Erben und stellt fest, dass es keine gibt.
 - Quelle: Q5, § 1964 Abs. 1
 - Gilt: Deutschland, in Kraft, Stand 22.12.2026
-- Im Bild: 33,8–38,2 s
+- Im Bild: 28,7–32,1 s
 
 ### A7 · Aktuell · geprüft
 So oft wurde Baden-Württemberg zum Erben.
@@ -123,20 +123,20 @@ So oft wurde Baden-Württemberg zum Erben.
 - Skript: zweitausendfünfundzwanzig tausendachtzig Mal zum Erben geworden
 - Grenze: alle Erbfälle des Landes, der Grund im Einzelfall steht dort nicht
 - Gilt: Baden-Württemberg, 2025
-- Im Bild: 49,3–55,1 s
+- Im Bild: 40,5–45,4 s
 
 ### A11 · Gesetz · geprüft
 Das Erbe geht von selbst über, man muss dafür nichts unterschreiben. Ausschlagen bleibt möglich.
 - Quelle: Q2, § 1942 Abs. 1
 - Skript: automatisch an seine Tochter
 - Gilt: Deutschland, in Kraft, Stand 23.12.2026
-- Im Bild: 10,2–15,4 s
+- Im Bild: 7,9–12,5 s
 
 ### A12 · Gesetz · geprüft
 Ausgeschlagen wird beim Nachlassgericht oder mit öffentlich beglaubigter Erklärung. Ein einfacher Brief reicht nicht.
 - Quelle: Q10, § 1945 Abs. 1
 - Gilt: Deutschland, in Kraft, Stand 23.12.2026
-- Im Bild: 16,0–19,1 s
+- Im Bild: 12,8–16,2 s
 
 ### A13 · Gesetz · geprüft
 Fällt ein Kind weg, rücken dessen Kinder nach. Gibt es keine Nachkommen, sind die Eltern dran, danach Geschwister sowie Nichten und Neffen.
@@ -151,7 +151,7 @@ Erbt der Staat, weil sonst niemand da ist, haftet er in aller Regel nur mit dem 
 - Gegenquelle: Q13, erster Absatz; Q9, § 780 Abs. 2; Q6, Absatz zur Zwangserbschaft
 - Gilt: Deutschland, seit 2018
 - Grenze: Der Fall betraf Hausgeld einer Eigentumswohnung. Nutzt das Land die Wohnung für eigene Zwecke, kann es anders sein
-- Im Bild: 55,9–66,6 s
+- Im Bild: 45,9–55,7 s
 
 ## Medienrechte
 

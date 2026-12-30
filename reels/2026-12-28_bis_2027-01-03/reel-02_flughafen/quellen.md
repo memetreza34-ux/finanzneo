@@ -27,7 +27,7 @@ Bereinigtes EBIT des Segments Retail & Real Estate (Läden, Parken, Mieten in Fr
 - Quelle: Q1, S. 94, Zeile Adjusted EBIT
 - Gilt: Fraport-Konzern, Geschäftsjahr 2025
 - Grenze: nur Frankfurt; der Vorsprung vor Aviation ist 2025 klein
-- Im Bild: 28,3–35,2 s
+- Im Bild: 24,7–31,1 s
 
 ### A10 · Tatsache · geprüft
 Netto-Ladenerlös je Fluggast in Frankfurt, 6 Cent weniger als 2024.
@@ -36,7 +36,7 @@ Netto-Ladenerlös je Fluggast in Frankfurt, 6 Cent weniger als 2024.
 - Zitat: (englisch) 3 euro and 29 cents
 - Gilt: Flughafen Frankfurt, Geschäftsjahr 2025
 - Grenze: was bei Fraport ankommt, nicht was Reisende ausgeben
-- Im Bild: 41,7–44,4 s
+- Im Bild: 31,7–40,7 s
 
 ### A13 · Tatsache · geprüft
 Bereinigtes EBIT des ganzen Konzerns.
@@ -47,7 +47,7 @@ Bereinigtes EBIT des ganzen Konzerns.
 - Gilt: Fraport-Konzern, Geschäftsjahr 2025
 - Skript: neunhundertvierunddreißig Millionen Euro übrig
 - Grenze: Summe der vier Segmente aus A1 bis A4, gerundet. Bereinigt, vor Zinsen und Steuern
-- Im Bild: 21,1–30,4 s
+- Im Bild: 15,8–24,4 s
 
 ### A14 · Rechnung · geprüft
 Anteil von Läden, Parken und Mieten am Betriebsergebnis des Konzerns.
@@ -56,7 +56,7 @@ Anteil von Läden, Parken und Mieten am Betriebsergebnis des Konzerns.
 - Rechnung: anteil(A2, A13)
 - Skript: Kernaussage; fehlt davon fast ein Drittel
 - Grenze: Der Versuch ist eine Rechnung, keine Vorhersage. Ohne Läden änderten sich auch Kosten und Entgelte
-- Im Bild: 33,2–35,1 s
+- Im Bild: 24,7–31,1 s
 
 ## Medienrechte
 
