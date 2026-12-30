@@ -63,3 +63,9 @@ test('Unfertiges Gerüst fällt in der Prüfung durch, beide Arten', async () =>
   const {pruefeSzene} = await import('../scripts/kanal/szenen.mjs');
   for (const code of [baue('frei'), baue('kueche', 'abend')]) assert.match(pruefeSzene({code, quellen: ''}).fehler.join('\n'), /PLATZHALTER/);
 });
+
+test('Cover im Gerüst: Text liegt im Instagram-Ausschnitt, keine vorgegebene Linie', () => {
+  const cover = baue('eigen').split('export const Cover')[1];
+  assert.ok(Number(/top: (\d+)/.exec(cover)?.[1]) > 240);
+  assert.doesNotMatch(cover, /<path/);
+});

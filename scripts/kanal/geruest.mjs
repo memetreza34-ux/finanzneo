@@ -95,8 +95,8 @@ ${szenen}
 export const Cover: React.FC = () => (
   <AbsoluteFill style={{background: FARBE.nacht}}>
     ${eigen ? '<Grund s={3} art="leer" />' : `<Welt s={3} ort="${ort}" zeit="${zeit}" />`}
-    <svg width={1080} height={1920} style={{position: 'absolute'}}>{/* PLATZHALTER Cover-Motiv */}<path d={\`M0 \${BODEN}H1080\`} stroke={FARBE.neon} strokeWidth={11} /></svg>
-    <div style={{position: 'absolute', left: 70, right: 40, top: 240, fontFamily: 'Inter', fontWeight: 900, fontSize: 122, lineHeight: 1.06, letterSpacing: '-0.045em', color: FARBE.weiss}}>PLATZHALTER</div>
+    <svg width={1080} height={1920} style={{position: 'absolute'}}>{/* PLATZHALTER Cover-Motiv: groß, darf den ganzen Rahmen füllen, Ort und Aufbau frei. Instagram zeigt im Profil nur y 240 bis 1680 */}</svg>
+    <div style={{position: 'absolute', left: 70, right: 40, top: 300, fontFamily: 'Inter', fontWeight: 900, fontSize: 122, lineHeight: 1.06, letterSpacing: '-0.045em', color: FARBE.weiss}}>PLATZHALTER</div>
   </AbsoluteFill>
 );
 `;
