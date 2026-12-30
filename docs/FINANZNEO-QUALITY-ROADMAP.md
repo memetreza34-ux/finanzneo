@@ -598,7 +598,7 @@ Status: **TECHNISCH FREIGEGEBEN (30.12.2026).** Bericht und Produktionsplan: `do
 
 ## Phase 21: Erste Testproduktion
 
-Status: **Short 1 von 5 UMGESETZT – BEWERTUNG AUSSTEHEND.** Protokoll: `reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`.
+Status: **Short 1 von 5: Testfassung ohne Stimme von Arman freigegeben (30.12.2026).** Fertig zur Veröffentlichung erst mit Stimme und geklärten Rechten. Protokoll: `reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`.
 
 - **Film:** „Das Erbe, das keiner will“ (T16), Bild, Musik, Geräusche, Untertitel, Titelbild und Texte fertig. Keine Stimme, weil die Rechte an der Stimmvorlage offen sind. Wortzeiten sind geschätzt.
 - **Nicht begonnen:** die übrigen vier Testvideos.
@@ -635,5 +635,5 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 18 | Vermeidung von Wiederholungen: **ABGENOMMEN – Hinweise, keine kreative Sperre** (`docs/FINANZNEO-VIELFALT-PHASE-18.md`) | Wochenvergleich über mehrere Wochen vorhanden; Handlung, Licht und Perspektive beurteilt ein Mensch an der Bildtafel | `scripts/kanal/skript_woche.py`, `welt_woche.py` |
 | 19 | Qualitätskontrolle: **ABGENOMMEN (30.12.2026)** (`docs/QUALITAETSKONTROLLE.md`) | CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung: **TECHNISCH FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`) | Stimmrechte offen, Produktionsordner veraltet | alle |
-| 21 | Erste gemeinsame Testproduktion: Short 1 „Das Erbe, das keiner will“ als Fassung ohne Stimme **UMGESETZT – BEWERTUNG AUSSTEHEND** (`reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`), die anderen vier erst danach | Stimmrechte offen | – |
+| 21 | Erste gemeinsame Testproduktion: Short 1 „Das Erbe, das keiner will“ als Fassung ohne Stimme **VON ARMAN FREIGEGEBEN (30.12.2026)**, Stimme offen (`reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`), die anderen vier erst danach | Stimmrechte offen | – |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

@@ -2,6 +2,8 @@
 
 Stand 30.12.2026. **Testfassung ohne Stimme.** Nicht veröffentlichen.
 
+Arman am 30.12.2026 zur Testfassung: „Passt so“. Das gilt für Bild, Titelbild und Texte in dieser Fassung. Es ersetzt weder die Sichtprüfung der Quellen noch die Hörprüfung oder die Stimmrechte.
+
 ## Ergebnis
 - Film: `export/NOCH-NICHT-FREI_erbe.mp4`, 71,3 s, 1080×1920, 30 Bilder/s, −16,1 LUFS (nur auf der SSD, nicht im Git)
 - Titelbild `export/cover.png`, Titel `export/titel.txt`, Beschreibung `export/caption.txt`, Belege `quellen.md`
