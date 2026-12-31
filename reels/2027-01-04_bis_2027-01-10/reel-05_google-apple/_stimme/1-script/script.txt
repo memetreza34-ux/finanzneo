@@ -1,0 +1,22 @@
+# Warum Google zwanzig Milliarden an Apple zahlt
+# Thema: Google / Suche
+# Faden: Warum zahlt Google zwanzig Milliarden Dollar an Apple? Damit Google auf dem iPhone voreingestellt ist, denn viele Leute lassen das so.
+# Kernaussage: Google zahlte Apple 2022 laut Gerichtsunterlagen 20 Milliarden Dollar, damit Google in Safari die voreingestellte Suche ist; verboten sind diese Zahlungen bisher nicht.
+# Kette: 20 Milliarden für eine Einstellung → weil jede Suche Werbung bringen kann → und weil viele nie umstellen → zum Beispiel Bing auf Edge → deshalb hielt ein Gericht das für unfair, aber zahlen darf Google weiter
+# Einstiege: A Betrag gegen Handgriff (gewählt) · B „Wer hat eigentlich entschieden, dass du mit Google suchst?“ · C „Googles vielleicht teuerste Rechnung kommt von Apple.“
+
+Google hat Apple in einem einzigen Jahr zwanzig Milliarden Dollar bezahlt. Und zwar für eine Einstellung, die du auf dem iPhone in ein paar Sekunden selbst ändern kannst.
+
+Es geht um die Suche. Wenn du im iPhone den Browser Safari öffnest und oben etwas eintippst, sucht er mit Google.
+Ausgesucht hast du das wahrscheinlich nie. Es war schon so eingestellt, als du das Handy ausgepackt hast.
+
+Die zwanzig Milliarden stehen in Gerichtsunterlagen und gelten für das Jahr zweitausendzweiundzwanzig. Auf den Tag gerechnet sind das fast fünfundfünfzig Millionen Dollar.
+Lohnen kann sich das, weil Google an der Werbung neben den Suchergebnissen verdient. Je mehr Leute dort suchen, desto mehr kommt zusammen.
+
+Umstellen könnte das jeder. Trotzdem bleibt offenbar oft das, was schon da ist, und das sieht man bei Microsoft.
+Auf Windows-Rechnern laufen insgesamt ungefähr achtzig Prozent der Suchen über Google. Im Browser Edge ist dagegen Bing voreingestellt, die Suche von Microsoft, und dort sind es achtzig Prozent für Bing.
+
+Ein Gericht in den USA hat entschieden, dass Google mit solchen Verträgen seine Macht unerlaubt geschützt hat.
+Andere Suchmaschinen ausschließen dürfen solche Verträge seitdem nicht mehr. Zahlen darf Google weiterhin, und über das Urteil wird noch gestritten.
+
+Google bezahlt Apple dafür, dass es auf dem iPhone von Anfang an da ist, denn viele ändern danach nichts mehr. Schau mal nach, was bei dir eingestellt ist. Wenn du mit Google zufrieden bist, lass es einfach so.

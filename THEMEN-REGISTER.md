@@ -43,6 +43,13 @@
 | 27 | 2026-12-20 | Reel | Homeoffice-Pauschale: 6 € pro Tag (max. 1.260 €, lohnt erst über 1.230 €) | Steuern | Neu | fertig, wartet auf Freigabe | reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale |
 | 28 | 2026-12-30 | Short | Das Erbe, das keiner will (T16) | Erbe / Gesetz | Neu | in Arbeit, Fassung ohne Stimme von Arman freigegeben 30.12.2026, seitdem mit Stimme, Hörurteil und Stimmrechte offen | reels/2026-12-28_bis_2027-01-03/reel-01_erbe |
 | 29 | 2026-12-30 | Short | Flughafen ohne Läden (T06, Beispiel Fraport) | Unternehmen / Fremde Kasse | Neu | in Arbeit, Testfassung mit Stimme, wartet auf Bewertung, Stimmrechte offen | reels/2026-12-28_bis_2027-01-03/reel-02_flughafen |
+| 30 | 2026-12-31 | Short | Als VW kurz die wertvollste Firma der Welt war (Leerverkäufer 2008) | Börse / Geschichte | Neu | in Arbeit, Skript wartet auf Abnahme | reels/2027-01-04_bis_2027-01-10/reel-01_vw-aktie-2008 |
+| 31 | 2026-12-31 | Short | Gehaltserhöhung: Bleibt am Ende weniger übrig? (Steuersatz nur über der Grenze) | Steuern / Gehalt | Neu | in Arbeit, Skript wartet auf Abnahme | reels/2027-01-04_bis_2027-01-10/reel-02_gehaltserhoehung |
+| 32 | 2026-12-31 | Short | Sechs Richtige und trotzdem kein Millionär (222 Gewinner, 1988) | Lotto / Zufall | Neu | in Arbeit, Skript wartet auf Abnahme | reels/2027-01-04_bis_2027-01-10/reel-03_lotto-teilen |
+| 33 | 2026-12-31 | Short | Pfandhaus: Kredit ohne Gehaltsnachweis (T14) | Kredit / Gesetz | Neu | in Arbeit, Skript wartet auf Abnahme | reels/2027-01-04_bis_2027-01-10/reel-04_pfandhaus |
+| 34 | 2026-12-31 | Short | Warum Google zwanzig Milliarden an Apple zahlt (T10) | Unternehmen / Voreinstellung | Neu | in Arbeit, Skript wartet auf Abnahme | reels/2027-01-04_bis_2027-01-10/reel-05_google-apple |
+| 35 | 2026-12-31 | Short | Geldscheine verbrannt? Wirf die Asche nicht weg | Bargeld / Alltag | Neu | in Arbeit, Skript wartet auf Abnahme | reels/2027-01-04_bis_2027-01-10/reel-06_geld-verbrannt |
+| 36 | 2026-12-31 | Short | Wo ist dein Rentenbeitrag gerade? (Umlage) | Rente / Staat | Neu | in Arbeit, Skript wartet auf Abnahme | reels/2027-01-04_bis_2027-01-10/reel-07_rentenbeitrag |
 
 ### Einordnung nach Themenwelten
 
@@ -50,12 +57,12 @@ Nur zur Übersicht. Jede neue Registerzeile bekommt hier ihre Nummer.
 
 | Welt | Nummern |
 |---|---|
-| 1 Kaufen und Konsum | 1, 13 |
-| 2 Firmen und Geschäftsmodelle | – |
-| 3 Bank, Kredit und Alltagsgeld | 2, 5, 6, 9, 12, 15, 22 |
-| 4 Regeln, Rechte und Staat | 4, 7, 11, 14, 16, 17, 18, 23, 25, 26, 27 |
+| 1 Kaufen und Konsum | 1, 13, 32 |
+| 2 Firmen und Geschäftsmodelle | 34 |
+| 3 Bank, Kredit und Alltagsgeld | 2, 5, 6, 9, 12, 15, 22, 33, 35 |
+| 4 Regeln, Rechte und Staat | 4, 7, 11, 14, 16, 17, 18, 23, 25, 26, 27, 31, 36 |
 | 5 Wirtschaft und Preise | 8, 10, 21 |
-| 6 Anlegen und Vermögen | 3, 19, 24 |
+| 6 Anlegen und Vermögen | 3, 19, 24, 30 |
 
 ## Themen finden und prüfen
 
@@ -150,7 +157,7 @@ Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status:
 | T07 | Eine Fabrik, zwei Marken | Steckt im billigen Produkt dasselbe wie im teuren? | Wer fremde Verpackungen füllt, lastet die eigenen Maschinen aus | Ein Fließband teilt sich, gleiche Ware bekommt zwei Kleider; ein zweites Band zeigt den Unterschied | Short | hoch | Herstellerangaben, Warentests, Geschäftsberichte | Idee |
 | T08 | Der Burger und das Grundstück | Verdient eine Fast-Food-Kette an Burgern oder an Miete? | Die Zentrale kann Vermieterin ihrer eigenen Filialen sein | Die Filiale wird angehoben, darunter liegt der Mietvertrag | Langvideo | mittel | Börsenpflichtbericht, Firmengeschichte | Idee |
 | T09 | Wer versichert die Versicherung? | Wer zahlt, wenn ein Sturm für eine Versicherung zu groß ist? | Ein Risiko wird weiterverkauft, bis es klein genug ist | Schirm unter Schirm unter Schirm, der Regen verteilt sich | Langvideo | mittel | Geschäftsberichte, Aufsicht, Schadenstatistik | Idee |
-| T10 | Milliarden für eine Voreinstellung | Warum bezahlt ein Suchdienst einen Handyhersteller? | Verkauft wird deine Bequemlichkeit | Ein Schalter im Handy, an dem ein Geldrohr hängt; niemand legt ihn um | Short | mittel | Gerichtsurteil, Prozessunterlagen, Pflichtberichte | Idee |
+| T10 | Milliarden für eine Voreinstellung | Warum bezahlt ein Suchdienst einen Handyhersteller? | Verkauft wird deine Bequemlichkeit | Ein Schalter im Handy, an dem ein Geldrohr hängt; niemand legt ihn um | Short | mittel | Gerichtsurteil, Prozessunterlagen, Pflichtberichte | in Produktion (Nr. 34) |
 | T32 | Dieselbe Maschine (FlowTex) | Warum konnten sie nicht aufhören? | Jede erfundene Maschine braucht eine Rate, und die Rate braucht die nächste Maschine | Ein Bohrgerät mit Schramme taucht an drei Orten mit drei Nummern auf | Langvideo | hoch | Fachaufsatz, Gerichtsurteile, Zeitungsarchiv | vorrecherchiert |
 | T33 | Was, wenn alle kommen? | Warum verkauft ein Fitnessstudio mehr Verträge, als Leute hineinpassen? | Du führst das Studio: Der Preis geht nur auf, weil nicht alle gleichzeitig trainieren (anders als Nr. 16: dort die Kündigung) | Ein Studio im Schnitt, die Tür geht auf und hört nicht auf | Langvideo | mittel | Branchenverband, Studie, eigene Rechnung | Idee |
 
@@ -161,7 +168,7 @@ Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status:
 | T11 | Ein Euro geht ins Café | Was kommt beim Café an, wenn du mit Karte zahlst? | Beide Zahlungsarten kosten, nur an anderer Stelle | Zwei Wege vom Tisch zur Kasse: die Karte durch Tore, das Bargeld durch Hände und Tresor | Short | mittel | EU-Verordnung, Bundesbank-Studie | Idee |
 | T12 | Dein Kredit war vorher nicht da | Wessen Geld verleiht die Bank? | Die Gutschrift entsteht mit der Buchung, und die Tilgung löscht sie wieder | Ein leeres Buch: links und rechts erscheint gleichzeitig dieselbe Zahl; beim Tilgen werden beide ausradiert | Langvideo | mittel | Zentralbank, Wissenschaft | vorrecherchiert |
 | T13 | Der falsche Bankmitarbeiter | Wer trägt den Schaden, wenn du selbst freigegeben hast? | Entscheidend ist der eine Moment der Freigabe | Zeitlupe eines Anrufs, eine Weiche liegt unter dem Daumen | Langvideo | hoch | Gesetz, Urteile, Verbraucherzentrale | Idee |
-| T14 | Der Kredit, der dich nicht kennt | Warum fragt das Pfandhaus nicht nach deinem Gehalt? | Nicht du haftest, sondern deine Uhr | Die Uhr sitzt auf dem Stuhl des Kreditnehmers, du stehst in der Tür | Short | niedrig | Verordnung, Verbraucherzentrale, Verband | vorrecherchiert |
+| T14 | Der Kredit, der dich nicht kennt | Warum fragt das Pfandhaus nicht nach deinem Gehalt? | Nicht du haftest, sondern deine Uhr | Die Uhr sitzt auf dem Stuhl des Kreditnehmers, du stehst in der Tür | Short | niedrig | Verordnung, Verbraucherzentrale, Verband | in Produktion (Nr. 33) |
 | T15 | Du gibst deinem Chef Kredit | Warum kommt das Gehalt erst am Monatsende? | Du leistest vor, und bei einer Pleite zählt genau das | Arbeitstage stapeln sich im Büro als Schuldscheine, am Zahltag löst sich der Stapel auf | Short | mittel | Gesetz, Arbeitsagentur, Geschichte der Lohnzahlung | Idee |
 
 ### 4 Regeln, Rechte und Staat
