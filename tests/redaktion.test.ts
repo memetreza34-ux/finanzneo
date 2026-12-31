@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 // @ts-expect-error reines JavaScript-Modul ohne Typen
-import {lies, probelesen, pruefe, saetze, schreibe, textstand, FRAGEN} from '../scripts/kanal/redaktion.mjs';
+import {fachlesen, lies, probelesen, pruefe, saetze, schreibe, textstand, FRAGEN} from '../scripts/kanal/redaktion.mjs';
 
 const TEXT = `# Thema: Kredit
 # Faden: Woher kommt das Geld? Es entsteht neu.
@@ -84,4 +84,11 @@ test('Kommando: prüfen schreibt nichts, Freigabe braucht Namen und fertige Reda
 test('beide Wege zur Stimme fragen die Redaktion', () => {
   assert.match(readFileSync('scripts/kanal/stimme.py', 'utf8'), /redaktion\.mjs'\), str\(projekt\), '--pruefen'/);
   assert.match(readFileSync('scripts/kanal/short.mjs', 'utf8'), /redaktion\(o, \['--pruefen'\]\)/);
+});
+
+test('Phase 21B: fachlich liest jemand anderes, und ohne diesen Eintrag bleibt es gesperrt', () => {
+  const t = fachlesen(TEXT);
+  assert.doesNotMatch(t, /Faden|# Thema/); assert.match(t, /Es entsteht in diesem Moment neu/); assert.match(t, /Frist auch auf anderem Weg/); assert.match(t, /Veröffentlichungstag/);
+  const ohne = frei(fuelle(schreibe(TEXT))).replace('Eintrag fach', '…');
+  assert.match(pruefe(TEXT, ohne).fehler.join('\n'), /Frage offen: Fachlich geprüft/);
 });

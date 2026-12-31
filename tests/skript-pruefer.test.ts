@@ -206,3 +206,21 @@ test('Phase 21A: natürliche Sprache wird nicht mehr bestraft, stumme Fragen fal
   const stumm = pruefe(`${k('Dispozins', faden)}Karl geht abends noch schnell zum Automaten. ${rest} Jetzt kommt der Haken: Das läuft weiter.`).aus;
   assert.match(stumm, /✗ Thema genannt/); assert.match(stumm, /⚠ Frage aus dem Faden/); assert.match(stumm, /⚠ kein Satz, der nur den nächsten ankündigt \(jetzt kommt der haken\)/);
 });
+
+test('Phase 21B: gleiche Denkform fällt auf, auch wenn kein Satz gleich ist', () => {
+  const d = mkdtempSync(join(tmpdir(), 'form-'));
+  try {
+    const datei = (n: string, t: string) => { const p = join(d, `${n}.txt`); writeFileSync(p, `# Thema: ${n}\n# Kernaussage: Beispiel ${n}\n\n${t}\n`); return p; };
+    const gleich = [
+      datei('a', 'Dein Sparbuch gilt als sicher. Trotzdem wird das Geld darauf weniger wert. Die Preise steigen schneller. Sicher ist also nur die Zahl.'),
+      datei('b', 'Die Miete steht im Vertrag. Der Vermieter will aber mehr. Dafür braucht er einen Grund. Du kannst also nachfragen.'),
+      datei('c', 'Ein Handy kostet null Euro. Dabei zahlst du zwei Jahre lang. Der Preis steckt im Tarif. Rechne also beides zusammen.'),
+      datei('d', 'Gold bringt keine Zinsen. Viele kaufen es dennoch. Sie hoffen auf einen höheren Preis. Es bleibt also eine Wette.')];
+    const lauf = (p: string[]) => spawnSync('python3', ['scripts/kanal/skript_woche.py', ...p], {encoding: 'utf8'});
+    const r = lauf(gleich);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /⚠ Widerspruch am Anfang.*: 4 von 4/); assert.match(r.stdout, /⚠ Fazit mit „also“ am Schluss: 4 von 4/);
+    const bunt = lauf([...gleich.slice(0, 2), datei('e', 'Im Jahr 1902 kam eine neue Steuer. Sie sollte Schiffe bezahlen. Heute zahlst du sie noch.'), datei('f', 'Wie viel kostet ein Umzug? Rechne mit zwei Mieten. Danach wird es ruhiger.')]);
+    assert.doesNotMatch(bunt.stdout, /⚠ (Widerspruch|Fazit)/, 'zwei von vier sind keine Masche');
+  } finally { rmSync(d, {recursive: true, force: true}); }
+});

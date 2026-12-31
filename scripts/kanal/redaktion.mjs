@@ -2,6 +2,7 @@
 // Redaktion vor der Stimme (Phase 21A, 31.12.2026). Ablauf: docs/FINANZNEO-SKRIPT-UND-STIMME.md, „Redaktion“.
 //   node scripts/kanal/redaktion.mjs <ordner>                 legt redaktion.md an oder gleicht sie mit dem Text ab, dann prüfen
 //   node scripts/kanal/redaktion.mjs <ordner> --probelesen    Text und Fragen für jemanden, der den Auftrag nicht kennt
+//   node scripts/kanal/redaktion.mjs <ordner> --fachlesen     Text und Fragen für eine fachliche Prüfung durch jemand anderen
 //   node scripts/kanal/redaktion.mjs <ordner> --pruefen       nur prüfen (nutzt stimme.py), schreibt nichts
 //   node scripts/kanal/redaktion.mjs <ordner> --freigabe "Name"   nur, wenn dieser Mensch den Text gelesen und Ja gesagt hat
 // Geprüft wird, ob gelesen wurde. Ob der Text gut ist, kann kein Programm sagen, deshalb gibt es hier keine Note.
@@ -16,6 +17,7 @@ export const FRAGEN = {
   offen: 'Was will man jetzt wissen, oder warum betrifft es einen?',
   antwort: 'Wo steht die Antwort darauf? (wörtlich aus dem Text)',
   behalten: 'Was kann der Zuschauer danach jemandem erzählen? (ein Satz)',
+  fach: 'Fachlich geprüft von (nicht vom Autor), und was wurde berichtigt?',
   schwach: 'Schwächste Stelle der vorigen Fassung (wörtlich)',
   geaendert: 'Was wurde deshalb geändert?',
 };
@@ -114,6 +116,22 @@ ${teile(script).join('\n\n')}
 `;
 };
 
+/** Phase 21B: Der Prüfer kennt nur die Kernaussage. Fehlt die Bedingung schon dort, bleibt er grün. Deshalb liest jemand anderes gegen die Quellen. */
+export const fachlesen = (script) => `Prüfe diesen Sprechtext fachlich. Du hast ihn nicht geschrieben. Schlag bei Gesetzen und Behörden nach, nicht im Gedächtnis.
+Nicht den Stil bewerten. Keine Mängel erfinden. Was stimmt, knapp abhaken.
+
+${teile(script).join('\n\n')}
+
+  a) Welche Aussage ist falsch oder veraltet? Wörtlich, mit Quelle.
+  b) Bei jedem Rat, jeder Frist und jeder Grenze: In welcher Lage geht jemand damit schief, weil etwas fehlt?
+  c) Beginnt eine Frist auch auf anderem Weg, oder gibt es eine zweite Bedingung, die niemand nennt?
+  d) Rechne jede Rechnung nach. Ist ein Beispiel als Beispiel zu erkennen?
+  e) Was ist umstritten oder nur eine Deutung, klingt aber wie eine Tatsache?
+  f) Gilt jede Zahl und Regel noch am geplanten Veröffentlichungstag? Achte auf Jahreswechsel und beschlossene Änderungen.
+  g) Welche Vereinfachung ist harmlos, welche hinterlässt ein falsches Bild?
+  Zu jedem Punkt: Schwere (schwer, mittel, gering) und ein Satz in gleicher Länge, den man so sprechen kann.
+`;
+
 const direkt = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 if (direkt) {
   const a = process.argv.slice(2), ordner = a.find((x) => !x.startsWith('--')), S = ordner && join(ordner, '_stimme/1-script/script.txt'), R = ordner && join(ordner, '_stimme/1-script/redaktion.md');
@@ -121,6 +139,7 @@ if (direkt) {
   const script = readFileSync(S, 'utf8'), lang = istLang(ordner), alt = existsSync(R) ? readFileSync(R, 'utf8') : '';
   if (!saetze(script).length) { console.error('✗ script.txt enthält noch keinen gesprochenen Satz'); process.exit(1); }
   if (a.includes('--probelesen')) { console.log(probelesen(script)); process.exit(0); }
+  if (a.includes('--fachlesen')) { console.log(fachlesen(script)); process.exit(0); }
   let jetzt = alt;
   if (!a.includes('--pruefen')) { jetzt = schreibe(script, {alt, lang}); }
   if (a.includes('--freigabe')) {

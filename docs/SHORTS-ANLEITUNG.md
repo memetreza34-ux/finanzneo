@@ -26,7 +26,7 @@ Vorbilder zum Nachsehen, nie umbauen:
 | 1 | Thema wählen und prüfen | `THEMEN-REGISTER.md`, `node scripts/kanal/themen.mjs aehnlich "Titel"` |
 | 2 | Ordner anlegen | `node scripts/kanal/short.mjs neu "Titel" --slug mein-thema` |
 | 3 | Fakten, Skript | `… skript mein-thema` |
-| 3b | Gegenlesen, verbessern, **Arman liest den Text** | `… probelesen mein-thema`, `… redaktion mein-thema` |
+| 3b | Gegenlesen, verbessern, **Arman liest den Text** | `… probelesen mein-thema`, `… fachlesen mein-thema`, `… redaktion mein-thema` |
 | 4 | Stimme | `… stimme mein-thema` |
 | 5 | Szenen bauen | `… bau mein-thema`, dann `Short.tsx` (und eigene Dateien daneben) |
 | 6 | Ansehen, verbessern | `… vorschau mein-thema` (mehrmals) |
@@ -43,7 +43,7 @@ Idee aus dem Vorrat in `THEMEN-REGISTER.md` nehmen oder über einen der Fundwege
 - Zeitraum mitprüfen: Gilt die Regel heute noch? Gibt es neuere Werte? Unsicheres gehört als Einschränkung ins Bild oder fliegt raus.
 - Genau sein: Was das Bild zeigt (Uhrzeit, Betrag), muss zur Quelle passen. Durchschnitt heißt „im Schnitt“.
 - **Skript:** `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, „Der Weg zum Text“: erst erzählen, dann schreiben. ✗ bei MUSS stoppt, grün heißt aber nur: Handwerk in Ordnung.
-- **Redaktion:** `… probelesen <slug>` an jemanden geben, der den Auftrag nicht kennt, dann `… redaktion <slug>` ausfüllen und den Text verbessern. **Arman liest den Text im Chat und sagt Ja, bevor gesprochen wird** (`--freigabe "Arman"`, nie von selbst eintragen). Ohne das stoppt `stimme`.
+- **Redaktion:** `… probelesen <slug>` an jemanden geben, der den Auftrag nicht kennt, `… fachlesen <slug>` an einen zweiten, dann `… redaktion <slug>` ausfüllen und den Text verbessern. **Arman liest den Text im Chat und sagt Ja, bevor gesprochen wird** (`--freigabe "Arman"`, nie von selbst eintragen). Ohne das stoppt `stimme`.
 - **Voraussetzungen:** Den Block „VORAUSSETZUNGEN“ immer lesen: Was dort ⚠ hat und im Text wirklich fehlt, wird ergänzt. Der Wochenvergleich läuft bei `stimme` und `pruefen` mit.
 - Keine Anlageberatung, keine Markennamen schlechtmachen.
 

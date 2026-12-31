@@ -46,6 +46,18 @@ def einstieg(saetze):
 STOP = {'nicht', 'diese', 'einen', 'einem', 'einer', 'deine', 'deinen', 'deinem', 'deiner', 'haben', 'werden', 'wird', 'kannst', 'musst', 'dafür', 'aber', 'also', 'noch', 'schon', 'immer', 'wenn', 'dann', 'denn', 'oder', 'sind', 'auch', 'heißt'}
 
 
+WENDE = r'\b(trotzdem|aber|dabei|obwohl|dennoch|doch nicht|nur nicht)\b'
+FAZIT = r'\balso\b'
+
+
+def kurve(saetze):
+    """Denkform statt Wortlaut (Phase 21B): Beginnt es mit einem Widerspruch, endet es mit einem Also-Fazit?
+    Gleiche Formen fallen im Wortlaut nicht auf. In der ungeliebten Woche vom 21.12. trafen alle drei Formen zu, in den Textproben endeten 5 von 7 mit „also“, ohne dass ein Werkzeug es merkte."""
+    return {'Widerspruch am Anfang („… aber / trotzdem …“)': bool(re.search(WENDE, ' '.join(saetze[:3]).lower())),
+            'Fazit mit „also“ am Schluss': bool(re.search(FAZIT, ' '.join(saetze[-3:]).lower())),
+            'Frage am Anfang': any(x.rstrip('“"').endswith('?') and not re.search(KANALSATZ, x.lower()) for x in saetze[:3])}
+
+
 def name(pfad):
     ordner = re.findall(r'(?:reel-|youtube/)([^/]+)/', pfad)
     return re.sub(r'^\d{4}-\d\d-\d\d_', '', ordner[-1] if ordner else os.path.basename(pfad))[:26]
@@ -150,6 +162,14 @@ def main(args):
         wert = max(sorted(set(werte)), key=werte.count)
         if wert != 'ohne Frage' and werte.count(wert) > max(2, 0.8 * len(sk)):  # „du“ ist normal, erst fast alle gleich ist auffällig
             print(f"  · {was}: {werte.count(wert)} von {len(sk)} „{wert}“. Absicht?")
+
+    print('\nDENKFORM (gleicher Gedankengang in anderen Worten; ⚠ ab zwei Dritteln)')
+    formen = [kurve(s['saetze']) for s in sk]
+    for form in formen[0]:
+        wer = [s['name'] for s, f in zip(sk, formen) if f[form]]
+        ok = len(sk) < 4 or len(wer) * 3 < len(sk) * 2
+        fehler += not ok
+        print(f"  {'·' if ok else '⚠'} {form}: {len(wer)} von {len(sk)}{'  (' + ', '.join(wer) + ')' if not ok and len(wer) < len(sk) else ''}")
 
     pos = [next((i for i, x in enumerate(s['saetze']) if s['regel'] and len(stamm(s['regel']) & stamm(x)) >= 0.7 * len(stamm(s['regel']))), -1) for s in sk]
     gleich = max(pos.count(p) for p in set(pos) if p >= 0) if any(p >= 0 for p in pos) else 0

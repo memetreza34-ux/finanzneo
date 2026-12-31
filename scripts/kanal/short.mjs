@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Ein Befehl für alle Agenten (Claude, Codex, Antigravity …): FinanzNeo-Short von der Idee bis zur MP4. Bei Langvideos: skript, probelesen, redaktion, render, pruefen.
+// Ein Befehl für alle Agenten (Claude, Codex, Antigravity …): FinanzNeo-Short von der Idee bis zur MP4. Bei Langvideos: skript, probelesen, fachlesen, redaktion, render, pruefen.
 // Anleitung: docs/SHORTS-ANLEITUNG.md      node scripts/kanal/short.mjs hilfe
 import {spawnSync} from 'node:child_process';
 import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from 'node:fs';
@@ -13,7 +13,7 @@ import {ausOrdner, bericht, pruefe, VORLAGE} from './fakten.mjs';
 import {abnahmeBericht, nimmAb, RUECKGABE} from './abnahme.mjs';
 import {filmAus, slugAus, SPERRE} from './film.mjs';
 import {aehnliche, belegDatei, imRegister} from './themen.mjs';
-import {probelesen} from './redaktion.mjs';
+import {fachlesen, probelesen} from './redaktion.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 process.chdir(REPO);
@@ -210,6 +210,7 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   neu "Titel" --slug mein-thema [--idee T14]   legt den Ordner an, mit den Belegen aus recherche/T14.md
   skript   <slug>                 prüft Skript und Fakten (✗ bei MUSS stoppt, Rest sind Hinweise)
   probelesen <slug>               Text und Fragen für jemanden, der den Auftrag nicht kennt
+  fachlesen  <slug>               Text und Fragen für eine fachliche Prüfung durch jemand anderen
   redaktion  <slug>               legt redaktion.md an und prüft sie. Ohne sie spricht die Stimme nicht
              --freigabe "Arman"   nur eintragen, wenn Arman den Text gelesen und Ja gesagt hat
   stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme
@@ -218,8 +219,8 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   vorschau <slug>                 kleine Vorschau und Kontaktbögen
   render   <slug>                 MP4, Cover und Prüfung. Heißt NOCH-NICHT-FREI_…, bis alles besteht
   pruefen  <slug>                 nur die Schlussprüfung, gibt den fertigen Namen frei
-                                  render, pruefen, skript, probelesen und redaktion gehen auch mit Langvideos (youtube/<projekt>)
+                                  render, pruefen, skript, probelesen, fachlesen und redaktion gehen auch mit Langvideos (youtube/<projekt>)
   motive                          Motiv-Katalog neu zeichnen`;
-const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, probelesen: (o) => console.log(probelesen(lies(join(o, '_stimme/1-script/script.txt')))), redaktion: (o) => { process.exitCode = redaktion(o, flagge('freigabe') ? ['--freigabe', String(flagge('freigabe'))] : []) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
+const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, probelesen: (o) => console.log(probelesen(lies(join(o, '_stimme/1-script/script.txt')))), fachlesen: (o) => console.log(fachlesen(lies(join(o, '_stimme/1-script/script.txt')))), redaktion: (o) => { process.exitCode = redaktion(o, flagge('freigabe') ? ['--freigabe', String(flagge('freigabe'))] : []) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
 const nurShort = (o) => istLang(o) && ['stimme', 'bau', 'vorschau'].includes(befehl) && ende(`${befehl} gibt es hier nur für Shorts. Langvideo: docs/LANGVIDEO-STIL.md, Ablauf. Danach render und pruefen`);
 if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) { const o = ordnerAus(rest[0]); nurShort(o); await mit[befehl](o); } else console.log(HILFE);

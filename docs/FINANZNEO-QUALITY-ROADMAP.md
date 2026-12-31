@@ -609,13 +609,22 @@ Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (31.12.2026). Bericht und 
 
 - **Ursache:** Niemand las den Text vor der Stimme, und auf jede Kritik folgte das andere Extrem.
 - **Umgesetzt:** Schreibanleitung neu, `redaktion.mjs` mit Textfreigabe als Sperre vor der Stimme (Short und Langvideo), Prüfer entschärft, abgelehnte Musterbeispiele ersetzt.
-- **Offen:** Probelesen durch jemanden, der den Auftrag nicht kennt, und Armans Urteil zu den Textproben.
+- **Offen:** Armans Urteil zu den Textproben. Das Probelesen durch Fremde folgte in Phase 21B.
+
+## Phase 21B: Skriptproben
+
+Status: **UMGESETZT – BEWERTUNG AUSSTEHEND** (31.12.2026). Alle Texte und Antworten: `docs/FINANZNEO-SKRIPTPROBEN-PHASE-21B.md`. Produktion bleibt pausiert.
+
+- **Umfang:** sieben Kurztexte und ein Langvideo-Skript, nur intern.
+- **Befund:** Der Prüfer ließ einen schweren Fachfehler und ein Muster im Gedankengang durch, fremde Leser fanden beides.
+- **Umgesetzt:** `fachlesen` als Pflichtschritt, Messung der Denkform, Regeln für Einschränkungen und eigenständige Korrektur.
+- **Offen:** Wirkung bei Zuschauern, Klang der Texte mit Stimme.
 
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
 
-**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 17B → 19 → 20 → 21 → 21A → 22**
+**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 17B → 19 → 20 → 21 → 21A → 21B → 22**
 
 - Fakten (07), Dramaturgie (05) und Hooks (06) kommen vor dem Skriptsystem (04), das sie zusammenfasst.
 - Designidentität (09) vor visueller Regie (08), Wiederholungen vermeiden (18) vor dem Ausbau der Bibliothek (10).
@@ -645,4 +654,5 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 20 | Gesamtsystemprüfung: **TECHNISCH FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`) | Stimmrechte offen, Produktionsordner veraltet | alle |
 | 21 | Erste gemeinsame Testproduktion: Short 1 „Das Erbe, das keiner will“ als Fassung ohne Stimme **VON ARMAN FREIGEGEBEN (30.12.2026)**, Stimme offen (`reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`), die anderen vier erst danach | Stimmrechte offen | – |
 | 21A | Skriptsystem: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-SKRIPTSYSTEM-PHASE-21A.md`) | Wirkung bei Zuschauern unbekannt | `scripts/kanal/redaktion.mjs`, `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
+| 21B | Skriptproben und Systemprüfung: **UMGESETZT – BEWERTUNG AUSSTEHEND** (`docs/FINANZNEO-SKRIPTPROBEN-PHASE-21B.md`) | gelesen, nicht gehört; Leser waren Agenten | `scripts/kanal/skript_woche.py`, `redaktion.mjs` |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

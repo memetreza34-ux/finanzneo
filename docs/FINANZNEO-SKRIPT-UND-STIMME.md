@@ -73,6 +73,7 @@ Ein Witz, ein Bild vom Anfang oder eine letzte Folge darf dazukommen, aber nie *
 | Ansage ohne Inhalt | „Jetzt kommt der Haken.“ „Aber was hat es damit auf sich?“ | den Haken sagen |
 | Frage, die niemand stellt | „Abzocke? Nicht ganz.“ | weglassen |
 | „Nicht X, sondern Y“ gegen niemanden | „Das ist kein Konto. Das ist ein Versprechen.“ | sagen, was es ist |
+| verkürzter Gegensatz | „Sicher ist, was du am Ende bekommst. Was du vorher bekommst, ist es nicht.“ | ausschreiben: „Willst du vorher raus, kann es weniger sein.“ |
 | Tiefsinn am Ende | „Und die Uhr? Die tickt weiter.“ | die Antwort |
 | verschlüsselt | „Für die Erbfolge gilt jetzt, als hätte sie nicht gelebt.“ | „Damit ist der Nächste dran.“ |
 | Merkblatt | „Für online gekaufte Geschenke hast du ein Widerrufsrecht.“ | die Lage, in der man es braucht |
@@ -89,8 +90,12 @@ Ein Witz, ein Bild vom Anfang oder eine letzte Folge darf dazukommen, aber nie *
 | 1 Verstehen | Versteht es jemand, der nichts weiß, beim ersten Mal? | `short.mjs probelesen <slug>`: an jemanden geben, der den Auftrag nicht kennt, einen Menschen oder einen Agenten in einem neuen, leeren Gespräch. Wer den Text geschrieben hat, merkt Lücken nicht |
 | 2 Zusammenhang | Was ist an jedem Satz neu, und warum kommt er jetzt? | `short.mjs redaktion <slug>` legt `redaktion.md` an: im Short Satz für Satz, im Langvideo je Abschnitt |
 | 3 Sprache | Würde ich das so sagen? | laut lesen, Tabelle oben |
-| 4 Fakten | Hat das Umschreiben etwas verändert? | Kernaussage und Text nebeneinander, `short.mjs skript <slug>` |
+| 4 Fachlich | Geht jemand mit diesem Rat schief, weil etwas fehlt? | `short.mjs fachlesen <slug>`: an einen zweiten Leser in einem neuen Gespräch, der bei Gesetzen und Behörden nachschlägt. Nie derselbe wie in 1 und nie der Autor |
+| 5 Fakten | Hat das Umschreiben etwas verändert? | Kernaussage und Text nebeneinander, `short.mjs skript <slug>` |
 
+- **Der Autor korrigiert, Arman entscheidet.** Funde aus 1 und 4 arbeitet der Agent selbst ein, ohne Arman jeden einzeln vorzulegen. Nach einer größeren Änderung liest ein **neuer** Leser, denn neue Sätze bringen neue Fehler. Schluss ist, wenn kein schwerer oder mittlerer Fachfehler offen ist und der Leser Thema und Antwort richtig nacherzählt. Nach drei Runden ohne Besserung den Aufbau wechseln oder das Thema zurücklegen und Arman das sagen.
+- **Nicht jeden Fund übernehmen.** Leser widersprechen sich, und wer nach Mängeln gefragt wird, findet welche. Übernommen wird, was falsch ist, was jemandem schadet oder was zwei Leser unabhängig stört. Der Rest ist Geschmack.
+- Leser-Agenten nur, wenn Arman sie für den Auftrag erlaubt hat. Sonst Text und Fragen in ein neues Gespräch geben.
 - **Nacheinander, nicht gleichzeitig.** Wer Fakten prüft, hört keinen Rhythmus.
 - **Schwerstes zuerst.** Fehlt der Zusammenhang, neu erzählen (Schritt 3) statt Wörter zu tauschen. Meist sind zwei bis drei Fassungen nötig.
 - Alte Fassungen als `entwurf-1.txt`, `entwurf-2.txt` daneben liegen lassen.
@@ -116,9 +121,13 @@ Ein Witz, ein Bild vom Anfang oder eine letzte Folge darf dazukommen, aber nie *
 | `# Faden:` | Frage und Antwort, die Frage so, wie sie ein Zuschauer stellen würde |
 | `# Kernaussage:` | wer, ab wann, wie viel, **unter welcher Voraussetzung**. Prüffassung, kein Sprechtext |
 
-Die Stimme sagt die Kernaussage mit eigenen Worten, auch verteilt. **Keine entscheidende Voraussetzung darf dabei verloren gehen.** Der Prüfer listet sie einzeln auf, kennt aber nur, was in der Kernaussage steht, und versteht keinen Sinn: Steht dort „wenn du in Berlin wohnst“ und im Text „in Hamburg“, bleibt er grün. Deshalb vor der Stimme immer von Hand vergleichen: Person, Ort, Produkt, Zeitraum, Grenze, Bedingung. In `quellen.md` steht `- Skript: Kernaussage; <Stück des gesprochenen Satzes>`.
+Die Stimme sagt die Kernaussage mit eigenen Worten, auch verteilt. **Keine entscheidende Voraussetzung darf dabei verloren gehen.** Bei Fristen gehört **jeder** Beginn hinein, nicht nur der übliche: Beim Insolvenzgeld fehlte in Kernaussage und Text, dass die Frist auch ohne eröffnetes Verfahren laufen kann, und alle Haken waren grün. Der Prüfer listet sie einzeln auf, kennt aber nur, was in der Kernaussage steht, und versteht keinen Sinn: Steht dort „wenn du in Berlin wohnst“ und im Text „in Hamburg“, bleibt er grün. Deshalb vor der Stimme immer von Hand vergleichen: Person, Ort, Produkt, Zeitraum, Grenze, Bedingung. In `quellen.md` steht `- Skript: Kernaussage; <Stück des gesprochenen Satzes>`.
 
 ## Abwechslung
+
+**Andere Wörter sind noch keine andere Erzählung.** In der Prüfung am 31.12.2026 fand der Wochenvergleich in sieben neuen Texten keine einzige gleiche Formel. Ein fremder Leser sah sofort: Widerspruch, Rechenbeispiel, Einschränkung, „also“-Fazit, immer wieder. Deshalb vor dem Schreiben den **Gedankengang** festlegen, in einer Zeile, und mit den letzten Texten vergleichen. Beispiele: Verlauf in der Zeit (Sektsteuer), Auskunft mit dem Wichtigsten zuerst (Insolvenzgeld), eine Lage bis zum Ende (Anleihe), Versuch (Münzwurf), zwei Seiten derselben Sache (schwacher Euro). Das ist keine Auswahlliste. Das Werkzeug zeigt gleiche Denkformen unter „DENKFORM“.
+
+**Einschränkungen dorthin, wo die Aussage steht.** Gesammelt kurz vor dem Schluss werden sie zum Absatz „stimmt aber nicht ganz“. In sechs von acht Proben stand er dort, und genau an dieser Stelle wollte der Testleser weg. Von Ausnahmen kommt nur hinein, was die Antwort für den Zuschauer ändert.
 
 Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche vom 21.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` stellt Einstiege und Schlüsse der letzten Wochen untereinander, bei Langvideos mit `youtube`. Alles nur Hinweise. Auch die neue Anleitung erzeugt eine Masche, wenn niemand hinsieht: Von sieben Textproben begannen zuerst sechs mit einer Frage. Abwechslung kommt aus dem Thema: Wer für jedes Thema neu erzählt, muss sie nicht herstellen. Nie einen klaren Einstieg gegen einen unklaren tauschen, nur weil er anders ist.
 
