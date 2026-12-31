@@ -3,12 +3,14 @@
 //   node scripts/kanal/abnahme.mjs <ordner oder video.mp4> [--stumm] [--ohne-text] [--json datei]
 //   node scripts/kanal/abnahme.mjs <ordner> --gehoert "Name"   trägt ein, dass ein Mensch die auffälligen Abschnitte angehört hat
 // ✗ nachweisbarer Fehler · – nicht geprüft · ○ Rechte offen, brauchen einen Nachweis · ⚠ auffällig, kann Absicht sein · 👁 beurteilt nur ein Mensch
-// Rückgabe: 0 bestanden · 1 Fehler · 2 unvollständig geprüft · 3 Rechte offen. Fakten und Bildrechte prüft zusätzlich: short.mjs pruefen
+// Rückgabe: 0 bestanden · 1 Fehler · 2 unvollständig geprüft · 3 Rechte oder Textfreigabe offen. Fakten und Bildrechte prüft zusätzlich: short.mjs pruefen
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {messeFilm, pruefeWortzeiten, tonLesen} from './filmtechnik.mjs';
+import {istAlt} from './fakten.mjs';
+import {textfrei} from './redaktion.mjs';
 import {filmAus, imBild, juenger, slugAus} from './film.mjs';
 import {filmtexte, leser, pruefeTexte, pruefeVersprechen, rechtschreibung, coverwoerter} from './sehtext.mjs';
 import {sichtstand} from './sichtstand.mjs';
@@ -77,6 +79,8 @@ export const nimmAb = async (ziel, {stumm = false, ohneText = false} = {}) => {
     const code = sichtstand(o, ['Short.tsx', 'Video.tsx', 'Zeichnungen.tsx']).dateien.filter((d) => /\.[jt]sx?$/.test(d.name)).map((d) => readFileSync(d.pfad, 'utf8')).join('\n'), imOrdner = oeffentlich.flatMap((p) => readdirSync(p, {recursive: true}).map(String).filter((x) => /\.(wav|mp3|m4a|aac|ogg|flac|opus)$/i.test(x) && !basename(x).startsWith('._')).map((x) => relative(join(wurzel, 'public'), join(p, x))));
     const r = pruefeTonrechte({dateien: [...new Set([...tonImCode(code).filter((x) => x.includes('/')), ...imOrdner])], quellen, caption, wurzel: join(wurzel, 'public'), verzeichnis: JSON.parse(readFileSync(join(REPO, 'config/kanal-tonrechte.json'), 'utf8')), stimme: !stumm});
     befunde.push(...r.fehler.map((x) => F('Rechte', x)), ...r.hinweise.map((x) => W('Rechte', x))); offen.push(...r.offen);
+    // Zweites Netz hinter der Sperre vor der Stimme: Eine Aufnahme kann auch von Hand in public/ landen
+    if (!stumm && !istAlt(o)) { const t = textfrei(o); if (t) offen.push(t); }
   }
   if (o) { const alt = juenger(film, sichtstand(o, ['Short.tsx', 'Video.tsx']).dateien.filter((d) => d.eigen).map((d) => d.pfad)); if (alt.length) befunde.push(F('Export', `Film ist älter als ${alt.map((x) => basename(x)).join(', ')}. Neu rendern`)); }
   const r = {film: film.pfad, slug, messung: m, offen, ungeprueft, ...mitAbsicht(befunde, absichten(quellen))}; return {...r, status: urteil(r)};
@@ -87,10 +91,10 @@ export const abnahmeBericht = (r) => {
   if (r.fehler) return `✗ ${r.fehler}`; const f = r.befunde.filter((b) => b.art === 'fehler'), w = r.befunde.filter((b) => b.art === 'warnung'), m = r.messung, z = [`── Schlussprüfung ${basename(r.film)} (${(m.dauer ?? 0).toFixed(1)} s) ──`];
   if (m.lufs) z.push(`Ton ${m.lufs} LUFS, Spitze ${m.spitze} dB${Number.isFinite(m.abgleich?.abstand) ? `, Stimme ${m.abgleich.abstand.toFixed(0)} dB über Musik, Versatz ${Math.round(m.abgleich.versatz * 1000)} ms` : ''}`);
   const block = (kopf, liste, zeichen) => { if (liste.length) z.push('', kopf, ...liste.map((b) => `${zeichen} ${typeof b === 'string' ? b : `${b.bereich}: ${b.text}${zeit(b)}`}`)); };
-  block('Fehler, müssen weg:', f, '✗'); block('Auffällig, kann Absicht sein:', w, '⚠'); block('Als Absicht eingetragen:', r.bewusst.map((b) => `${b.text}${zeit(b)}: ${b.grund}`), '·'); block('Rechte offen, Nachweis nötig vor der Veröffentlichung:', r.offen, '○'); block('Nicht geprüft, deshalb keine Abnahme:', r.ungeprueft, '–');
+  block('Fehler, müssen weg:', f, '✗'); block('Auffällig, kann Absicht sein:', w, '⚠'); block('Als Absicht eingetragen:', r.bewusst.map((b) => `${b.text}${zeit(b)}: ${b.grund}`), '·'); block('Vor der Veröffentlichung noch nötig (Rechte, Textfreigabe):', r.offen, '○'); block('Nicht geprüft, deshalb keine Abnahme:', r.ungeprueft, '–');
   z.push('', 'Das beurteilt nur ein Mensch:', ...ANSEHEN.map((x) => `👁 ${x}`), '', {
     fehler: `✗ NICHT FERTIG: ${f.length} Fehler`, unvollstaendig: `– NICHT ABGENOMMEN: ${r.ungeprueft.length}× nicht geprüft. Kein gefundener Fehler heißt hier nicht fehlerfrei`,
-    rechte: `○ NICHT FREI: technisch kein Fehler gefunden, aber ${r.offen.length}× Rechte offen`, bestanden: '✓ Film ohne nachweisbaren Fehler. Das heißt nicht, dass das Video gut oder richtig ist',
+    rechte: `○ NICHT FREI: technisch kein Fehler gefunden, aber ${r.offen.length}× Rechte oder Textfreigabe offen`, bestanden: '✓ Film ohne nachweisbaren Fehler. Das heißt nicht, dass das Video gut oder richtig ist',
   }[r.status]); return z.join('\n');
 };
 

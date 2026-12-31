@@ -9,7 +9,8 @@ sys.dont_write_bytecode = True  # kein __pycache__ im Repo
 from voraussetzungen import pruefe_voraussetzungen
 
 pfad = next(a for a in sys.argv[1:] if not a.startswith('--'))
-LANG = '--lang' in sys.argv or 'youtube' in os.path.abspath(pfad).split(os.sep)
+# Der nächste Ordner nach oben entscheidet, wie in redaktion.mjs
+LANG = '--lang' in sys.argv or ([x for x in os.path.abspath(pfad).split(os.sep) if x in ('youtube', 'reels')] or [''])[-1] == 'youtube'
 roh = open(pfad, encoding='utf-8').read()
 ALT = not re.search(r'^#\s*Kernaussage:', roh, flags=re.M | re.I)
 faden = (re.search(r'^#\s*Faden:\s*(.+)$', roh, flags=re.M | re.I) or [None, ''])[1].strip()
@@ -52,7 +53,10 @@ if frage:
     vorn = {x.lower()[:5] for x in w(' '.join(saetze[:4]))}
     ok(not fs or len(fs & vorn) >= 0.5 * len(fs), f'Frage aus dem Faden ist am Anfang zu hören: „{frage[0].strip()}“ Steht sie nur im Kopf, kennt sie der Zuschauer nicht', rat)
 ok(not any(re.search(v, flach.lower()) for v in VERBOTEN), 'keine Ankündigungs- oder Floskelsätze', muss)
-if not LANG: ok(90 <= n <= 240, f'90–240 Wörter, also höchstens etwa 80 s ({n})', muss)  # seit 06.12.2026 bis 80 s (Arman)
+# Seit Phase 21B richtet sich die Länge nach dem Thema. Stopp nur, wo es kein Short mehr ist: unter 40 Wörtern oder über 180 s
+if not LANG:
+    ok(40 <= n <= 520, f'Länge als Short möglich, 40 bis 520 Wörter ({n})', muss)
+    ok(90 <= n <= 240, f'übliche Länge 90–240 Wörter, etwa 30 bis 80 s ({n}). Kürzer oder länger nur, wenn das Thema es trägt', rat)
 laengster = f'längster {max(laengen)}: „{saetze[laengen.index(max(laengen))][:50]}…“'
 ok(max(laengen) <= 22, f'Sätze ab 23 Wörtern laut lesen{", über 30 meist teilen" if max(laengen) > 30 else ""}: Kommt man ohne Stolpern durch? ({laengster})', rat)
 fremd = [j for j in JARGON if j in flach.lower()]

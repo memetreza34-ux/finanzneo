@@ -156,7 +156,12 @@ def main() -> int:
     ap.add_argument("--ohne-zeitstempel", action="store_true", help="kein Whisper-Lauf am Ende")
     ap.add_argument("--whisper-modell", default="small")  # large-v3-turbo wurde auf dem 16-GB-Mac beendet
     ap.add_argument("--nur-zeilen", type=int, default=0, help="Test: nur die ersten N Stücke")
+    ap.add_argument("--technischer-test", action="store_true",
+                    help="prüft nichts, legt alles unter out/technischer-test/ ab, nie in der Produktion")
     args = ap.parse_args()
+    if args.nur_zeilen and not args.technischer_test:
+        print("✗ --nur-zeilen ergibt keine ganze Aufnahme und geht nur mit --technischer-test", file=sys.stderr)
+        return 1
 
     projekt = Path(args.projekt).resolve()
     skript_pfad = projekt / "1-script/script.txt"
@@ -167,10 +172,17 @@ def main() -> int:
         print(f"✗ Kein Skript: {skript_pfad}", file=sys.stderr)
         return 1
 
+    # Dasselbe Tor wie bei stimme.py: ohne Redaktion und Textfreigabe keine Aufnahme
+    sys.path.insert(0, str(REPO / "scripts/kanal"))
+    from sprechfreigabe import freigabe
+    test = freigabe(projekt, args.technischer_test)
+    if test:
+        inbox, intern, cache = test, test, test / "stimme"
+
     stimme = json.loads((STIMME_DIR / "stimme.json").read_text())
     ersetzungen = json.loads((STIMME_DIR / "aussprache.json").read_text())["ersetzungen"]
-    ziel = inbox / "voiceover.wav"
-    vorhanden = [p for p in inbox.glob("*") if p.suffix.lower() in AUDIO_ENDUNGEN] if inbox.exists() else []
+    ziel = inbox / ("TECHNISCHER-TEST.wav" if test else "voiceover.wav")
+    vorhanden = [p for p in inbox.glob("*") if p.suffix.lower() in AUDIO_ENDUNGEN] if inbox.exists() and not test else []
     if vorhanden and not args.ueberschreiben:
         print(f"✗ 4-audio-hier-rein/ enthält schon Audio ({', '.join(p.name for p in vorhanden)}). "
               "Mit --ueberschreiben ersetzen.", file=sys.stderr)
@@ -272,7 +284,7 @@ def main() -> int:
         {"stimme": stimme["id"], "modell": stimme["engine"]["modell"], "tempo": tempo, "sekunden": round(gesamt, 2),
          "pegel": pegel, "stuecke": protokoll}, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    if args.ohne_zeitstempel:
+    if args.ohne_zeitstempel or test:
         return 0
     whisper = shutil.which("whisper")
     if not whisper:

@@ -13,7 +13,7 @@ import numpy as np, soundfile as sf
 HIER = Path(__file__).resolve().parent; REPO = HIER.parent.parent; KANAL = REPO / 'youtube/_kanal/stimme'
 def modul(pfad, name):
     s = importlib.util.spec_from_file_location(name, pfad); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-YT = modul(REPO / 'scripts/youtube-stimme.py', 'yt_stimme'); MESS = modul(HIER / 'stimme_messen.py', 'stimme_messen')
+YT = modul(REPO / 'scripts/youtube-stimme.py', 'yt_stimme'); MESS = modul(HIER / 'stimme_messen.py', 'stimme_messen'); TOR = modul(HIER / 'sprechfreigabe.py', 'sprechfreigabe')
 SR = 24000
 PAUSE = {'|': 0.34, '||': 0.8, '|||': 1.4}; ABSCHNITT_PAUSE = 0.5
 ATEM = 0.2             # so lang bleiben Pausen, die die Stimme selbst macht; länger nur per Regie
@@ -100,25 +100,20 @@ def bewerte(wav, js, soll):
     p -= 1.4 * stocker   # Pause mitten im Satz = Hänger (Arman 29.11.2026)
     return dict(punkte=round(float(p), 2), stocker=stocker, text=round(r, 3), wpm=round(rate), hz=round(hz), fall=round(float(fall), 2), umfang=round(float(umf), 1), sek=round(L, 1))
 
-def fakten_stopp(projekt, ohne):
-    """Vor der teuren Stimme: Belege gegen Skript prüfen (Shorts und Langvideos, Regeln docs/FAKTEN.md)"""
-    if ohne or not re.match(r'\d{4}-\d\d-\d\d_|reel-\d+_', projekt.name): return
-    if subprocess.run(['node', str(Path(__file__).resolve().parent / 'fakten.mjs'), str(projekt)]).returncode: sys.exit('✗ Erst die Fakten klären, dann sprechen.')
-    # Seit 31.12.2026: kein Sprechen ohne gegengelesenen und freigegebenen Text (docs/FINANZNEO-SKRIPT-UND-STIMME.md, „Redaktion“)
-    if subprocess.run(['node', str(Path(__file__).resolve().parent / 'redaktion.mjs'), str(projekt), '--pruefen']).returncode: sys.exit('✗ Erst gegenlesen und den Text freigeben lassen, dann sprechen.')
-
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ordner'); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--nachlegen', type=int, default=2, help='weitere Takes, wo keiner überzeugt'); ap.add_argument('--temperatur', type=float, default=0.9)
     ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, default=ZIEL_WPM, help='Zieltempo mit Pausen: Short 175, Langvideo 165'); ap.add_argument('--natuerlich', action='store_true', help='eigene Pausen der Stimme bleiben, keine harte Stille, | wird ignoriert (Standard seit 07.12.2026)'); ap.add_argument('--fluessig', action='store_true', help='Führung 29.11.–06.12.2026: eigene Pausen gestaucht (klang Arman gehetzt)'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
     ap.add_argument('--hart', action='store_true', help='alte Führung bis 29.11.2026: alle eigenen Pausen auf 0,2 s, harte Schnitte, Stille, härterer Klang')
-    ap.add_argument('--ohne-fakten', action='store_true', help='nur für Hörproben: spricht auch mit offenen Fakten und ohne Redaktion')
+    ap.add_argument('--technischer-test', action='store_true', help='prüft nichts, legt alles unter out/technischer-test/ ab, nie in der Produktion')
     global ATEM, ABSCHNITT_PAUSE
     a = ap.parse_args()
-    fakten_stopp(Path(a.ordner).resolve().parent, a.ohne_fakten)
+    ordner = Path(a.ordner).resolve()
+    if ordner.name != '_stimme': sys.exit(f'✗ Erwartet wird der Ordner _stimme eines Projekts, nicht {ordner.name}')
+    test = TOR.freigabe(ordner.parent, a.technischer_test); aus = test or ordner; zeit = (test or ordner.parent) / 'timing.json'
     a.natuerlich = not (a.hart or a.fluessig)   # Standard seit 07.12.2026: Arman fand die gestauchten Pausen gehetzt, wählte „Nummer 1“ (natürlich, 175 W/min)
     if a.fluessig: PAUSE.update({'|': 0.0, '||': 0.6, '|||': 1.1}); ABSCHNITT_PAUSE = 0.38   # | klang wie Stocken (29.11.2026)
     if a.natuerlich: PAUSE.update({'|': 0.0, '||': 0.55, '|||': 1.0}); ATEM, ABSCHNITT_PAUSE = 0.45, 0.65
-    ordner = Path(a.ordner).resolve(); skript = ordner / '1-script/script.txt'; cache = ordner / '_takes'; cache.mkdir(exist_ok=True)
+    skript = ordner / '1-script/script.txt'; cache = aus / '_takes'; cache.mkdir(exist_ok=True)
     ab = lies_skript(skript); st = json.loads((KANAL / 'stimme.json').read_text()); ers = json.loads((KANAL / 'aussprache.json').read_text())['ersetzungen']
     plan = []
     for ws in ab:
@@ -207,16 +202,16 @@ def main():
             d = max(ABSCHNITT_PAUSE, fertig[i - 1][0][-1][2]); teile.append(raum(int(d * SR)) if (a.natuerlich or a.fluessig) else np.zeros(int(d * SR))); pos += d
         worte += [dict(w=w, s=round(pos + zz[0], 3), e=round(pos + zz[1], 3), zeile=zl) for (w, zl, _), zz in zip(ws, z)]
         teile.append(x); pos += len(x) / SR
-    roh = ordner / 'voiceover-roh.wav'; sf.write(roh, np.concatenate(teile), SR); ziel = ordner / 'voiceover.wav'
+    roh = aus / 'voiceover-roh.wav'; sf.write(roh, np.concatenate(teile), SR); ziel = aus / ('TECHNISCHER-TEST.wav' if test else 'voiceover.wav')
     vor = '' if a.ohne_klang else (KLANG_WEICH if a.fluessig else KLANG) + ','
     e1 = YT.ffmpeg('-i', str(roh), '-af', f'{vor}loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-').stderr; j = json.loads(re.findall(r'\{[^{}]*\}', e1)[-1])
     r = YT.ffmpeg('-i', str(roh), '-af', f"{vor}loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", '-ar', '48000', '-ac', '1', str(ziel))
     if r.returncode: sys.exit(r.stderr[-400:])
     n = max(w['zeile'] for w in worte) + 1
     zeilen = [dict(s=min(w['s'] for w in worte if w['zeile'] == q), e=max(w['e'] for w in worte if w['zeile'] == q)) for q in range(n)]
-    json.dump(dict(worte=worte, zeilen=zeilen, ende=max(w['e'] for w in worte)), open(ordner.parent / 'timing.json', 'w'), ensure_ascii=False, indent=1)
-    json.dump(protokoll, open(ordner / 'takes.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(dict(worte=worte, zeilen=zeilen, ende=max(w['e'] for w in worte)), open(zeit, 'w'), ensure_ascii=False, indent=1)
+    json.dump(protokoll, open(aus / 'takes.json', 'w'), ensure_ascii=False, indent=1)
     print(f'✓ {ziel} · {pos:.1f} s · {len(worte) / pos * 60:.0f} Wörter/Min mit Pausen · timing.json geschrieben'); print()
-    subprocess.run([sys.executable, str(HIER / 'stimme_messen.py'), str(ziel), str(ordner.parent / 'timing.json')])
+    subprocess.run([sys.executable, str(HIER / 'stimme_messen.py'), str(ziel), str(zeit)])
 
 if __name__ == '__main__': main()

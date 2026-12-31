@@ -10,7 +10,7 @@ Gilt für Shorts und Langvideos. Eine Datei pro Video (`quellen.md`), ein Prüfe
 |---|---|---|
 | 1 Recherche | Agent | Quelle öffnen, lesen, Aussage in `recherche/Txx.md` oder `quellen.md` eintragen |
 | 2 Skript | Agent | `short.mjs neu … --idee T14` übernimmt die Belege. `short.mjs skript` zeigt Fakten und Handwerk zusammen |
-| 3 Stimme | Werkzeug | `stimme.py` spricht erst, wenn kein harter Fehler offen ist (Short und Langvideo) |
+| 3 Stimme | Werkzeug | Die Stimme spricht erst, wenn Skript, Fakten und Redaktion bestanden sind (Short und Langvideo) |
 | 4 Bild | Agent | rendern, Sichtprüfung am fertigen Film (unten), dann `node scripts/kanal/fakten.mjs <ordner> --bild --links` |
 | 5 Freigabe | Arman | Video ansehen. Bei den Hinweisen „Einschränkung erkennbar?“ und „nicht geprüft“ selbst urteilen |
 
@@ -69,6 +69,10 @@ Reihenfolge: Gesetz, Behörde, Bundesbank, EZB, Statistikamt, Geschäftsbericht,
 - **Eine zuständige Quelle reicht.** Eine zweite braucht es, wenn die Aussage strittig, wertend oder verallgemeinert ist.
 - Unternehmen sind die richtige Quelle für eigene Geschäftszahlen, nicht für ihr eigenes Lob.
 - Beim Lesen fragen: Steht die Zahl wirklich dort? Meint sie dasselbe (Ort, Jahr, Größe)? Gibt es den ausführlichen Bericht zur Pressemitteilung? Wer widerspricht?
+- **Bei Gesetzen die ganze Vorschrift abschreiben, nicht den Teil, den man sucht.** Jede Voraussetzung einzeln unter die Aussage, mit „und“ oder „oder“. Beispiel § 165 Abs. 1 Satz 2 Nr. 3 SGB III: Beim Insolvenzgeld zählt die Betriebsschließung nur, wenn der Betrieb im Inland ganz beendet ist **und** kein Insolvenzantrag gestellt wurde **und** ein Verfahren offensichtlich mangels Masse nicht in Betracht kommt. „Die Firma macht zu“ allein wäre falsch.
+- **Bei Studien aufschreiben, was gezählt wurde:** welche Gruppe, welcher Zeitraum, welcher Maßstab, was mit Ausgeschiedenen geschieht. Fünf Jahre am Stück gemessen ist etwas anderes als fünf gute Jahre hintereinander. Passt das eigene Beispiel nicht zur Zählweise, das Beispiel ändern oder den Unterschied sagen.
+- **Bei Beispielrechnungen jede Annahme nennen**, hörbar als Beispiel ankündigen und sagen, wovon das Ergebnis abhängt. Ein Ergebnis ohne Rechenweg („gut ein Vierteleuro“) kann niemand prüfen.
+- Kam eine Quelle nur über Dritte, steht das dabei. Vor der Produktion das Original öffnen oder die Zahl weglassen.
 - Nie eine Quelle, Seite oder Zahl aus dem Gedächtnis eintragen. Nicht gelesen heißt `offen`.
 - Ein erreichbarer Link beweist nichts.
 

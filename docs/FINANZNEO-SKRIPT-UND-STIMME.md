@@ -18,7 +18,7 @@ Dafür müssen drei Dinge **zu hören** sein (Arman, 31.12.2026): worum es geht,
 2. **Recherche** nach `docs/FAKTEN.md`. Danach die Quellen schließen.
 3. **Erzählen.** Aus dem Kopf aufschreiben, wie du es einem Freund am Tisch erklären würdest, der dazwischenfragt. Nicht formulieren, reden. Was dir dabei nicht einfällt, braucht der Zuschauer meist auch nicht. Der häufigste Fehler bisher: Die Faktenliste wurde Punkt für Punkt in Sätze gegossen.
 4. **Kette.** Aus der Erzählung 4 bis 7 Stichpunkte ziehen und dazwischen das Bindewort schreiben: weil, deshalb, aber, zum Beispiel. Steht irgendwo nur „und außerdem“, fehlt ein Zusammenhang, oder es ist ehrlich eine Liste (Servicestück).
-5. **Drei Einstiege** schreiben, die sich wirklich unterscheiden. Den klarsten nehmen, nicht den cleversten.
+5. **Drei Einstiege** schreiben, die sich wirklich unterscheiden. Unter den klaren den nehmen, bei dem man am liebsten weiterhört.
 6. **Schreiben**, in einem Zug. Erst jetzt kommen Zahlen und Einschränkungen genau hinein, geprüft gegen die Quellen.
 7. **Redaktion**, siehe unten. Dann liest Arman den **Text**. Erst danach spricht die Stimme.
 
@@ -37,6 +37,15 @@ Nach ein bis zwei Sätzen weiß man, **worum es geht** und **warum man weiterhö
 | Ergebnis, das man nicht erwartet | „Hundert Tage im Homeoffice, und du bekommst vom Finanzamt keinen Cent mehr zurück.“ |
 | Szene | erlaubt, wenn spätestens der zweite Satz sagt, wofür sie steht |
 
+**Klar ist Pflicht, reicht aber nicht.** Ein Einstieg kann verständlich sein und trotzdem niemanden anhalten. Vor dem Festlegen beantworten, am besten schriftlich:
+
+1. Was ist das Interessanteste an diesem Thema? Der Fund, den man am Abend weitererzählt. Steht er erst in der Mitte, gehört er oft nach vorn.
+2. Warum bleibt jemand stehen, dem das Thema bisher egal war? „Betrifft viele“ ist keine Antwort.
+3. Welche Frage hat der Zuschauer jetzt im Kopf, und beantwortet das Video genau die?
+4. Gehen die ersten Sekunden für eine Definition drauf? Der Name der Sache darf warten, bis man wissen will, was sie ist.
+
+Beispiel Fonds: „Ein Fonds sammelt Geld von vielen Leuten“ ist richtig und erklärt etwas, das noch niemand gefragt hat. Interessant ist, dass von tausend Leuten, die nur Münzen werfen, nach fünf Würfen etwa dreißig wie Könner aussehen. Gibt ein Thema keine Überraschung her, wird keine erfunden: Bei einer Auskunft wie dem Insolvenzgeld hält der Nutzen. Nie größer klingen, als die Sache ist.
+
 - **Satz einzeln lesen.** Was könnte jemand darunter verstehen, der den Titel nicht kennt? Gibt es zwei Lesarten, ist er zu clever.
 - **Die Frage muss gesprochen werden**, wenn das Video von ihr lebt. Im Skriptkopf hört sie niemand.
 - **Danach kommt etwas Neues**, nicht dieselbe Frage noch einmal und keine Ansage, dass gleich etwas kommt.
@@ -50,6 +59,7 @@ Nach ein bis zwei Sätzen weiß man, **worum es geht** und **warum man weiterhö
 - **Erst der Vorgang, dann der Name.** „Sie muss es beim Nachlassgericht ausschlagen, also ablehnen.“ Ein Fachwort, das nicht wieder gebraucht wird, weglassen.
 - **Ein Beispiel bleibt.** Lieber eine Person und ein Betrag bis zum Ende als drei Vergleiche. Ein Vergleich hilft nur, wenn man danach die Sache versteht und nicht den Vergleich.
 - **Zahlen** erst, wenn klar ist, was sie zeigen, und gleich sagen, was sie bedeuten. Rechnungen Schritt für Schritt, laut als Beispiel.
+- **Weniger, dafür verstanden.** Vor der letzten Fassung jede Information weglassen und fragen: Versteht man die Hauptaussage jetzt schlechter, oder macht jemand etwas falsch? Zweimal nein heißt streichen, auch wenn es stimmt und die Recherche Mühe war. Gestrichenes kommt in die Beschreibung oder ins Themenregister. **Voraussetzungen und Einschränkungen gehören nie zum Nebenthema**, sonst wird aus kürzer falsch.
 - **Einschränkungen** dort sagen, wo jemand sonst falsch handelt, ohne Ansage. Unsicheres bleibt unsicher: „meist“, „in der Regel“ und „kann“ nie streichen, um stärker zu klingen.
 
 ## Schluss
@@ -65,6 +75,16 @@ Ein Witz, ein Bild vom Anfang oder eine letzte Folge darf dazukommen, aber nie *
 - **Die Stimme sagt die Sache** (Arman, 06.12.2026): „dein Fitnessstudio-Vertrag“, nicht „deine Sporttasche“.
 - **Du**, wenn der Zuschauer gemeint ist. Nie „Verbraucher“.
 - **Humor**, wenn er aus der Sache kommt und der Satz auch ohne Lachen stimmt. Keine Scherze über Überschuldete, Betrogene, Trauernde oder Menschen, die ihre Arbeit verlieren.
+
+**Jeden Satz einmal wörtlich nehmen.** Drei Sätze aus Phase 21B kamen durch mehrere Leser und standen trotzdem schief:
+
+| Satz | Was nicht stimmt | So sagt man es |
+|---|---|---|
+| „Die Familie verschiebt das Haus.“ | Wörtlich schiebt jemand ein Haus. Verschoben wird der Bau | „Die Familie baut deshalb erst einmal nicht.“ |
+| „Früher gibt der Staat sie dir nicht.“ | „Früher“ am Satzanfang hört man als „damals“, und worauf „sie“ zeigt, muss man suchen | „Vorher zahlt der Staat dir das Geld nicht aus.“ |
+| „Du merkst den Dollar auch, wenn du nie hinfliegst.“ | Einen Dollar merkt man nicht, und „hin“ hat kein Ziel | „Der Dollar betrifft dich auch, wenn du nie nach Amerika fliegst.“ |
+
+Solche Fehler entstehen beim Kürzen: Ein Wort fällt weg, das den Satz richtig gemacht hat. Beim lauten Lesen deshalb fragen: Kann diese Person das mit dieser Sache wirklich tun? Hat ein Wort beim Hören zwei Bedeutungen? Weiß man bei „sie“, „das“ und „hin“ sofort, was gemeint ist? Das sind Fragen, keine Sperrliste. Der längere Satz ist oft der natürlichere.
 
 **Klingt künstlich** (aus eigenen Skripten und typischen KI-Texten gesammelt). Immer die Sache reparieren, nicht nur das Wort tauschen. Wo es ehrlich gemeint ist, bleibt es stehen.
 
@@ -89,7 +109,7 @@ Ein Witz, ein Bild vom Anfang oder eine letzte Folge darf dazukommen, aber nie *
 |---|---|---|
 | 1 Verstehen | Versteht es jemand, der nichts weiß, beim ersten Mal? | `short.mjs probelesen <slug>`: an jemanden geben, der den Auftrag nicht kennt, einen Menschen oder einen Agenten in einem neuen, leeren Gespräch. Wer den Text geschrieben hat, merkt Lücken nicht |
 | 2 Zusammenhang | Was ist an jedem Satz neu, und warum kommt er jetzt? | `short.mjs redaktion <slug>` legt `redaktion.md` an: im Short Satz für Satz, im Langvideo je Abschnitt |
-| 3 Sprache | Würde ich das so sagen? | laut lesen, Tabelle oben |
+| 3 Sprache | Würde ich das so sagen, und stimmt es wörtlich? | laut lesen, beide Tabellen oben |
 | 4 Fachlich | Geht jemand mit diesem Rat schief, weil etwas fehlt? | `short.mjs fachlesen <slug>`: an einen zweiten Leser in einem neuen Gespräch, der bei Gesetzen und Behörden nachschlägt. Nie derselbe wie in 1 und nie der Autor |
 | 5 Fakten | Hat das Umschreiben etwas verändert? | Kernaussage und Text nebeneinander, `short.mjs skript <slug>` |
 
@@ -100,16 +120,16 @@ Ein Witz, ein Bild vom Anfang oder eine letzte Folge darf dazukommen, aber nie *
 - **Schwerstes zuerst.** Fehlt der Zusammenhang, neu erzählen (Schritt 3) statt Wörter zu tauschen. Meist sind zwei bis drei Fassungen nötig.
 - Alte Fassungen als `entwurf-1.txt`, `entwurf-2.txt` daneben liegen lassen.
 - **Freigabe:** Arman bekommt den Text im Chat, dazu höchstens drei offene Punkte. Sagt Arman Ja: `short.mjs redaktion <slug> --freigabe "Arman"`. Ein Agent trägt sie nie von sich aus ein. Jede spätere Textänderung hebt sie auf.
-- Ohne `redaktion.md` und Freigabe spricht `stimme.py` nicht, auch nicht beim Langvideo. `--trotzdem` und `--ohne-fakten` sind nur für Hörproben.
+- **Die Stimme ist gesperrt, bis Skript, Fakten und Redaktion bestanden sind.** Das gilt für `short.mjs stimme`, `stimme.py` und `youtube:stimme`, egal wie der Ordner heißt. Nachsehen ohne zu sprechen: `python3 scripts/kanal/sprechfreigabe.py <projekt>`. Für technische Proben gibt es nur `--technischer-test`: Er prüft nichts, und das Ergebnis liegt allein in `out/technischer-test/`. Die Schlussprüfung am Film fragt die Textfreigabe noch einmal ab.
 
 ## Short und Langvideo
 
 | | Short | Langvideo |
 |---|---|---|
-| Umfang | eine Frage, eine Antwort; was dafür nicht nötig ist, fällt weg | mehrere Teilfragen, jede Antwort führt zur nächsten |
+| Umfang | eine Frage, eine Antwort; was dafür nicht nötig ist, fällt weg. Üblich sind 30 bis 80 Sekunden, das Thema entscheidet | mehrere Teilfragen, jede Antwort führt zur nächsten |
 | Einstieg | niemand hat geklickt: Thema im ersten oder zweiten Satz | Zuschauer kennt den Titel: Versprechen bestätigen, sofort eine erste Antwort geben, dann sagen, was noch offen ist |
 | Orientierung | ergibt sich aus der Kette | am Kapitelwechsel in einem Satz sagen, was man jetzt weiß und was noch fehlt. Keine Kapitelnummern sprechen |
-| Tempo | dicht, aber ein Gedanke pro Satz | nach schweren Stellen ein Beispiel oder eine Pause |
+| Tempo | dicht, aber ein Gedanke pro Satz | wechselt: Szene oder Fall schneller, Rechnung langsamer. Nie zwei schwere Stellen hintereinander. Mehr in `docs/STORYTELLING.md`, „Im Langvideo“ |
 | Schluss | ein bis zwei Sätze | Antwort auf den Titel, die ohne das Video nicht verständlich gewesen wäre |
 | Servicestück | wichtigster Punkt zuerst, dann aufhören | ehrliche Liste, je Punkt: was ändert sich, für wen, ab wann |
 
@@ -135,7 +155,7 @@ Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche
 
 | Stopp | Hinweis | sieht er nicht |
 |---|---|---|
-| Kopf unvollständig, Thema zu spät, Floskel; im Short außerdem unter 90 oder über 240 Wörter | Frage aus dem Faden nicht am Anfang, Ansage ohne Inhalt, Voraussetzung nicht wiedergefunden, Satz ab 23 Wörtern, mehr als 8 Zahlen, Stakkato, gleiche Satzanfänge, Fachwort, Füllwörter | ob es stimmt, ob man es versteht, ob es jemand gern hört |
+| Kopf unvollständig, Thema zu spät, Floskel; im Short außerdem unter 40 oder über 520 Wörter (180 s) | übliche Short-Länge von 90 bis 240 Wörtern verlassen, Frage aus dem Faden nicht am Anfang, Ansage ohne Inhalt, Voraussetzung nicht wiedergefunden, Satz ab 23 Wörtern, mehr als 8 Zahlen, Stakkato, gleiche Satzanfänge, Fachwort, Füllwörter | ob es stimmt, ob man es versteht, ob es jemand gern hört |
 
 Es gibt keine Note. Ein Hinweis darf mit Grund stehen bleiben, und einen guten Satz nie umbauen, nur damit ein Hinweis verschwindet.
 

@@ -21,7 +21,7 @@ Sieben Leser-Agenten in neuen Gesprächen, von Arman erlaubt. Keiner hat an den 
 | 2 | neue Fachprüfung | kein schwerer Fehler; sechs mittlere, darunter die ab 1.1.2027 gesenkte Stromsteuer | berichtigt |
 | 3 | neuer Laie | Thema und Antwort in allen acht richtig nacherzählt; Noten 1 bis 3; Fristbeginn, eine Hörfalle, eine schiefe Rechnung | berichtigt |
 
-Die letzten Korrekturen nach Runde 3 hat kein fremder Leser mehr gesehen.
+Danach las ChatGPT alle acht Texte. Zwei Fachstellen und der Rechenweg beim Strom waren noch ungenau, drei Sätze klangen schief, und mehreren Einstiegen fehlte ein Grund, stehen zu bleiben. Folgen: Abschnitt „Abschlusskorrektur“.
 
 ## Die fünf Fragen
 
@@ -56,11 +56,38 @@ Eine Rest-Gewohnheit bleibt: Der dritte Leser hörte noch oft eine Frage, die de
 
 Die Pflichtfrage prüft nur, **dass** jemand eingetragen ist, nicht wie gut geprüft wurde.
 
+## Abschlusskorrektur nach der externen Prüfung
+
+Stand 31.12.2026. Keine neuen Proben, nur die betroffenen Sätze berichtigt.
+
+| Befund | Selbst geprüft | Folge für jedes künftige Skript |
+|---|---|---|
+| Insolvenzgeld: § 165 Abs. 1 Satz 2 Nr. 3 SGB III hat weitere Voraussetzungen | ja, am Gesetzestext: stimmt, drei Bedingungen mit „und“ | ganze Vorschrift aufschreiben (`docs/FAKTEN.md`), Frage c in `fachlesen` |
+| Fonds: zwei Fünfjahreszeiträume sind nicht fünf gute Jahre | der Unterschied stimmt; 408 und 16 Prozent konnten wir am Original nicht nachlesen (gesperrt) | Zählweise einer Studie aufschreiben, Frage d in `fachlesen` |
+| Strom: Betrag ohne Rechenweg | ja, 50 − 22 − 2 = 26 nachgerechnet | Annahmen hörbar nennen, Frage e in `fachlesen` |
+| Einstiege verständlich, aber nicht immer interessant | ja, etwa Fonds und Insolvenzgeld | vier Fragen im Regelwerk, Fragen c und i in `probelesen`, Eintrag in der Redaktion geschärft |
+| Schiefe Sätze | ja, dazu ein vierter gefunden („Firmen verschieben die neue Halle“) | „Jeden Satz einmal wörtlich nehmen“, Frage g in `probelesen` |
+| Zu viele Nebeninformationen | ja, vor allem im Langvideo | Weglassprobe, Länge richtet sich nach dem Thema (90 bis 240 Wörter nur noch Hinweis) |
+| Langvideo: Bogen, Übergänge, Tempo | ja | Gerüst lesen (`docs/STORYTELLING.md`), vier eigene Leserfragen |
+
+**Sperre vor der Stimme.** Die Lücken waren echt:
+
+| Lücke | Jetzt |
+|---|---|
+| `stimme.py` prüfte nur Ordner, die `reel-01_…` oder `2026-01-01_…` hießen. Jeder andere Name lief ungeprüft durch | gesperrt, egal wie der Ordner heißt |
+| `--trotzdem` übersprang alles und legte die Aufnahme trotzdem als Produktionston in `public/` ab | abgeschafft. `--technischer-test` schreibt nur nach `out/technischer-test/` |
+| `--ohne-fakten` überging auch die Redaktion | abgeschafft |
+| `npm run youtube:stimme` fragte die Redaktion nie | gleiches Tor. `--nur-zeilen` nur noch als technischer Test |
+| Ein Short unter einem Pfad mit `youtube` galt als Langvideo und wurde nur je Abschnitt geprüft | der nächste Ordner nach oben entscheidet |
+| Eine von Hand kopierte Aufnahme fiel nicht auf | Schlussprüfung meldet „Textfreigabe offen“, der Film bekommt keinen fertigen Namen |
+
+Nicht verhinderbar: Wer `redaktion.md` absichtlich falsch ausfüllt oder die Sprachmodelle direkt aufruft, kommt vorbei. Die Sperre schützt vor Versehen, nicht vor Absicht. Die Texte „Erbe“ und „Flughafen“ haben noch keine Redaktion und gelten deshalb jetzt als nicht frei.
+
 ## Bewusst weggelassen
 
 - **Insolvenzgeld:** Wer den Job verliert, muss sich zusätzlich rechtzeitig arbeitsuchend melden. Eigenes Thema, gehört in die Beschreibung.
 - **Fonds:** S&P verdient selbst an Indexfonds. Gehört in die Beschreibung.
-- **Strom:** Netzgebiete, Ausgleichsenergie, Direktvermarktung großer Anlagen. Der Betrag am 1. Mai („gut ein Vierteleuro“) ist vorsichtig gerechnet, je nach Vertrag eher mehr.
+- **Strom:** Netzgebiete, Ausgleichsenergie, Direktvermarktung großer Anlagen. Die 26 Cent am 1. Mai sind ein Beispiel: 50 − 22 (Netz, Steuern, Abgaben, 2026 im Schnitt) − 2 (Anbieter, angenommen). Die Umsatzsteuer auf den Minuspreis ist nicht gesondert gerechnet, das Ergebnis hängt von Netzgebiet und Vertrag ab.
 - **Stromsteuer 2027:** vom Bundesrat am 18.12.2026 gebilligt. Die Verkündung haben wir nicht selbst nachgelesen, vor einer Produktion prüfen.
 
 ## Die Texte
@@ -90,7 +117,7 @@ Es bleibt bei dem einen Euro. Und weil aus dem großen Topf auch die Marine beza
 
 ### Firma pleite, Gehalt fehlt: diese Frist zählt
 
-*Arbeit · 234 Wörter, etwa 80 s · Gedankengang: Auskunft, Wichtigstes zuerst*
+*Arbeit · 246 Wörter, etwa 84 s · Gedankengang: Auskunft, Wichtigstes zuerst*
 
 Wenn deine Firma pleite ist und dir noch Gehalt fehlt, springt die Agentur für Arbeit ein.  
 Du musst das aber selbst beantragen.
@@ -99,7 +126,7 @@ Das Geld heißt Insolvenzgeld, und du bekommst damit ungefähr das, was sonst ne
 Bezahlt wird es von den Arbeitgebern. Die zahlen dafür jeden Monat in eine gemeinsame Kasse ein.
 
 Für den Antrag hast du nur zwei Monate Zeit. Meistens zählen die ab dem Tag, an dem das Gericht das Insolvenzverfahren eröffnet.  
-Lehnt das Gericht ab, weil nicht einmal dafür Geld da ist, zählt der Tag der Ablehnung. Und macht die Firma einfach für immer zu, zählt der Tag, an dem Schluss war.  
+Lehnt das Gericht ab, weil nicht einmal dafür Geld da ist, zählt der Tag der Ablehnung. Und manchmal stellt niemand einen Antrag, weil offensichtlich gar kein Geld mehr da ist. Macht die Firma dann ganz zu, zählt der Tag, an dem Schluss war.  
 Oft erfährst du das als Letzter. Du darfst den Antrag deshalb auch schon stellen, bevor das alles klar ist, online oder am Telefon. Bist du ohne eigene Schuld zu spät dran, frag trotzdem nach, manchmal geht es noch.
 
 Du bekommst höchstens drei Monate ersetzt, und zwar die letzten, in denen du dort noch angestellt warst. Auch wenn du vor der Pleite schon weg warst.  
@@ -108,17 +135,17 @@ Was älter ist, musst du beim Insolvenzverwalter anmelden. Der verteilt, was von
 Bleibt dein Gehalt aus, fordere es deshalb sofort schriftlich ein und warte nicht monatelang.  
 Und wenn du von der Pleite hörst, ruf noch am selben Tag bei der Agentur für Arbeit an.
 
-**Kernaussage:** Insolvenzgeld ersetzt das Nettogehalt für höchstens die letzten drei Monate des Arbeitsverhältnisses vor der Insolvenz. Der Antrag muss innerhalb von zwei Monaten gestellt werden, ab der Eröffnung des Verfahrens, ab der Ablehnung mangels Geld oder ab dem Tag, an dem die Firma den Betrieb ganz einstellt.  
+**Kernaussage:** Insolvenzgeld ersetzt das Nettogehalt für höchstens die letzten drei Monate des Arbeitsverhältnisses vor der Insolvenz. Der Antrag muss innerhalb von zwei Monaten gestellt werden, ab der Eröffnung des Verfahrens, ab der Ablehnung mangels Geld oder ab dem Tag, an dem die Firma den Betrieb ganz einstellt, wenn kein Insolvenzantrag gestellt wurde und ein Verfahren offensichtlich mangels Geld nicht in Betracht kommt.  
 **Belege:** §§ 165, 167, 324 SGB III, Merkblatt 10 der Bundesagentur für Arbeit (06/2026)
 
 ### Warum du mit einer Bundesanleihe Verlust machen kannst
 
-*Geldanlage · 233 Wörter, etwa 80 s · Gedankengang: eine Lage bis zum Ende*
+*Geldanlage · 235 Wörter, etwa 81 s · Gedankengang: eine Lage bis zum Ende*
 
 Du hast dem Staat tausend Euro geliehen, für zehn Jahre. Nach einem Jahr brauchst du das Geld plötzlich zurück. Wie viel bekommst du?
 
 So ein Kredit an den Staat heißt Bundesanleihe.  
-Du bekommst jedes Jahr zwanzig Euro Zinsen und am Ende deine tausend Euro zurück. Früher gibt der Staat sie dir nicht.  
+Du bekommst jedes Jahr zwanzig Euro Zinsen und am Ende deine tausend Euro zurück. Vorher zahlt der Staat dir das Geld nicht aus.  
 Du musst also jemanden finden, der dir die Anleihe abkauft. Das geht an der Börse.
 
 Inzwischen sind aber die Zinsen gestiegen. Wer heute eine neue Anleihe kauft, bekommt vierzig Euro im Jahr.  
@@ -159,7 +186,7 @@ Such deinen Vertrag mal heraus. Steht dieser Verzicht drin? Und stimmt die Wohnf
 
 ### Dasselbe Hotelzimmer, 20 Euro teurer
 
-*Währung · 207 Wörter, etwa 71 s · Gedankengang: zwei Seiten derselben Sache*
+*Währung · 209 Wörter, etwa 72 s · Gedankengang: zwei Seiten derselben Sache*
 
 Ein Hotelzimmer in New York kostet hundertzwanzig Dollar die Nacht.  
 Ob das für dich teuer ist, entscheidet nicht nur das Hotel. Es entscheidet auch der Euro.
@@ -174,7 +201,7 @@ Vorher musste sie dafür hundertzwanzig Dollar ausgeben, jetzt reichen ihr hunde
 Genauso geht es einer Fabrik in Texas, die eine Maschine aus Schwaben kauft. Sie zahlt jetzt weniger Dollar, obwohl die Schwaben ihren Preis gar nicht gesenkt haben.  
 Deshalb freuen sich Firmen, die viel nach Amerika verkaufen, oft über einen schwachen Euro. Außer sie müssen selbst viel in Dollar einkaufen.
 
-Du merkst den Dollar auch, wenn du nie hinfliegst. Öl wird auf der ganzen Welt meistens in Dollar bezahlt.  
+Der Dollar betrifft dich auch, wenn du nie nach Amerika fliegst. Öl wird auf der ganzen Welt meistens in Dollar bezahlt.  
 Wird der Euro schwächer, kostet dasselbe Fass hier mehr, und das kommt irgendwann an der Tankstelle an.
 
 Als Kunde hast du von einem schwachen Euro also selten etwas.  
@@ -185,7 +212,7 @@ Anders ist es, wenn dein Chef seine Maschinen nach Amerika verkauft.
 
 ### Könner oder Glückspilz?
 
-*Fonds · 233 Wörter, etwa 80 s · Gedankengang: Versuch, dann Untersuchung*
+*Fonds · 241 Wörter, etwa 83 s · Gedankengang: Versuch, dann Untersuchung*
 
 Ein Fonds sammelt Geld von vielen Leuten, und ein Fondsmanager kauft davon Aktien. Stell dir einen vor, der fünf Jahre hintereinander besser war als der Durchschnitt.  
 Kann er etwas, oder hatte er Glück? Du bezahlst ihn schließlich jedes Jahr dafür.
@@ -198,31 +225,31 @@ Besonders begabt ist von denen niemand. Es waren einfach genug Leute im Raum.
 Fonds gibt es auch sehr viele. Selbst wenn alle nur raten würden, hätten ein paar davon fünf starke Jahre hintereinander, und mit genau denen lässt sich gut werben.
 
 Ob jemand mehr kann, sieht man erst in den Jahren danach.  
-Die Firma S und P hat das nachgezählt, bei 408 Aktienfonds, die über fünf Jahre gerechnet zur besseren Hälfte gehörten.  
-Fünf Jahre später waren nur noch 16 Prozent von ihnen in der besseren Hälfte. Durch Raten wäre es ungefähr jeder zweite gewesen.  
+Die Firma S und P hat das untersucht. Sie zählt nicht jedes Jahr einzeln, sondern schaut, wer nach fünf Jahren zusammengerechnet zur besseren Hälfte gehört. Das waren 408 Aktienfonds.  
+In den fünf Jahren danach schafften das nur noch 16 Prozent von ihnen. Durch Raten wäre es ungefähr jeder zweite gewesen.  
 Ein bisschen streng ist das, denn wer in der Zeit geschlossen wurde, zählt auch als gescheitert.
 
 Vielleicht gehört dein Fondsmanager zu denen, die wirklich etwas können. An fünf guten Jahren erkennst du es nur nicht.  
 Was er kostet, steht dagegen vorher fest, und das zahlst du auch in den schlechten Jahren.
 
 **Kernaussage:** Eine gute Vergangenheit allein zeigt nicht, ob ein Fonds auch künftig besser ist als der Durchschnitt.  
-**Belege:** S&P Persistence Scorecard Europe, Jahresende 2025 (nur über Zweitquellen und Suchauszug bestätigt, Original gesperrt). S&P verdient an Indexfonds; das gehört in die Beschreibung
+**Belege:** S&P Europe Persistence Scorecard, Jahresende 2025: 408 Fonds, 16 Prozent, zwei Fünfjahreszeiträume (von ChatGPT bestätigt; für uns war das Original gesperrt, vor einer Produktion selbst öffnen). Der Münzwurf zeigt fünf einzelne Jahre, die Untersuchung fünf Jahre zusammen, das sagt der Text. S&P verdient an Indexfonds; das gehört in die Beschreibung
 
 ### Warum macht die Zentralbank es noch teurer?
 
-*Wirtschaft · 227 Wörter, etwa 78 s · Gedankengang: Folgekette von der Familie zum Dachdecker*
+*Wirtschaft · 231 Wörter, etwa 79 s · Gedankengang: Folgekette von der Familie zum Dachdecker*
 
 Alles wird teurer, und dann erhöht die Zentralbank auch noch die Zinsen.  
 Wie soll das gegen hohe Preise helfen?
 
 Schauen wir auf eine Familie, die bauen will und dafür dreihunderttausend Euro braucht.  
 Bei einem Prozent Zinsen kostet sie das im ersten Jahr dreitausend Euro, bei vier Prozent zwölftausend.  
-Die Zentralbank legt diesen Bauzins nicht selbst fest. Aber wenn sie das Geld für die Banken teurer macht, werden meistens auch deren Kredite teurer. Die Familie verschiebt das Haus.
+Die Zentralbank legt diesen Bauzins nicht selbst fest. Aber wenn sie das Geld für die Banken teurer macht, werden meistens auch deren Kredite teurer. Die Familie baut deshalb erst einmal nicht.
 
 So geht es vielen, und irgendwann merkt das der Dachdecker. Früher hat man monatelang auf ihn gewartet, da konnte er jedes Jahr mehr verlangen.  
 Jetzt klingelt das Telefon seltener, und er überlegt sich gut, ob er seine Preise noch einmal erhöht.
 
-Dasselbe passiert überall. Firmen verschieben die neue Halle, und manche Leute sparen lieber.  
+Dasselbe passiert überall. Firmen bauen die neue Halle erst später, und manche Leute sparen lieber.  
 Wo weniger gekauft wird, steigen die Preise langsamer.
 
 Bis du das beim Einkaufen merkst, vergeht oft mehr als ein Jahr. Und es hat seinen Preis: Fehlen zu viele Aufträge, können Leute ihre Arbeit verlieren.
@@ -282,8 +309,8 @@ Für 2027 wird die Stromsteuer gesenkt, das macht ungefähr zwei Cent aus. Mehr 
 
 Wenn du so einen Mittag trotzdem mitnehmen willst, brauchst du einen Vertrag, bei dem der Börsenpreis bei dir ankommt. Das nennt sich dynamischer Tarif, und seit 2025 muss jeder Stromanbieter einen haben.  
 Dafür brauchst du einen Smart Meter. Das ist ein Stromzähler, der selbst meldet, wann du wie viel verbrauchst. Ein einfacher digitaler Zähler reicht nicht.  
-Mit so einem Tarif hättest du am 1. Mai wirklich etwas bekommen. Von den fünfzig Cent gehen Netz, Steuern und Abgaben wieder ab, dazu ein bisschen was für den Anbieter. Übrig bleibt gut ein Vierteleuro für jede Kilowattstunde. Eine Ladung Wäsche braucht ungefähr eine Kilowattstunde. Reich wird man davon nicht.  
-Wer an dem Mittag ein Elektroauto geladen hat, kam auf ein paar Euro.  
+Was wäre damit am 1. Mai herausgekommen? Rechnen wir ein vereinfachtes Beispiel. Der Börsenpreis bringt dir fünfzig Cent. Davon gehen zweiundzwanzig Cent für Netz, Steuern und Abgaben ab, und sagen wir zwei Cent für den Anbieter. Bleiben sechsundzwanzig Cent für jede Kilowattstunde. Bei dir kann es mehr oder weniger sein, je nachdem, wo du wohnst und wie dein Anbieter abrechnet. Eine Ladung Wäsche braucht ungefähr eine Kilowattstunde. Reich wird man davon nicht.  
+Mit zwanzig Kilowattstunden fürs Elektroauto wären es in diesem Beispiel gut fünf Euro.  
 An den normalen Minustagen, mit ein paar Cent unter null, zahlst du auch mit so einem Tarif noch etwas, nur weniger als sonst.
 
 Dafür trägst du die teuren Stunden dann selbst, und die liegen oft am Abend, wenn alle nach Hause kommen und kochen.  

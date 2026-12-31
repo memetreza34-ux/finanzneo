@@ -17,7 +17,7 @@
       "name": "Langvideo 16:9, V2 oder schlicht",
       "quelle": "docs/LANGVIDEO-STIL.md",
       "regeln": [],
-      "code": ["src/v2/form.tsx", "src/langvideo/schlicht.tsx", "scripts/kanal/stimme.py", "scripts/kanal/short.mjs", "scripts/kanal/abnahme.mjs", "scripts/kanal/tonrechte.mjs", "scripts/kanal/pruefen.sh"],
+      "code": ["src/v2/form.tsx", "src/langvideo/schlicht.tsx", "scripts/kanal/stimme.py", "scripts/kanal/sprechfreigabe.py", "scripts/kanal/short.mjs", "scripts/kanal/abnahme.mjs", "scripts/kanal/tonrechte.mjs", "scripts/kanal/pruefen.sh"],
       "pruefung": "node scripts/kanal/short.mjs pruefen youtube/<projekt> (kein eigenes Gerüst)"
     },
     "alt-reel": {

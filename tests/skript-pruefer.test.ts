@@ -117,7 +117,9 @@ test('Zahlen: Rechnung mit neun ist ein Hinweis, dreizehn ein deutlicherer, klei
 
 test('Langvideo hat keine Short-Länge, braucht aber denselben Kopf', () => {
   const lang = `${KOPF}\n${hooks[5]}\n\n${REST}\n\n${`${REST}\n\n`.repeat(3)}`;
-  assert.equal(pruefe(lang).code, 1, 'als Short zu lang');
+  // Seit Phase 21B entscheidet das Thema über die Länge: Hinweis ab 240 Wörtern, Stopp erst über 180 s
+  const mittel = pruefe(lang); assert.equal(mittel.code, 0, mittel.aus); assert.match(mittel.aus, /⚠ übliche Länge/);
+  assert.equal(pruefe(`${lang}${`${REST}\n\n`.repeat(6)}`).code, 1, 'als Short zu lang');
   const r = pruefe(lang, '--lang');
   assert.equal(r.code, 0, r.aus);
   assert.match(r.aus, /Langvideo.*bei 160/);

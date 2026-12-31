@@ -14,11 +14,11 @@ import {pathToFileURL} from 'node:url';
 export const FRAGEN = {
   leser: 'Gelesen von (und: kannte die Person oder der Agent den Auftrag?)',
   worum: 'Nach den ersten zwei Sätzen: Worum geht es?',
-  offen: 'Was will man jetzt wissen, oder warum betrifft es einen?',
+  offen: 'Warum bleibt jemand stehen, den das Thema bisher nicht interessiert hat, und was will er jetzt wissen?',
   antwort: 'Wo steht die Antwort darauf? (wörtlich aus dem Text)',
   behalten: 'Was kann der Zuschauer danach jemandem erzählen? (ein Satz)',
   fach: 'Fachlich geprüft von (nicht vom Autor), und was wurde berichtigt?',
-  schwach: 'Schwächste Stelle der vorigen Fassung (wörtlich)',
+  schwach: 'Schwächste Stelle der vorigen Fassung, beim lauten Lesen gefunden (wörtlich)',
   geaendert: 'Was wurde deshalb geändert?',
 };
 const OFFEN = '…';
@@ -29,7 +29,16 @@ const teile = (script) => script.replace(/^\s*#.*$/gm, '').trim().split(/\n\s*\n
 export const saetze = (script) => teile(script).flatMap((a) => a.split(/(?<=[.!?][“"]?)\s+(?=[„"\p{Lu}\d])/u)).filter((s) => /\p{L}/u.test(s));
 /** Kennung des gesprochenen Textes. Kopfzeilen, Pausen und Umbrüche ändern sie nicht. */
 export const textstand = (script) => createHash('sha256').update(saetze(script).join(' ')).digest('hex').slice(0, 10);
-const istLang = (o) => resolve(o).split(sep).includes('youtube');
+/** Der nächste Ordner nach oben entscheidet, nicht irgendeiner im Pfad: …/youtube/repo/reels/… ist ein Short */
+export const istLang = (o) => resolve(o).split(sep).filter((x) => x === 'youtube' || x === 'reels').at(-1) === 'youtube';
+/** Neuer Aufbau _stimme/1-script, älterer Langvideo-Aufbau 1-script */
+const textordner = (o) => ['_stimme/1-script', '1-script'].map((x) => join(o, x)).find((x) => existsSync(join(x, 'script.txt')));
+/** Leer, wenn genau dieser Text freigegeben ist, sonst der offene Punkt für die Schlussprüfung */
+export const textfrei = (o) => {
+  const d = textordner(o), md = d && join(d, 'redaktion.md'); if (!d) return 'Textfreigabe: script.txt fehlt';
+  const n = pruefe(readFileSync(join(d, 'script.txt'), 'utf8'), existsSync(md) ? readFileSync(md, 'utf8') : '', {lang: istLang(o)}).fehler.length;
+  return n ? `Textfreigabe: Redaktion nicht abgeschlossen (${n} offen). Einzelheiten: node scripts/kanal/redaktion.mjs ${o} --pruefen` : '';
+};
 /** Short: jeder Satz. Langvideo: jeder Sinnabschnitt, sonst füllt man hundert Zeilen aus, statt zu lesen. */
 const einheiten = (script, lang) => (lang ? teile(script) : saetze(script));
 const zelle = (t) => t.replace(/\|/g, '/').trim();
@@ -94,7 +103,7 @@ export function pruefe(script, redaktion, {lang = false} = {}) {
   return {fehler, hinweise};
 }
 
-export const probelesen = (script) => {
+export const probelesen = (script, {lang = false} = {}) => {
   const s = saetze(script), n = woerter(s[0] ?? '').length >= 18 ? 1 : 2;
   return `Du hörst gleich den Text eines Videos. Du kennst weder Titel noch Bilder und hast kein Finanzwissen.
 Lies nur einmal und nicht zurück. Beantworte Teil 1, bevor du Teil 2 liest. Nicht loben, nicht umschreiben.
@@ -104,16 +113,22 @@ ${s.slice(0, n).join(' ')}
 
   a) Worum geht es?
   b) Was willst du jetzt wissen? Wenn nichts: Warum nicht?
+  c) Du scrollst gerade und das Thema war dir bisher egal. Bleibst du? Was genau hält dich, oder was fehlt?
 
 TEIL 2
 ${teile(script).join('\n\n')}
 
-  c) Erzähl den Inhalt in zwei Sätzen nach, ohne nachzusehen.
-  d) An welchem Satz musstest du neu ansetzen? Wörtlich.
-  e) Welcher Satz könnte fehlen, ohne dass du etwas vermisst? Wörtlich.
-  f) Wo klingt es nicht wie ein Mensch, der dir etwas erzählt? Wörtlich.
-  g) Wurde deine Frage aus b) beantwortet?
-`;
+  d) Erzähl den Inhalt in zwei Sätzen nach, ohne nachzusehen.
+  e) An welchem Satz musstest du neu ansetzen? Wörtlich.
+  f) Welche Sätze, Zahlen oder Nebenthemen könnten fehlen, ohne dass du die Hauptsache schlechter verstehst? Wörtlich.
+  g) Nimm jeden Satz einmal wörtlich. Welcher sagt dann etwas Schiefes, ist beim Hören zweideutig, oder würde so niemand sagen? Wörtlich, dazu: Wie hättest du es gesagt?
+  h) Wurde deine Frage aus b) beantwortet?
+  i) Was war für dich das Interessanteste? Stand es am Anfang, oder kam es zu spät?
+${lang ? `  j) Wo wusstest du nicht mehr, wozu du das gerade hörst? Wo wärst du ausgestiegen?
+  k) Welche Frage hattest du unterwegs neu, und wurde sie beantwortet?
+  l) Welche zwei Beispiele zeigen dasselbe? Welche Zahl hast du dir nicht vorstellen können?
+  m) Weißt du am Ende etwas, das du nach den ersten zwei Minuten noch nicht verstanden hättest?
+` : ''}`;
 };
 
 /** Phase 21B: Der Prüfer kennt nur die Kernaussage. Fehlt die Bedingung schon dort, bleibt er grün. Deshalb liest jemand anderes gegen die Quellen. */
@@ -124,21 +139,22 @@ ${teile(script).join('\n\n')}
 
   a) Welche Aussage ist falsch oder veraltet? Wörtlich, mit Quelle.
   b) Bei jedem Rat, jeder Frist und jeder Grenze: In welcher Lage geht jemand damit schief, weil etwas fehlt?
-  c) Beginnt eine Frist auch auf anderem Weg, oder gibt es eine zweite Bedingung, die niemand nennt?
-  d) Rechne jede Rechnung nach. Ist ein Beispiel als Beispiel zu erkennen?
-  e) Was ist umstritten oder nur eine Deutung, klingt aber wie eine Tatsache?
-  f) Gilt jede Zahl und Regel noch am geplanten Veröffentlichungstag? Achte auf Jahreswechsel und beschlossene Änderungen.
-  g) Welche Vereinfachung ist harmlos, welche hinterlässt ein falsches Bild?
+  c) Lies bei jeder Regel die ganze Vorschrift. Welche Voraussetzungen hat sie, und hängen sie mit „und“ oder „oder“ zusammen? Welche fehlt im Text? Beginnt eine Frist auch auf anderem Weg?
+  d) Misst jede Studie oder Statistik genau das, was der Text sagt? Vergleiche Gruppe, Zeitraum, Zählweise und Maßstab. Passt das Beispiel davor zu dem, was gezählt wurde?
+  e) Rechne jede Rechnung nach. Sind alle Annahmen genannt, hört man, dass es ein Beispiel ist, und wann käme etwas anderes heraus?
+  f) Was ist umstritten oder nur eine Deutung, klingt aber wie eine Tatsache?
+  g) Gilt jede Zahl und Regel noch am geplanten Veröffentlichungstag? Achte auf Jahreswechsel und beschlossene Änderungen.
+  h) Welche Vereinfachung ist harmlos, welche hinterlässt ein falsches Bild?
   Zu jedem Punkt: Schwere (schwer, mittel, gering) und ein Satz in gleicher Länge, den man so sprechen kann.
 `;
 
 const direkt = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 if (direkt) {
-  const a = process.argv.slice(2), ordner = a.find((x) => !x.startsWith('--')), S = ordner && join(ordner, '_stimme/1-script/script.txt'), R = ordner && join(ordner, '_stimme/1-script/redaktion.md');
-  if (!ordner || !existsSync(S)) { console.error('✗ Ordner mit _stimme/1-script/script.txt angeben'); process.exit(1); }
+  const a = process.argv.slice(2), ordner = a.find((x) => !x.startsWith('--')), d = ordner && textordner(ordner), S = d && join(d, 'script.txt'), R = d && join(d, 'redaktion.md');
+  if (!S) { console.error('✗ Ordner mit _stimme/1-script/script.txt angeben'); process.exit(1); }
   const script = readFileSync(S, 'utf8'), lang = istLang(ordner), alt = existsSync(R) ? readFileSync(R, 'utf8') : '';
   if (!saetze(script).length) { console.error('✗ script.txt enthält noch keinen gesprochenen Satz'); process.exit(1); }
-  if (a.includes('--probelesen')) { console.log(probelesen(script)); process.exit(0); }
+  if (a.includes('--probelesen')) { console.log(probelesen(script, {lang})); process.exit(0); }
   if (a.includes('--fachlesen')) { console.log(fachlesen(script)); process.exit(0); }
   let jetzt = alt;
   if (!a.includes('--pruefen')) { jetzt = schreibe(script, {alt, lang}); }

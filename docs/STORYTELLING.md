@@ -137,6 +137,18 @@ Ein Langvideo ist kein Stapel Shorts. Unterschied in einem Satz: **Im Short lös
 - **Das Ende** beantwortet die große Frage mit dem, was in Kapitel 1 noch niemand verstanden hätte.
 - Ist die Frage nach fünf Minuten beantwortet, ist das Video fünf Minuten lang.
 
+**Vor der Redaktion einmal nur das Gerüst lesen** (Phase 21B). Je Abschnitt einen Satz aufschreiben: Was weiß man jetzt, und was fragt man sich dadurch? Diese Liste muss sich ohne den Text wie eine Erzählung lesen. Dann nachsehen:
+
+- **Übergang:** Der nächste Abschnitt beantwortet, was gerade offen geblieben ist. Lassen sich zwei Abschnitte tauschen, ohne dass es auffällt, fehlt der Zusammenhang.
+- **Neue Fragen** entstehen aus dem Gesagten („Aber warum schaltet dann keiner ab?“). Eine Frage, die nur ein Kapitel einleiten soll, weglassen. Nicht jeder Übergang braucht eine.
+- **Orientierung:** Nach einem Umweg oder einer Rechnung ein halber Satz, wofür das war. Ohne Kapitelansage, ohne den Inhalt nachzuerzählen.
+- **Doppeltes:** Zeigen zwei Beispiele dasselbe, bleibt das stärkere. Ein zweites lohnt sich nur, wenn es etwas anderes zeigt. Beim Strom-Text erklärten Brötchen, Apfelmarkt und Lampe je etwas, zusammen waren es viele Vergleiche.
+- **Zahlen:** Je Abschnitt höchstens eine, die man sich merken soll. Die anderen nur, wenn man mit ihnen rechnet, und dann langsam. Häufen sie sich, gehören sie ins Bild.
+- **Tempo:** Wo liegen zwei schwere Abschnitte hintereinander? Dazwischen gehört ein Fall, eine Folge oder ein kurzer Satz, der aufatmen lässt.
+- **Schluss:** Er löst die Frage vom Anfang mit dem, was man unterwegs verstanden hat. Danach kommt kein neues Thema mehr.
+
+Keine Zeitvorgaben: Wie oft etwas davon vorkommt, entscheidet der Stoff. Eine Frage offen zu lassen ist gut, eine fertige Antwort zurückzuhalten nicht.
+
 ### Sechs Baupläne
 
 Unterschiedlich ist jeweils, **was von Kapitel zu Kapitel weiterwandert**.

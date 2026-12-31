@@ -17,7 +17,7 @@ Ein neuer Film heißt in `export/` zuerst `NOCH-NICHT-FREI_<slug>.mp4`. Erst wen
 | ✓ Technisch fertig | 0 | alles geprüft, kein Fehler, Rechte geklärt |
 | ✗ Nicht fertig | 1 | Fehler gefunden, oder eine Prüfung ist nicht gelaufen |
 | – Nicht abgenommen | 2 | nur bei `abnahme.mjs`: etwas wurde nicht geprüft, zum Beispiel ohne Texterkennung |
-| ○ Nicht frei | 3 | technisch in Ordnung, aber Rechte offen. Zeigen ja, veröffentlichen nein |
+| ○ Nicht frei | 3 | technisch in Ordnung, aber Rechte oder Textfreigabe offen. Zeigen ja, veröffentlichen nein |
 
 `node scripts/kanal/abnahme.mjs <ordner oder video.mp4>` misst nur den Film. Eine einzelne MP4 kann dort nie bestehen, weil Skript, Stimme und Rechte fehlen.
 

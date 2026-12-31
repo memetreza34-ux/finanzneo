@@ -613,11 +613,12 @@ Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (31.12.2026). Bericht und 
 
 ## Phase 21B: Skriptproben
 
-Status: **UMGESETZT – BEWERTUNG AUSSTEHEND** (31.12.2026). Alle Texte und Antworten: `docs/FINANZNEO-SKRIPTPROBEN-PHASE-21B.md`. Produktion bleibt pausiert.
+Status: **UMGESETZT, NACH EXTERNER PRÜFUNG KORRIGIERT – ABNAHME AUSSTEHEND** (31.12.2026). Alle Texte und Antworten: `docs/FINANZNEO-SKRIPTPROBEN-PHASE-21B.md`. Produktion bleibt pausiert.
 
 - **Umfang:** sieben Kurztexte und ein Langvideo-Skript, nur intern.
 - **Befund:** Der Prüfer ließ einen schweren Fachfehler und ein Muster im Gedankengang durch, fremde Leser fanden beides.
 - **Umgesetzt:** `fachlesen` als Pflichtschritt, Messung der Denkform, Regeln für Einschränkungen und eigenständige Korrektur.
+- **Abschlusskorrektur (31.12.2026, nach Prüfung durch ChatGPT):** Fragen zu Einstieg, wörtlichem Sinn, Informationsdichte und Langvideo-Gerüst; drei Regeln für Gesetz, Studie und Beispielrechnung; ein gemeinsames Tor vor allen Stimmwegen (`sprechfreigabe.py`), `--trotzdem` und `--ohne-fakten` abgeschafft.
 - **Offen:** Wirkung bei Zuschauern, Klang der Texte mit Stimme.
 
 ## Bearbeitungsreihenfolge
@@ -654,5 +655,5 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 20 | Gesamtsystemprüfung: **TECHNISCH FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`) | Stimmrechte offen, Produktionsordner veraltet | alle |
 | 21 | Erste gemeinsame Testproduktion: Short 1 „Das Erbe, das keiner will“ als Fassung ohne Stimme **VON ARMAN FREIGEGEBEN (30.12.2026)**, Stimme offen (`reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`), die anderen vier erst danach | Stimmrechte offen | – |
 | 21A | Skriptsystem: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-SKRIPTSYSTEM-PHASE-21A.md`) | Wirkung bei Zuschauern unbekannt | `scripts/kanal/redaktion.mjs`, `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
-| 21B | Skriptproben und Systemprüfung: **UMGESETZT – BEWERTUNG AUSSTEHEND** (`docs/FINANZNEO-SKRIPTPROBEN-PHASE-21B.md`) | gelesen, nicht gehört; Leser waren Agenten | `scripts/kanal/skript_woche.py`, `redaktion.mjs` |
+| 21B | Skriptproben und Systemprüfung: **KORRIGIERT – ABNAHME AUSSTEHEND** (`docs/FINANZNEO-SKRIPTPROBEN-PHASE-21B.md`) | gelesen, nicht gehört; Leser waren Agenten | `scripts/kanal/skript_woche.py`, `redaktion.mjs` |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

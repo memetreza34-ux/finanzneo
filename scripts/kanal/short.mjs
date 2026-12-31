@@ -13,7 +13,6 @@ import {ausOrdner, bericht, pruefe, VORLAGE} from './fakten.mjs';
 import {abnahmeBericht, nimmAb, RUECKGABE} from './abnahme.mjs';
 import {filmAus, slugAus, SPERRE} from './film.mjs';
 import {aehnliche, belegDatei, imRegister} from './themen.mjs';
-import {fachlesen, probelesen} from './redaktion.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 process.chdir(REPO);
@@ -114,12 +113,16 @@ function skript(o) { console.log(`── Fakten ──\n${bericht(pruefe(ausOrdn
 const redaktion = (o, args = []) => lauf('node', ['scripts/kanal/redaktion.mjs', o, ...args], {darf: true}).status === 0;
 
 function stimme(o) {
-  if (!flagge('trotzdem')) { const r = lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}); if (r.status !== 0) ende('Skript noch nicht freigabereif. Erst verbessern.'); if (!redaktion(o, ['--pruefen'])) ende(`Erst gegenlesen und freigeben lassen: node scripts/kanal/short.mjs redaktion ${slugVon(o)}`); }
+  if (relative(REPO, o).startsWith('..')) ende(`${o} liegt nicht in diesem Repo. Die Aufnahme käme in die falsche Produktion`);
+  const test = Boolean(flagge('technischer-test'));
+  // Dasselbe Tor wie in stimme.py, nur früher: So fällt ein offener Punkt auf, bevor die Umgebung gesucht wird
+  if (!test) lauf('python3', ['scripts/kanal/sprechfreigabe.py', o], {fehler: `Erst Skript, Fakten und Redaktion abschließen: node scripts/kanal/short.mjs redaktion ${slugVon(o)}`});
   wochenblick(o, ['skript_woche.py']);
   const h = tts(); if (!h) ende('Kanalstimme nicht gefunden → node scripts/kanal/short.mjs umgebung. Keine andere Stimme benutzen.');
-  const args = [join(REPO, 'scripts/kanal/stimme.py'), join(o, '_stimme'), '--takes', String(flagge('takes') ?? 5), ...(flagge('trotzdem') ? ['--ohne-fakten'] : [])];
+  const args = [join(REPO, 'scripts/kanal/stimme.py'), join(o, '_stimme'), '--takes', String(flagge('takes') ?? 5), ...(test ? ['--technischer-test'] : [])];
   rest.forEach((x, i) => { if (x === '--take') args.push('--take', rest[i + 1]); });
   lauf(join(h, '.venv/bin/python'), args, {env: {HF_HOME: join(h, 'hf'), HF_HUB_OFFLINE: '1'}, fehler: 'Stimme fehlgeschlagen. Fakten offen (siehe oben), Grafikchip gesperrt oder Speicher voll? → umgebung'});
+  if (test) return console.log('\n⚠ TECHNISCHER TEST: Die Aufnahme liegt nur in out/technischer-test/ und gehört zu keiner Produktion.');
   const ziel = join('public/reels', slugVon(o)); mkdirSync(ziel, {recursive: true}); cpSync(join(o, '_stimme/voiceover.wav'), join(ziel, 'voiceover.wav'));
   console.log(`\n✓ Stimme liegt in ${ziel}/voiceover.wav, Wortzeiten in timing.json\nJetzt: node scripts/kanal/short.mjs bau ${slugVon(o)}`);
 }
@@ -199,7 +202,7 @@ async function pruefen(o) {
   if (!e.alt && existsSync(mp4)) console.log(`\nSichtprüfung am Film: „Im Bild“-Zeiten in quellen.md eintragen, dann node scripts/kanal/fakten.mjs ${relative(REPO, o)} --sicht, ansehen, --gesehen "Name"`);
   // Der Name in export/ sagt, ob der Film fertig ist. Nur hier wird er freigegeben, und nur ohne jeden offenen Punkt
   const frei = !n && film?.status === 'bestanden', gesperrt = basename(mp4).startsWith(SPERRE); if (frei && gesperrt) renameSync(mp4, join(o, 'export', `${slug}.mp4`));
-  console.log(n ? `\n✗ NICHT FERTIG: ${n} offen` : frei ? `\n✓ Technisch fertig: export/${slug}.mp4. Jetzt Kontaktbögen ansehen und den Film Arman zur Freigabe zeigen. Nicht veröffentlichen.` : `\n○ NICHT FREI: technisch ohne Fehler, aber Rechte offen:\n${film.offen.map((x) => `  ○ ${x}`).join('\n')}\nZeigen darf man den Film Arman, veröffentlichen nicht.`);
+  console.log(n ? `\n✗ NICHT FERTIG: ${n} offen` : frei ? `\n✓ Technisch fertig: export/${slug}.mp4. Jetzt Kontaktbögen ansehen und den Film Arman zur Freigabe zeigen. Nicht veröffentlichen.` : `\n○ NICHT FREI: technisch ohne Fehler, aber noch offen:\n${film.offen.map((x) => `  ○ ${x}`).join('\n')}\nZeigen darf man den Film Arman, veröffentlichen nicht.`);
   if (!frei && gesperrt) console.log(`Der Film heißt weiter ${basename(mp4)}.`); process.exitCode = n ? 1 : RUECKGABE[film.status];
 }
 function motive() { mkdirSync('docs/shorts', {recursive: true}); lauf('npx', ['remotion', 'still', 'src/index.ts', 'ShortsMotivkatalog', 'docs/shorts/motive.png', '--gl=angle', '--log=error']); console.log('✓ docs/shorts/motive.png'); }
@@ -213,7 +216,8 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   fachlesen  <slug>               Text und Fragen für eine fachliche Prüfung durch jemand anderen
   redaktion  <slug>               legt redaktion.md an und prüft sie. Ohne sie spricht die Stimme nicht
              --freigabe "Arman"   nur eintragen, wenn Arman den Text gelesen und Ja gesagt hat
-  stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme
+  stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme, wenn Skript, Fakten und Redaktion frei sind
+           --technischer-test   spricht ungeprüft, aber nur nach out/technischer-test/, nie in die Produktion
   bau      <slug>                 legt Short.tsx frei an: echte Zeiten, Untertitel, Quelle, Ton, sonst nichts vorgegeben
            --ort kueche --zeit abend   stattdessen das klassische Design mit fertigem Ort (--ort eigen: klassisch, Hintergrund selbst)
   vorschau <slug>                 kleine Vorschau und Kontaktbögen
@@ -221,6 +225,7 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   pruefen  <slug>                 nur die Schlussprüfung, gibt den fertigen Namen frei
                                   render, pruefen, skript, probelesen, fachlesen und redaktion gehen auch mit Langvideos (youtube/<projekt>)
   motive                          Motiv-Katalog neu zeichnen`;
-const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, probelesen: (o) => console.log(probelesen(lies(join(o, '_stimme/1-script/script.txt')))), fachlesen: (o) => console.log(fachlesen(lies(join(o, '_stimme/1-script/script.txt')))), redaktion: (o) => { process.exitCode = redaktion(o, flagge('freigabe') ? ['--freigabe', String(flagge('freigabe'))] : []) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
+const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, probelesen: (o) => redaktion(o, ['--probelesen']), fachlesen: (o) => redaktion(o, ['--fachlesen']), redaktion: (o) => { process.exitCode = redaktion(o, flagge('freigabe') ? ['--freigabe', String(flagge('freigabe'))] : []) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
 const nurShort = (o) => istLang(o) && ['stimme', 'bau', 'vorschau'].includes(befehl) && ende(`${befehl} gibt es hier nur für Shorts. Langvideo: docs/LANGVIDEO-STIL.md, Ablauf. Danach render und pruefen`);
+for (const alt of ['--trotzdem', '--ohne-fakten']) if (rest.includes(alt)) ende(`${alt} gibt es nicht mehr. Für eine technische Probe: --technischer-test`);
 if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) { const o = ordnerAus(rest[0]); nurShort(o); await mit[befehl](o); } else console.log(HILFE);
