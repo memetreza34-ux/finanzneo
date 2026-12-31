@@ -49,11 +49,13 @@ Google zahlte Apple 2022 laut Urteil geschätzt 20 Milliarden Dollar Umsatzantei
 - Gilt: 2022
 - Grenze: Das Gericht schreibt „estimated“, also geschätzt, deshalb „rund“; gilt weltweit und für alle Apple-Geräte, nicht nur das iPhone
 - Skript: Kernaussage; zwanzig Milliarden Dollar
+- Im Bild: 0,5–4,2 s
 
 ### A2 · Rechnung · geprüft
 20 Milliarden Dollar auf den Tag gerechnet.
 - Wert: 54,8 Mio. Dollar
 - Rechnung: A1 / 365
+- Im Bild: 22,8–30,8 s
 
 ### A3 · Tatsache · geprüft
 Die Suchmaschine lässt sich auf dem iPhone selbst wechseln.
@@ -61,6 +63,7 @@ Die Suchmaschine lässt sich auf dem iPhone selbst wechseln.
 - Zitat: „Du kannst eine andere Suchmaschine als Standardsuchmaschine auswählen“
 - Gilt: iPhone, 2026
 - Skript: selbst ändern kannst; Umstellen könnte das jeder
+- Im Bild: 4,6–16,3 s
 
 ### A4 · Historisch · geprüft
 Google hat auf Windows insgesamt 80 Prozent der Suchen, auf Edge nur 20; dort hat Bing 80 Prozent.
@@ -70,6 +73,7 @@ Google hat auf Windows insgesamt 80 Prozent der Suchen, auf Edge nur 20; dort ha
 - Gilt: USA, Urteil vom August 2024
 - Grenze: starker Hinweis, kein Beweis; deshalb „offenbar oft“
 - Gegenquelle: Q6: Der Vergleich beweise nicht, dass die Voreinstellung der Grund ist
+- Im Bild: 39,1–55,5 s
 
 ### A5 · Historisch · geprüft
 Ein US-Bundesgericht entschied, dass Google sein Monopol rechtswidrig geschützt hat; exklusive Verträge sind verboten, Zahlungen erlaubt.
@@ -77,12 +81,14 @@ Ein US-Bundesgericht entschied, dass Google sein Monopol rechtswidrig geschützt
 - Gilt: USA, Urteile 2024 und 2025, Berufung offen am 31.12.2026
 - Gegenquelle: Q3, S. 1 und Abschnitt II: Das Ministerium will die Zahlungen im Berufungsverfahren verbieten lassen
 - Skript: Zahlen darf Google weiterhin; Andere Suchmaschinen ausschließen dürfen; Das Gericht hat entschieden
+- Im Bild: 56,1–68,6 s
 
 ### A6 · Vereinfachung · geprüft
 Google verdient an Werbung bei den Suchergebnissen und gibt Apple davon einen Anteil.
 - Quelle: Q1, S. 107 der Datei
 - Grenze: der genaue Anteil fehlt im Text
 - Skript: weil Google an der Werbung neben den Suchergebnissen verdient
+- Im Bild: 31,4–38,5 s
 
 ## Hinweise
 
@@ -91,7 +97,91 @@ Google verdient an Werbung bei den Suchergebnissen und gibt Apple davon einen An
 
 ## Medienrechte
 
-Nur eigene Zeichnungen, keine Fotos oder Clips.
+Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bilder. Musik und Geräusche: vollständig selbst gerechnet (`../klang.py`), keine fremden Aufnahmen. Stimme: noch keine, Rechte an der Stimmvorlage ungeklärt.
+
+### M1 · reels/google-apple/blatt.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „blatt“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M2 · reels/google-apple/hammer.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „hammer“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M3 · reels/google-apple/karton.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „karton“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M4 · reels/google-apple/musik.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: eigenes Stück für diesen Short
+- Stand: 31.12.2026
+
+### M5 · reels/google-apple/schalter.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schalter“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M6 · reels/google-apple/schild.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schild“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M7 · reels/google-apple/schritte.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schritte“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M8 · reels/google-apple/strom.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „strom“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M9 · reels/google-apple/tippen.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „tippen“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M10 · reels/google-apple/tuer.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „tuer“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M11 · reels/google-apple/wind.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „wind“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M12 · reels/google-apple/zahl.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „zahl“ zur Bewegung im Bild
+- Stand: 31.12.2026
 
 ## Freigabe
 

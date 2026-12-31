@@ -49,6 +49,7 @@ Ab 69.879 Euro zu versteuerndem Einkommen beträgt die Steuer 0,42 mal Einkommen
 - Gilt: Deutschland, in Kraft, Tarif ab 2026, Stand 31.12.2026
 - Grenze: einzeln Veranlagte; Ehepaare mit Splitting das Doppelte. Der Entwurf für 2027 sieht 70.600 Euro vor (Q2), noch nicht beschlossen, laut Q6 verschoben. Das Brutto liegt wegen Frei- und Pauschbeträgen höher (Q6). „rund siebzigtausend“ stimmt in beiden Fällen
 - Skript: Kernaussage; gelten aber nur für das, was über der Grenze liegt; jeder höhere Satz trifft nur das Geld
+- Im Bild: 9,3–18,8 s
 
 ### A2 · Rechnung · geprüft
 Einkommensteuer auf 100 Euro über der Grenze.
@@ -56,6 +57,7 @@ Einkommensteuer auf 100 Euro über der Grenze.
 - Annahme: k = 100 €
 - Rechnung: k * A1.2 / 100
 - Grenze: ohne Solidaritätszuschlag, Kirchensteuer und Sozialabgaben
+- Im Bild: 25,0–39,2 s
 
 ### A3 · Tatsache · geprüft
 Das Netto aus dem Gehalt kann durch die Erhöhung nicht insgesamt sinken, das Gesamteinkommen mit Sozialleistungen schon.
@@ -63,6 +65,7 @@ Das Netto aus dem Gehalt kann durch die Erhöhung nicht insgesamt sinken, das Ge
 - Zitat: „mathematisch ist es ausgeschlossen, dass das Nettogehalt insgesamt sinkt“
 - Gilt: Deutschland
 - Skript: Wegen des Steuersatzes allein
+- Im Bild: 19,3–24,6 s
 
 ### A4 · Gesetz · geprüft
 Der Kinderzuschlag sinkt um 45 Prozent des Einkommens, das über dem eigenen Bedarf der Eltern liegt.
@@ -70,6 +73,7 @@ Der Kinderzuschlag sinkt um 45 Prozent des Einkommens, das über dem eigenen Bed
 - Zitat: „wird um 45 Prozent des Betrags“
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Skript: Bekommst du Wohngeld oder Kinderzuschlag
+- Im Bild: 56,1–63,9 s
 
 ### A5 · Gesetz · geprüft
 In der Wohngeldformel steht das Gesamteinkommen, höheres Einkommen senkt das Wohngeld.
@@ -77,12 +81,14 @@ In der Wohngeldformel steht das Gesamteinkommen, höheres Einkommen senkt das Wo
 - Zitat: „„Y“ ist das monatliche Gesamteinkommen in Euro“
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Grenze: Richtung aus der Formel abgeleitet
+- Im Bild: 56,1–63,9 s
 
 ### A6 · Vereinfachung · geprüft
 Mit Sozialabgaben bleibt von 100 Euro mehr bei vielen ungefähr die Hälfte.
 - Quelle: Q1, § 32a Abs. 1
 - Grenze: kein amtlicher Wert, hängt vom Gehalt ab, deshalb „vielleicht“
 - Skript: vielleicht nur die Hälfte
+- Im Bild: 25,0–39,2 s
 
 ## Hinweise
 
@@ -91,7 +97,98 @@ Mit Sozialabgaben bleibt von 100 Euro mehr bei vielen ungefähr die Hälfte.
 
 ## Medienrechte
 
-Nur eigene Zeichnungen, keine Fotos oder Clips.
+Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bilder. Musik und Geräusche: vollständig selbst gerechnet (`../klang.py`), keine fremden Aufnahmen. Stimme: noch keine, Rechte an der Stimmvorlage ungeklärt.
+
+### M1 · reels/gehaltserhoehung/brief.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „brief“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M2 · reels/gehaltserhoehung/fluester.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „fluester“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M3 · reels/gehaltserhoehung/gut.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „gut“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M4 · reels/gehaltserhoehung/hinauf.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „hinauf“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M5 · reels/gehaltserhoehung/klotz.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „klotz“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M6 · reels/gehaltserhoehung/kran.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „kran“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M7 · reels/gehaltserhoehung/musik.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: eigenes Stück für diesen Short
+- Stand: 31.12.2026
+
+### M8 · reels/gehaltserhoehung/schreck.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schreck“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M9 · reels/gehaltserhoehung/stift.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „stift“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M10 · reels/gehaltserhoehung/stuetze.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „stuetze“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M11 · reels/gehaltserhoehung/taste.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „taste“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M12 · reels/gehaltserhoehung/wolf.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „wolf“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M13 · reels/gehaltserhoehung/zurueck.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „zurueck“ zur Bewegung im Bild
+- Stand: 31.12.2026
 
 ## Freigabe
 

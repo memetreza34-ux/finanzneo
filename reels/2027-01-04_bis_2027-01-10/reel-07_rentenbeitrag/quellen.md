@@ -43,6 +43,7 @@ Ausgaben eines Jahres werden durch Einnahmen desselben Jahres gedeckt; dazu zäh
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Grenze: wenn nötig, hilft die Rücklage
 - Skript: Kernaussage; aus den Einnahmen desselben Jahres
+- Im Bild: 0,4–12,9 s
 
 ### A2 · Prognose · geprüft
 Die Rücklage entspricht zum Jahresende 2026 geschätzt 0,99 Monatsausgaben (31,0 Milliarden Euro).
@@ -52,6 +53,7 @@ Die Rücklage entspricht zum Jahresende 2026 geschätzt 0,99 Monatsausgaben (31,
 - Gilt: Deutschland, Jahresende 2026
 - Grenze: Schätzung, deshalb „ungefähr“; im Bild „Schätzung Ende 2026“ zeigen
 - Skript: nach ungefähr einem Monat leer
+- Im Bild: 21,5–28,9 s
 
 ### A3 · Aktuell · geprüft
 Beiträge und Ausgaben 2025.
@@ -59,6 +61,7 @@ Beiträge und Ausgaben 2025.
 - Quelle: Q3, S. 3 und 7
 - Gilt: Deutschland, 2025
 - Grenze: In den Beiträgen stecken 19,2 Milliarden, die der Bund für Kindererziehungszeiten zahlt (Q2, S. 37)
+- Im Bild: 29,5–41,4 s
 
 ### A4 · Aktuell · geprüft
 Der Bund zahlte 93,2 Milliarden Euro Zuschüsse an die allgemeine Rentenversicherung und weitere Beträge.
@@ -67,12 +70,14 @@ Der Bund zahlte 93,2 Milliarden Euro Zuschüsse an die allgemeine Rentenversiche
 - Zitat: „mit einem Umfang von 93,2 Milliarden Euro“
 - Gilt: Deutschland, 2025
 - Skript: Den größten Teil vom Rest hat der Staat bezahlt
+- Im Bild: 29,5–41,4 s
 
 ### A5 · Rechnung · geprüft
 Lücke zwischen Beiträgen und Ausgaben 2025.
 - Wert: 104,9 Mrd. €
 - Rechnung: A3.2 - A3.1
 - Grenze: 93,2 davon sind Zuschüsse, also der größte Teil
+- Im Bild: 29,5–41,4 s
 
 ### A8 · Rechnung · geprüft
 Anteil der Beiträge an den Ausgaben 2025.
@@ -80,6 +85,7 @@ Anteil der Beiträge an den Ausgaben 2025.
 - Rechnung: A3.1 / A3.2 * 100
 - Grenze: gerundet auf drei Viertel, deshalb „ungefähr“
 - Skript: ungefähr drei Viertel der Ausgaben
+- Im Bild: 29,5–41,4 s
 
 ### A6 · Gesetz · geprüft
 Ein Jahr mit genau dem Durchschnittsentgelt ergibt einen Entgeltpunkt, der eigene Verdienst wird durch den Durchschnitt geteilt.
@@ -89,6 +95,7 @@ Ein Jahr mit genau dem Durchschnittsentgelt ergibt einen Entgeltpunkt, der eigen
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Grenze: nach oben begrenzt durch die Beitragsbemessungsgrenze
 - Skript: einen Punkt gut; hält für jedes Jahr fest
+- Im Bild: 42,0–55,3 s
 
 ### A7 · Gesetz · geprüft
 Der Wert eines Punktes ändert sich zum 1. Juli jedes Jahres.
@@ -96,6 +103,7 @@ Der Wert eines Punktes ändert sich zum 1. Juli jedes Jahres.
 - Zitat: „Er verändert sich zum 1. Juli eines jeden Jahres“
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Skript: wird jedes Jahr neu festgelegt
+- Im Bild: 55,9–63,3 s
 
 ## Hinweise
 
@@ -104,7 +112,119 @@ Der Wert eines Punktes ändert sich zum 1. Juli jedes Jahres.
 
 ## Medienrechte
 
-Nur eigene Zeichnungen, keine Fotos oder Clips.
+Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bilder. Musik und Geräusche: vollständig selbst gerechnet (`../klang.py`), keine fremden Aufnahmen. Stimme: noch keine, Rechte an der Stimmvorlage ungeklärt.
+
+### M1 · reels/rentenbeitrag/blatt.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „blatt“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M2 · reels/rentenbeitrag/fuellen.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „fuellen“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M3 · reels/rentenbeitrag/muenze.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „muenze“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M4 · reels/rentenbeitrag/musik.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: eigenes Stück für diesen Short
+- Stand: 31.12.2026
+
+### M5 · reels/rentenbeitrag/raeder.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „raeder“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M6 · reels/rentenbeitrag/rollt.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „rollt“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M7 · reels/rentenbeitrag/runter.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „runter“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M8 · reels/rentenbeitrag/stern.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „stern“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M9 · reels/rentenbeitrag/sterne.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „sterne“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M10 · reels/rentenbeitrag/tapsen.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „tapsen“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M11 · reels/rentenbeitrag/traurig.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „traurig“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M12 · reels/rentenbeitrag/tropfen.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „tropfen“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M13 · reels/rentenbeitrag/ventil.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „ventil“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M14 · reels/rentenbeitrag/voegel.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „voegel“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M15 · reels/rentenbeitrag/wasser.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „wasser“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M16 · reels/rentenbeitrag/zeit.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „zeit“ zur Bewegung im Bild
+- Stand: 31.12.2026
 
 ## Freigabe
 

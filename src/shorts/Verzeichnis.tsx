@@ -22,6 +22,13 @@ import {Short as WiderrufOnline, Cover as WiderrufOnlineCover, FRAMES as Widerru
 import {Short as HomeofficePauschale, Cover as HomeofficePauschaleCover, FRAMES as HomeofficePauschaleFrames} from '../../reels/2026-12-21_bis_2026-12-27/reel-07_homeoffice-pauschale/Short';
 import {Short as Erbe, Cover as ErbeCover, FRAMES as ErbeFrames} from '../../reels/2026-12-28_bis_2027-01-03/reel-01_erbe/Short';
 import {Short as Flughafen, Cover as FlughafenCover, FRAMES as FlughafenFrames} from '../../reels/2026-12-28_bis_2027-01-03/reel-02_flughafen/Short';
+import {Short as VwAktie2008, Cover as VwAktie2008Cover, FRAMES as VwAktie2008Frames} from '../../reels/2027-01-04_bis_2027-01-10/reel-01_vw-aktie-2008/Short';
+import {Short as Gehaltserhoehung, Cover as GehaltserhoehungCover, FRAMES as GehaltserhoehungFrames} from '../../reels/2027-01-04_bis_2027-01-10/reel-02_gehaltserhoehung/Short';
+import {Short as LottoTeilen, Cover as LottoTeilenCover, FRAMES as LottoTeilenFrames} from '../../reels/2027-01-04_bis_2027-01-10/reel-03_lotto-teilen/Short';
+import {Short as Pfandhaus, Cover as PfandhausCover, FRAMES as PfandhausFrames} from '../../reels/2027-01-04_bis_2027-01-10/reel-04_pfandhaus/Short';
+import {Short as GoogleApple, Cover as GoogleAppleCover, FRAMES as GoogleAppleFrames} from '../../reels/2027-01-04_bis_2027-01-10/reel-05_google-apple/Short';
+import {Short as GeldVerbrannt, Cover as GeldVerbranntCover, FRAMES as GeldVerbranntFrames} from '../../reels/2027-01-04_bis_2027-01-10/reel-06_geld-verbrannt/Short';
+import {Short as Rentenbeitrag, Cover as RentenbeitragCover, FRAMES as RentenbeitragFrames} from '../../reels/2027-01-04_bis_2027-01-10/reel-07_rentenbeitrag/Short';
 // </importe>
 
 type Eintrag = {id: string; video: React.FC; cover: React.FC; frames: number};
@@ -45,6 +52,13 @@ export const SHORTS: Eintrag[] = [
   {id: 'Short-homeoffice-pauschale', video: HomeofficePauschale, cover: HomeofficePauschaleCover, frames: HomeofficePauschaleFrames},
   {id: 'Short-erbe', video: Erbe, cover: ErbeCover, frames: ErbeFrames},
   {id: 'Short-flughafen', video: Flughafen, cover: FlughafenCover, frames: FlughafenFrames},
+  {id: 'Short-vw-aktie-2008', video: VwAktie2008, cover: VwAktie2008Cover, frames: VwAktie2008Frames},
+  {id: 'Short-gehaltserhoehung', video: Gehaltserhoehung, cover: GehaltserhoehungCover, frames: GehaltserhoehungFrames},
+  {id: 'Short-lotto-teilen', video: LottoTeilen, cover: LottoTeilenCover, frames: LottoTeilenFrames},
+  {id: 'Short-pfandhaus', video: Pfandhaus, cover: PfandhausCover, frames: PfandhausFrames},
+  {id: 'Short-google-apple', video: GoogleApple, cover: GoogleAppleCover, frames: GoogleAppleFrames},
+  {id: 'Short-geld-verbrannt', video: GeldVerbrannt, cover: GeldVerbranntCover, frames: GeldVerbranntFrames},
+  {id: 'Short-rentenbeitrag', video: Rentenbeitrag, cover: RentenbeitragCover, frames: RentenbeitragFrames},
   // </liste>
 ];
 export const ShortsCompositions: React.FC = () => (

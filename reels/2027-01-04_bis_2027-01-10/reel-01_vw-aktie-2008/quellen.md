@@ -31,6 +31,7 @@ Der Kurs der VW-Stammaktie stieg über 1.005 Euro, VW war kurz das wertvollste U
 - Gilt: 28.10.2008
 - Grenze: Höchststand im Tagesverlauf, Schluss 919,50 Euro (Xetra laut Studie)
 - Skript: Kernaussage; mehr als tausend; die wertvollste Firma der Welt
+- Im Bild: 0,4–6,8 s
 
 ### A2 · Historisch · geprüft
 Schlusskurs am Freitag davor.
@@ -39,6 +40,7 @@ Schlusskurs am Freitag davor.
 - Zitat: (englisch) „closing price of EUR 210“
 - Gilt: 24.10.2008
 - Grenze: Risk.net nennt 210,52, deshalb „rund“
+- Im Bild: 55,9–61,8 s
 
 ### A3 · Historisch · geprüft
 Porsche meldete 42,6 Prozent Aktien und 31,5 Prozent Optionen mit Barausgleich.
@@ -47,6 +49,7 @@ Porsche meldete 42,6 Prozent Aktien und 31,5 Prozent Optionen mit Barausgleich.
 - Zitat: (englisch) „representing a total of 74.1 percent“
 - Gilt: Mitteilung vom Sonntag, 26.10.2008
 - Grenze: nur Stammaktien; die Optionen waren keine Aktien, deshalb „mit Aktien und Verträgen“ und „gesichert“
+- Im Bild: 32,8–39,1 s
 
 ### A4 · Historisch · geprüft
 Das Land Niedersachsen hielt gut 20 Prozent.
@@ -55,6 +58,7 @@ Das Land Niedersachsen hielt gut 20 Prozent.
 - Zitat: (englisch) „fixed stake of 20.3%“
 - Gilt: Oktober 2008
 - Gegenquelle: Q3 nennt 20,1 Prozent
+- Im Bild: 39,5–50,9 s
 
 ### A5 · Historisch · geprüft
 Im freien Handel blieben höchstens 5,6 Prozent der Stammaktien.
@@ -63,6 +67,7 @@ Im freien Handel blieben höchstens 5,6 Prozent der Stammaktien.
 - Gilt: Oktober 2008
 - Grenze: Obergrenze, weil auch Indexfonds Aktien hielten; Risk.net nennt 5,8
 - Skript: weniger als sechs Prozent
+- Im Bild: 39,5–50,9 s
 
 ### A6 · Historisch · geprüft
 Am Markt waren rund 13 Prozent der Stammaktien leerverkauft bekannt.
@@ -71,6 +76,7 @@ Am Markt waren rund 13 Prozent der Stammaktien leerverkauft bekannt.
 - Zitat: (englisch) „a short position of about 13%“
 - Gilt: Oktober 2008
 - Grenze: eine andere Reihe derselben Studie zeigt rund 18 Prozent am 24.10.; deshalb „ungefähr“
+- Im Bild: 39,5–50,9 s
 
 ### A7 · Historisch · geprüft
 Leerverkäufer mussten Aktien kaufen; Porsche wollte je nach Marktlage bis zu fünf Prozent der Sicherungsgeschäfte auflösen.
@@ -79,6 +85,7 @@ Leerverkäufer mussten Aktien kaufen; Porsche wollte je nach Marktlage bis zu f�
 - Gilt: 29.10.2008
 - Grenze: Sicht von Porsche, von Q1 bestätigt
 - Skript: weil viele sie kaufen mussten
+- Im Bild: 62,4–68,5 s
 
 ### A8 · Historisch · geprüft
 Am Mittwoch schloss die Aktie bei 512 Euro.
@@ -87,6 +94,7 @@ Am Mittwoch schloss die Aktie bei 512 Euro.
 - Zitat: (englisch) „to close at €512 on October 29“
 - Gilt: 29.10.2008
 - Skript: stürzte der Kurs ab
+- Im Bild: 69,0–70,7 s
 
 ### A9 · Rechnung · geprüft
 Beispiel für die Wette auf fallende Kurse.
@@ -94,6 +102,7 @@ Beispiel für die Wette auf fallende Kurse.
 - Annahme: v = 200 €; k = 150 €
 - Rechnung: v - k
 - Grenze: ohne Leihgebühr und Handelskosten
+- Im Bild: 14,5–29,7 s
 
 ## Hinweise
 
@@ -102,7 +111,84 @@ Beispiel für die Wette auf fallende Kurse.
 
 ## Medienrechte
 
-Nur eigene Zeichnungen, keine Fotos oder Clips.
+Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bilder. Musik und Geräusche: vollständig selbst gerechnet (`../klang.py`), keine fremden Aufnahmen. Stimme: noch keine, Rechte an der Stimmvorlage ungeklärt.
+
+### M1 · reels/vw-aktie-2008/fall.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „fall“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M2 · reels/vw-aktie-2008/hub.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „hub“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M3 · reels/vw-aktie-2008/kurbel.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „kurbel“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M4 · reels/vw-aktie-2008/menge.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „menge“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M5 · reels/vw-aktie-2008/motor.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „motor“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M6 · reels/vw-aktie-2008/musik.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: eigenes Stück für diesen Short
+- Stand: 31.12.2026
+
+### M7 · reels/vw-aktie-2008/plane.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „plane“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M8 · reels/vw-aktie-2008/schein.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schein“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M9 · reels/vw-aktie-2008/steigt.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „steigt“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M10 · reels/vw-aktie-2008/tafel.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „tafel“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M11 · reels/vw-aktie-2008/tor.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „tor“ zur Bewegung im Bild
+- Stand: 31.12.2026
 
 ## Freigabe
 

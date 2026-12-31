@@ -1,10 +1,19 @@
-PLATZHALTER Hook-Satz
+Dein Rentenbeitrag liegt nicht auf einem Sparkonto. Er wird fast sofort an Menschen ausgezahlt, die heute in Rente sind.
 
-PLATZHALTER Beschreibung in ganzen Sätzen.
+2025 reichten die Beiträge für ungefähr drei Viertel der Ausgaben. Den größten Teil vom Rest hat der Staat bezahlt.
+
+Du bekommst dafür Punkte: einen ganzen, wenn du in einem Jahr genau so viel verdienst wie der Durchschnitt, einen halben bei der Hälfte. Aus den Punkten wird später deine Rente berechnet.
+
+Wusstest du, wie viele Punkte du schon hast?
+
+Der Weg des Geldes ist vereinfacht. Die Reserve von ungefähr einem Monat ist eine Schätzung für Ende 2026.
 
 Quellen:
-PLATZHALTER Name: https://…
+Sozialgesetzbuch VI § 153: https://www.gesetze-im-internet.de/sgb_6/__153.html
+Sozialgesetzbuch VI § 63: https://www.gesetze-im-internet.de/sgb_6/__63.html
+Sozialgesetzbuch VI § 68: https://www.gesetze-im-internet.de/sgb_6/__68.html
+Rentenversicherungsbericht 2026: https://table.media/assets/berlin/rentenversicherungsbericht-2026.pdf
 
 Stimme: KI-erzeugt. Keine Anlageberatung.
 
-#finanzen #shorts
+#rente #rentenversicherung #gehalt #finanzen #shorts

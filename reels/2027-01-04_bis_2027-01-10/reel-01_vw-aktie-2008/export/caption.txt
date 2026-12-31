@@ -1,10 +1,16 @@
-PLATZHALTER Hook-Satz
+Im Oktober 2008 kostete eine VW-Stammaktie am Freitag rund 210 Euro und am Dienstag zeitweise über 1.000. An den Autos lag das nicht.
 
-PLATZHALTER Beschreibung in ganzen Sätzen.
+Viele hatten auf fallende Kurse gewettet und mussten geliehene Aktien zurückkaufen. Ungefähr 13 Prozent aller Stammaktien waren so unterwegs, frei zu kaufen waren aber weniger als sechs. Den Rest hielten Porsche, über Aktien und Verträge, und das Land Niedersachsen.
+
+Hättest du damals verkauft oder gewartet?
+
+Es geht um die VW-Stammaktie. Das Beispiel mit 200, 150 und 50 Euro ist gerundet und lässt Leihgebühren weg. Porsche hat den Vorwurf der Kursmanipulation zurückgewiesen, frühere Vorstände wurden 2016 freigesprochen.
 
 Quellen:
-PLATZHALTER Name: https://…
+Studie von Allen, Haas, Nowak und Tengulov (2021): https://feeds.usi.ch/documents/attachment/2670/market-efficiency-and-limits-to-arbitrage.pdf
+Porsche SE, Mitteilung vom 29.10.2008: https://www.porsche-se.com/medien/pressemitteilungen/pdf/kursturbulenzen-bei-vw-stammaktien-von-leerverkaeufern-zu-verantworten
+Risk.net: https://www.risk.net/node/1518068
 
 Stimme: KI-erzeugt. Keine Anlageberatung.
 
-#finanzen #shorts
+#vw #aktien #börse #finanzen #shorts

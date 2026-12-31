@@ -1,10 +1,19 @@
-PLATZHALTER Hook-Satz
+„Nimm die Gehaltserhöhung lieber nicht.“ Den Rat hört man oft, wenn es um den Steuersatz geht. Er kostet meistens Geld.
 
-PLATZHALTER Beschreibung in ganzen Sätzen.
+42 Prozent gelten nur für den Teil des Einkommens, der über der Grenze liegt. Kommst du 100 Euro darüber, gehen davon 42 Euro Einkommensteuer ab. Beim Geld darunter ändert sich nichts.
+
+Aufpassen musst du bei Wohngeld und Kinderzuschlag: Die können mit höherem Gehalt sinken oder wegfallen. Rechne das vorher nach.
+
+Hat dir das auch schon mal jemand geraten?
+
+Stand 2026, für Alleinstehende. Soli und Kirchensteuer sind nicht eingerechnet, Sozialabgaben kommen meistens noch dazu.
 
 Quellen:
-PLATZHALTER Name: https://…
+Einkommensteuergesetz § 32a: https://www.gesetze-im-internet.de/estg/__32a.html
+Ihre Vorsorge (Deutsche Rentenversicherung, dpa): https://www.ihre-vorsorge.de/finanzen/nachrichten/warum-eine-gehaltserhoehung-niemanden-aermer-macht-2
+Bundeskindergeldgesetz § 6a: https://www.gesetze-im-internet.de/bkgg_1996/__6a.html
+Wohngeldgesetz § 19: https://www.gesetze-im-internet.de/wogg/__19.html
 
 Stimme: KI-erzeugt. Keine Anlageberatung.
 
-#finanzen #shorts
+#gehalt #steuern #gehaltserhöhung #finanzen #shorts

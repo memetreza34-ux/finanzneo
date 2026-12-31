@@ -1,10 +1,18 @@
-PLATZHALTER Hook-Satz
+Google hat Apple 2022 geschätzt rund 20 Milliarden Dollar bezahlt. Dafür ist Google in Safari als Suche voreingestellt. Ändern kannst du das in ein paar Sekunden.
 
-PLATZHALTER Beschreibung in ganzen Sätzen.
+Warum sich das lohnen kann: Google verdient an der Werbung neben den Suchergebnissen, und viele lassen einfach, was schon eingestellt ist.
+
+Ein US-Gericht hat entschieden, dass Google mit solchen Verträgen seine Macht unerlaubt geschützt hat. Zahlen darf Google weiterhin, nur nicht mehr dafür, dass andere Suchmaschinen ausgeschlossen sind.
+
+Welche Suchmaschine ist bei dir eingestellt?
+
+Der Betrag gilt weltweit für das Jahr 2022, auch für andere Apple-Geräte. Die Anteile für Windows und Edge gelten für die USA. Die Berufung läuft noch, Stand 31.12.2026. Mit Google, Apple oder Microsoft hat dieses Video nichts zu tun.
 
 Quellen:
-PLATZHALTER Name: https://…
+Urteil des US-Bezirksgerichts vom 5.8.2024: https://cdn.arstechnica.net/wp-content/uploads/2024/08/US-v-Google-Opinion-8-5-2024.pdf
+TechCrunch: https://techcrunch.com/2025/09/02/google-avoids-breakup-but-has-to-give-up-exclusive-search-deals-in-antitrust-trial
+Apple Support: https://support.apple.com/de-de/guide/iphone/iphb719b43de/
 
 Stimme: KI-erzeugt. Keine Anlageberatung.
 
-#finanzen #shorts
+#google #apple #iphone #wirtschaft #shorts

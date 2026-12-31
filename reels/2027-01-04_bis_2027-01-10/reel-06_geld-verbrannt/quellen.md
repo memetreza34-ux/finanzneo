@@ -30,6 +30,7 @@ Ersetzt wird bei mehr als der Hälfte des Scheins; sonst muss nachgewiesen werde
 - Zitat: „mehr als die Hälfte der Banknoten vorgelegt wird“
 - Gilt: Deutschland, 2026
 - Skript: Kernaussage; noch mehr als die Hälfte da ist; musst du nachweisen
+- Im Bild: 3,7–17,5 s
 
 ### A2 · Tatsache · geprüft
 Der Ersatz ist in der Regel kostenlos.
@@ -38,6 +39,7 @@ Der Ersatz ist in der Regel kostenlos.
 - Gilt: Deutschland, 2026
 - Grenze: Gebühr bei Schäden durch Diebstahlschutz
 - Skript: in der Regel kostet dich das nichts
+- Im Bild: 3,7–17,5 s
 
 ### A3 · Tatsache · geprüft
 Vorsätzlich beschädigte Scheine werden grundsätzlich nicht ersetzt.
@@ -45,6 +47,7 @@ Vorsätzlich beschädigte Scheine werden grundsätzlich nicht ersetzt.
 - Zitat: „werden grundsätzlich nicht ersetzt“
 - Gilt: Deutschland, 2026
 - Skript: mit Absicht anzündet
+- Im Bild: 65,0–70,3 s
 
 ### A4 · Tatsache · geprüft
 Alles einpacken, auch Asche, aber keine Münzen dazu.
@@ -52,6 +55,7 @@ Alles einpacken, auch Asche, aber keine Münzen dazu.
 - Zitat: „auch kleinste Teile oder Reste (z. B. Asche)“
 - Gilt: Deutschland, 2026
 - Skript: wirf die Asche nicht weg; Nur Münzen legst du nicht dazu
+- Im Bild: 36,1–45,4 s
 
 ### A5 · Tatsache · geprüft
 Nicht reinigen und nicht bügeln.
@@ -59,6 +63,7 @@ Nicht reinigen und nicht bügeln.
 - Zitat: „Versuchen Sie nicht, das Geld zu reinigen oder zu bügeln“
 - Gilt: Deutschland, 2026
 - Skript: nicht, die Scheine zu reinigen oder zu bügeln
+- Im Bild: 36,1–45,4 s
 
 ### A6 · Tatsache · geprüft
 Die Bearbeitung kann bis zu drei Monate dauern, in schwierigen Fällen länger.
@@ -66,6 +71,7 @@ Die Bearbeitung kann bis zu drei Monate dauern, in schwierigen Fällen länger.
 - Quelle: Q1, Abschnitt „Wie geht es weiter?“
 - Zitat: „bis zu drei Monate“
 - Gilt: Deutschland, 2026
+- Im Bild: 59,7–64,4 s
 
 ### A7 · Tatsache · geprüft
 Abgabe in einer Filiale oder per Post nach Mainz, ohne Haftung für den Postweg.
@@ -74,12 +80,14 @@ Abgabe in einer Filiale oder per Post nach Mainz, ohne Haftung für den Postweg.
 - Gilt: Deutschland, 2026
 - Grenze: auch über Bank oder Sparkasse möglich, steht in der Caption
 - Skript: haftet sie allerdings nicht
+- Im Bild: 46,0–59,1 s
 
 ### A8 · Vereinfachung · geprüft
 Reichte die Hälfte, ließe sich ein Schein verdoppeln.
 - Quelle: Q1, Abschnitt zu Euro-Banknoten
 - Grenze: eigene Erklärung, von der Bundesbank nicht so begründet
 - Skript: Würde schon die Hälfte reichen
+- Im Bild: 18,1–24,1 s
 
 ## Hinweise
 
@@ -88,7 +96,154 @@ Reichte die Hälfte, ließe sich ein Schein verdoppeln.
 
 ## Medienrechte
 
-Nur eigene Zeichnungen, keine Fotos oder Clips.
+Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bilder. Musik und Geräusche: vollständig selbst gerechnet (`../klang.py`), keine fremden Aufnahmen. Stimme: noch keine, Rechte an der Stimmvorlage ungeklärt.
+
+### M1 · reels/geld-verbrannt/blatt.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „blatt“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M2 · reels/geld-verbrannt/dose.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „dose“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M3 · reels/geld-verbrannt/falsch.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „falsch“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M4 · reels/geld-verbrannt/feuerzeug.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „feuerzeug“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M5 · reels/geld-verbrannt/funken.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „funken“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M6 · reels/geld-verbrannt/kippt.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „kippt“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M7 · reels/geld-verbrannt/knistern.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „knistern“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M8 · reels/geld-verbrannt/laster.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „laster“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M9 · reels/geld-verbrannt/lineal.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „lineal“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M10 · reels/geld-verbrannt/loch.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „loch“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M11 · reels/geld-verbrannt/musik.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: eigenes Stück für diesen Short
+- Stand: 31.12.2026
+
+### M12 · reels/geld-verbrannt/paket.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „paket“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M13 · reels/geld-verbrannt/pinzette.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „pinzette“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M14 · reels/geld-verbrannt/riss.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „riss“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M15 · reels/geld-verbrannt/schaben.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schaben“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M16 · reels/geld-verbrannt/schein.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schein“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M17 · reels/geld-verbrannt/schnipsel.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „schnipsel“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M18 · reels/geld-verbrannt/stempel.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „stempel“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M19 · reels/geld-verbrannt/stift.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „stift“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M20 · reels/geld-verbrannt/wumm.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „wumm“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M21 · reels/geld-verbrannt/zisch.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „zisch“ zur Bewegung im Bild
+- Stand: 31.12.2026
 
 ## Freigabe
 
