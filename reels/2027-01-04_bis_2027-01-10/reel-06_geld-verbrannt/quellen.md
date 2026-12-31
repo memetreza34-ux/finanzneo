@@ -48,7 +48,7 @@ Vorsätzlich beschädigte Scheine werden grundsätzlich nicht ersetzt.
 
 ### A4 · Tatsache · geprüft
 Alles einpacken, auch Asche, aber keine Münzen dazu.
-- Quelle: Q2, Abschnitt zum Verpacken
+- Quelle: Q1, Abschnitt „Was tun?“
 - Zitat: „auch kleinste Teile oder Reste (z. B. Asche)“
 - Gilt: Deutschland, 2026
 - Skript: wirf die Asche nicht weg; Nur Münzen legst du nicht dazu
@@ -63,7 +63,7 @@ Nicht reinigen und nicht bügeln.
 ### A6 · Tatsache · geprüft
 Die Bearbeitung kann bis zu drei Monate dauern, in schwierigen Fällen länger.
 - Wert: bis zu 3 Monate
-- Quelle: Q2, Abschnitt zur Dauer
+- Quelle: Q1, Abschnitt „Wie geht es weiter?“
 - Zitat: „bis zu drei Monate“
 - Gilt: Deutschland, 2026
 
@@ -83,7 +83,7 @@ Reichte die Hälfte, ließe sich ein Schein verdoppeln.
 
 ## Hinweise
 
-- Bundesbank-Seiten teils nur als Zusammenfassung gelesen. **Vor der Produktion:** Zitate am Original abgleichen.
+- Seite der Bundesbank am 31.12.2026 vollständig im Original gelesen, alle Zitate stimmen.
 - Keine echten Banknoten in Originalgröße zeigen, eigene Zeichnung.
 
 ## Medienrechte

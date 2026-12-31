@@ -10,16 +10,16 @@ Format und Regeln: `docs/FAKTEN.md`.
 - Stand: abgerufen 31.12.2026
 - Gelesen: 31.12.2026
 
-### Q2 · Bundesregierung: Rentenversicherungsbericht 2026
-- Link: https://www.bundesregierung.de/breg-de/aktuelles/rentenversicherungsbericht-2026-2461526
+### Q2 · Bundesregierung: Rentenversicherungsbericht 2026 (Volltext)
+- Link: https://table.media/assets/berlin/rentenversicherungsbericht-2026.pdf
 - Art: Behörde
-- Stand: 18.11.2026
+- Stand: November 2026
 - Gelesen: 31.12.2026
 
-### Q3 · Cash.Online zum Jahresbericht 2025 der Deutschen Rentenversicherung
-- Link: https://www.cash-online.de/a/rentenkasse-erstmals-im-minus-drv-warnt-vor-aushoehlung-der-altersvorsorge-724835/
-- Art: Medien
-- Stand: 28.08.2026
+### Q3 · Deutsche Rentenversicherung: Jahresbericht 2025
+- Link: https://jahresbericht.deutsche-rentenversicherung.de/wp-content/uploads/2026/12/Jahresbericht_2025.pdf
+- Art: Behörde
+- Stand: Dezember 2026
 - Gelesen: 31.12.2026
 
 ### Q4 · Sozialgesetzbuch VI § 63 und § 70
@@ -45,33 +45,41 @@ Ausgaben eines Jahres werden durch Einnahmen desselben Jahres gedeckt; dazu zäh
 - Skript: Kernaussage; aus den Einnahmen desselben Jahres
 
 ### A2 · Prognose · geprüft
-Rücklage zum Jahresende 2026.
-- Wert: 31 Mrd. €
-- Quelle: Q2, Abschnitt zur Rücklage
+Die Rücklage entspricht zum Jahresende 2026 geschätzt 0,99 Monatsausgaben (31,0 Milliarden Euro).
+- Wert: 0,99 Monatsausgaben
+- Quelle: Q2, S. 41
+- Zitat: „31,01 Mrd. Euro (0,99 Monatsausgaben)“
 - Gilt: Deutschland, Jahresende 2026
-- Grenze: Modellrechnung, deshalb „nach einer Modellrechnung rund“
-- Skript: nicht einmal für einen Monat reichen
+- Grenze: Schätzung, deshalb „ungefähr“; im Bild „Schätzung Ende 2026“ zeigen
+- Skript: nach ungefähr einem Monat leer
 
 ### A3 · Aktuell · geprüft
 Beiträge und Ausgaben 2025.
 - Wert: 321,6 Mrd. €; 426,5 Mrd. €
-- Quelle: Q3, Absatz zu Beiträgen und Ausgaben
+- Quelle: Q3, S. 3 und 7
 - Gilt: Deutschland, 2025
-- Grenze: Zweitquelle, Seite der Rentenversicherung bis 4.1.2027 abgeschaltet
+- Grenze: In den Beiträgen stecken 19,2 Milliarden, die der Bund für Kindererziehungszeiten zahlt (Q2, S. 37)
 
 ### A4 · Aktuell · geprüft
 Der Bund zahlte 93,2 Milliarden Euro Zuschüsse an die allgemeine Rentenversicherung und weitere Beträge.
 - Wert: 93,2 Mrd. €
-- Quelle: Q3, Absatz zu Bundesmitteln
-- Zitat: „betrugen 93,2 Milliarden Euro“
+- Quelle: Q3, S. 7
+- Zitat: „mit einem Umfang von 93,2 Milliarden Euro“
 - Gilt: Deutschland, 2025
-- Skript: Den größten Teil der Lücke füllt der Staat
+- Skript: Den größten Teil vom Rest hat der Staat bezahlt
 
 ### A5 · Rechnung · geprüft
 Lücke zwischen Beiträgen und Ausgaben 2025.
 - Wert: 104,9 Mrd. €
 - Rechnung: A3.2 - A3.1
 - Grenze: 93,2 davon sind Zuschüsse, also der größte Teil
+
+### A8 · Rechnung · geprüft
+Anteil der Beiträge an den Ausgaben 2025.
+- Wert: 75,4 %
+- Rechnung: A3.1 / A3.2 * 100
+- Grenze: gerundet auf drei Viertel, deshalb „ungefähr“
+- Skript: ungefähr drei Viertel der Ausgaben
 
 ### A6 · Gesetz · geprüft
 Ein Jahr mit genau dem Durchschnittsentgelt ergibt einen Entgeltpunkt, der eigene Verdienst wird durch den Durchschnitt geteilt.
@@ -92,7 +100,7 @@ Der Wert eines Punktes ändert sich zum 1. Juli jedes Jahres.
 ## Hinweise
 
 - Keine Wertung, ob das System gut oder schlecht ist.
-- **Vor der Produktion (ab 04.01.2027):** Zahlen für 2025 und 2026 auf der Seite der Rentenversicherung prüfen.
+- Jahresbericht 2025 und Rentenversicherungsbericht 2026 am 31.12.2026 im Original gelesen.
 
 ## Medienrechte
 

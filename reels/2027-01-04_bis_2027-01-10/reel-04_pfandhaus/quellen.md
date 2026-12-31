@@ -25,11 +25,12 @@ Format und Regeln: `docs/FAKTEN.md`.
 ## Kernaussagen
 
 ### A1 · Gesetz · geprüft
-Der Pfandleiher darf sich nur aus dem Pfand bedienen.
+Der Pfandleiher darf sich wegen Darlehen, Zinsen, Vergütung und Kosten nur aus dem Pfand bedienen, nicht aus dem übrigen Vermögen des Kunden.
 - Quelle: Q1, § 5 Abs. 1 Nr. 1
 - Zitat: „nur aus dem Pfand befriedigen darf“
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
-- Skript: Kernaussage; hast du trotzdem keine Schulden; darf das Pfandhaus sich nur an die Uhr halten
+- Skript: Kernaussage; nicht an dein Konto und nicht an deinen Lohn; nur aus dem Verkauf der Uhr holen; darf ihn nicht von dir verlangen
+- Grenze: Die Forderung besteht bis zur Verwertung, „keine Schulden“ wäre deshalb ungenau. Gilt für ein ehrlich verpfändetes eigenes Stück, nicht bei Betrug oder fremdem Eigentum
 
 ### A2 · Tatsache · geprüft
 Die wirtschaftlichen Verhältnisse werden nicht geprüft.

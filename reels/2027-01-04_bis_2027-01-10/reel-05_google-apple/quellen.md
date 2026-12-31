@@ -4,16 +4,16 @@ Format und Regeln: `docs/FAKTEN.md`.
 
 ## Quellen
 
-### Q1 · MacRumors: Google Paid Apple $20 Billion in 2022
-- Link: https://www.macrumors.com/2024/05/01/google-default-search-engine-safari-20-billion/
-- Art: Medien
-- Stand: 01.05.2024
+### Q1 · US-Bundesgericht (D.D.C.): Urteil United States v. Google, 1:20-cv-03010
+- Link: https://cdn.arstechnica.net/wp-content/uploads/2024/08/US-v-Google-Opinion-8-5-2024.pdf
+- Art: Sonstige
+- Stand: 05.08.2024
 - Gelesen: 31.12.2026
 
-### Q2 · Tech Policy Press: Google Search Antitrust Ruling
-- Link: https://techpolicy.press/google-search-antitrust-ruling-is-a-triumph-for-behavioral-economics
+### Q2 · TopDisputes: Verfahrensstand U.S. v. Google (Search)
+- Link: https://topdisputes.com/disputes/us-v-google-search
 - Art: Medien
-- Stand: 21.10.2024
+- Stand: 31.12.2026
 - Gelesen: 31.12.2026
 
 ### Q3 · US-Justizministerium: Schriftsatz im Berufungsverfahren gegen Google
@@ -43,11 +43,11 @@ Format und Regeln: `docs/FAKTEN.md`.
 ## Kernaussagen
 
 ### A1 · Historisch · geprüft
-Google zahlte Apple 2022 laut Gerichtsunterlagen 20 Milliarden Dollar für die Voreinstellung in Safari.
+Google zahlte Apple 2022 laut Urteil geschätzt 20 Milliarden Dollar Umsatzanteil aus der voreingestellten Suche.
 - Wert: 20 Mrd. Dollar
-- Quelle: Q1, Absatz zur Zahlung
+- Quelle: Q1, S. 107 der Datei, Nr. 299
 - Gilt: 2022
-- Grenze: gilt für Safari auf iPhone, iPad und Mac zusammen; Gerichtsakte nur über Medien gelesen
+- Grenze: Das Gericht schreibt „estimated“, also geschätzt, deshalb „rund“; gilt weltweit und für alle Apple-Geräte, nicht nur das iPhone
 - Skript: Kernaussage; zwanzig Milliarden Dollar
 
 ### A2 · Rechnung · geprüft
@@ -65,8 +65,8 @@ Die Suchmaschine lässt sich auf dem iPhone selbst wechseln.
 ### A4 · Historisch · geprüft
 Google hat auf Windows insgesamt 80 Prozent der Suchen, auf Edge nur 20; dort hat Bing 80 Prozent.
 - Wert: 80 %
-- Quelle: Q2, Abschnitt zu Edge
-- Zitat: (englisch) „overall share of search queries on Windows is 80%“
+- Quelle: Q1, S. 37 und 212 der Datei, Nr. 84
+- Zitat: (englisch) „Google’s share on Windows devices overall is 80%“
 - Gilt: USA, Urteil vom August 2024
 - Grenze: starker Hinweis, kein Beweis; deshalb „offenbar oft“
 - Gegenquelle: Q6: Der Vergleich beweise nicht, dass die Voreinstellung der Grund ist
@@ -74,19 +74,20 @@ Google hat auf Windows insgesamt 80 Prozent der Suchen, auf Edge nur 20; dort ha
 ### A5 · Historisch · geprüft
 Ein US-Bundesgericht entschied, dass Google sein Monopol rechtswidrig geschützt hat; exklusive Verträge sind verboten, Zahlungen erlaubt.
 - Quelle: Q4, Absätze zum Urteil
-- Gilt: USA, Urteile 2024 und 2025, Berufung offen am 29.10.2026
+- Gilt: USA, Urteile 2024 und 2025, Berufung offen am 31.12.2026
 - Gegenquelle: Q3, S. 1 und Abschnitt II: Das Ministerium will die Zahlungen im Berufungsverfahren verbieten lassen
-- Skript: Zahlen darf Google weiterhin; Andere Suchmaschinen ausschließen dürfen; Ein Gericht in den USA hat entschieden
+- Skript: Zahlen darf Google weiterhin; Andere Suchmaschinen ausschließen dürfen; Das Gericht hat entschieden
 
 ### A6 · Vereinfachung · geprüft
 Google verdient an Werbung bei den Suchergebnissen und gibt Apple davon einen Anteil.
-- Quelle: Q1, Absatz zum Umsatzanteil
-- Grenze: 36 Prozent der Suchwerbung aus Safari, im Text weggelassen
+- Quelle: Q1, S. 107 der Datei
+- Grenze: der genaue Anteil fehlt im Text
 - Skript: weil Google an der Werbung neben den Suchergebnissen verdient
 
 ## Hinweise
 
-- **Vor der Produktion:** Stand der Berufung neu lesen und das Urteil von 2024 selbst öffnen.
+- Die Anhörung im Berufungsverfahren ist laut Q2 für Januar 2027 angesetzt.
+- Urteil am 31.12.2026 selbst gelesen (S. 37, 107, 212). **Vor einer Veröffentlichung:** Stand der Berufung neu lesen.
 
 ## Medienrechte
 

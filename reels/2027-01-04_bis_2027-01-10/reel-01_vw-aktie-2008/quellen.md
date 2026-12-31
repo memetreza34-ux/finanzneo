@@ -97,7 +97,7 @@ Beispiel für die Wette auf fallende Kurse.
 
 ## Hinweise
 
-- Kein Vorwurf an Porsche: Den Vorwurf der Marktmanipulation wies das Unternehmen zurück, frühere Vorstände wurden freigesprochen (nur über Wikipedia gelesen, nicht im Text).
+- Kein Vorwurf an Porsche: Den Vorwurf der Marktmanipulation wies das Unternehmen zurück, frühere Vorstände wurden freigesprochen (Landgericht Stuttgart, 18.03.2016, laut https://www.lto.de/recht/kanzleien-unternehmen/k/lt-stuttgart-freispruch-wiedeking-haerter-feigen-graf-tdwe-marktmanipulation-vw-porsche; nicht im Text). Die Studie Q1 sieht das anders und spricht von Manipulation, der Text nimmt dazu keine Stellung.
 - Bildhinweis: „Stammaktie“ einmal einblenden.
 
 ## Medienrechte

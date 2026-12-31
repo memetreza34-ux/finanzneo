@@ -34,6 +34,12 @@ Format und Regeln: `docs/FAKTEN.md`.
 - Stand: abgerufen 31.12.2026
 - Gelesen: 31.12.2026
 
+### Q6 · Haufe: Einkommensteuerreformgesetz 2027
+- Link: https://www.haufe.de/personal/entgelt/einkommensteuerreformgesetz-2027_78_696382.html
+- Art: Medien
+- Stand: 22.12.2026
+- Gelesen: 31.12.2026
+
 ## Kernaussagen
 
 ### A1 · Gesetz · geprüft
@@ -41,7 +47,7 @@ Ab 69.879 Euro zu versteuerndem Einkommen beträgt die Steuer 0,42 mal Einkommen
 - Wert: 69.879 €; 42 %
 - Quelle: Q1, § 32a Abs. 1 Satz 2 Nr. 4
 - Gilt: Deutschland, in Kraft, Tarif ab 2026, Stand 31.12.2026
-- Grenze: einzeln Veranlagte; Ehepaare mit Splitting das Doppelte. Der Entwurf für 2027 sieht 70.600 Euro vor (Q2), noch nicht beschlossen. „rund siebzigtausend“ stimmt in beiden Fällen
+- Grenze: einzeln Veranlagte; Ehepaare mit Splitting das Doppelte. Der Entwurf für 2027 sieht 70.600 Euro vor (Q2), noch nicht beschlossen, laut Q6 verschoben. Das Brutto liegt wegen Frei- und Pauschbeträgen höher (Q6). „rund siebzigtausend“ stimmt in beiden Fällen
 - Skript: Kernaussage; gelten aber nur für das, was über der Grenze liegt; jeder höhere Satz trifft nur das Geld
 
 ### A2 · Rechnung · geprüft
@@ -72,12 +78,7 @@ In der Wohngeldformel steht das Gesamteinkommen, höheres Einkommen senkt das Wo
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Grenze: Richtung aus der Formel abgeleitet
 
-### A6 · Einschätzung · geprüft
-Beim Wechsel aus einem Minijob vorher rechnen, weil dort andere Regeln für Steuer und Abgaben beginnen.
-- Grenze: Minijob-Zentrale am 31.12.2026 nicht erreichbar, vor der Produktion nachlesen
-- Skript: beim Wechsel aus einem Minijob würde ich das auch tun
-
-### A7 · Vereinfachung · geprüft
+### A6 · Vereinfachung · geprüft
 Mit Sozialabgaben bleibt von 100 Euro mehr bei vielen ungefähr die Hälfte.
 - Quelle: Q1, § 32a Abs. 1
 - Grenze: kein amtlicher Wert, hängt vom Gehalt ab, deshalb „vielleicht“
@@ -86,7 +87,7 @@ Mit Sozialabgaben bleibt von 100 Euro mehr bei vielen ungefähr die Hälfte.
 ## Hinweise
 
 - Ein Rundungseuro und Sonderfälle wie Elterngeld stehen in der Beschreibung.
-- **Vor der Produktion:** Stand der Steuerreform 2027 neu lesen.
+- Stand am 31.12.2026 geprüft. **Vor einer Veröffentlichung:** Stand der Steuerreform 2027 neu lesen.
 
 ## Medienrechte
 

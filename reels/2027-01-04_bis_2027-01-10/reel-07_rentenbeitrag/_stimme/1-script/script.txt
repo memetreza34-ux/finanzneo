@@ -3,17 +3,17 @@
 # Faden: Wo landet dein Rentenbeitrag? Er wird fast sofort an heutige Rentner ausgezahlt, und du bekommst dafür einen Anspruch auf eine eigene Rente.
 # Handlung: Ein Beitrag wandert vom Lohnzettel durch die Rentenkasse zu einer Nachbarin, zurück bleibt ein Eintrag im Rentenkonto.
 # Kernaussage: Rentenbeiträge werden nicht angespart, sie bezahlen zusammen mit Steuergeld die heutigen Renten; du bekommst dafür Entgeltpunkte, die später deine Rente bestimmen.
-# Kette: Geld geht vom Lohn ab → aber es wird nicht gespart → weil davon heutige Renten bezahlt werden → die Reserve reicht nur einen Monat → deshalb hilft der Staat → und du bekommst Punkte statt Geld
+# Kette: Geld geht vom Lohn ab → aber es wird nicht gespart → weil davon heutige Renten bezahlt werden → die Reserve reicht nur ungefähr einen Monat → deshalb hilft der Staat → und du bekommst Punkte statt Geld
 # Einstiege: A Weg des Geldes (gewählt) · B „Die Rentenkasse hat 31 Milliarden Euro. Das reicht nicht einmal für einen Monat.“ · C „Gibt es irgendwo ein Konto, auf dem deine Rente liegt?“
 
 Wenn du angestellt bist, geht von deinem Gehalt jeden Monat Geld an die Rentenversicherung. Gespart wird es dort nicht für dich.
 Kurz darauf hat es schon jemand anderes auf dem Konto, vielleicht deine Nachbarin, die in Rente ist.
 
-Das ist kein Trick, so steht es im Gesetz. Was die Rentenversicherung in einem Jahr ausgibt, soll sie aus den Einnahmen desselben Jahres bezahlen.
-Eine Reserve gibt es auch. Für Ende zweitausendsechsundzwanzig rechnet die Bundesregierung mit rund einunddreißig Milliarden Euro. Das hört sich nach viel an, würde aber voraussichtlich nicht einmal für einen Monat reichen.
+Das ist so gewollt und steht im Gesetz. Was die Rentenversicherung in einem Jahr ausgibt, soll sie aus den Einnahmen desselben Jahres bezahlen.
+Eine Reserve gibt es auch. Nach der letzten Schätzung wäre sie aber nach ungefähr einem Monat leer, wenn kein neues Geld mehr käme.
 
-Die Beiträge allein genügen nicht. Zweitausendfünfundzwanzig kamen so rund dreihundertzweiundzwanzig Milliarden Euro herein, ausgegeben wurden aber rund vierhundertsiebenundzwanzig Milliarden.
-Den größten Teil der Lücke füllt der Staat. Deine Nachbarin bekommt ihre Rente also auch aus Steuern.
+Die Beiträge allein genügen nicht. Zweitausendfünfundzwanzig reichten sie für ungefähr drei Viertel der Ausgaben.
+Den größten Teil vom Rest hat der Staat bezahlt. Deine Nachbarin bekommt ihre Rente also auch aus Steuern.
 
 Und was hast du davon? Die Rentenversicherung hält für jedes Jahr fest, wie viel du im Vergleich zum Durchschnitt verdient hast.
 Verdienst du genau so viel wie der Durchschnitt, schreibt sie dir einen Punkt gut. Verdienst du nur halb so viel, ist es ein halber.
