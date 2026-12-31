@@ -195,3 +195,14 @@ test('Wochenvergleich überspringt leere Entwürfe und vergleicht den Rest', () 
     assert.notEqual(lauf(join(d, 'gibt-es-nicht.txt'), a).status, 0, 'echte Eingabefehler bleiben sichtbar');
   } finally { rmSync(d, {recursive: true, force: true}); }
 });
+
+test('Phase 21A: natürliche Sprache wird nicht mehr bestraft, stumme Fragen fallen auf', () => {
+  const k = (thema: string, faden: string) => `# Thema: ${thema}\n# Faden: ${faden}\n# Kernaussage: Ein Konto im Minus kostet im Schnitt elf Prozent Zinsen im Jahr.\n\n`;
+  const rest = 'In dem Moment leiht dir die Bank aber Geld, und dafür nimmt sie Zinsen. Im Schnitt sind das elf Prozent im Jahr. Sagen wir, dir fehlen tausend Euro auf dem Konto. Dann kostet dich dein Minus jeden Tag ungefähr dreißig Cent. '.repeat(3);
+  const faden = 'Was kostet ein Konto im Minus eigentlich? Im Schnitt elf Prozent Zinsen im Jahr.';
+  const gut = pruefe(`${k('Dispozins / Minus', faden)}Was kostet es dich eigentlich, wenn dein Konto im Minus ist? ${rest}`).aus;
+  assert.match(gut, /✓ Thema genannt/, 'Alltagswort zählt als Thema');
+  assert.doesNotMatch(gut, /⚠.*(eigentlich|Frage aus dem Faden)/);
+  const stumm = pruefe(`${k('Dispozins', faden)}Karl geht abends noch schnell zum Automaten. ${rest} Jetzt kommt der Haken: Das läuft weiter.`).aus;
+  assert.match(stumm, /✗ Thema genannt/); assert.match(stumm, /⚠ Frage aus dem Faden/); assert.match(stumm, /⚠ kein Satz, der nur den nächsten ankündigt \(jetzt kommt der haken\)/);
+});

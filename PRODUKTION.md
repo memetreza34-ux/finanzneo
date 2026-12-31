@@ -6,8 +6,8 @@ Die eine Seite, die sagt, **was gilt und wo es steht**. Kreative Regeln stehen n
 
 | Auftrag | Quelle | Werkzeug |
 |---|---|---|
-| **Short 9:16** (Reels, TikTok, YouTube Shorts) | `docs/SHORTS-ANLEITUNG.md`, dazu `docs/STORYTELLING.md`, `docs/FINANZNEO-SHORTS-STIL.md` und `docs/FINANZNEO-SKRIPT-UND-STIMME.md` | `node scripts/kanal/short.mjs` |
-| **Langvideo 16:9** | `docs/LANGVIDEO-STIL.md`, dazu `docs/STORYTELLING.md` | `src/v2/`, `src/langvideo/schlicht.tsx`, `scripts/kanal/stimme.py` |
+| **Short 9:16** (Reels, TikTok, YouTube Shorts) | `docs/SHORTS-ANLEITUNG.md`, dazu `docs/FINANZNEO-SKRIPT-UND-STIMME.md` und `docs/FINANZNEO-SHORTS-STIL.md`, zum Nachschlagen `docs/STORYTELLING.md` | `node scripts/kanal/short.mjs` |
+| **Langvideo 16:9** | `docs/LANGVIDEO-STIL.md`, dazu `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, zum Nachschlagen `docs/STORYTELLING.md` | `src/v2/`, `src/langvideo/schlicht.tsx`, `scripts/kanal/stimme.py` |
 | Altes Reel mit `scene-index.json` | `reels/PRODUKTIONSSTANDARD.md` (Altsystem) | `reel:*` |
 | Altes Langvideo aus `youtube:create` | `youtube/PRODUKTIONSSTANDARD.md` (Altsystem) | `youtube:*` |
 
@@ -35,7 +35,7 @@ Richtwerte aus C (zum Beispiel Wörter im ersten Satz, Prüfpunkte, Zahl der Mot
 
 ## Gilt immer
 
-- **Ein durchgehender Lauf:** Der Agent arbeitet von Recherche bis MP4 selbstständig und zeigt Arman das Ergebnis. **Vorher fragen** bei: Veröffentlichen, Merge, Force-Push, Löschen, Kosten über dem Flow-Budget.
+- **Zwei Läufe mit einem Halt (seit 31.12.2026):** Der Agent arbeitet selbstständig von der Recherche bis zum gegengelesenen Text. Arman liest den Text. Nach dem Ja geht es selbstständig weiter bis zur MP4. **Vorher fragen** bei: Veröffentlichen, Merge, Force-Push, Löschen, Kosten über dem Flow-Budget.
 - **Fakten:** Jede Zahl und jede entscheidende Behauptung hat einen Beleg mit Fundstelle in `quellen.md`, nach `docs/FAKTEN.md`. Keine Zahl aus dem Gedächtnis. Ein grüner Prüfer beweist keine Wahrheit.
 - **Stimme:** nur die Kanalstimme aus `youtube/_kanal/stimme/`. Schnitte und Untertitel folgen den echten Wortzeiten.
 - **Kanalidentität und Themen:** Versprechen, Ton, Themenwelten und Umfang in `docs/CONTENT-SCOPE.md` (Versprechen von Arman bestätigt, der Rest von Teil 1 ist Arbeitsgrundlage, keine Pflicht). Vor jedem Video `THEMEN-REGISTER.md` prüfen und eintragen.

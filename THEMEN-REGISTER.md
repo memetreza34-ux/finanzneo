@@ -102,6 +102,8 @@ Danach steht eine Entscheidung mit Grund: **weiter**, **umbauen** (andere Frage 
 - **Austauschprobe:** Passt das Bild auch zu drei anderen Themen, ist es Dekoration.
 - Balken, Zahlenkarte und Icon sind erlaubt, wenn die Zahl selbst die Geschichte ist. Als erste Idee sind sie ein Zeichen, dass das Bild noch fehlt.
 
+Die Bildprobe prüft das Thema, sie schreibt nicht den Text. Der Text muss ohne das Bild verständlich sein (`docs/FINANZNEO-SKRIPT-UND-STIMME.md`).
+
 Findet sich kein Bild: Frage ändern, nicht das Bild dekorieren. Der genaue Bildplan folgt erst bei der Produktion.
 
 ### Short oder Langvideo

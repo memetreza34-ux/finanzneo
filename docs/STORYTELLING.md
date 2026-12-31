@@ -1,12 +1,12 @@
-# Erzählen: welche Geschichte steckt in dem Thema?
+# Erzählformen zum Nachschlagen
 
-Gilt für Shorts und Langvideos, seit 22.12.2026. **Alles hier ist Regelart C** (`PRODUKTION.md`): eine Auswahlhilfe, keine Pflicht, keine Quote, kein Prüfpunkt. Wer eine bessere Form findet, nimmt sie. Sprache und Stimme stehen in `docs/FINANZNEO-SKRIPT-UND-STIMME.md`. Die Texte, aus denen das hier entstanden ist, stehen in `docs/STORYTELLING-WERKSTATT-2026-12-22.md`.
+**Wie ein Text entsteht, steht in `docs/FINANZNEO-SKRIPT-UND-STIMME.md`, Teil 1.** Diese Seite hilft nur, wenn ein Thema beim Erzählen nicht in Gang kommt. Sie ist Regelart C (`PRODUKTION.md`): keine Pflicht, keine Quote. Nicht jedes Video braucht eine Geschichte, eine Klärung reicht oft. Bei Widerspruch gilt die Schreibanleitung. Die Texte, aus denen das hier entstanden ist, stehen in `docs/STORYTELLING-WERKSTATT-2026-12-22.md`.
 
 ## Die eine Frage vor dem ersten Satz
 
 > **Worauf wartet der Zuschauer?**
 
-Nicht: Was erkläre ich? Sondern: Was ist nach zehn Sekunden offen, sodass jemand wissen will, wie es weitergeht? Lässt sich das nicht in einem Satz sagen, ist es noch keine Geschichte, sondern eine Auskunft. Auskünfte sind erlaubt (siehe „Servicestück“), sie sollen dann aber kurz sein und sich nicht als Geschichte verkleiden.
+Nicht: Was erkläre ich? Sondern: Was ist nach zehn Sekunden offen, sodass jemand wissen will, wie es weitergeht? Und weiß der Zuschauer das auch? Was offen ist, muss er hören, nicht nur der Autor wissen. Gibt es nichts Offenes, ist es eine Auskunft. Das ist in Ordnung (siehe „Servicestück“), sie verkleidet sich dann nicht als Geschichte.
 
 Drei Proben für den Entwurf:
 
@@ -36,7 +36,7 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** Widerspruch → naheliegende Antwort → warum sie nicht reicht → Mechanismus → derselbe Gegenstand, jetzt verständlich.
 - **Bild und Bewegung:** Ein Bild, in dem sichtbar etwas fehlt oder zu viel ist. Es bleibt stehen und wird erst zur Auflösung vollständig.
 - **Schwäche:** Wird zur Masche, wenn jedes Video mit „Warum …?“ beginnt. Nicht jedes Thema ist rätselhaft.
-- **Beispiel:** „Die leere Glasflasche bringt acht Cent, die dünne aus Plastik fünfundzwanzig. Dabei ist doch die Glasflasche die wertvollere.“
+- **Beispiel:** „Für eine leere Bierflasche aus Glas bekommst du acht Cent Pfand, für eine dünne Plastikflasche fünfundzwanzig. Warum bringt das billigere Material mehr?“
 
 ### 2 Rekonstruktion
 - **Prinzip:** Das Ende steht am Anfang. Dann geht es zurück zu dem Moment, in dem es entschieden wurde.
@@ -44,7 +44,7 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** Ausgang → letzter normaler Tag → der kleine Schritt, der damals vernünftig aussah → was er auslöste → der Ausgang, jetzt nachvollziehbar.
 - **Bild und Bewegung:** Eine Leiste mit Daten, die rückwärts läuft und an der entscheidenden Stelle anhält. Schlicht: Belege mit Datum.
 - **Schwäche:** Verführt zum Krimi-Ton und zum Schuldigen. Absicht nur mit Beleg behaupten.
-- **Beispiel:** „Am Ende bekam er hundertzweiundneunzig Euro zurück. Angefangen hat es mit einer Gebühr, zu der er nie Ja gesagt hatte.“
+- **Beispiel:** „Ein Bankkunde bekam hundertzweiundneunzig Euro Kontogebühren zurück, weil er einer Erhöhung nie zugestimmt hatte. Wie kam es dazu?“
 
 ### 3 Du bist dran
 - **Prinzip:** Der Zuschauer übernimmt eine Rolle und muss entscheiden. Jede Entscheidung verändert den Stand, mit dem es weitergeht.
@@ -60,7 +60,7 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** Start in der Hand des Zuschauers → Stationen mit je einer Veränderung → eine Station, mit der man nicht rechnet → was am Ziel ankommt.
 - **Bild und Bewegung:** Derselbe Gegenstand die ganze Zeit. Die Kamera folgt ihm, er wird sichtbar kleiner, größer oder etwas anderes.
 - **Schwäche:** Stationen abhaken. Eine Station ohne Veränderung fliegt raus.
-- **Beispiel:** „Du kaufst am Gate einen Kaffee. Wir verfolgen dein Geld, bis beim Flughafen etwas davon ankommt.“
+- **Beispiel:** „Du kaufst am Flughafen einen Kaffee. Wie viel davon landet eigentlich beim Flughafen selbst? Wir gehen dem Geld einmal hinterher.“
 
 ### 5 Zwei Wege
 - **Prinzip:** Zwei Fälle starten gleich und unterscheiden sich in genau einem Punkt.
@@ -68,7 +68,7 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** gleicher Start → der eine Unterschied → lange sieht es nach einem Sieger aus → der Punkt, an dem es kippt → was der Unterschied wirklich war.
 - **Bild und Bewegung:** Zwei Spuren auf derselben Linie mit gemeinsamem Maßstab. Eine wird überholt.
 - **Schwäche:** Kluger gegen dummer Mensch. Beide brauchen einen verständlichen Grund.
-- **Beispiel:** „Zwei Schwestern legen je zehntausend Euro an. Eine geht jedes Jahr von den Zinsen essen, die andere vergisst das Konto.“
+- **Beispiel:** „Zwei Schwestern legen je zehntausend Euro zum gleichen Zins an. Die eine gibt die Zinsen jedes Jahr aus, die andere lässt sie liegen. Wie groß ist der Unterschied nach dreißig Jahren?“
 
 ### 6 Kettenreaktion
 - **Prinzip:** Ein Auslöser, dann eine Folge nach der anderen. Jede ist logisch, und trotzdem landet man an einem unerwarteten Ort.
@@ -76,7 +76,7 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** Auslöser → erste Folge, die jeder erwartet → zweite, dritte → eine Folge kommt beim Zuschauer an oder etwas stoppt die Kette.
 - **Bild und Bewegung:** Der Stoß wandert durchs Bild, ohne Schnitt. Was gekippt ist, bleibt liegen.
 - **Schwäche:** „Und deshalb“ ohne Beleg. Jede Verbindung einzeln belegen, sonst zeigt man eine Vermutung als Mechanik.
-- **Beispiel:** „Die Tochter schlägt das Erbe aus. Damit ist ihr Sohn dran, der schlägt auch aus. Irgendwann ist jemand dran, der nicht Nein sagen darf.“
+- **Beispiel:** „Was passiert mit einem Erbe, das keiner haben will? Lehnt die Tochter ab, ist ihr Sohn dran. Lehnt der auch ab, geht es immer weiter, bis zu jemandem, der nicht ablehnen darf.“
 
 ### 7 Versuch
 - **Prinzip:** Wir ändern eine Sache und schauen, was passiert. Oder wir rechnen eine verbreitete Behauptung nach.
@@ -84,7 +84,7 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** Annahme → der Zuschauer tippt → Durchlauf → Ergebnis → Gegenprobe mit einer anderen Annahme.
 - **Bild und Bewegung:** Ein Regler, ein Teil, das entfernt wird, zwei Durchläufe im selben Bild.
 - **Schwäche:** Das Ergebnis hängt an der Annahme. Annahme und Grenze gehören in den gesprochenen Text.
-- **Beispiel:** „Wir nehmen dem Flughafen alles weg, was nicht fliegt. Fliegen kann er danach immer noch.“
+- **Beispiel:** „Womit verdient ein Flughafen eigentlich sein Geld? Um das herauszufinden, nehmen wir ihm in Gedanken alles weg, was nichts mit Fliegen zu tun hat.“ (Ohne den ersten Satz lehnte Arman diesen Einstieg am 31.12.2026 ab: Niemand wusste, worum es geht.)
 
 ### 8 Werdegang
 - **Prinzip:** Etwas, das heute normal ist, löste einmal ein Problem und schuf damit das nächste.
@@ -92,7 +92,7 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** heute → als es das noch nicht gab → Lösung → neues Problem → … → heute, mit anderem Blick.
 - **Bild und Bewegung:** Ein Ort oder Gegenstand verwandelt sich, statt dass Jahreszahlen vorbeiziehen.
 - **Schwäche:** Chronik. Jahre ohne Problem auslassen.
-- **Beispiel:** „Diese Karte war einmal aus Pappe, und wer sie hatte, musste nur in ein paar Restaurants kein Bargeld dabeihaben.“ (Muster für den Ton, vor Verwendung belegen)
+- **Beispiel:** „Die erste Kreditkarte war aus Pappe und galt nur in ein paar Restaurants. Wie wurde daraus die Karte, mit der heute fast jeder zahlt?“ (Muster für den Ton, vor Verwendung belegen)
 
 ### 9 Streitfall
 - **Prinzip:** Zwei Seiten wollen dasselbe Geld, und beide haben einen Grund. Der Zuschauer urteilt mit.
@@ -100,30 +100,30 @@ Zwei Formen sind nur dann wirklich verschieden, wenn der Zuschauer **auf etwas a
 - **Verlauf:** der Vorfall → Seite A überzeugt → Seite B überzeugt auch → was entscheidet (Gesetz, Urteil, Rechnung) → was das für den nächsten Fall heißt.
 - **Bild und Bewegung:** Das Geld liegt in der Mitte und rückt mit jedem Argument.
 - **Schwäche:** Scheingleichgewicht, wenn die Sache klar ist.
-- **Beispiel:** „Der Bote sagt, das Paket ist zugestellt. Du sagst, hier ist nichts. Einer von euch zahlt jetzt.“
+- **Beispiel:** „Der Paketbote sagt, dein Paket ist zugestellt. Du sagst, hier ist nichts. Wer von euch muss das beweisen?“
 
 ### Servicestück
 Frist, neue Regel, Übersicht: keine Geschichte vortäuschen. Das Wichtigste für die meisten Leute zuerst, je Punkt „was ändert sich für wen“, und Schluss, wenn alles gesagt ist. Armans Beispiel: „8 Änderungen“ (13.12.2026).
 
 ## Im Short
 
-**Der Einstieg** muss sofort verständlich sein. Das Thema fällt früh (Arman, 06.12.2026). Neugier entsteht aus der Sache, nicht aus einer Ankündigung. Ein Einstieg kann eine Lage, ein Gegenstand, eine Rechnung, eine Entscheidung oder ein Ergebnis sein; Frage und Widerspruch sind nur zwei Möglichkeiten. Mehr dazu unter „Der Einstieg“.
+Einstieg und Schluss: `docs/FINANZNEO-SKRIPT-UND-STIMME.md`. Hier nur, was die Form betrifft.
 
 **Der erste Gewinn kommt früh.** Der Zuschauer versteht etwas, bevor er geduldig sein muss. Die stärkste Einsicht darf trotzdem später kommen, wenn sie etwas braucht, das vorher gezeigt wurde.
 
-**Eine Sache verändert sich.** Am Ende sieht man denselben Gegenstand, Betrag oder Menschen in einem anderen Zustand.
+**Eine Sache verändert sich.** Wo es passt, sieht man am Ende denselben Gegenstand, Betrag oder Menschen in einem anderen Zustand.
 
-**Der Schluss löst ein, was der Anfang geöffnet hat.** Danach ist Schluss. Möglichkeiten, von denen keine Pflicht ist:
+**Der Schluss löst ein, was der Anfang geöffnet hat.** Die Antwort wird gesprochen. Dazu passen, ohne Pflicht:
 
 | Schluss | Wann er trägt |
 |---|---|
 | das Anfangsbild, das jetzt etwas anderes bedeutet | Rätsel, Streitfall |
-| die letzte Folge, ohne Kommentar | Kettenreaktion, Reise |
+| die letzte Folge | Kettenreaktion, Reise |
 | was der Zuschauer jetzt nachsehen kann | wenn es wirklich etwas zu tun gibt |
 | die Gegenprobe: gleicher Fall, eine Sache anders | Versuch, Zwei Wege |
 | eine Grenze: Hier hilft die Regel nicht mehr | Recht, Rechnungen |
 
-Zusammenfassen, was gerade zu sehen war, ist kein Schluss. Kein Pflicht-Abo-Satz, kein erzwungener Cliffhanger, keine Sekundenschablone. Die Länge folgt der Geschichte innerhalb der Formatgrenzen.
+Den ganzen Inhalt nachzuerzählen ist kein Schluss, die Antwort in einem Satz schon. Kein Pflicht-Abo-Satz, kein erzwungener Cliffhanger, keine Sekundenschablone. Die Länge folgt der Geschichte innerhalb der Formatgrenzen.
 
 ## Im Langvideo
 
@@ -152,19 +152,9 @@ Unterschiedlich ist jeweils, **was von Kapitel zu Kapitel weiterwandert**.
 
 Der Bauplan ist frei wählbar und muss im Video nicht genannt werden. Zwei ausgearbeitete Beispiele mit Text und Storyboard: `docs/FINANZNEO-LONGFORM-PHASE-16.md`.
 
-## Der Einstieg
+## Einstieg und Bild
 
-Acht Wege, Vergleiche und Beispiele: `docs/HOOK-WERKSTATT-2026-12-22.md`. Beim Schreiben helfen fünf Fragen:
-
-1. **Steckt die Frage schon in der Lage?** Erst Auskunft, dann „Aber lohnt sich das?“ klingt angehängt.
-2. **Was sieht man im allerersten Bild?** Den zentralen Gegenstand, ohne Titel und Ton erkennbar. Keine leere Bühne.
-3. **Was verändert sich, und erklärt es etwas?** Eine Veränderung reicht. Danach darf das Bild stehen.
-4. **Was sagt das Bild schon?** Das braucht der Sprecher nicht zu wiederholen.
-5. **Führt der nächste Satz weiter?** Keine Brücke, die dieselbe Frage noch einmal stellt. Der alte Kanalsatz „Aber was hat es damit auf sich?“ ist erlaubt, aber selten nötig.
-
-**Short:** Niemand hat geklickt. Lage und erste Erkenntnis kommen, bevor eine zweite Frage aufgeht. **Langvideo:** Der Zuschauer prüft, ob Titel und Vorschaubild stimmen. Also das Versprechen sofort zeigen, eine Teilantwort geben und dann sagen, was noch offen ist. Der Gegenstand aus dem Einstieg bleibt im ersten Kapitel dabei.
-
-**Danach, beim Gegenlesen anstreichen:** Satz ohne neue Information, Begriff vor dem Fall, dritte Zahl im selben Gedanken, zweite Frage vor der ersten Antwort, Bild zeigt nur das gesprochene Wort, zweite Hälfte im selben Zustand wie die erste. Ruhe ist kein Fehler, solange der Zuschauer etwas zu lesen oder zu verstehen hat.
+Was der Einstieg leisten muss, steht in der Schreibanleitung. Für das Bild dazu: Im allerersten Bild ist der zentrale Gegenstand zu sehen, ohne leere Bühne. Eine Veränderung reicht, wenn sie etwas erklärt. Danach darf das Bild stehen. Weitere Beispiele: `docs/HOOK-WERKSTATT-2026-12-22.md` (Nachschlagewerk, manche Einstiege dort sind zu verschlüsselt).
 
 ## Spannung ohne Clickbait
 

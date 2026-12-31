@@ -1,119 +1,152 @@
 # FinanzNeo: Skript und Stimme
 
-Teil 1 gilt für Shorts und Langvideos, Teil 2 für die Stimme der Shorts (Langvideo-Stimme: `docs/LANGVIDEO-STIL.md`). Welche Geschichte, welcher Einstieg, welcher Schluss: `docs/STORYTELLING.md`. Alte Videos werden nicht umgebaut.
+Teil 1 gilt für Shorts und Langvideos, Teil 2 für die Stimme der Shorts (Langvideo-Stimme: `docs/LANGVIDEO-STIL.md`). Erzählformen zum Nachschlagen: `docs/STORYTELLING.md`. Alte Videos werden nicht umgebaut.
 
 # Teil 1: Skript
 
-Neu gefasst am 22.12.2026 (Phase 04). Beispiele, Textproben und Messwerte: `docs/SKRIPT-WERKSTATT-2026-12-22.md`.
+Neu gefasst am 31.12.2026 (Phase 21A). Warum, Quellen und Textproben: `docs/FINANZNEO-SKRIPTSYSTEM-PHASE-21A.md`.
 
-## In acht Schritten zum Skript
+## Der Maßstab
 
-1. **Thema:** ein Satz, was der Zuschauer danach selbst erklären kann.
-2. **Recherche:** Quellen lesen, Belege nach `docs/FAKTEN.md`.
-3. **Perspektive:** Form aus `docs/STORYTELLING.md` und eine Schreibmethode von unten. Zwei Anfänge schreiben, den nehmen, bei dem der dritte Satz leichter fällt.
-4. **Einstieg:** `docs/STORYTELLING.md`, „Der Einstieg“.
-5. **Erklärung:** Text in einem Zug schreiben, dann den Kopf ausfüllen.
-6. **Zwei oder drei Bildstellen:** Wo versteht der Zuschauer etwas? Dort festlegen, was die Stimme sagt und was das Bild übernimmt. Danach streichen, was doppelt ist.
-7. **Überarbeiten:** laut vorlesen, nur hören, Voraussetzungen von Hand mit der Kernaussage vergleichen, Prüfer (`short.mjs skript`, beim Langvideo `skript_pruefen.py`), Wochenvergleich.
-8. **Freigabe:** Arman bekommt den Text und höchstens drei offene Punkte. Er füllt nichts aus.
+> **Jemand ohne Vorwissen hört den Text einmal, ohne Bild, und kann danach erzählen, worum es ging und was herauskam.**
+
+Dafür müssen drei Dinge **zu hören** sein (Arman, 31.12.2026): worum es geht, warum ein Gedanke auf den anderen folgt, und ein Ende, das den Anfang abschließt. Alles andere ist frei. Kein Video braucht eine Geschichte, eine Figur, eine Frage, eine Wendung oder einen Witz.
+
+## Der Weg zum Text
+
+1. **Zwei Sätze.** Was fragt sich jemand, der davon noch nichts gehört hat, und was antwortest du ihm? Passt die Antwort nicht in einen Satz, ist das Thema zu groß oder noch nicht verstanden.
+2. **Recherche** nach `docs/FAKTEN.md`. Danach die Quellen schließen.
+3. **Erzählen.** Aus dem Kopf aufschreiben, wie du es einem Freund am Tisch erklären würdest, der dazwischenfragt. Nicht formulieren, reden. Was dir dabei nicht einfällt, braucht der Zuschauer meist auch nicht. Der häufigste Fehler bisher: Die Faktenliste wurde Punkt für Punkt in Sätze gegossen.
+4. **Kette.** Aus der Erzählung 4 bis 7 Stichpunkte ziehen und dazwischen das Bindewort schreiben: weil, deshalb, aber, zum Beispiel. Steht irgendwo nur „und außerdem“, fehlt ein Zusammenhang, oder es ist ehrlich eine Liste (Servicestück).
+5. **Drei Einstiege** schreiben, die sich wirklich unterscheiden. Den klarsten nehmen, nicht den cleversten.
+6. **Schreiben**, in einem Zug. Erst jetzt kommen Zahlen und Einschränkungen genau hinein, geprüft gegen die Quellen.
+7. **Redaktion**, siehe unten. Dann liest Arman den **Text**. Erst danach spricht die Stimme.
+
+Bildideen dürfen vorher da sein. Der Text darf sie aber nie voraussetzen: Ein Satz, den man nur mit dem Bild versteht, ist ein Fehler im Text.
+
+## Einstieg
+
+Nach ein bis zwei Sätzen weiß man, **worum es geht** und **warum man weiterhört**. Geeignet ist alles, was das leistet:
+
+| Art | Beispiel |
+|---|---|
+| Frage, die man sich wirklich stellt | „Was passiert eigentlich mit einem Erbe, das keiner haben will?“ |
+| Behauptung | „Wenn du einen Kredit bekommst, reicht die Bank nicht einfach das Geld anderer Sparer weiter. Dabei entsteht neues Geld.“ |
+| eigene Lage | „Dein Paket ist weg, aber in der Sendungsverfolgung steht ‚zugestellt‘.“ |
+| Neuigkeit mit Folge | „Ab Juli 2027 darfst du ein Auto beim Händler nur noch bis zehntausend Euro bar bezahlen.“ |
+| Ergebnis, das man nicht erwartet | „Hundert Tage im Homeoffice, und du bekommst vom Finanzamt keinen Cent mehr zurück.“ |
+| Szene | erlaubt, wenn spätestens der zweite Satz sagt, wofür sie steht |
+
+- **Satz einzeln lesen.** Was könnte jemand darunter verstehen, der den Titel nicht kennt? Gibt es zwei Lesarten, ist er zu clever.
+- **Die Frage muss gesprochen werden**, wenn das Video von ihr lebt. Im Skriptkopf hört sie niemand.
+- **Danach kommt etwas Neues**, nicht dieselbe Frage noch einmal und keine Ansage, dass gleich etwas kommt.
+- Neugier entsteht aus etwas Bekanntem, bei dem eine Lücke auffällt. Wer das Bekannte nicht kennt, bemerkt auch die Lücke nicht.
+
+## Mitte
+
+- **Ein Satz, ein neuer Gedanke.** Er schließt an das an, was gerade gesagt wurde, am besten mit demselben Wort.
+- **Dazwischenfragen.** Nach jedem Satz überlegen, was jemand jetzt fragen würde („Und wenn die auch nicht will?“). Genau das kommt als Nächstes.
+- **Bindewörter benutzen.** „Weil“, „deshalb“, „also“, „aber“, „und dann“ sind normale Sprache. Falsch sind sie nur, wenn der Zusammenhang nicht stimmt.
+- **Erst der Vorgang, dann der Name.** „Sie muss es beim Nachlassgericht ausschlagen, also ablehnen.“ Ein Fachwort, das nicht wieder gebraucht wird, weglassen.
+- **Ein Beispiel bleibt.** Lieber eine Person und ein Betrag bis zum Ende als drei Vergleiche. Ein Vergleich hilft nur, wenn man danach die Sache versteht und nicht den Vergleich.
+- **Zahlen** erst, wenn klar ist, was sie zeigen, und gleich sagen, was sie bedeuten. Rechnungen Schritt für Schritt, laut als Beispiel.
+- **Einschränkungen** dort sagen, wo jemand sonst falsch handelt, ohne Ansage. Unsicheres bleibt unsicher: „meist“, „in der Regel“ und „kann“ nie streichen, um stärker zu klingen.
+
+## Schluss
+
+Der Schluss **beantwortet den Anfang** oder sagt, was man jetzt tun oder anders sehen kann. Ein klarer Satz reicht. Die Antwort noch einmal in einem Satz zu sagen ist erlaubt und meistens gut; den ganzen Inhalt nachzuerzählen ist es nicht.
+
+Ein Witz, ein Bild vom Anfang oder eine letzte Folge darf dazukommen, aber nie **statt** der Antwort. Folge-Satz und Merksatz sind keine Pflicht.
+
+## Sprache
+
+- Schreiben, wie man redet: Verben, normale Wortstellung, „eigentlich“ in einer Frage, auch mal ein langer Satz. Der Ton ist kompetent, ruhig, freundlich, neugierig.
+- **Satzlänge wechselt von selbst**, wenn man erzählt. Nicht auf Werte hin kürzen: Reihen aus Sätzen unter fünf Wörtern klingen gehackt, verdichtete Sätze klingen wie Rätsel.
+- **Die Stimme sagt die Sache** (Arman, 06.12.2026): „dein Fitnessstudio-Vertrag“, nicht „deine Sporttasche“.
+- **Du**, wenn der Zuschauer gemeint ist. Nie „Verbraucher“.
+- **Humor**, wenn er aus der Sache kommt und der Satz auch ohne Lachen stimmt. Keine Scherze über Überschuldete, Betrogene, Trauernde oder Menschen, die ihre Arbeit verlieren.
+
+**Klingt künstlich** (aus eigenen Skripten und typischen KI-Texten gesammelt). Immer die Sache reparieren, nicht nur das Wort tauschen. Wo es ehrlich gemeint ist, bleibt es stehen.
+
+| Muster | Beispiel | Stattdessen |
+|---|---|---|
+| Ansage ohne Inhalt | „Jetzt kommt der Haken.“ „Aber was hat es damit auf sich?“ | den Haken sagen |
+| Frage, die niemand stellt | „Abzocke? Nicht ganz.“ | weglassen |
+| „Nicht X, sondern Y“ gegen niemanden | „Das ist kein Konto. Das ist ein Versprechen.“ | sagen, was es ist |
+| Tiefsinn am Ende | „Und die Uhr? Die tickt weiter.“ | die Antwort |
+| verschlüsselt | „Für die Erbfolge gilt jetzt, als hätte sie nicht gelebt.“ | „Damit ist der Nächste dran.“ |
+| Merkblatt | „Für online gekaufte Geschenke hast du ein Widerrufsrecht.“ | die Lage, in der man es braucht |
+| Dreierreihe aus Gewohnheit | „schnell, einfach und sicher“ | das eine, das zählt |
+| gleicher Satzbau hintereinander | „Du zahlst … Du bekommst … Du verlierst …“ | verbinden |
+| erzwungener Vergleich | „wie ein Elefant im Bus“ | die Zahl selbst einordnen |
+
+## Redaktion
+
+**Ein fehlerfreies Skript kann schlecht sein.** Der Prüfer misst Handwerk. In der Rückschau hatte die Woche, die Arman nicht mochte, höchstens einen Hinweis je Skript, freigegebene Texte dagegen bis zu vier. Deshalb wird jeder neue Text gelesen, bevor er gesprochen wird.
+
+| Durchgang | Frage | Womit |
+|---|---|---|
+| 1 Verstehen | Versteht es jemand, der nichts weiß, beim ersten Mal? | `short.mjs probelesen <slug>`: an jemanden geben, der den Auftrag nicht kennt, einen Menschen oder einen Agenten in einem neuen, leeren Gespräch. Wer den Text geschrieben hat, merkt Lücken nicht |
+| 2 Zusammenhang | Was ist an jedem Satz neu, und warum kommt er jetzt? | `short.mjs redaktion <slug>` legt `redaktion.md` an: im Short Satz für Satz, im Langvideo je Abschnitt |
+| 3 Sprache | Würde ich das so sagen? | laut lesen, Tabelle oben |
+| 4 Fakten | Hat das Umschreiben etwas verändert? | Kernaussage und Text nebeneinander, `short.mjs skript <slug>` |
+
+- **Nacheinander, nicht gleichzeitig.** Wer Fakten prüft, hört keinen Rhythmus.
+- **Schwerstes zuerst.** Fehlt der Zusammenhang, neu erzählen (Schritt 3) statt Wörter zu tauschen. Meist sind zwei bis drei Fassungen nötig.
+- Alte Fassungen als `entwurf-1.txt`, `entwurf-2.txt` daneben liegen lassen.
+- **Freigabe:** Arman bekommt den Text im Chat, dazu höchstens drei offene Punkte. Sagt Arman Ja: `short.mjs redaktion <slug> --freigabe "Arman"`. Ein Agent trägt sie nie von sich aus ein. Jede spätere Textänderung hebt sie auf.
+- Ohne `redaktion.md` und Freigabe spricht `stimme.py` nicht, auch nicht beim Langvideo. `--trotzdem` und `--ohne-fakten` sind nur für Hörproben.
+
+## Short und Langvideo
+
+| | Short | Langvideo |
+|---|---|---|
+| Umfang | eine Frage, eine Antwort; was dafür nicht nötig ist, fällt weg | mehrere Teilfragen, jede Antwort führt zur nächsten |
+| Einstieg | niemand hat geklickt: Thema im ersten oder zweiten Satz | Zuschauer kennt den Titel: Versprechen bestätigen, sofort eine erste Antwort geben, dann sagen, was noch offen ist |
+| Orientierung | ergibt sich aus der Kette | am Kapitelwechsel in einem Satz sagen, was man jetzt weiß und was noch fehlt. Keine Kapitelnummern sprechen |
+| Tempo | dicht, aber ein Gedanke pro Satz | nach schweren Stellen ein Beispiel oder eine Pause |
+| Schluss | ein bis zwei Sätze | Antwort auf den Titel, die ohne das Video nicht verständlich gewesen wäre |
+| Servicestück | wichtigster Punkt zuerst, dann aufhören | ehrliche Liste, je Punkt: was ändert sich, für wen, ab wann |
 
 ## Kopf
 
 | Zeile | Inhalt |
 |---|---|
-| `# Thema:` | das Wort, um das es geht. Es fällt in den ersten drei Sätzen und später noch einmal (Arman, 06.12.2026) |
-| `# Faden:` | Frage und Antwort in einem Satz. Was ihn nicht weiterbringt, fliegt raus |
+| `# Thema:` | das Wort, um das es geht. Es fällt in den ersten drei Sätzen und später noch einmal (Arman, 06.12.2026). Alltagswörter zählen, mit Schrägstrich: `Dispozins / Minus`. Das Fachwort darf später kommen |
+| `# Faden:` | Frage und Antwort, die Frage so, wie sie ein Zuschauer stellen würde |
 | `# Kernaussage:` | wer, ab wann, wie viel, **unter welcher Voraussetzung**. Prüffassung, kein Sprechtext |
 
-Die Stimme sagt die Kernaussage mit eigenen Worten, auch verteilt. **Keine entscheidende Voraussetzung darf dabei verloren gehen.** Der Prüfer listet sie einzeln auf. Er kennt nur, was in der Kernaussage steht: Fehlt sie schon dort, merkt er nichts. Er versteht auch keinen Sinn: Steht in der Kernaussage „wenn du in Berlin wohnst“ und im Text „in Hamburg“, bleibt er grün. Beim Ausfüllen fragen: Für wen gilt das nicht?
-
-**Vor der Stimme, immer von Hand:** Kernaussage und gesprochenen Text nebeneinander lesen und Person, Ort, Produkt, Zeitraum, Grenze und Bedingung Stück für Stück vergleichen.
-
-In `quellen.md` steht `- Skript: Kernaussage; <Stück des gesprochenen Satzes>`.
-
-> **Kernaussage:** Der Arbeitnehmer-Pauschbetrag von 1.230 € gilt automatisch, die Homeoffice-Pauschale wirkt erst, wenn alle Werbungskosten zusammen darüber liegen.
-> **Gesprochen:** „Das Finanzamt vergleicht die beiden Zahlen und nimmt die größere. Die hattest du schon.“ … „Erst wenn Fahrten, Laptop und Homeoffice zusammen drüberkommen, sparst du Steuern.“
-
-## Schreibmethode wählen
-
-| Lage | Methode |
-|---|---|
-| Eine Handlung lässt sich zeigen (Geld wandert, etwas wächst, etwas wird entfernt) | Bild zuerst planen, dann den Text dazu |
-| Jemand trifft eine nachvollziehbare, aber falsche oder schwere Entscheidung | Geschichte zuerst |
-| Mehrere Erklärungen stimmen teilweise | Frage und Untersuchung |
-| Das Ergebnis selbst ist erstaunlich | Ergebnis zuerst, dann der Weg dorthin |
-| Kleiner Begriff, Frist, Übersicht | direkt erklären, kurz |
-
-## So klingt es
-
-Kompetent, ruhig, freundlich, neugierig. Wie jemand, der es verstanden hat und Zeit hat.
-
-- **Ein Gedanke führt zum nächsten** (Arman, 29.11.2026). Übergänge kommen aus dem Inhalt. Wer jeden zweiten Satz mit „Aber“, „Also“ oder „Deshalb“ verbindet, verdeckt eine fehlende Verbindung.
-- **Satzlänge wechselt.** Meist 8 bis 16 Wörter. Länger ist in Ordnung, wenn der Satz der Reihe nach erzählt und das Verb nicht wartet. Sehr kurze Sätze nur, wo der Gedanke endet.
-- **Die Stimme sagt die Sache** (Arman, 06.12.2026). „Dein Fitnessstudio-Vertrag“, nicht „deine Sporttasche“. Ein Vergleich ergänzt den klaren Satz.
-- **Fragen nur, wenn sie wirklich offen sind.** Einschränkungen einfach sagen, nicht ansagen („Jetzt kommt der Haken“).
-- **Du**, wenn der Zuschauer gemeint ist, sonst darf die Sache oder eine andere Person der Satzanfang sein. Nie „Verbraucher“, möglichst kein „man“.
-- **Verben statt Hauptwörter**, keine Jugendsprache, keine Dramatisierung.
-- **Zahlen** erst, wenn klar ist, wozu. Mehrere sind gut, wenn sie eine Rechnung bilden.
-
-## So wird es verstanden
-
-| Aufgabe | Was hilft |
-|---|---|
-| Begriff | erst der Vorgang, dann der Name: „Drei Euro gehen an jede Aktie. Das ist die Dividende.“ |
-| Ursache und Wirkung | jeder Schritt braucht den vorigen; einmal prüfen, ob es auch ohne die Ursache passiert wäre |
-| Abstraktes | ein Gegenstand, der sich verändert, statt eines Symbols |
-| Rechnung | runde Beispielwerte, laut als Beispiel; Ergebnis im selben Atemzug deuten |
-| Vergleich | gleiche Größe, gleicher Zeitraum; ein Unterschied auf einmal. Oft entscheidet der Verlauf, nicht der erste Betrag |
-| Vereinfachung | der Mechanismus muss stimmen; sagen, was fehlt, wenn es das Ergebnis ändert |
-| Ausnahme | sprechen, wenn jemand sonst falsch handelt; sonst ins Bild oder weglassen |
-
-Beim Gegenlesen hilft: Was wusste er vorher? Was ist neu? Warum kommt jetzt der nächste Satz? Was kann das Bild besser? Was könnte er falsch verstehen?
-
-## Ton und Humor
-
-Der Ton folgt der Geschichte, nicht der Themenwelt, und darf im Video wechseln.
-
-| Ton | Trägt, wenn | Vorsicht |
-|---|---|---|
-| ruhig, analytisch | Rechnung, Kennzahl, Begriff | wird zum Lexikon |
-| neugierig, überraschend | Bekanntes geht nicht auf | Überraschung nicht erfinden |
-| Alltag, persönlich | Zuschauer kennt die Lage | nicht jedes Mal „Du stehst …“ |
-| dokumentarisch, investigativ | Belege und Daten tragen den Fall | keine Absicht unterstellen |
-| gespannt | es gibt eine echte Entscheidung oder Frist | kein Druck |
-| humorvoll, experimentell | Mechanismus übersteht den Spaß | nie die einzige Einschränkung im Witz verstecken |
-
-Humor entsteht aus der Sache: ein Gegenstand, der wiederkommt, eine ehrliche Folge, eine falsche Erwartung, eine unerwartet vernünftige Entscheidung. Höchstens dort, wo der Satz auch ohne Lachen etwas erklärt. **Keine Scherze** über Überschuldete, Betrogene, Trauernde oder Menschen, die ihre Arbeit verlieren.
+Die Stimme sagt die Kernaussage mit eigenen Worten, auch verteilt. **Keine entscheidende Voraussetzung darf dabei verloren gehen.** Der Prüfer listet sie einzeln auf, kennt aber nur, was in der Kernaussage steht, und versteht keinen Sinn: Steht dort „wenn du in Berlin wohnst“ und im Text „in Hamburg“, bleibt er grün. Deshalb vor der Stimme immer von Hand vergleichen: Person, Ort, Produkt, Zeitraum, Grenze, Bedingung. In `quellen.md` steht `- Skript: Kernaussage; <Stück des gesprochenen Satzes>`.
 
 ## Abwechslung
 
-Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche vom 21.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten. Neue Kandidaten: der trockene Nachsatz am Ende, die Beispielperson mit Denkfehler, „Du bist jetzt …“. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` stellt Einstiege und Schlüsse untereinander. Er zählt die drei Wochen davor mit und findet gleiche Wortfolgen selbst, auch bei Langvideos (`… skript_woche.py youtube`). Freiwillig: `# Handlung:` im Skriptkopf, ein Satz dazu, was sich vom ersten bis zum letzten Bild verändert. Alles nur Hinweise: Eine bewusste Reihe darf sich wiederholen. Ideen für andere Handlungen: `docs/FINANZNEO-VIELFALT-PHASE-18.md`, Abschnitt 4. Ein Folge-Satz und der Satz „Aber was hat es damit auf sich?“ sind keine Pflicht.
+Einmal ist eine Wendung gut, in jedem Video ist sie eine Schablone. In der Woche vom 21.12. stand „Jetzt kommt der Haken“ in 7 von 7 Skripten. `python3 scripts/kanal/skript_woche.py reels/<wochenordner>` stellt Einstiege und Schlüsse der letzten Wochen untereinander, bei Langvideos mit `youtube`. Alles nur Hinweise. Auch die neue Anleitung erzeugt eine Masche, wenn niemand hinsieht: Von sieben Textproben begannen zuerst sechs mit einer Frage. Abwechslung kommt aus dem Thema: Wer für jedes Thema neu erzählt, muss sie nicht herstellen. Nie einen klaren Einstieg gegen einen unklaren tauschen, nur weil er anders ist.
 
 ## Was der Prüfer kann
 
 | Stopp | Hinweis | sieht er nicht |
 |---|---|---|
-| Kopf unvollständig, Thema zu spät, Floskel; im Short außerdem unter 90 oder über 240 Wörter | Voraussetzung nicht wiedergefunden, Satz ab 23 Wörtern (über 30 deutlicher), mehr als 8 Zahlen (über 12 deutlicher), Stakkato, gleiche Satzanfänge, Fachwort, Füllwörter | ob es stimmt, ob es packt, ob es komisch ist |
+| Kopf unvollständig, Thema zu spät, Floskel; im Short außerdem unter 90 oder über 240 Wörter | Frage aus dem Faden nicht am Anfang, Ansage ohne Inhalt, Voraussetzung nicht wiedergefunden, Satz ab 23 Wörtern, mehr als 8 Zahlen, Stakkato, gleiche Satzanfänge, Fachwort, Füllwörter | ob es stimmt, ob man es versteht, ob es jemand gern hört |
 
-Fakten prüft `fakten.mjs`, Wiederholungen `skript_woche.py`, die Geschichte ein Mensch. Es gibt keine Gesamtnote. Ein Hinweis darf mit Grund stehen bleiben.
+Es gibt keine Note. Ein Hinweis darf mit Grund stehen bleiben, und einen guten Satz nie umbauen, nur damit ein Hinweis verschwindet.
 
 ## Beispiele
 
-Zum Hören des Tons, von Arman freigegeben: `reel-03_girokonto-zinsen`, `reel-05_umtausch-laden`, `reel-08_pfand-25-8` (Woche 23.11.), `reel-02_paket-weg`.
+Zum Hören des Tons, von Arman freigegeben: `reel-02_paket-weg`, `reel-04_etf-nvidia` (Woche 07.12.), `reel-08_pfand-25-8` (Woche 23.11.). Ganze Textproben mit Vorher und Nachher: `docs/FINANZNEO-SKRIPTSYSTEM-PHASE-21A.md`.
 
 **Hooks der Woche, alt und neu:**
 
 | Short | alt | neu |
 |---|---|---|
-| Inflation | Die Inflation lag im November bei zwei Komma sechs Prozent. | Die Inflation liegt bei zwei Komma sechs Prozent. Dein Heizöl kostet trotzdem fast siebzig Prozent mehr. |
-| Dispozins | Der Dispozins liegt bei den Banken im Schnitt bei rund elf Prozent. | Tausend Euro Minus kosten dich im Jahr rund hundertzehn Euro Dispozins. |
-| Bargeld | Ab Juli 2027 gilt in der ganzen EU eine Bargeld-Obergrenze. | Zwölftausend Euro bar für ein Auto? Ab Juli 2027 sagt der Händler nein, der Nachbar nicht. |
-| Zinseszins | Warum wächst dein Geld mit den Jahren immer schneller? | Dieselben zehntausend Euro bringen im ersten Jahr zweihundertfünfzig Euro Zinsen und im dreißigsten über fünfhundert. |
-| Gutschein | Ein Gutschein ist eins der beliebtesten Geschenke unterm Weihnachtsbaum. | Auf dem Gutschein steht ein Jahr. Gelten muss er oft drei. |
-| Widerruf | Für online gekaufte Geschenke hast du ein Widerrufsrecht. | Du schickst ein Online-Geschenk einfach zurück? Nach dem Widerrufsrecht ist das noch gar kein Widerruf. |
-| Homeoffice | Die Homeoffice-Pauschale bringt dir sechs Euro pro Tag in der Steuererklärung. | Hundert Tage Homeoffice bringen dir oft keinen Cent Steuern zurück. |
+| Inflation | Die Inflation lag im November bei zwei Komma sechs Prozent. | Die Inflation liegt bei zwei Komma sechs Prozent. Warum fühlt es sich dann an, als wäre alles viel teurer geworden? |
+| Dispozins | Der Dispozins liegt bei den Banken im Schnitt bei rund elf Prozent. | Was kostet es dich eigentlich, wenn dein Konto im Minus ist? Bei tausend Euro sind das im Jahr rund hundertzehn Euro Dispozins. |
+| Bargeld | Ab Juli 2027 gilt in der ganzen EU eine Bargeld-Obergrenze. | Ab Juli 2027 darfst du beim Händler nicht mehr als zehntausend Euro bar bezahlen. Von privat kannst du ein Auto weiter bar kaufen. |
+| Zinseszins | Warum wächst dein Geld mit den Jahren immer schneller? | Wenn du Geld anlegst und die Zinsen liegen lässt, bekommst du jedes Jahr mehr Zinsen, ohne etwas einzuzahlen. |
+| Gutschein | Ein Gutschein ist eins der beliebtesten Geschenke unterm Weihnachtsbaum. | Auf deinem Gutschein steht, dass er nur ein Jahr gilt. Oft stimmt das gar nicht. |
+| Widerruf | Für online gekaufte Geschenke hast du ein Widerrufsrecht. | Du hast online etwas bestellt und schickst es einfach zurück. Bekommst du dann automatisch dein Geld wieder? |
+| Homeoffice | Die Homeoffice-Pauschale bringt dir sechs Euro pro Tag in der Steuererklärung. | Du hast hundert Tage im Homeoffice gearbeitet und trägst das in die Steuererklärung ein. Zurück bekommst du dafür oft keinen Cent. |
 
-Beispiele für mehr Zug im ersten Satz, keine Formeln.
+Beispiele für einen klaren Anfang, keine Formeln.
 
 # Teil 2: Stimme
 

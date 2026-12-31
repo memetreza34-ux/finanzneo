@@ -12,6 +12,7 @@ FORMELN = {  # bekannte Satzbausteine; ab dem dritten Mal lohnt ein zweiter Blic
     '„Aber was … ?“ im Hook': r'(^|[.!?]\s+)aber (was|wie|wann|ab wann|lohnt)\b[^.?!]*\?',
     '„Folge finanzneo für mehr.“': r'folge finanzneo für mehr',
     '„Aber was hat es damit auf sich?“': r'was hat es damit auf sich',
+    '„Was … eigentlich …?“ als Frage': r'\beigentlich\b[^.?!]*\?',  # erste neue Masche, in den Textproben von Phase 21A gefunden
     '„Merk dir“': r'merk dir',
     '„Du bist jetzt/heute …“ als Rolle': r'(^|[.!?]\s+)(du bist (jetzt|heute)|heute bist du|stell dir vor)\b',
     '„Für dich … Für die/den …“ als Schluss': r'für dich [^.?!]*[.?!]\s+für (die|den|das) [^.?!]*[.?!]\s*$',

@@ -603,11 +603,19 @@ Status: **Short 1 von 5: Testfassung ohne Stimme von Arman freigegeben (30.12.20
 - **Film:** „Das Erbe, das keiner will“ (T16), Bild, Musik, Geräusche, Untertitel, Titelbild und Texte fertig. Zuerst ohne Stimme mit geschätzten Wortzeiten, seit dem Nachtrag im Protokoll mit Stimme.
 - **Nicht begonnen:** die übrigen vier Testvideos.
 
+## Phase 21A: Skriptsystem
+
+Status: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (31.12.2026). Bericht und Textproben: `docs/FINANZNEO-SKRIPTSYSTEM-PHASE-21A.md`. Bis zur gemeinsamen Prüfung bleibt die Produktion pausiert.
+
+- **Ursache:** Niemand las den Text vor der Stimme, und auf jede Kritik folgte das andere Extrem.
+- **Umgesetzt:** Schreibanleitung neu, `redaktion.mjs` mit Textfreigabe als Sperre vor der Stimme (Short und Langvideo), Prüfer entschärft, abgelehnte Musterbeispiele ersetzt.
+- **Offen:** Probelesen durch jemanden, der den Auftrag nicht kennt, und Armans Urteil zu den Textproben.
+
 ## Bearbeitungsreihenfolge
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
 
-**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 17B → 19 → 20 → 21 → 22**
+**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 17B → 19 → 20 → 21 → 21A → 22**
 
 - Fakten (07), Dramaturgie (05) und Hooks (06) kommen vor dem Skriptsystem (04), das sie zusammenfasst.
 - Designidentität (09) vor visueller Regie (08), Wiederholungen vermeiden (18) vor dem Ausbau der Bibliothek (10).
@@ -636,4 +644,5 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 19 | Qualitätskontrolle: **ABGENOMMEN (30.12.2026)** (`docs/QUALITAETSKONTROLLE.md`) | CI läuft nicht auf Arbeitsbranches | `.github/workflows/validate.yml` |
 | 20 | Gesamtsystemprüfung: **TECHNISCH FREIGEGEBEN (30.12.2026)** (`docs/FINANZNEO-GESAMTPRUEFUNG-PHASE-20.md`) | Stimmrechte offen, Produktionsordner veraltet | alle |
 | 21 | Erste gemeinsame Testproduktion: Short 1 „Das Erbe, das keiner will“ als Fassung ohne Stimme **VON ARMAN FREIGEGEBEN (30.12.2026)**, Stimme offen (`reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`), die anderen vier erst danach | Stimmrechte offen | – |
+| 21A | Skriptsystem: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-SKRIPTSYSTEM-PHASE-21A.md`) | Wirkung bei Zuschauern unbekannt | `scripts/kanal/redaktion.mjs`, `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

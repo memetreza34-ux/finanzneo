@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Ein Befehl für alle Agenten (Claude, Codex, Antigravity …): FinanzNeo-Short von der Idee bis zur MP4. Bei Langvideos: skript, render, pruefen.
+// Ein Befehl für alle Agenten (Claude, Codex, Antigravity …): FinanzNeo-Short von der Idee bis zur MP4. Bei Langvideos: skript, probelesen, redaktion, render, pruefen.
 // Anleitung: docs/SHORTS-ANLEITUNG.md      node scripts/kanal/short.mjs hilfe
 import {spawnSync} from 'node:child_process';
 import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from 'node:fs';
@@ -13,6 +13,7 @@ import {ausOrdner, bericht, pruefe, VORLAGE} from './fakten.mjs';
 import {abnahmeBericht, nimmAb, RUECKGABE} from './abnahme.mjs';
 import {filmAus, slugAus, SPERRE} from './film.mjs';
 import {aehnliche, belegDatei, imRegister} from './themen.mjs';
+import {probelesen} from './redaktion.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 process.chdir(REPO);
@@ -84,7 +85,7 @@ function neu() {
   const nr = Math.max(0, ...readdirSync(woche).map((x) => Number(/^reel-(\d+)_/.exec(x)?.[1] ?? 0))) + 1, o = join(woche, `reel-${String(nr).padStart(2, '0')}_${slug}`);
   for (const x of ['_stimme/1-script', 'export']) mkdirSync(join(o, x), {recursive: true});
   mkdirSync(join('public/reels', slug), {recursive: true});
-  writeFileSync(join(o, '_stimme/1-script/script.txt'), `# ${titel}\n# Thema: (das Wort, um das es geht, z. B. Fitnessstudio-Vertrag. Fällt in den ersten 3 Sätzen und danach noch mindestens 1×)\n# Faden: (EIN Satz: Frage und Antwort des ganzen Shorts)\n# Handlung: (freiwillig, EIN Satz: Was verändert sich vom ersten bis zum letzten Bild? Hilft dem Wochenvergleich)\n# Kernaussage: (was der Zuschauer danach sicher weiß: wer, ab wann, wie viel, unter welcher Voraussetzung, für wen nicht. Prüffassung für quellen.md, wird mit eigenen Worten gesprochen)\n# Geschichte: docs/STORYTELLING.md. Worauf wartet der Zuschauer?\n# Leerzeile = neuer Abschnitt (2–4 Sätze) · Zeile = Bildtakt · || Pause vor der Pointe (höchstens 4)\n# Zahlen ausschreiben (fünfzehn Cent). Zeilen mit # werden nicht gesprochen. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md\n\n`);
+  writeFileSync(join(o, '_stimme/1-script/script.txt'), `# ${titel}\n# Thema: (das Wort, um das es geht, oder wie man es wirklich sagt, z. B. Dispozins / Minus. Fällt in den ersten 3 Sätzen und danach noch mindestens 1×)\n# Faden: (Frage und Antwort des ganzen Shorts, die Frage so, wie sie ein Zuschauer stellen würde. Sie muss man am Anfang auch hören)\n# Handlung: (freiwillig, EIN Satz: Was verändert sich vom ersten bis zum letzten Bild? Hilft dem Wochenvergleich)\n# Kernaussage: (was der Zuschauer danach sicher weiß: wer, ab wann, wie viel, unter welcher Voraussetzung, für wen nicht. Prüffassung für quellen.md, wird mit eigenen Worten gesprochen)\n# Kette: (4 bis 7 Stichpunkte, verbunden mit weil, deshalb, aber, zum Beispiel. Steht dazwischen nur „und außerdem“, ist es eine Liste)\n# Einstiege: (drei verschiedene ausprobieren, den klarsten nehmen)\n# Leerzeile = neuer Abschnitt (2–4 Sätze) · Zeile = Bildtakt · || Pause vor der Pointe (höchstens 4)\n# Zahlen ausschreiben (fünfzehn Cent). Zeilen mit # werden nicht gesprochen. Regeln: docs/FINANZNEO-SKRIPT-UND-STIMME.md\n\n`);
   const RECHTE = '\nKeine KI-Bilder. Fotos und Clips nur mit Eintrag unter „Medienrechte“. Klänge: eigener Klangbaukasten. Stimme: FinanzNeo-Kanalstimme (KI).\nKeine Anlageberatung.\n';
   if (idee) console.log(`✓ Belege aus recherche/${idee}.md übernommen. Bei veränderlichen Angaben neu lesen, was nicht gebraucht wird, löschen`);
   writeFileSync(join(o, 'quellen.md'), `${idee ? belegDatei(idee).replace(/^# .*$/m, `# Quellen – Short „${titel}“ (aus ${idee})`) : `# Quellen – Short „${titel}“ (Stand ${iso(d)})\n\nFormat und Regeln: \`docs/FAKTEN.md\`.\n\n${VORLAGE}`}${RECHTE}`);
@@ -93,7 +94,7 @@ function neu() {
   writeFileSync(join(o, 'export/caption.txt'), 'PLATZHALTER Hook-Satz\n\nPLATZHALTER Beschreibung in ganzen Sätzen.\n\nQuellen:\nPLATZHALTER Name: https://…\n\nStimme: KI-erzeugt. Keine Anlageberatung.\n\n#finanzen #shorts\n');
   const nah = aehnliche(titel, lies('THEMEN-REGISTER.md')).slice(0, 5);
   if (nah.length) console.log(`⚠ Ähnliche Titel, bitte auf Doppelung ansehen (Hinweis, kein Stopp):\n${nah.map((x) => `  ${x.wo}: ${x.titel}`).join('\n')}\n`);
-  console.log(`✓ ${o}\n\nJetzt:\n1. Themenprüfung und Vorrecherche nach THEMEN-REGISTER.md, dann dort Registerzeile (Status „in Arbeit“) und Themenwelt eintragen\n2. ${o}/_stimme/1-script/script.txt schreiben, quellen.md füllen\n3. node scripts/kanal/short.mjs skript ${slug}`);
+  console.log(`✓ ${o}\n\nJetzt:\n1. Themenprüfung und Vorrecherche nach THEMEN-REGISTER.md, dann dort Registerzeile (Status „in Arbeit“) und Themenwelt eintragen\n2. ${o}/_stimme/1-script/script.txt schreiben, quellen.md füllen (erst erzählen, dann schreiben: docs/FINANZNEO-SKRIPT-UND-STIMME.md)\n3. node scripts/kanal/short.mjs skript ${slug}\n4. node scripts/kanal/short.mjs redaktion ${slug}`);
 }
 
 // Vergleich mit den anderen Shorts der Woche. Kreative Hinweise: sichtbar, aber kein Stopp (PRODUKTION.md, Regelart C).
@@ -109,8 +110,11 @@ function wochenblick(o, werkzeuge = ['skript_woche.py', 'welt_woche.py']) {
 // Handwerk entscheidet über ✓, die Fakten stehen schon hier zum Mitlesen. Gestoppt wird vor der Stimme und in der Schlussprüfung.
 function skript(o) { console.log(`── Fakten ──\n${bericht(pruefe(ausOrdner(o)))}\n\n── Skript ──`); return lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}).status === 0; }
 
+// Der Prüfer kennt nur Handwerk. Ob der Text verständlich ist, findet nur Lesen heraus: docs/FINANZNEO-SKRIPT-UND-STIMME.md, „Redaktion“
+const redaktion = (o, args = []) => lauf('node', ['scripts/kanal/redaktion.mjs', o, ...args], {darf: true}).status === 0;
+
 function stimme(o) {
-  if (!flagge('trotzdem')) { const r = lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}); if (r.status !== 0) ende('Skript noch nicht freigabereif. Erst verbessern.'); }
+  if (!flagge('trotzdem')) { const r = lauf('python3', ['scripts/kanal/skript_pruefen.py', join(o, '_stimme/1-script/script.txt')], {darf: true}); if (r.status !== 0) ende('Skript noch nicht freigabereif. Erst verbessern.'); if (!redaktion(o, ['--pruefen'])) ende(`Erst gegenlesen und freigeben lassen: node scripts/kanal/short.mjs redaktion ${slugVon(o)}`); }
   wochenblick(o, ['skript_woche.py']);
   const h = tts(); if (!h) ende('Kanalstimme nicht gefunden → node scripts/kanal/short.mjs umgebung. Keine andere Stimme benutzen.');
   const args = [join(REPO, 'scripts/kanal/stimme.py'), join(o, '_stimme'), '--takes', String(flagge('takes') ?? 5), ...(flagge('trotzdem') ? ['--ohne-fakten'] : [])];
@@ -205,14 +209,17 @@ const HILFE = `FinanzNeo-Short bauen (Anleitung: docs/SHORTS-ANLEITUNG.md)
   umgebung                        prüft, ob alles installiert ist, und sagt, was fehlt
   neu "Titel" --slug mein-thema [--idee T14]   legt den Ordner an, mit den Belegen aus recherche/T14.md
   skript   <slug>                 prüft Skript und Fakten (✗ bei MUSS stoppt, Rest sind Hinweise)
+  probelesen <slug>               Text und Fragen für jemanden, der den Auftrag nicht kennt
+  redaktion  <slug>               legt redaktion.md an und prüft sie. Ohne sie spricht die Stimme nicht
+             --freigabe "Arman"   nur eintragen, wenn Arman den Text gelesen und Ja gesagt hat
   stimme   <slug> [--takes 5] [--take 2:1]   spricht das Skript mit der Kanalstimme
   bau      <slug>                 legt Short.tsx frei an: echte Zeiten, Untertitel, Quelle, Ton, sonst nichts vorgegeben
            --ort kueche --zeit abend   stattdessen das klassische Design mit fertigem Ort (--ort eigen: klassisch, Hintergrund selbst)
   vorschau <slug>                 kleine Vorschau und Kontaktbögen
   render   <slug>                 MP4, Cover und Prüfung. Heißt NOCH-NICHT-FREI_…, bis alles besteht
   pruefen  <slug>                 nur die Schlussprüfung, gibt den fertigen Namen frei
-                                  render, pruefen und skript gehen auch mit Langvideos (youtube/<projekt>)
+                                  render, pruefen, skript, probelesen und redaktion gehen auch mit Langvideos (youtube/<projekt>)
   motive                          Motiv-Katalog neu zeichnen`;
-const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
+const mit = {skript: (o) => { process.exitCode = skript(o) ? 0 : 1; }, probelesen: (o) => console.log(probelesen(lies(join(o, '_stimme/1-script/script.txt')))), redaktion: (o) => { process.exitCode = redaktion(o, flagge('freigabe') ? ['--freigabe', String(flagge('freigabe'))] : []) ? 0 : 1; }, stimme, bau, vorschau, render: rendern, pruefen};
 const nurShort = (o) => istLang(o) && ['stimme', 'bau', 'vorschau'].includes(befehl) && ende(`${befehl} gibt es hier nur für Shorts. Langvideo: docs/LANGVIDEO-STIL.md, Ablauf. Danach render und pruefen`);
 if (befehl === 'umgebung') umgebung(); else if (befehl === 'neu') neu(); else if (befehl === 'motive') motive(); else if (mit[befehl]) { const o = ordnerAus(rest[0]); nurShort(o); await mit[befehl](o); } else console.log(HILFE);

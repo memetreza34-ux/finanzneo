@@ -104,12 +104,14 @@ def fakten_stopp(projekt, ohne):
     """Vor der teuren Stimme: Belege gegen Skript prüfen (Shorts und Langvideos, Regeln docs/FAKTEN.md)"""
     if ohne or not re.match(r'\d{4}-\d\d-\d\d_|reel-\d+_', projekt.name): return
     if subprocess.run(['node', str(Path(__file__).resolve().parent / 'fakten.mjs'), str(projekt)]).returncode: sys.exit('✗ Erst die Fakten klären, dann sprechen.')
+    # Seit 31.12.2026: kein Sprechen ohne gegengelesenen und freigegebenen Text (docs/FINANZNEO-SKRIPT-UND-STIMME.md, „Redaktion“)
+    if subprocess.run(['node', str(Path(__file__).resolve().parent / 'redaktion.mjs'), str(projekt), '--pruefen']).returncode: sys.exit('✗ Erst gegenlesen und den Text freigeben lassen, dann sprechen.')
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ordner'); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--nachlegen', type=int, default=2, help='weitere Takes, wo keiner überzeugt'); ap.add_argument('--temperatur', type=float, default=0.9)
     ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, default=ZIEL_WPM, help='Zieltempo mit Pausen: Short 175, Langvideo 165'); ap.add_argument('--natuerlich', action='store_true', help='eigene Pausen der Stimme bleiben, keine harte Stille, | wird ignoriert (Standard seit 07.12.2026)'); ap.add_argument('--fluessig', action='store_true', help='Führung 29.11.–06.12.2026: eigene Pausen gestaucht (klang Arman gehetzt)'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
     ap.add_argument('--hart', action='store_true', help='alte Führung bis 29.11.2026: alle eigenen Pausen auf 0,2 s, harte Schnitte, Stille, härterer Klang')
-    ap.add_argument('--ohne-fakten', action='store_true', help='nur für Hörproben: spricht auch mit offenen Fakten')
+    ap.add_argument('--ohne-fakten', action='store_true', help='nur für Hörproben: spricht auch mit offenen Fakten und ohne Redaktion')
     global ATEM, ABSCHNITT_PAUSE
     a = ap.parse_args()
     fakten_stopp(Path(a.ordner).resolve().parent, a.ohne_fakten)
