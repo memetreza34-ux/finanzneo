@@ -133,24 +133,28 @@ def erzaehle(plan, hand, wpm, cache):
     weg, E = SCHNITT.kette([[t['m'] for t in A] for A in T], 12 * np.log2(LAGE_HZ / 100), hand)
     rate = sum(SCHNITT.FLUSS.silben(w['w']) for A, k in zip(T, weg) for w in A[k]['w']) / sum(sum(SCHNITT.FLUSS.silben(w['w']) for w in A[k]['w']) / A[k]['m']['tempo'] for A, k in zip(T, weg))
     tempo = SCHNITT.tempofaktor(rate) if wpm is None else float(np.clip(wpm / (sum(len(p[0]) for p in plan) / (sum(len(A[k]['x']) for A, k in zip(T, weg)) / SR + .6 * (len(plan) - 1)) * 60), .94, 1.06))
+    eigen = SCHNITT.angleich([A[k]['m']['tempo'] for A, k in zip(T, weg)]) if wpm is None else [1.0] * len(plan)
     print(f'Tempo-Faktor {tempo:.3f} · {rate:.1f} Silben/s ohne Pausen'); teile, worte, pos, prot, vor = [], [], 0.0, [], None
     for i, ((ws, text, kr, fs), A, k) in enumerate(zip(plan, T, weg)):
-        t = A[k]; pegel = SCHNITT.raumpegel(t['x'], t['still']); regie = {q: pw for q, (_, _, pw) in enumerate(ws[:-1]) if pw}
-        y, z, satz, kurz = SCHNITT.atmen(t['x'], SR, t['w'], regie)
-        for q, pw in sorted(regie.items(), reverse=True):   # Regie-Pausen an der leisesten Stelle verlängern, von hinten, damit vorn nichts wandert
+        t = A[k]; pegel = SCHNITT.raumpegel(t['x'], t['still']); xa, atem = SCHNITT.atem_leiser(t['x'], t['still']); reihe = SCHNITT.zahlenreihe([w for w, _, _ in ws]); regie = {q: pw for q, (_, _, pw) in enumerate(ws[:-1]) if pw}
+        y, z, satz, kurz = SCHNITT.atmen(xa, SR, t['w'], regie, reihe)
+        for q, pw in sorted({**{q: SCHNITT.REIHE for q in reihe if ws[q][0].endswith(',')}, **regie}.items(), reverse=True):   # Regie-Pausen an der leisesten Stelle verlängern, von hinten, damit vorn nichts wandert
             lo, hi = max(0, z[q][1] - .1), min(len(y) / SR, z[q + 1][0] + .06); da = max([b - a for a, b in MESS.stille(MESS.resample_poly(y, 2, 3), mind=.05) if b > lo and a < hi] or [0])
             if pw - da < .05: continue
-            n = int(.01 * SR); c = int(min(np.arange(lo, hi, .004), key=lambda v: (y[max(0, int(v * SR) - n):int(v * SR) + n] ** 2).mean()) * SR); d = int((pw - da) * SR); f = int(.02 * SR); a, b = y[:c].copy(), y[c:].copy(); a[-f:] *= np.linspace(1, 0, f); b[:f] *= np.linspace(0, 1, f)
+            n = int(.01 * SR); c = int(min(np.arange(lo, hi, .004), key=lambda v: (y[max(0, int(v * SR) - n):int(v * SR) + n] ** 2).mean()) * SR)
+            if q not in regie and 20 * np.log10(np.sqrt((y[max(0, c - n):c + n] ** 2).mean()) + 1e-6) > SCHNITT.sprachpegel(y) - 16: continue   # kein Einschnitt in einen klingenden Laut
+            d = int((pw - da) * SR); f = int(.02 * SR); a, b = y[:c].copy(), y[c:].copy(); a[-f:] *= np.linspace(1, 0, f); b[:f] *= np.linspace(0, 1, f)
             y = np.concatenate([a, SCHNITT.rauschen(d, pegel, pegel), b]); z = [v if r <= q else [v[0] + d / SR, v[1] + d / SR] for r, v in enumerate(z)]
-        if tempo != 1:
-            p, q = cache / '_a.wav', cache / '_b.wav'; sf.write(p, y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(p), '-af', f'atempo={tempo:.4f}', str(q)], check=True); y, _ = sf.read(q); p.unlink(); q.unlink(); z = [[a / tempo, b / tempo] for a, b in z]
+        faktor = tempo * eigen[i]
+        if abs(faktor - 1) > .002:
+            p, q = cache / '_a.wav', cache / '_b.wav'; sf.write(p, y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(p), '-af', f'atempo={faktor:.4f}', str(q)], check=True); y, _ = sf.read(q); p.unlink(); q.unlink(); z = [[a / faktor, b / faktor] for a, b in z]
         an, ende = SCHNITT.raender(y, SR); luecke = 0.0
         if vor:
             ziel = SCHNITT.grenzpause(vor['satz'] + satz, ws[0][0], vor['regie']); luecke = max(0.0, ziel - vor['ende'] - an); f = int(.02 * SR); teile[-1][-f:] *= np.linspace(1, 0, f); y = y.copy(); y[:f] *= np.linspace(0, 1, f)
             teile.append(SCHNITT.rauschen(int(luecke * SR), vor['pegel'], pegel)); pos += len(teile[-1]) / SR
         b = t['b']; m = t['m']; anders = '; '.join(f'„{a}“ → „{c}“' for a, c in t['anders'])
         print(f"Abschnitt {i}: Take {k} · Kosten {E[i][k]:.1f} (beste {min(E[i]):.1f}) · {m['tempo']:.1f} Silben/s · Text {b['text']}" + (f' · ⚠ anhören: {anders}' if anders else ''), flush=True)
-        prot.append(dict(abschnitt=i, take=k, fuehrung='erzaehlend', **b, kosten=round(float(E[i][k]), 2), silben=round(m['tempo'], 2), stocken=m['stocken'], anders=t['anders'], pausen=kurz, pause_davor=round(luecke, 2), von=round(pos, 2), bis=round(pos + len(y) / SR, 2), alle=[dict(q['b'], kosten=round(float(e), 2)) for q, e in zip(A, E[i])]))
+        prot.append(dict(abschnitt=i, take=k, fuehrung='erzaehlend', **b, kosten=round(float(E[i][k]), 2), silben=round(m['tempo'], 2), stocken=m['stocken'], anders=t['anders'], pausen=kurz, atem=atem, tempo_eigen=round(eigen[i], 3), pause_davor=round(luecke, 2), von=round(pos, 2), bis=round(pos + len(y) / SR, 2), alle=[dict(q['b'], kosten=round(float(e), 2)) for q, e in zip(A, E[i])]))
         worte += [dict(w=w, s=round(pos + v0, 3), e=round(pos + v1, 3), zeile=zl) for (w, zl, _), (v0, v1) in zip(ws, z)]; teile.append(y); pos += len(y) / SR; vor = dict(satz=satz, ende=ende, pegel=pegel, regie=ws[-1][2])
     return teile, worte, pos, prot
 

@@ -38,3 +38,19 @@ assert len(S.sprechbloecke([w(lang, .8), w('Aber ' + lang)])) == 2 and len(S.spr
 assert S.abweichungen(['hundert', 'Euro'], ['einhundert', 'Euro']) == [] and S.abweichungen(['deine'], ['eine']) == [('deine', 'eine')]
 `], {encoding: 'utf8'}); assert.equal(r.status, 0, r.stderr);
 });
+
+test('Feinabstimmung: Raumklang so leise wie der Raum, Atem weicher, Zahlenreihen mit Abstand', {skip: existsSync(py) ? false : 'Stimmen-Umgebung fehlt'}, () => {
+  const r = spawnSync(py, ['-B', '-c', `
+import sys, json; sys.path.insert(0, 'scripts/kanal')
+import numpy as np, sprachschnitt as S
+sr = 24000; z = np.random.default_rng(1); n = lambda s, db: z.standard_normal(int(s * sr)) * 10 ** (db / 20)
+ton = lambda s: .14 * np.sin(2 * np.pi * 120 * np.arange(int(s * sr)) / sr)
+x = np.concatenate([ton(1), n(.1, -76), n(.2, -44), n(.1, -76), ton(1)]); still = [(1.0, 1.4)]
+y, prot = S.atem_leiser(x, still); db = lambda v: 20 * np.log10(np.sqrt(np.mean(v ** 2)))
+m = slice(int(1.14 * sr), int(1.26 * sr)); w = lambda t: S.zahlenreihe(t.split())
+print(json.dumps(dict(raum=20 * np.log10(S.raumpegel(x, still)), atem=db(x[m]) - db(y[m]), atem_da=db(y[m]), stimme=bool(np.array_equal(x[:sr], y[:sr]) and np.array_equal(x[int(1.4 * sr):], y[int(1.4 * sr):])), n=len(prot),
+  reihe=sorted(w('Gezogen wurden vierundzwanzig, fünfundzwanzig, sechsundzwanzig und dreißig, einunddreißig, zweiunddreißig. Auf')), zwei=sorted(w('zwei, drei Leute')), eine=sorted(w('ein Auto, eine Uhr und drei Ringe')), tempo=S.angleich([6.0, 6.1, 6.6, 5.0]))))`], {encoding: 'utf8'});
+  assert.equal(r.status, 0, r.stderr); const e = JSON.parse(r.stdout);
+  assert.ok(e.raum < -65, `Raum ${e.raum}`); assert.ok(e.atem > 2 && e.atem <= 9.1, `Atem ${e.atem}`); assert.ok(e.atem_da > -60, 'Atem darf nicht verschwinden'); assert.ok(e.stimme, 'Stimme bleibt unberührt'); assert.equal(e.n, 1);
+  assert.deepEqual(e.reihe, [2, 3, 4, 6, 7]); assert.deepEqual(e.zwei, []); assert.deepEqual(e.eine, []); assert.equal(e.tempo[0], 1); assert.ok(e.tempo.every((k: number) => k >= .97 && k <= 1.03)); assert.ok(e.tempo[2] < 1 && e.tempo[3] > 1);
+});

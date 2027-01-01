@@ -107,7 +107,31 @@ Erst beim nächsten Video beurteilbar: ob die Stimme zusammenhängend erzählt, 
 
 **Hörvergleich:** Aus den vorhandenen Aufnahmen liegt je Film eine Fassung „bisher“ und „neu“ lokal bereit. Sie sind technische Tests und nicht im Repository.
 
-## 7. Recherche
+## 7. Feinabstimmung (01.01.2027)
+
+Anlass: ChatGPT hat Hörproben aller sieben Paare verglichen. Die neue Führung ist insgesamt besser und bleibt Standard. Nachgearbeitet wurden Rauschen, Atem, Zahlenreihen, Übergänge, Gesichter und Hände. Wieder nur vorhandene Aufnahmen.
+
+**Das Rauschen war selbst gemacht.** Die Lücken zwischen Abschnitten werden mit leisem Raumklang gefüllt. Sein Pegel wurde aus ganzen Pausen gemessen, und darin lag Atem. Ergebnis: 37 dB unter der Stimme statt 50 bis 55 wie der echte Raum.
+
+| Ton, alle sieben Filme | erste Fassung 21C | jetzt |
+|---|---|---|
+| Rauschen an den Übergängen, fertiger Ton | etwa −32 dB | etwa −45 dB |
+| Atem, Median der Pausen | −18 dB | −25 dB |
+| Pausen mit Atem lauter als −22 dB | 123 von 194 | 76 von 205 |
+| Lotto, Abstände „24 / 25 / 26“ und „30 / 31 / 32“ | 0,54 / 0,28 und 0,46 / **0,00** s | 0,56 / 0,60 und 0,52 / 0,31 s |
+| Tempo schnellster zu langsamster Abschnitt | 1,06 bis 1,20 | 1,06 bis 1,12 |
+| Tonsprung an Grenzen | | kleiner bei Gehalt, Geld, Rente; gleich bei Google; größer bei Lotto (1,1 → 1,7), minimal bei VW und Pfandhaus |
+| Melodie-Umfang der gewählten Takes | 13,0 Halbtöne | 13,3 Halbtöne (Vorlage: 15,1) |
+
+Nicht besser: Der Temposprung an Grenzen steigt bei Gehalt (3 → 7 %) und Lotto (5 → 6 %). Pfandhaus hat 4 statt 2, VW 2 statt 1, Lotto 1 statt 0 Pausen mitten im Satz. Ein Teil davon wird jetzt nur sichtbar, weil leiserer Atem als Stille zählt.
+
+**Betonung:** Das Modell kennt keine Stilanweisung. Der aussichtsreichste Hebel ist eine lebhaftere Vorlage aus derselben Originalstimme. Nicht erprobt, weil dafür neue Aufnahmen nötig wären.
+
+**Figuren:** größere, offenere Augen mit mehr Licht, elf deutlich verschiedene Mienen, sieben Gesichtsformen, Hände mit einzelnen Fingern, fünf Gesten. Die Körpermaße blieben.
+
+![Mimik, Gesichtsformen, Gesten und Hände](bilder/phase-21c/figuren-2.jpg)
+
+## 8. Recherche
 
 Nur gelesen, nichts übernommen oder installiert.
 

@@ -11,9 +11,11 @@ export type Griff = {beug: [number, number, number, number]; daumen: number; spr
 export const GRIFFE: Record<string, Griff> = {
   offen: {beug: [0.05, 0, 0.05, 0.1], daumen: 0, spreiz: 1, zange: 0}, flach: {beug: [0, 0, 0, 0], daumen: 0.7, spreiz: 0.15, zange: 0}, greift: {beug: [0.55, 0.55, 0.58, 0.62], daumen: 0.8, spreiz: 0.1, zange: 0}, faust: {beug: [1, 1, 1, 1], daumen: 1, spreiz: 0, zange: 0},
   zeigt: {beug: [0, 0.95, 1, 1], daumen: 0.9, spreiz: 0, zange: 0}, pinzette: {beug: [0.2, 0.3, 0.45, 0.6], daumen: 0.35, spreiz: 0.5, zange: 1}, daumen: {beug: [1, 1, 1, 1], daumen: -0.5, spreiz: 0, zange: 0},
+  locker: {beug: [0.2, 0.32, 0.42, 0.52], daumen: 0.62, spreiz: 0.25, zange: 0}, erklaert: {beug: [0.06, 0.14, 0.26, 0.38], daumen: 0.15, spreiz: 0.7, zange: 0}, haelt: {beug: [0.7, 0.74, 0.78, 0.82], daumen: 0.55, spreiz: 0.05, zange: 0},
 };
 /** Hand, Nullpunkt = Handgelenk, Finger zeigen nach +x, Daumen oben (spiegel = unten). haelt = Gegenstand zwischen Handfläche und Fingern */
-export const Hand: React.FC<{g?: Griff; haut: string; spiegel?: boolean; lang?: number; dick?: number; naegel?: string; falten?: number; haelt?: React.ReactNode}> = ({g = GRIFFE.offen, haut, spiegel, lang = 1, dick = 1, naegel, falten = 0, haelt}) => {
+export const Hand: React.FC<{g?: Griff; haut: string; spiegel?: boolean; lang?: number; dick?: number; naegel?: string; falten?: number; haelt?: React.ReactNode; /** einzelne Finger, Handballen, Fingernägel (Phase 21C) */ fein?: boolean}> = ({g = GRIFFE.offen, haut, spiegel, lang = 1, dick = 1, naegel, falten = 0, haelt, fein}) => {
+  if (fein) return <FeineHand {...{g, haut, spiegel, lang, dick, naegel, falten, haelt}} />;
   const S = ton(haut, -0.26), r = (w: number) => (w * Math.PI) / 180, L = [56, 64, 60, 46], F = L.map((l, i) => {
     const k = g.beug[i], y = (-24 + i * 16) * dick, a = r((i - 1.5) * 9 * g.spreiz + (i === 0 ? g.zange * -6 : 0)), a2 = a + r(i === 0 ? g.zange * -46 : k * 10), l1 = l * lang * 0.56 * (1 - 0.3 * k), l2 = l * lang * 0.56 * (1 - 0.92 * k), b: P = [40, y], m: P = [b[0] + Math.cos(a) * l1, b[1] + Math.sin(a) * l1], e: P = [m[0] + Math.cos(a2) * l2, m[1] + Math.sin(a2) * l2];
     return {d: `M${b}Q${m} ${e}`, e, w: a2, k, i, y};
@@ -31,6 +33,28 @@ export const Hand: React.FC<{g?: Griff; haut: string; spiegel?: boolean; lang?: 
       {faust && daumen}
     </g>
   );
+};
+
+/** Hand mit einzelnen Fingern: drei Glieder, nach vorn schmaler, Handballen und leise Nägel. Gleiche Maße und Griffe wie <Hand> */
+const FeineHand: React.FC<{g: Griff; haut: string; spiegel?: boolean; lang: number; dick: number; naegel?: string; falten: number; haelt?: React.ReactNode}> = ({g, haut, spiegel, lang, dick, naegel, falten, haelt}) => {
+  const {w, kontur} = useStil(), S = ton(haut, -0.3), r = (x: number) => (x * Math.PI) / 180, geh = (p: P, a: number, l: number): P => [p[0] + Math.cos(a) * l, p[1] + Math.sin(a) * l];
+  const finger = [58, 66, 62, 48].map((l, i) => {
+    const k = g.beug[i], y = (-21.5 + i * 14.4) * dick, z = i === 0 ? g.zange : 0, a = r((i - 1.4) * 8.5 * g.spreiz - z * 8), b = a + r(k * 16 - z * 40), c = b + r(k * 20 - z * 26), kurz = 1 - 0.62 * k, p0: P = [38 - Math.abs(i - 1.2) * 3, y], p1 = geh(p0, a, l * lang * 0.46 * (1 - 0.18 * k)), p2 = geh(p1, b, l * lang * 0.33 * kurz), p3 = geh(p2, c, l * lang * 0.27 * kurz);
+    return {i, k, c, p1, p2, p3, d: `M${p0}Q${p1} ${[(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2]}T${p3}`, br: [17.5, 18, 17.2, 14.6][i] * dick};
+  });
+  const faust = g.daumen > 0.85 && g.beug[0] > 0.8, da = r(mix(-66, 2, g.daumen)), dw = da + r(g.zange * 20 + (1 - Math.max(0, g.daumen)) * 20), t0: P = [9, -17 * dick], t1 = geh([t0[0], t0[1] - 5], da, 27 * lang), t2 = geh(t1, dw, 23 * lang);
+  const nagel = (p: P, a: number, gr: number) => <ellipse cx={p[0] + Math.cos(a) * gr * 0.12} cy={p[1] + Math.sin(a) * gr * 0.12} rx={gr * 0.32} ry={gr * 0.27} transform={`rotate(${(a * 180) / Math.PI} ${p[0]} ${p[1]})`} fill={naegel ?? ton(haut, 0.16)} opacity={naegel ? 1 : 0.8} />;
+  const daumen = <g><Strang teile={[[faust ? `M14 ${-19 * dick}Q48 ${-24 * dick} 62 ${4 * dick}` : `M${t0}Q${t1} ${t2}`, 20 * dick]]} f={haut} />{!faust && nagel(t2, dw, 20 * dick)}</g>, ball = `M-8 ${-20 * dick}Q10 ${-34 * dick} 34 ${-31 * dick}Q47 ${-30 * dick} 47 ${-20 * dick}L45 ${22 * dick}Q44 ${31 * dick} 32 ${31 * dick}Q8 ${33 * dick} -8 ${20 * dick}Z`;
+  return <g transform={spiegel ? 'scale(1 -1)' : undefined}>
+    {!faust && daumen}
+    {kontur && <path d={ball} fill={haut} stroke={kontur} strokeWidth={w * 1.5} strokeLinejoin="round" />}{haelt && <g transform={spiegel ? 'scale(1 -1)' : undefined}>{haelt}</g>}
+    {kontur && <g fill="none" stroke={kontur} strokeLinecap="round">{finger.map((q) => <path key={q.i} d={q.d} strokeWidth={q.br + w * 2} />)}</g>}
+    {[3, 2, 1, 0].map((n) => { const q = finger[n]; return <g key={n}>{n < 3 && <path d={q.d} stroke={ton(haut, -0.52)} strokeWidth={q.br + w * 0.9} fill="none" strokeLinecap="round" />}<path d={q.d} stroke={haut} strokeWidth={q.br} fill="none" strokeLinecap="round" />{q.k < 0.3 && nagel(q.p3, q.c, q.br)}{q.k < 0.75 && <path d={`M${q.p1[0]} ${q.p1[1] - q.br * 0.26}q3 ${q.br * 0.26} 0 ${q.br * 0.52}`} stroke={S} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.55} />}</g>; })}
+    {!haelt && <path d={ball} fill={haut} />}
+    <path d={finger.slice(0, 3).map((q) => `M44 ${(-14.3 + q.i * 14.4) * dick}h7`).join('')} stroke={S} strokeWidth={3} strokeLinecap="round" />{!faust && <path d={`M10 ${-13 * dick}Q26 ${-14 * dick} 31 ${-2 * dick}`} stroke={S} strokeWidth={2.8} fill="none" strokeLinecap="round" opacity={0.6} />}
+    {falten > 0 && <path d="M8 2q10 6 20 0M4 14q14 6 26 0" stroke={S} strokeWidth={2.6} fill="none" opacity={falten} />}
+    {faust && daumen}
+  </g>;
 };
 
 /** Maße als Anteil der Körpergröße h (px). Kopf 0,24 = Zeichentrick, 0,14 = natürlich */

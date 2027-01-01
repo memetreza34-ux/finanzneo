@@ -41,19 +41,59 @@ def grenzpause(eigene, naechstes_wort, regie=0.0):
     return max(regie, float(np.clip(m * (1.0 if glatt(naechstes_wort) in ANSCHLUSS else 1.25), 0.36, 0.78)))
 def raumpegel(x, still):
     """Pegel des Raums, nur aus echten Pausen gemessen. Die alte Messung nahm die leisesten 8 % der Aufnahme; in kurzen Takes ohne Pausen waren das Wortenden, und jede Lücke rauschte"""
-    r = [np.sqrt(np.mean(x[int((a + .03) * 24000):int((b - .03) * 24000)] ** 2) + 1e-12) for a, b in still if b - a >= .12]
-    return float(np.clip(np.median(r), 10 ** (-75 / 20), 10 ** (-56 / 20))) if r else 10 ** (-64 / 20)
+    # Seit 01.01.2027 zählt die stillste Stelle jeder Pause, nicht ihr Mittel: Darin steckt oft ein Atemzug, und die Lücke rauschte so laut wie dieser (15 dB über dem Raum)
+    r = []
+    for a, b in still:
+        if b - a < .12: continue
+        q = x[int((a + .02) * 24000):int((b - .02) * 24000)]; q = q[:len(q) // 240 * 240].reshape(-1, 240)
+        if len(q): r.append(np.percentile(np.sqrt(np.mean(q ** 2, 1) + 1e-12), 15))
+    return float(np.clip(np.median(r), 10 ** (-80 / 20), 10 ** (-66 / 20))) if r else 10 ** (-72 / 20)
+def sprachpegel(x):
+    q = x[:len(x) // 240 * 240].reshape(-1, 240); return float(np.percentile(20 * np.log10(np.sqrt(np.mean(q ** 2, 1)) + 1e-6), 75))
+ATEM_BLEIBT, ATEM_ANTEIL, ATEM_HOECHST = -35, .75, 9   # dB unter der Stimme · so viel vom Überschuss geht weg · höchstens so viel dB
+def atem_leiser(x, still):
+    """Atemzüge bleiben, nur laute werden leiser. Gesucht wird zwischen zwei stillen Stellen einer Pause: Auslaut davor und Anlaut danach gehören zum Wort und bleiben unberührt. → (Ton, Protokoll)"""
+    y, s, prot = x.copy(), sprachpegel(x), []
+    for a, b in still:
+        i, j = int(a * 100), min(int(round(b * 100)), len(x) // 240)
+        if j - i < 10: continue
+        p = 20 * np.log10(np.sqrt(np.mean(x[i * 240:j * 240].reshape(-1, 240) ** 2, 1)) + 1e-6) - s; tief = np.where(p < -38)[0]
+        if len(tief) < 2: continue
+        v, n = int(tief[0]), int(tief[-1]) + 1; g = np.zeros(j - i); g[v:n] = np.clip((p[v:n] - ATEM_BLEIBT) * ATEM_ANTEIL, 0, ATEM_HOECHST)
+        if g.max() < 1: continue
+        hoch = np.array([g[max(0, k - 2):k + 3].max() for k in range(len(g))]); g = np.convolve(np.pad(hoch, 2), np.ones(5) / 5, 'valid'); g[:v] = 0; g[n:] = 0   # weich ein und aus, kein Pumpen
+        y[i * 240:j * 240] *= 10 ** (-np.interp(np.arange((j - i) * 240), np.arange(j - i) * 240 + 120, g) / 20); prot.append(dict(zeit=round(a, 2), vorher=round(float(p[v:n].max())), leiser=round(float(g.max()), 1)))
+    return y, prot
+
+# ── Aufzählungen ──
+ZAHL = re.compile(r'^(\d[\d.]*|null|eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|.*(zehn|zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig|hundert|tausend))$')
+REIHE = .3   # so viel Abstand brauchen zwei Zahlen einer Reihe mindestens, um einzeln anzukommen
+def zahlenreihe(worte):
+    """→ Wortindizes, nach denen in einer Zahlenreihe Luft nötig ist („vierundzwanzig, fünfundzwanzig, sechsundzwanzig und dreißig“). Erst ab drei Zahlen, zwei sind keine Aufzählung"""
+    aus, i, W = set(), 0, [glatt(w) for w in worte]
+    while i < len(W):
+        if not ZAHL.match(W[i]): i += 1; continue
+        k, kette_ = i, [i]
+        while True:
+            n = k + 1
+            if n < len(W) and W[n] in ('und', 'oder'): n += 1
+            elif not worte[k].rstrip().endswith(','): break
+            if n >= len(W) or not ZAHL.match(W[n]): break
+            kette_.append(n); k = n
+        if len(kette_) >= 3: aus |= set(kette_[:-1])
+        i = k + 1
+    return aus
 def rauschen(n, von, bis):
     """Leises Rauschen, das von einem Raumpegel zum anderen übergeht"""
     if n <= 0: return np.zeros(0)
     w = np.convolve(np.random.default_rng(n).standard_normal(n + 64), np.ones(24) / 24, 'same')[32:32 + n]
     return w / (np.sqrt(np.mean(w ** 2)) + 1e-9) * np.linspace(von, bis, n)
 
-def atmen(x, sr, worte, plan_regie=()):
+def atmen(x, sr, worte, plan_regie=(), reihe=()):
     """Eigene Pausen eines Takes stauchen. worte = [{w, s, e}]. → (neuer Ton, neue Wortzeiten, Satzpausen, Protokoll). plan_regie = Wortindizes, nach denen das Skript eine Pause will: bleiben unberührt"""
     x16 = MESS.resample_poly(x, 2, 3) if sr == 24000 else x; f = int(.02 * sr); weg, satz, prot = [], [], []
     for a, b, i, art in FLUSS.pausen(x16, worte, mind=.09):
-        art = pausenart(art, worte[i + 1]['w']); d = b - a; z = d if i in plan_regie else zielpause(d, art)
+        art = pausenart(art, worte[i + 1]['w']); d = b - a; z = d if i in plan_regie else max(min(d, .55), zielpause(d, art)) if i in reihe else zielpause(d, art)
         if art == 'satz': satz.append(z)
         if d - z > .03: m = (a + b) / 2; weg.append((m - (d - z) / 2, m + (d - z) / 2)); prot.append(dict(nach=worte[i]['w'], art=art, vorher=round(d, 2), nachher=round(z, 2)))
     teile, p0 = [], 0
@@ -83,18 +123,19 @@ def merkmale(x16, worte, text, anders=0):
         if len(g) >= 25: k = max(6, len(g) // 6); fall.append(float(np.median(g[-k:]) - np.median(g)) < -1)
     satztempo = [FLUSS.tempo(x16, worte, v, b, P) for v, b in S]
     return dict(text=text, anders=anders, tempo_an=satztempo[0], tempo_aus=satztempo[-1], stocken=[round(b - a, 2) for a, b, i, k in P if pausenart(k, worte[min(i + 1, len(worte) - 1)]['w']) == 'stocken' and b - a >= .15],
+                eng=sum(not any(b - a >= .14 and k in (i, i + 1) for a, b, k, _ in P) for i in zahlenreihe([w['w'] for w in worte]) if worte[i]['w'].endswith(',')),   # Zahlen einer Reihe, die aneinanderkleben
                 tempo=FLUSS.tempo(x16, worte, 0, len(worte) - 1, P), ton=float(np.median(u)) if len(u) else 0.0, umfang=float(np.percentile(u, 95) - np.percentile(u, 5)) if len(u) > 20 else 0.0,
                 fall=float(np.mean(fall)) if fall else 1.0, schluss=bool(fall[-1]) if fall else True, pause=max([b - a for a, b, _, _ in P] or [0]), an=M[0] if M else None, aus=M[-1] if M else None)
 def einzelkosten(m, lage, tempo):
     """0 = nichts auszusetzen. Ein Aussagesatz darf und soll am Ende fallen. Die alte Wertung zog dafür Punkte ab und wählte so öfter Takes mit schwebendem Ende"""
     k = .9 * m['anders'] + (8 if m['text'] < .8 else 0) + sum(.6 + 2 * (d - .15) for d in m['stocken'])
     k += .9 * max(0, abs(m['ton'] - lage) - 1) + (0 if m['schluss'] else .8) + 1.6 * max(0, .6 - m['fall'])
-    k += .3 * max(0, 10 - m['umfang']) + .3 * max(0, m['umfang'] - 17) + 2 * max(0, m['pause'] - 1)
+    k += 1.2 * m['eng'] + .35 * max(0, 13 - m['umfang']) + .3 * max(0, m['umfang'] - 18) + 2 * max(0, m['pause'] - 1)
     return k + 10 * max(0, abs(np.log(max(.1, m['tempo']) / tempo)) - .06)
 def uebergang(a, b):
     """Kosten eines Wechsels. Frei ist, was auch innerhalb eines Takes zwischen zwei Sätzen vorkommt (gemessen an 91 Satzgrenzen)"""
-    k = 6 * max(0, abs(b['tempo'] / a['tempo'] - 1) - .08) + 3 * max(0, abs(np.log(b['tempo_an'] / a['tempo_aus'])) - .22)
-    if a['aus'] and b['an']: k += .4 * max(0, abs(b['an']['ton'] - a['aus']['ton']) - 2.5) + .5 * max(0, abs(b['an']['laut'] - a['aus']['laut']) - 1) + .4 * max(0, float(np.sqrt(np.mean((b['an']['farbe'] - a['aus']['farbe']) ** 2))) - 3.5)
+    k = 8 * max(0, abs(b['tempo'] / a['tempo'] - 1) - .06) + 3 * max(0, abs(np.log(b['tempo_an'] / a['tempo_aus'])) - .22)
+    if a['aus'] and b['an']: k += .8 * max(0, abs(b['an']['ton'] - a['aus']['ton']) - 2) + .5 * max(0, abs(b['an']['laut'] - a['aus']['laut']) - 1) + .4 * max(0, float(np.sqrt(np.mean((b['an']['farbe'] - a['aus']['farbe']) ** 2))) - 3.5)
     return k
 def kette(M, lage, hand=None):
     """M[i][k] = Merkmale von Take k in Abschnitt i. → beste Folge von Takes über den ganzen Text (kürzester Weg). hand = {Abschnitt: Take}"""
@@ -107,6 +148,9 @@ def kette(M, lage, hand=None):
     for z in reversed(Z): k = z[k]; weg.append(k)
     return weg[::-1], E
 
+def angleich(tempi):
+    """Kleine Tempo-Korrektur je Abschnitt zum gemeinsamen Maß hin, höchstens 3 %. Was schneller oder langsamer gemeint ist, bleibt es: Nur der halbe Abstand wird ausgeglichen, und erst ab 4 %"""
+    m = float(np.median(tempi)); return [float(np.clip((m / t) ** .5, .97, 1.03)) if abs(t / m - 1) > .04 else 1.0 for t in tempi]
 def tempofaktor(rate, von=5.7, bis=7.0):
     """Gemessen in Silben je Sekunde ohne Pausen. Im üblichen Bereich wird nicht gedreht, außerhalb nur bis zum Rand und höchstens 6 %. Wörter/Min taugen dafür nicht: Ein Text voller Zahlwörter wirkt damit zu langsam, obwohl er schnell gesprochen ist"""
     return float(np.clip(von / rate, 1.0, 1.06)) if rate < von else float(np.clip(bis / rate, .96, 1.0)) if rate > bis else 1.0

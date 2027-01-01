@@ -202,9 +202,17 @@ Die Kanalstimme bleibt dieselbe (`youtube/_kanal/stimme/`), **normale Lage um 11
 | Sprünge in Tonhöhe und Klang zwischen Abschnitten | jeder Take einzeln ausgesucht | Takes werden als Folge gewählt: Wie gut passt das Ende zum nächsten Anfang? |
 | schwebende Satzenden | fallende Enden gaben Abzug | ein Aussagesatz darf fallen |
 | schneller Film noch einmal beschleunigt (Lotto) | Tempo in Wörtern je Minute, lange Zahlwörter zählen als ein Wort | Tempo in Silben je Sekunde. Zwischen 5,7 und 7,0 wird nichts verändert, sonst höchstens 6 % |
-| Rauschen in den Pausen (VW) | Raumpegel aus Wortenden gemessen | nur aus echten Pausen |
+| Rauschen zwischen den Abschnitten | eingefügtes Raumrauschen war 15 dB lauter als der echte Raum, weil Atem mitgemessen wurde | gemessen wird die stillste Stelle jeder Pause |
+| laute Atemzüge | das Modell atmet hörbar, die Klangkette hebt Leises zusätzlich an | Atem bleibt, aber nur Lautes wird weicher (höchstens 9 dB). An- und Auslaute bleiben unberührt |
+| Zahlen kleben aneinander (Lotto) | Pausen in Aufzählungen wurden gekürzt wie jedes Komma | ab drei Zahlen in Folge bleibt der Abstand, mindestens 0,3 s. Takes mit klebenden Zahlen verlieren Punkte |
+| ein Abschnitt schneller als der nächste | kein Ausgleich zwischen Takes | der halbe Unterschied wird ausgeglichen, höchstens 3 %. Die Tonhöhe wird nie verändert |
 
-**Schon gesprochene Projekte behalten ihre Führung**, ein zweiter Lauf ergibt denselben Ton. Ob „erzählend“ besser klingt, entscheidet Arman beim ersten neuen Skript: Die Zahlen sagen nur, dass die Fehler weniger sind.
+**Lebendige Betonung: was geht und was nicht** (geprüft 01.01.2027). Das Modell der Kanalstimme nimmt keine Anweisung wie „erzähl begeistert“ an, das können nur andere Modelle mit anderer Stimme. Drei Hebel bleiben:
+1. **Auswahl:** Takes mit wenig Melodie verlieren jetzt mehr Punkte. Mehr Takes helfen also wirklich: `--takes 7` bei einem Einstieg, der trägt.
+2. **Text:** Die Stimme betont, was im Satz einen Gegensatz, eine Überraschung oder eine echte Frage hat. Ein Satz, der nur mitteilt, klingt auch so.
+3. **Vorlage:** Die Stimme übernimmt den Ausdruck der 17 Sekunden Vorlage. Eine lebhaftere Stelle aus derselben Originalstimme könnte am meisten bringen. Das ist **nicht erprobt**, braucht neue Testaufnahmen und Armans Entscheidung.
+
+**Schon gesprochene Projekte behalten ihre Führung**, ein zweiter Lauf ergibt denselben Ton. „Erzählend“ bleibt Standard: Im Vergleich aller sieben Vorher-Nachher-Paare klang sie insgesamt besser (ChatGPT, 01.01.2027).
 
 <details><summary>Frühere Führungen (29.11.2026 bis 01.01.2027)</summary>
 

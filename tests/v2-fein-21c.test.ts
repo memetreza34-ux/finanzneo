@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createElement as e} from 'react';
 import {renderToStaticMarkup as m} from 'react-dom/server';
-import {Kopf, LEISE, blickAuf, gedaempft, type Person} from '../src/v2/gesicht';
-import {ERWACHSEN, HALTUNGEN, Leib, STAND, STATUR, leib, lebt} from '../src/v2/leib';
+import {FORMEN, Kopf, LEISE, blickAuf, gedaempft, type Person} from '../src/v2/gesicht';
+import {GRIFFE, Hand} from '../src/v2/figur';
+import {ERWACHSEN, HALTUNGEN, geste, Leib, STAND, STATUR, leib, lebt} from '../src/v2/leib';
 
 const P: Person = {haut: '#B87A4B', haar: '#2A1A12', frisur: 'scheitel', alter: 0.5};
 const svg = (...k: React.ReactNode[]) => m(e('svg', null, ...k));
@@ -32,4 +33,11 @@ test('lebt: gleiche Zeit gleiches Bild, kein Sprung, zwei Menschen blinzeln vers
 test('Blick geht zum Ziel, gedämpfte Miene liegt zwischen Ruhe und voll', () => {
   const r = blickAuf([0, 0], [500, 100], 200), l = blickAuf([0, 0], [-500, 100], 200); assert.ok(r.blick[0] > 0 && l.blick[0] < 0 && r.blick[1] > 0);
   assert.deepEqual(gedaempft(LEISE.zweifelt, 0), gedaempft(LEISE.freundlich, 0));
+});
+test('Mienen, Gesichtsformen und Griffe ergeben lauter verschiedene Bilder', () => {
+  const alle = (xs: string[], n: string) => { for (const x of xs) assert.doesNotMatch(x, /NaN|undefined/, n); assert.equal(new Set(xs.map((x) => x.replace(/id="[^"]+"|url\(#[^)]+\)/g, ''))).size, xs.length, `${n}: zwei sind gleich`); };
+  alle(Object.values(LEISE).map((x) => svg(e(Kopf, {p: {...P, fein: true}, m: x}))), 'Mienen'); alle(Object.values(FORMEN).map((x) => svg(e(Kopf, {p: {...P, fein: true, ...x}}))), 'Formen'); alle(Object.values(GRIFFE).map((g) => svg(e(Hand, {g, haut: '#B87A4B', fein: true}))), 'Griffe');
+});
+test('Gesten: die Hand kommt bei jeder Statur am Ziel an', () => {
+  for (const [s, k] of Object.entries(STATUR)) for (const a of ['huefte', 'erklaert', 'denkt', 'haelt', 'abwehr'] as const) { const g = geste(a, k, [500, 1000], HALTUNGEN.locker), j = leib(k, [500, 1000], HALTUNGEN.locker, 0, g.zL, g.zR); assert.ok(Math.max(g.zL ? j.hand.l.fehlt : 0, g.zR ? j.hand.r.fehlt : 0) < k.h * 0.02, `${s} ${a}`); }
 });
