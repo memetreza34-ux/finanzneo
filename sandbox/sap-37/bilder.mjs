@@ -1,4 +1,4 @@
-// Ansichtsproben: node sandbox/sap-37/bilder.mjs stock:0 wagen:0 haus:0
+// Ansichtsproben: node sandbox/sap-37/bilder.mjs nudeln:0 wagen:0 umriss:0 haus:0
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {mkdirSync, symlinkSync, existsSync} from 'node:fs';

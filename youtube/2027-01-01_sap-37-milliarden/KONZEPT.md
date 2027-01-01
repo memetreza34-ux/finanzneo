@@ -1,6 +1,6 @@
-# Wo sind die 37 Milliarden hin? Konzept zur ersten Abnahme
+# Wo sind die 37 Milliarden hin? Konzept, zweite Fassung
 
-Stand 01.01.2027. Noch keine Stimme, kein Film. Sprechertext: `_stimme/1-script/script.txt` (rund 1.300 Wörter, etwa 8 Minuten). Belege: `quellen.md`. Skizzen: `bilder/titelbilder-und-haus.jpg`.
+Stand 01.01.2027. Noch keine Stimme, kein Film. Sprechertext: `_stimme/1-script/script.txt` (rund 1.170 Wörter, etwa 7 Minuten, vorige Fassung: `entwurf-1.txt`). Belege: `quellen.md`. Skizzen: `bilder/titelbilder-und-haus.jpg`.
 
 ## Die Geschichte in einem Satz
 
@@ -12,81 +12,82 @@ Alle suchen die 37 Milliarden, die niemand hat, und finden dabei das Geld, das w
 2. Die Aktie fällt. Wer hat jetzt dein Geld? (zeitloser, ohne SAP leichter zu übersehen)
 3. Wo sind die 37 Milliarden hin? (kurz, aber ohne Bild fehlt der Zusammenhang)
 
-## Drei Einstiege
+## Einstieg
 
-**A · Der Dieb (im Text, Empfehlung).** „Wenn dir jemand hundert Euro klaut, hat er danach hundert Euro mehr. … Dann müsste jetzt ja irgendjemand siebenunddreißig Milliarden Euro mehr haben. Nur findet man den nicht.“
-Jeder versteht den ersten Satz, und der Widerspruch entsteht von allein.
+„Wenn dir jemand hundert Euro klaut, hat er danach hundert Euro mehr. SAP hat an der Börse rund siebenunddreißig Milliarden Euro an Wert verloren, an einem einzigen Tag. Und die hat danach || niemand. Wo sind die dann hin?“
 
-**B · Die Rechnung geht nicht auf.** „An einem einzigen Tag verliert SAP an der Börse rund siebenunddreißig Milliarden Euro. Verkauft wurden auf dem wichtigsten deutschen Handelsplatz aber nur Aktien für zwei Komma sechs. Wo kommt der Rest her?“
-Stark für Leute, die Börse schon kennen. Für Laien sind es zwei große Zahlen zu früh.
-
-**C · Renate.** „Am Donnerstag verliert die Firma, an der Renate beteiligt ist, siebenunddreißig Milliarden Euro. Renate gießt an dem Tag ihre Blumen. Elf Monate später sind ihre Aktien fast genauso viel wert wie vorher, und sie hat von alldem nichts mitbekommen.“
-Menschlich und ruhig, verrät aber den Schluss.
+Etwa 14 Sekunden statt 19. Das Datum steht nur im Bild und fällt im Ton erst bei der Nacht, wo es gebraucht wird.
 
 ## Bildidee
 
-**Ein Haus, acht Minuten lang.** SAP ist ein Hochhaus mit 73 Stockwerken und je 16 Wohnungen. Das ergibt 1.168 Wohnungen, jede steht für eine Million Aktien. Im Bild ist das genau gezählt. Das Haus ist zugleich Schauplatz, Diagramm und Menge, deshalb braucht es kaum Tafeln und Listen.
+**Das Haus bleibt das Hauptmotiv, aber es sieht nie zweimal gleich aus.** Erst ein kleines Haus mit zehn Wohnungen, das jeder im Kopf ausrechnen kann. Dann der SAP-Turm mit 73 Stockwerken und je 16 Wohnungen, im Bild genau gezählt.
 
-- **Der Preis hängt als Leuchtanzeige am Eingang.** Sie zeigt immer den echten Schlusskurs des Tages. Fällt er, wird das Licht in allen Fenstern kälter. Steigt er, wird es wärmer.
-- **Keine Kurve bis Minute 5.** Erst beim Weg zum Juli wird der Lauf der Anzeige zur Linie. Dann ist sie schon verstanden.
-- **Bargeld gibt es im Bild nur, wenn wirklich jemand zahlt.** Das ist die wichtigste Regel. Börsenwert ist immer nur Licht und Zahl, nie Scheine.
-- **Kamera:** ganz nah an einem Fenster, dann so weit weg, dass Menschen zu Punkten werden. Die Größe erklärt den Maßstab.
-- **Figuren:** Renate, Tim, Selin, der Mann im Wagen. Erwachsen gezeichnet wie in Phase 21C, sparsame Mimik, niemand spricht in die Kamera.
-- **3D:** nicht geplant. Gezählte Fenster sind in 2D schärfer und genauer. Falls die Fahrt am Haus hoch flach wirkt, eine kurze Probe mit three.js.
+- **Bargeld gibt es nur, wenn wirklich jemand zahlt.** Börsenwert ist immer Licht und Zahl, nie Scheine.
+- **Das gelbe Stockwerk ist ein Messbecher.** Es legt sich als Maß neben den Turm und markiert keine bestimmten Wohnungen. Im Bild steht „so viel wurde auf Xetra gehandelt, Mehrfachhandel enthalten“.
+- **Echte Belege an drei Stellen:** Kurstabelle der Deutschen Börse, Seite aus der SAP-Mitteilung, Risikohinweis der Bank. Eigene Auszüge der gelesenen Zahlen mit Quelle, keine kopierten Zeitungsseiten.
+- **Zwei Datenbilder, mehr nicht:** der Sprung über Nacht und der Kurs bis Juli. Beide mit echten Tageskursen.
+- **Was nur im Bild steht:** Datum, 2,6 Mrd. € Umsatz, 1,17 Mrd. Aktien, 229 Mrd. € Börsenwert, 34 und 38 Mrd. in den Medien, Wechselkurse.
+- **Figuren nur, wo jemand etwas erlebt:** Renate, Tim, der Mann im Wagen. Erwachsen gezeichnet wie in Phase 21C. Etwa zwei Drittel der Szenen kommen ohne sie aus.
+- **3D:** nicht geplant. Falls die Fahrt am Turm flach wirkt, eine kurze Probe.
 
 ## Szenenplan
 
 Zeiten sind aus der Wortzahl gerechnet. Die echte Aufnahme entscheidet.
 
-| Zeit | Was passiert | Was das Bild erklärt | Ton |
-|---|---|---|---|
-| 0:00 | Eine Hand zieht einen Hunderter aus einer Jackentasche. Der Schein bleibt im Bild, nur die Tasche wechselt | Geklautes Geld ist noch da | Straße, Stoff. Keine Musik |
-| 0:06 | Schnitt auf die Börsenanzeige: 196,14 wird 164,62. Die Kamera sucht in leeren Taschen, Tresoren, hinter Türen | Niemand hat es | Das Rascheln bricht ab, kurze Ruhe auf „Nur findet man den nicht“ |
-| 0:19 | SAP als Haus am Morgen, Postbotin bringt den Gewinnbericht. Kontoauszug der Firma: unverändert | Der Firma fehlt nichts | Stadt am Morgen |
-| 0:35 | Umzug an der Haustür: Schlüssel gegen Geldbündel. Die Firma steht als Bauschild daneben und bekommt nichts | Geld geht von Mensch zu Mensch | Schlüssel, Scheine, leise |
-| 0:55 | 2,6 Milliarden als kleiner Stapel neben einem gestrichelten Umriss für 37, maßstäblich | Die Verkäufe reichen nicht aus | trocken, ein Ton je Stapel |
-| 1:20 | Die Kamera fährt zurück, bis alle 73 Stockwerke zu sehen sind. Die Rechnung steht als Leuchtschrift auf dem Dach | Preis mal alle Aktien | Musik setzt leise ein |
-| 1:50 | Zwei Zeitungen auf einer Bank: 34 und 38. Jemand versucht, das Haus mit einem Maßband nachzumessen | Es ist eine Rechnung | Papier |
-| 2:05 | Ein Stockwerk leuchtet gelb. Fahrt an den anderen vorbei: Fernseher, Nudeltopf, schlafende Katze. Dann wird das Licht überall kälter | Wenige Verkäufe, neuer Preis für alle | Wohnungsgeräusche, dann gehen sie gemeinsam leiser |
-| 2:31 | Abend, Anzeige 196,14. Licht aus. Zeitungen fallen in die Briefkästen. Um neun springt die Anzeige auf 179,00 | Der größere Teil passiert ohne Handel | **Bewusste Stille vor der Zahl**, kein Effekt |
-| 3:08 | Zwei Balken fast gleich hoch: 25 und 26. Ein Blatt Papier passt genau dazwischen | Ein Prozentpunkt ist winzig | Musik aus |
-| 3:25 | Kassenbon mit 31 Zeilen „ein Jahresgewinn“. Die meisten Zeilen liegen in der Zukunft | Man bezahlt kommende Jahre | Kassendrucker |
-| 3:55 | Eine Schere trennt fünf Zeilen ab. Die Summe darauf: rund 37 Milliarden | **Aha-Moment:** So groß ist die Lücke | Ein Schnitt, eine Sekunde Ruhe |
-| 4:20 | Gedankenspiel in blauem Licht: Alle wollen gleichzeitig ausziehen, Stau im Treppenhaus, die Anzeige rutscht. Beschriftet als Beispiel | Der Preis gilt nicht für alle zugleich | Stimmen, Kartons, immer dichter, dann Schnitt |
-| 4:53 | Türklingel. Renate gießt Blumen, in der Küche eine gelbe Fliese mit „100 Aktien“ | Wer nichts tun muss | Klingel, Wasser. Kein Pathos |
-| 5:15 | Tim hängt ein Bild auf. An der Wohnungstür klebt das Pfandsiegel der Bank. Die Anzeige wird zum ersten Mal zur Kurve, Wochen vergehen am Fenster | Kredit macht aus der Zahl Ernst | Musik tief und sparsam |
-| 5:40 | 23. Juli, 128,32. Tim trägt den Karton hinaus. Im Flur bleibt ein heller Fleck vom Bild | Der Verlust ist echt | Nur Schritte |
-| 5:55 | Rückwärts: Der Karton geht wieder hinein, die Jahreszeiten laufen zurück bis zum Mittwochabend. Vor dem Haus steht der Wagen. Der Mann zählt Geld | **Auflösung:** Da ist Tims Geld | Ton läuft nicht rückwärts, er wird leise. Motor springt an |
-| 6:34 | Die Anzeige steigt, das Licht wird warm. Niemand trägt Geld ins Haus | Auch der Anstieg bringt kein Geld | Musik heller, gleiches Motiv |
-| 7:03 | Silvester. Klingel bei Renate. 196,14 und 195,50 nebeneinander, dazwischen 64 Cent als Münzen auf dem Fensterbrett | Fast wieder am Anfang | ferne Raketen, Pause auf der Zahl |
-| 7:25 | Im Keller steht noch jemand vom Februar 2025, die Anzeige über ihm: 280,30 | Warten hilft nicht immer | Musik geht weg |
-| 7:41 | Totale bei Nacht. Die Rechnung auf dem Dach geht aus, das Haus bleibt. Ein Wagen fährt ab, ein anderer kommt an | Das Geld wandert weiter | Straße wie in der ersten Szene |
+| Zeit | Blick | Was passiert | Was das Bild erklärt | Ton |
+|---|---|---|---|---|
+| 0:00 | Nahaufnahme | Zwei Finger ziehen einen Hunderter aus einer Jackentasche. Der Schein bleibt in der Bildmitte, nur die Tasche wechselt | Geklautes Geld ist noch da | Straße, Stoff. Keine Musik |
+| 0:05 | harter Schnitt, Zahl füllt das Bild | 196,14 wird 164,62. Klein darunter: 29. Januar 2026 | So schnell ging es | Straße bricht ab, Ruhe vor „niemand“ |
+| 0:14 | Beleg von oben | SAP-Mitteilung auf einem Küchentisch, der Gewinn wird markiert. Daneben ein Kontoauszug ohne neue Buchung | Der Firma fehlt nichts | Papier |
+| 0:28 | Augenhöhe an der Haustür | Schlüssel gegen Geld, zwei Hände | Geld geht von Mensch zu Mensch | Schlüsselbund |
+| 0:47 | Kleines Haus, aufgeschnitten wie ein Puppenhaus | Zehn Zimmer, zehn Leben. Ein Schild wechselt von 100.000 auf 90.000, alle zehn Schilder klappen mit um | **Erster Aha-Moment:** einer verkauft, alle sind weniger wert | zehn Klappgeräusche, jedes etwas anders |
+| 1:10 | Innenraum, sehr nah | Nudeltopf, das Schild an der Tür klappt um, niemand sieht hin | Die anderen merken nichts | kochendes Wasser |
+| 1:18 | Froschblick, Kamera fährt am Turm hoch | Das kleine Haus wächst Stockwerk für Stockwerk zum SAP-Turm. Auf dem Dach steht die Rechnung | dieselbe Rechnung, nur riesig | Musik setzt leise ein |
+| 1:38 | Kiosk auf der Straße | Zwei Aushänge: 34 und 38 | Es ist eine Rechnung | Stadt |
+| 1:48 | Totale aus der Luft | Ein gelber Maßrahmen gleitet neben den Turm, genau ein Stockwerk hoch. Ein Punkt darin wandert mehrmals hin und her | Menge, mehrfach gezählt | Ein tiefer Ton |
+| 2:06 | langsame Rückfahrt | Das Licht im ganzen Turm wird kälter | neuer Preis für alle | Musik geht weg |
+| 2:12 | Datenbild | Echte Tageskurse bis Mittwochabend als Lichter einer Straße. Dann eine Lücke, dahinter 179,00 | Der Sprung passiert ohne Handel auf Xetra | **Stille vor der Zahl** |
+| 2:40 | Beleg, dann Schreibtisch | Mitteilung von SAP, zwei Papierstreifen: 25 und 26. Fast gleich lang | Wie klein ein Punkt ist | trocken, ohne Musik |
+| 2:55 | Pinnwand ohne Pfeile | Drei Zettel: Verträge, Ausblick, KI. Alle gleich groß, ohne Prozentzahlen | mehrere Gründe, Anteil unbekannt | Nadel in Kork |
+| 3:10 | Seitenfahrt | Kassenbon mit 31 Zeilen, nur die erste ist gedruckt, die übrigen sind blass. Dann ein zweiter mit 26. Hinweis: Vergleich bei gleichbleibendem Gewinn | Der Preis besteht vor allem aus Zukunft | Kassendrucker, eine Sekunde Ruhe |
+| 3:40 | Treppenhaus von oben, Spirale | Gedankenspiel in blauem Licht, beschriftet „vereinfachtes Beispiel“. Gedränge mit Kartons, unten eine leere Haustür | nicht alle auf einmal | immer dichter, dann Schnitt |
+| 4:12 | Flur, Augenhöhe | Klingel. Renate mit Gießkanne, dahinter die Fliese im Bad | nichts tun müssen | Klingel, Wasser |
+| 4:34 | Tims leere Wohnung, weit | Ein Bild wird aufgehängt. Auf dem Tisch der Risikohinweis der Bank | Kredit macht es ernst | Hammer, leise Musik |
+| 4:50 | Datenbild im Fenster | Am Fenster zieht die echte Kurve bis Juli vorbei, draußen wechseln die Jahreszeiten | es dauert Monate | Musik tief |
+| 5:05 | Nah auf die Wand | 128,32. Tim trägt den Karton hinaus, an der Wand bleibt ein heller Fleck | Der Verlust ist echt | nur Schritte |
+| 5:18 | Kamera fährt rückwärts durchs Haus | Aus Sommer wird Januar, aus dem leeren Zimmer der Einzug. Draußen steht der Wagen | **Auflösung** | leise, dann springt ein Motor an |
+| 5:42 | Blick durchs Wagenfenster | Das Geldbündel liegt auf dem Beifahrersitz, im Rückspiegel wird das Haus klein | Dein Geld ist schon unterwegs | Fahrt |
+| 5:58 | Zeitraffer, Außenansicht | Das Licht im Turm wird warm. Vor der Tür bleibt es leer | Auch der Anstieg bringt kein Geld | Musik heller |
+| 6:16 | Fensterbrett, sehr nah | Silvester. 64 Cent als Münzen neben der Gießkanne | fast wieder am Anfang | ferne Raketen, Pause |
+| 6:36 | Kellertür, Gegenlicht | Ein Klingelschild ohne Gesicht: „eingezogen Februar 2025, 280,30 €“ | Warten hilft nicht immer | Musik geht weg |
+| 6:54 | Totale bei Nacht | Die Rechnung auf dem Dach geht aus, das Haus bleibt. Ein Wagen fährt ab, der nächste kommt | Das Geld wandert weiter | Straße wie am Anfang |
 
-**Ruhige Stellen:** 2:50 (vor der 179), 3:58 (nach dem Schnitt), 5:50 (leerer Flur), 7:12 (64 Cent).
-**Übergänge:** Meist trägt das Haus den Wechsel, also Fenster, Flur, Dach. Harte Schnitte nur bei 0:06, 4:20 und 4:53. Keine Blenden mit Effekt.
-**Musik:** ein eigenes Stück aus `musik.py`, ein Motiv in dunkler und heller Fassung. Zusammen etwa die Hälfte der Laufzeit. Die Stimme hat immer Vorrang.
+**Abwechslung:** Nie mehr als zwei Außenansichten des Turms hintereinander. Jede wichtige Zahl hat einen eigenen Ort: Türschild, Dach, Kassenbon, Papierstreifen, Münzen.
+**Ruhige Stellen:** 0:12 („niemand“), 2:30 (vor der 179), 3:25 (Kassenbon), 5:12 (leere Wand), 6:30 (64 Cent).
+**Übergänge:** Meist führt ein Gegenstand weiter, zum Beispiel das Schild, der Karton oder das Licht. Harte Schnitte nur bei 0:05, 3:40 und 4:12.
+**Musik:** ein eigenes Stück aus `musik.py`, etwa die Hälfte der Laufzeit. Die Stimme hat immer Vorrang.
 
 ## Titelbilder
 
 | | Bild | Text | Urteil |
 |---|---|---|---|
-| A | Rotes Haus, ein gelbes Stockwerk | „37 Mrd. weg · Hier wurde verkauft“ | klar, passt zum Hauptbild. Mit Titel 1 |
-| **B** | Mann im Umzugswagen mit Geldsack | „Er hat dein Geld“ | **Empfehlung:** ein Gesicht, eine Behauptung, und das Video löst sie ein. Mit Titel 1 |
-| C | Geldberg nur als Umriss (aus Phase 17) | „37 Mrd. € waren nie da?“ | verrät die halbe Antwort |
+| A | Renate isst Nudeln, das Haus ist rot | „37 Mrd. weg. Wer hat sie?“ | lustiger Gegensatz, doppelt aber die Frage aus Titel 1. Besser mit Titel 3 |
+| **B** | Mann im Umzugswagen mit Geldsack | „Er hat dein Geld“ | **Empfehlung:** Titel 1 fragt, das Bild behauptet, das Video löst es ein |
+| C | Geldberg nur als Umriss | „37 Mrd. € waren nie da?“ | klar, verrät aber die halbe Antwort |
 
-Vor der Veröffentlichung für B prüfen: Der Sack braucht eine Hand, das Gesicht wird größer.
+Der frühere Entwurf A (gelbes Stockwerk, „Hier wurde verkauft“) ist gestrichen. Er hätte den Mengenvergleich als Tatsache gezeigt.
 
 ## Aufwand
 
 - **Credits und Kosten:** keine. Stimme, Musik, Bilder und Render laufen auf dem Mac.
 - **Stimme:** grob eine bis anderthalb Stunden Rechenzeit, dazu einzelne Neuaufnahmen.
-- **Bilder:** 21 Szenen, davon etwa 12 in demselben Haus. Neu zu zeichnen sind Haus von nah und fern, Treppenhaus, zwei Wohnungen, Wagen, Kassenbon und vier Figuren.
+- **Bilder:** 25 Einstellungen. Neu zu zeichnen sind kleines Haus, Turm, Treppenhaus, drei Innenräume, Wagen, Kassenbon, drei Belege, zwei Datenbilder und drei Figuren. Mehr als in der ersten Fassung, weil kein Bild wiederholt wird.
 - **Render:** In dieser Bildwelt gab es noch kein Video von acht Minuten. Die Dauer messe ich an der ersten fertigen Minute.
 - **Reihenfolge:** Stimme, dann die erste Minute komplett als Probe für Arman, dann der Rest.
 
 ## Offen
 
 - Textfreigabe durch Arman. Danach Gegenlesen durch jemanden, der den Auftrag nicht kennt (`short.mjs probelesen` und `fachlesen`).
-- Die erwarteten 26 Prozent stehen nur in Medien (CNBC nach UBS). heise nennt sie ein eigenes Ziel von SAP. Der Text sagt „Fachleute hatten mit 26 gerechnet“.
+- Die erwarteten 26 Prozent stehen nur in Medien (CNBC nach UBS). heise nennt sie ein eigenes Ziel von SAP. Der Text sagt „Fachleute hatten mit 26 gerechnet“. Die CNBC-Seite ließ sich am 01.01.2027 nicht noch einmal öffnen, der Wert steht aber auch bei aktiencheck.
 - Die Nutzungsrechte der Stimme sind weiter ungeklärt. Die Veröffentlichung bleibt gesperrt.
 - Ende Januar 2027 kommen vermutlich neue Jahreszahlen von SAP. Vor einer Veröffentlichung danach die Kurse im Schlussteil prüfen.

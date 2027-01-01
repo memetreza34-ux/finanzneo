@@ -82,6 +82,29 @@ Format und Regeln: `docs/FAKTEN.md`. Themenkarte T31: `THEMEN-REGISTER.md`. Vorr
 - Stand: 2026
 - Gelesen: 01.01.2027
 
+### Q14 · ARIVA: SAP, historische Kurse (Xetra) mit Dividenden
+- Link: https://www.ariva.de/aktien/sap-se-aktie/kurse/historische-kurse?boerse_id=6
+- Art: Medien
+- Stand: 30.12.2026
+- Gelesen: 01.01.2027
+
+### Q15 · SAP: Quartalsmitteilung zum zweiten Quartal 2026 (bei der US-Börsenaufsicht)
+- Link: https://www.sec.gov/Archives/edgar/data/0001000184/000110465926087251/tm2621275d1_ex99-1.htm
+- Art: Unternehmen
+- Stand: Juli 2026
+- Gelesen: 01.01.2027
+
+## Zweite, unabhängige Prüfung am 01.01.2027
+
+| Zahl | Erste Quelle | Zweite Quelle | Ergebnis |
+|---|---|---|---|
+| Schlusskurse 28.01., 29.01., 23.07., 05.11., 30.12.2026 und Eröffnung 29.01. | Deutsche Börse | ARIVA | auf den Cent gleich |
+| Gehandelte Aktien und Umsatz am 29.01. | Deutsche Börse | ARIVA | gleich (15.846.791; 2,61 Mrd. €) |
+| Höchster Schlusskurs, 13.02.2025: 280,30 € | Yahoo | ARIVA | gleich |
+| Dividenden 2,35 € (Mai 2025) und 2,50 € (Mai 2026) | SAP | ARIVA | gleich |
+| Aktien im Umlauf | 1.167,6 Mio. aus der Einladung zur Hauptversammlung | 1.164 Mio. im Durchschnitt des dritten Quartals 2025 (SAP, Q4) | Verlust 36,8 oder 36,7 Mrd. €, also rund 37 |
+| Anstieg Juli bis November | 1.167,6 Mio. Aktien: 102 Mrd. € | 1.150 Mio. nach Rückkäufen (SAP, Q4): 100,5 Mrd. € | rund 100 |
+
 ## Kernaussagen
 
 ### A1 · Tatsache · geprüft
@@ -103,7 +126,7 @@ Aktien im Umlauf, also ohne die, die SAP selbst hält.
 - Wert: 1.167.559.048
 - Quelle: Q2, Vorschlag zur Gewinnverwendung: 2.918.897.620,00 € Dividendensumme, 2,50 € je Aktie. Die Aktienzahl ist daraus geteilt
 - Gegenquelle: Q5, ausgegeben sind insgesamt 1.229 Mio. Aktien
-- Skript: von SAP sind ungefähr eins Komma zwei Milliarden Aktien im Umlauf
+- Skript: von SAP gibt es über eine Milliarde Aktien
 - Gilt: Stand Hauptversammlung 2026
 - Grenze: Seit Februar 2026 kauft SAP Aktien zurück. Zum Jahresende ist die Zahl kleiner
 
@@ -129,14 +152,14 @@ Auf Xetra gehandelte Aktien und ihr Gegenwert am 29. Januar 2026.
 - Wert: 15.846.791; 2.608.698.734 €
 - Quelle: Q1, Tageszeile 29.01.26, Umsatz in Stück und in Euro
 - Gilt: nur Xetra
-- Grenze: Dieselbe Aktie kann mehrmals gehandelt worden sein. Andere Börsen kommen dazu, das wird gesagt
+- Grenze: Dieselbe Aktie kann mehrmals gehandelt worden sein. Das sagt der Text. Wie viele verschiedene Aktien es waren, steht nirgends. Andere Börsen sind nicht dabei
 
 ### A8 · Vereinfachung · geprüft
-Das Hochhaus: 73 Stockwerke mit je 16 Wohnungen, jede Wohnung steht für eine Million Aktien.
+Der Turm als reiner Größenvergleich: 73 Stockwerke mit je 16 Wohnungen, jede Wohnung steht für eine Million Aktien.
 - Wert: 73; 16; 1 Mio.
-- Skript: Unser Hochhaus hat dreiundsiebzig Stockwerke
+- Skript: Turm mit dreiundsiebzig Stockwerken
 - Quelle: Q2, Aktienzahl wie A3 (73 mal 16 sind 1.168 Wohnungen)
-- Grenze: Ein Mensch kann viele oder wenige Aktien halten. Die Wohnungen zählen Aktien, keine Menschen
+- Grenze: Ein Mensch kann viele oder wenige Aktien halten. Die Wohnungen zählen Aktien, keine Menschen. Das gelbe Stockwerk zeigt nur die Menge und nicht, welche Aktien gehandelt wurden. Die 16 Wohnungen stehen nur im Bild
 
 ### A9 · Tatsache · geprüft
 Gewinn nach Steuern 2025, so wie er am Morgen des 29. Januar gemeldet wurde.
@@ -156,20 +179,14 @@ Gewinn je Aktie 2025.
 Preis der Aktie in Jahresgewinnen am Abend davor.
 - Wert: 31,2
 - Rechnung: A1.1 / A10
-- Skript: Gewinn aus gut einunddreißig Jahren
-- Grenze: Mit 6,14 € sind es 31,9 und 26,8. „Gut 31“ und „gut 26“ stimmen mit beiden Werten, der Abstand ist jeweils fünf
+- Skript: in gut einunddreißig Jahren
+- Grenze: Nur ein Vergleich, so muss niemand gerechnet haben. Das sagt der Text. Mit 6,14 € sind es 31,9 und 26,8. „Gut 31“ und „gut 26“ stimmen mit beiden Werten, der Abstand ist jeweils fünf
 
 ### A30 · Rechnung · geprüft
 Preis der Aktie in Jahresgewinnen am Abend danach.
 - Wert: 26,2
 - Rechnung: A1.2 / A10
-- Skript: nur noch gut sechsundzwanzig Jahresgewinne
-
-### A31 · Rechnung · geprüft
-Abstand in Jahresgewinnen.
-- Wert: 5
-- Rechnung: (A1.1 - A1.2) / A10
-- Skript: Es waren fünf Jahre Gewinn
+- Skript: noch gut sechsundzwanzig Jahre
 
 ### A12 · Tatsache · geprüft
 Wachstum der unterschriebenen Cloud-Verträge für die nächsten zwölf Monate.
@@ -181,26 +198,25 @@ Wachstum der unterschriebenen Cloud-Verträge für die nächsten zwölf Monate.
 ### A13 · Tatsache · geprüft
 Fachleute hatten mit 26 Prozent gerechnet.
 - Wert: 26 %
-- Quelle: Q7, Einschätzung der UBS zur Erwartung
+- Quelle: Q7, Einschätzung der UBS zur Erwartung, gelesen in der Vorrecherche
 - Gilt: viertes Quartal 2025
 - Grenze: nur aus Medien. heise nennt die 26 % ein eigenes Ziel von SAP. Gesagt wird „Fachleute“
 
 ### A14 · Prognose · geprüft
 SAP erwartet, dass diese Verträge 2026 etwas langsamer wachsen.
 - Quelle: Q3, Ausblick 2026, „slightly decelerate“
-- Skript: mit etwas weniger Wachstum rechnet
+- Skript: etwas weniger Wachstum
 - Gilt: Ausblick vom 29.01.2026
 
 ### A15 · Tatsache · geprüft
 Sorge, dass künstliche Intelligenz Software überflüssig machen könnte.
 - Quelle: Q7, Hintergrund zur Kursreaktion
-- Skript: dass künstliche Intelligenz manche Programme irgendwann überflüssig macht
+- Skript: ob künstliche Intelligenz solche Programme irgendwann ersetzt
 - Gilt: Januar 2026
 
 ### A16 · Tatsache · geprüft
-Genannte Milliardenbeträge in den Medien.
+Genannte Milliardenbeträge in den Medien. Die Zahlen stehen nur im Bild, der Text sagt „verschiedene Beträge“.
 - Wert: 34 Mrd. €; 38 Mrd. €; 38
-- Skript: in einem Magazin achtunddreißig
 - Quelle: Q8, Überschrift; Q9, erster Absatz
 - Gilt: 30. und 31.01.2026
 
@@ -220,7 +236,7 @@ Tims Kaufpreis für 100 Aktien. Tim ist ausgedacht, die Kurse sind echt.
 Was Tim von seinem Kaufpreis fehlt.
 - Wert: 6.782 €
 - Rechnung: (A1.1 - A17) * 100
-- Skript: Von seinem Kaufpreis fehlen Tim jetzt fast siebentausend Euro
+- Skript: Von seinem Kaufpreis fehlen ihm jetzt fast siebentausend Euro
 - Grenze: ohne Gebühren und Kreditzinsen. Die Dividende vom Mai (250 €) ist nicht abgezogen, deshalb „von seinem Kaufpreis“
 
 ### A19 · Tatsache · geprüft
@@ -231,12 +247,12 @@ Bei stark gefallenem Wert kann die Bank weitere Sicherheiten oder die Rückzahlu
 - Gilt: Beispiel comdirect
 - Grenze: Jede Bank hat eigene Grenzen
 
-### A20 · Tatsache · geprüft
-Dieselbe Kennzahl im Oktober.
+### A20 · Tatsache · verworfen
+Dieselbe Kennzahl im Oktober. Seit der Überarbeitung nicht mehr im Film: Der Vergleich mit Januar wäre schief, und ein Zusammenhang mit dem Kurs ist nicht belegt.
 - Wert: 26 %
 - Quelle: Q4, Current cloud backlog, constant currencies
 - Gilt: 30.09.2026 gegen Vorjahr
-- Grenze: anderes Quartal. SAP hat 2026 Firmen dazugekauft (Reltio, Dremio, Prior Labs), ihr Anteil an den 26 % steht nicht in der Mitteilung
+- Grenze: Mit Wechselkursen 28 %. Im zweiten Quartal waren es auch schon 26 %, davon laut SAP weniger als ein Prozentpunkt durch die zugekaufte Firma Reltio (Q15). Im dritten Quartal kommen Dremio und Prior Labs dazu, ihr Anteil ist nicht genannt
 
 ### A21 · Tatsache · geprüft
 Höchster Schlusskurs des Jahres, am 5. November.
@@ -277,7 +293,7 @@ Höchster Schlusskurs überhaupt, am 13. Februar 2025.
 Was einem Käufer vom Februar 2025 Ende 2026 fehlte.
 - Wert: 79,95 €
 - Rechnung: A26 - A23 - A33 - A25
-- Skript: rund achtzig Euro pro Stück
+- Skript: ungefähr achtzig Euro pro Aktie
 
 ### A33 · Tatsache · geprüft
 Dividende, ausgezahlt im Mai 2025.
@@ -288,9 +304,8 @@ Dividende, ausgezahlt im Mai 2025.
 ### A28 · Vereinfachung · geprüft
 Ein Preis entsteht, wenn Kauf- und Verkaufswunsch zusammenpassen. Wollen alle verkaufen, sinkt er.
 - Quelle: Q11, gesamter Text
-- Wert: 190 €; 150 €
-- Skript: Die Nächsten müssen auf hundertneunzig herunter
-- Grenze: 190 und 150 € im Gedankenspiel sind Beispiele, keine Messwerte
+- Skript: Die Nächsten müssen schon billiger werden
+- Grenze: vereinfachtes Beispiel. Der Text sagt, dass es an der echten Börse komplizierter läuft. Handelsunterbrechungen fehlen
 
 ### A29 · Vereinfachung · geprüft
 Ausgedachte Beispiele: der Dieb mit 100 Euro, Renate und Tim mit je 100 Aktien.
@@ -299,12 +314,12 @@ Ausgedachte Beispiele: der Dieb mit 100 Euro, Renate und Tim mit je 100 Aktien.
 - Skript: Wenn dir jemand hundert Euro klaut; hundert SAP-Aktien; hundert Aktien gekauft
 - Grenze: Das Skript sagt, dass die Leute ausgedacht sind. Die Fliese: 100 von einer Million Aktien sind bei einer Wohnung mit 100 m² genau 10 mal 10 cm
 
-### A34 · Tatsache · geprüft
-Gewinn nach Steuern 2025 im geprüften Bericht. Fünfmal so viel sind 36,6 Mrd. €, also fast genau der Verlust an Börsenwert.
-- Wert: 7,326 Mrd.
-- Quelle: Q5, Profit after tax 2025
-- Skript: fünfmal gut sieben Milliarden
-- Gilt: Geschäftsjahr 2025
+### A35 · Vereinfachung · geprüft
+Das kleine Haus mit zehn Wohnungen, ausgedacht: erst 100.000 €, dann 90.000 € für eine Wohnung.
+- Wert: 100.000 €; 90.000; 10.000 €; 1 Mio.
+- Quelle: Q11, Preis aus Kauf- und Verkaufswunsch
+- Skript: kleines Haus mit zehn Wohnungen; auf einmal hunderttausend Euro weniger wert
+- Grenze: Echte Wohnungen sind verschieden, Aktien sind alle gleich
 
 ## Nicht so sagen
 
@@ -314,7 +329,10 @@ Gewinn nach Steuern 2025 im geprüften Bericht. Fünfmal so viel sind 36,6 Mrd. 
 | „Niemand hat etwas verloren“ | Tim verliert echtes Geld | „Es kommt darauf an, bei wem man klingelt“ |
 | „Der Börsenwert ist wieder wie vorher“ | SAP hat Aktien zurückgekauft, es sind weniger | „Ihre Aktien stehen jetzt bei …“ |
 | „Man muss nur warten“ | Wer 2025 zum Höchstpreis kaufte, liegt weit hinten | den Februar 2025 dazu sagen |
-| „Nur ein Prozent der Aktionäre hat verkauft“ | Es sind Aktien, nicht Menschen, und nur Xetra | „ungefähr ein Stockwerk auf Xetra“ |
+| „Nur ein Prozent der Aktien hat den Besitzer gewechselt“ | Mehrfach gehandelte Aktien zählen mehrmals, und es ist nur Xetra | „auf Xetra ungefähr so viel, wie in ein Stockwerk passt“ |
+| „SAP fiel, weil ein Prozentpunkt fehlte“ | Mehrere Gründe, Anteile unbekannt | „Wie viel davon welchen Anteil hatte, kann niemand genau sagen“ |
+| „Die Anleger strichen fünf Jahresgewinne“ | Niemand weiß, wie einzelne rechneten | „Das ist nur ein Vergleich“ |
+| „Im Oktober kam die fehlende Zahl“ | anderes Quartal, zugekaufte Firmen zählen mit | weglassen |
 
 ## Freigabe
 
