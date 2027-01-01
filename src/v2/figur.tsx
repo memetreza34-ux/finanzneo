@@ -34,7 +34,7 @@ export const Hand: React.FC<{g?: Griff; haut: string; spiegel?: boolean; lang?: 
 };
 
 /** Maße als Anteil der Körpergröße h (px). Kopf 0,24 = Zeichentrick, 0,14 = natürlich */
-export type Koerper = {h: number; kopf: number; bein: number; schulter: number; huefte: number; bauch: number; arm: number; beinD: number; rund: number};
+export type Koerper = {h: number; kopf: number; bein: number; schulter: number; huefte: number; bauch: number; arm: number; beinD: number; rund: number; /** Handgröße im Verhältnis zum Kopf, ohne Angabe 0,8 */ hand?: number; /** sichtbarer Hals, Anteil der Größe */ hals?: number; /** Länge von Ober- und Unterarm, ohne Angabe 0,19 */ armL?: number};
 export const KOERPER: Koerper = {h: 520, kopf: 0.2, bein: 0.46, schulter: 0.21, huefte: 0.16, bauch: 0.1, arm: 0.075, beinD: 0.092, rund: 0};
 export type Kleidung = {oben: string; unten: string; schuhe?: string; /** rock, mantel und kleid haben eine Länge 0 Hüfte … 1 Boden */ art?: 'hose' | 'rock' | 'mantel' | 'kleid'; lang?: number; aermel?: 'lang' | 'kurz'; muster?: React.ReactNode; vorn?: React.ReactNode};
 /** Pose als Zahlen (Anteile der Größe, Nullpunkt Boden). Dadurch lassen sich zwei Posen mischen und eigene leicht schreiben */

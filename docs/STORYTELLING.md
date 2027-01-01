@@ -8,6 +8,8 @@
 
 Nicht: Was erkläre ich? Sondern: Was ist nach zehn Sekunden offen, sodass jemand wissen will, wie es weitergeht? Und weiß der Zuschauer das auch? Was offen ist, muss er hören, nicht nur der Autor wissen. Gibt es nichts Offenes, ist es eine Auskunft. Das ist in Ordnung (siehe „Servicestück“), sie verkleidet sich dann nicht als Geschichte.
 
+Und: **Womit fängt er an zu warten?** Nicht mit Datum, Ort und Vorgeschichte, sondern mit dem, was erstaunt. Hintergrund hört man gern, sobald man weiß, wofür (Beispiele VW, Lotto, Rente: Schreibanleitung, „Einstieg“).
+
 Drei Proben für den Entwurf:
 
 1. **Tauschprobe.** Lassen sich zwei Abschnitte vertauschen, ohne dass es jemand merkt? Dann ist es eine Liste. In einer Geschichte braucht Abschnitt 3 etwas aus Abschnitt 2.

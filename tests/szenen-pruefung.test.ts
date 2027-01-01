@@ -61,6 +61,7 @@ for (const [name, code, muster] of [
   ['Quelle unter den App-Knöpfen', FREI.replace('y={230}', 'y={1700}'), /App-Knöpfen/],
   ['Untertitel zu tief', FREI.replace('y={1300}', 'y={1540}'), /Untertitel liegt/],
   ['Quelle blitzt nur auf', FREI.replace('bis={4}', 'bis={1.6}'), /nur 0\.6 s/],
+  ['Sprechtext mit zwei Zeilen zu tief', FREI.replace(/<Untertitel.*/, '<Sprechtext s={s} worte={Z.worte} zeilen={2} y={1450} />'), /Untertitel liegt/],
   ['Untertitel fehlen', FREI.replace(/<Untertitel.*/, ''), /Untertitel fehlen/],
   ['Platzhalter', `${FREI}{/* PLATZHALTER */}`, /PLATZHALTER/],
   // Phase 09E1: von ChatGPT nachgestellt, vorher akzeptiert

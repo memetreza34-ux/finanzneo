@@ -20,6 +20,13 @@ export const luecke = (moment: number, worte: Wort[], laenge: number, weite = 0.
   const frei = [{s: 0, e: worte[0]?.s ?? Infinity}, ...worte.map((w, i) => ({s: w.e, e: worte[i + 1]?.s ?? Infinity}))].filter((l) => l.e - l.s >= laenge && l.e > l.s).map((l) => Math.min(l.e - laenge, Math.max(l.s, moment))).filter((x) => Math.abs(x - moment) <= weite);
   return frei.length ? frei.reduce((a, b) => (Math.abs(b - moment) < Math.abs(a - moment) ? b : a)) : null;
 };
+/** Geräusche der Sprache unterordnen. Ein Geräusch, dessen lauteste Stelle in ein Wort fällt, wird leiser; folgen zwei zu dicht, bleibt das lautere.
+ *  anfang = so viele Sekunden ab dem ersten Wort gilt zusätzlich: leiser, damit der erste Satz sofort zu verstehen ist. wichtig = Namen, die nie wegfallen. Anlass: In den sieben Shorts der Woche 04.01.2027 lagen 27 bis 37 Geräusche je Minute, im VW-Short deckten sie den ersten Satz zu */
+export const unterSprache = (e: Einsatz[], worte: Wort[], {db = -7, abstand = 0.5, anfang = 1.5, wichtig = []}: {db?: number; abstand?: number; anfang?: number; wichtig?: string[]} = {}): Einsatz[] => {
+  const moment = (x: Einsatz) => x.ab + (KLANG[x.n]?.spitze ?? 0) / (x.rate ?? 1), start = worte[0]?.s ?? Infinity, bleibt: Einsatz[] = [];
+  for (const x of [...e].sort((a, b) => moment(a) - moment(b))) { const v = bleibt[bleibt.length - 1]; if (!v || moment(x) - moment(v) >= abstand || wichtig.includes(x.n)) bleibt.push(x); else if (x.v > v.v && !wichtig.includes(v.n)) bleibt[bleibt.length - 1] = x; }
+  return bleibt.map((x) => { const m = moment(x), auf = worte.some((w) => m >= w.s - 0.04 && m < w.e + 0.02), vorn = m >= start - 0.1 && m < start + anfang; return auf || vorn ? {...x, v: x.v * 10 ** (((auf ? db : 0) + (vorn ? -4 : 0)) / 20)} : x; });
+};
 /** Überblick zum Gegenhören, kein Urteil: Dichte, häufigster Klang, Klänge, die das Handy kaum wiedergibt.
  *  aufSprache zählt nur, ob die lauteste Stelle in ein Wort fällt, nicht wie lange der Klang die Stimme überlappt. 0 heißt also nicht: Sprache ungestört */
 export const tonblick = (e: Einsatz[], worte: Wort[], dauer: number) => {

@@ -42,8 +42,8 @@ export const pruefeSprachstand = ({script, worte = [], takes, bestaetigt = false
   if (!takes?.length) ungeprueft.push('Herkunft der Stimme: _stimme/takes.json fehlt, die Kanalstimme ist nicht belegt'); else {
     // Ausgeschriebene Zahlen drücken den Wert auch bei richtiger Stimme, ein freigegebenes Langvideo liegt bei 0,87. Ob es stimmt, hört nur ein Mensch
     const t = Math.min(...takes.map((x) => x.text ?? 0)), wo = takes.filter((x) => (x.text ?? 0) < 0.92).map((x) => x.abschnitt + 1).join(', '); if (t < 0.8) befunde.push(F(`Stimme spricht nicht den Skripttext (Abschnitt ${wo}, Übereinstimmung ${t})`)); else if (t < 0.92 && !bestaetigt) {
-      const zeiten = abschnittszeiten(script, worte), z = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-      ungeprueft.push(`Hörprüfung: ${takes.filter((x) => (x.text ?? 0) < 0.92).map((x) => `Abschnitt ${x.abschnitt + 1}${zeiten[x.abschnitt] ? ` bei ${z(zeiten[x.abschnitt][0])}–${z(zeiten[x.abschnitt][1])}` : ''} (${x.text})`).join(', ')}. Ein Mensch hört nach, ob die Stimme genau das Skript spricht, dann: abnahme.mjs <ordner> --gehoert "Name"`);
+      const zeiten = abschnittszeiten(script, worte), /* ab 21C kann ein Sprechabschnitt mehrere Gedanken umfassen, dann stehen die Zeiten in takes.json */ ort = (x) => (x.von === undefined ? zeiten[x.abschnitt] : [x.von, x.bis]), z = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      ungeprueft.push(`Hörprüfung: ${takes.filter((x) => (x.text ?? 0) < 0.92).map((x) => `Abschnitt ${x.abschnitt + 1}${ort(x) ? ` bei ${z(ort(x)[0])}–${z(ort(x)[1])}` : ''} (${x.text})`).join(', ')}. Ein Mensch hört nach, ob die Stimme genau das Skript spricht, dann: abnahme.mjs <ordner> --gehoert "Name"`);
     }
   }
   return {befunde, ungeprueft};
@@ -70,7 +70,7 @@ export const nimmAb = async (ziel, {stumm = false, ohneText = false} = {}) => {
     const bilder = await filmtexte(programm, film.pfad, {ziel: arbeit, schritt: m.dauer > 200 ? 2 : 1}), schritt = m.dauer > 200 ? 2 : 1, soll = Math.floor(m.dauer / schritt);
     if (bilder.length < soll) ungeprueft.push(`Schrift im Bild: nur ${bilder.length} von ${soll} Bildern gelesen, Texterkennung ausgefallen`); else if (!bilder.some((b) => b.zeilen.length)) ungeprueft.push('Schrift im Bild: im ganzen Film kein Wort erkannt. Texterkennung defekt oder wirklich keine Schrift?');
     // Untertitel nur prüfen, wenn der Bildcode welche zeigt. Langvideos haben keine eingebrannten
-    const t = pruefeTexte({bilder, schritt, worte, quer: m.quer, belegt: [script.replace(/^#.*$/gm, ''), quellen, titel, caption].join('\n'), untertitel: !m.quer && /Untertitel|<UT\b/.test(code)}); befunde.push(...(o ? t : t.filter((x) => x.bereich !== 'Zahlen')));
+    const t = pruefeTexte({bilder, schritt, worte, quer: m.quer, belegt: [script.replace(/^#.*$/gm, ''), quellen, titel, caption].join('\n'), untertitel: !m.quer && /Untertitel|<Sprechtext\b|<UT\b/.test(code)}); befunde.push(...(o ? t : t.filter((x) => x.bereich !== 'Zahlen')));
     let coverText = ''; if (cover) { const {spawnSync} = await import('node:child_process'), r = spawnSync(programm, [cover], {encoding: 'utf8'}); try { coverText = JSON.parse(r.stdout).zeilen.map((z) => z.t).join('\n'); } catch { ungeprueft.push('Schrift auf dem Cover: Texterkennung ausgefallen'); } }
     if (script) befunde.push(...pruefeVersprechen({titel, cover: coverText, gesprochen: `${script.replace(/^#.*$/gm, '')}\n${bilder.flatMap((b) => b.zeilen.map((z) => z.t)).join('\n')}`}));
     const w = o ? rechtschreibung(programm, [script, titel, caption].join('\n')) : []; if (w && coverText) w.push(...coverwoerter(programm, coverText).filter((x) => !w.includes(x))); if (w === null) ungeprueft.push('Rechtschreibung: deutsches Wörterbuch fehlt'); else if (w.length) befunde.push(W('Rechtschreibung', `unbekannte Wörter, bitte nachsehen: ${w.join(', ')}`));

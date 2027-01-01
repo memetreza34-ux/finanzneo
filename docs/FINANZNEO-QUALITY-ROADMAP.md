@@ -625,7 +625,7 @@ Status: **UMGESETZT, NACH EXTERNER PRÜFUNG KORRIGIERT – ABNAHME AUSSTEHEND** 
 
 Die Nummern bleiben als feste Namen. Bearbeitet wird seit 22.12.2026 in dieser Reihenfolge (Vorschlag Claude, von ChatGPT übernommen):
 
-**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 17B → 19 → 20 → 21 → 21A → 21B → 22**
+**02 → 03 → 07 → 05 → 06 → 04 → 09 → 08 → 18 → 10 → 11 → 13 → 14 → 15 → 16 → 17 → 17A → 17B → 19 → 20 → 21 → 21A → 21B → 21C → 22**
 
 - Fakten (07), Dramaturgie (05) und Hooks (06) kommen vor dem Skriptsystem (04), das sie zusammenfasst.
 - Designidentität (09) vor visueller Regie (08), Wiederholungen vermeiden (18) vor dem Ausbau der Bibliothek (10).
@@ -656,4 +656,5 @@ Alle `OFFEN`; Phase 09 steht oben. Die Spalte „Schon bekannt“ sammelt Befund
 | 21 | Erste gemeinsame Testproduktion: Short 1 „Das Erbe, das keiner will“ als Fassung ohne Stimme **VON ARMAN FREIGEGEBEN (30.12.2026)**, Stimme offen (`reels/2026-12-28_bis_2027-01-03/reel-01_erbe/PROTOKOLL.md`), die anderen vier erst danach | Stimmrechte offen | – |
 | 21A | Skriptsystem: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-SKRIPTSYSTEM-PHASE-21A.md`) | Wirkung bei Zuschauern unbekannt | `scripts/kanal/redaktion.mjs`, `docs/FINANZNEO-SKRIPT-UND-STIMME.md` |
 | 21B | Skriptproben und Systemprüfung: **KORRIGIERT – ABNAHME AUSSTEHEND** (`docs/FINANZNEO-SKRIPTPROBEN-PHASE-21B.md`) | gelesen, nicht gehört; Leser waren Agenten | `scripts/kanal/skript_woche.py`, `redaktion.mjs` |
+| 21C | Ursachenanalyse der sieben Shorts: **UMGESETZT – EXTERNE PRÜFUNG AUSSTEHEND** (`docs/FINANZNEO-URSACHEN-PHASE-21C.md`) | neue Stimmführung noch von niemandem angehört; Figuren nur als Standbild geprüft | `scripts/kanal/stimme.py`, `src/v2/leib.tsx`, `src/shorts/untertitel.tsx` |
 | 22 | Abschließende Analyse und Optimierung | – | `VERBESSERUNGEN.md` |

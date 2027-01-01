@@ -226,3 +226,11 @@ test('Phase 21B: gleiche Denkform fällt auf, auch wenn kein Satz gleich ist', (
     assert.doesNotMatch(bunt.stdout, /⚠ (Widerspruch|Fazit)/, 'zwei von vier sind keine Masche');
   } finally { rmSync(d, {recursive: true, force: true}); }
 });
+
+test('Phase 21C: Datum vor der Sache und später Fund werden gezeigt, stoppen aber nie', () => {
+  const k = KOPF.replace('# Faden', '# Fund: Ein Paket ohne Erklärung zählt nach dem Gesetz nicht.\n# Faden'), spaet = pruefe(k + 'Im Oktober zweitausendacht galt beim Widerrufsrecht noch eine andere Frist.\n' + REST);
+  assert.equal(spaet.code, 0, spaet.aus); assert.match(spaet.aus, /⚠ erster Satz beginnt mit der Sache/); assert.match(spaet.aus, /⚠ Der Fund .* ist nach Satz 5 heraus, etwa Sekunde \d+/);
+  const frueh = pruefe(k + 'Ein Paket ohne Erklärung zählt nach dem Gesetz nicht, auch beim Widerrufsrecht.\n' + REST); assert.match(frueh.aus, /✓ Der Fund/); assert.match(frueh.aus, /✓ erster Satz beginnt/);
+  assert.match(pruefe(KOPF + 'Ab Juli bekommst du beim Widerrufsrecht einen Knopf.\n' + REST).aus, /✓ erster Satz beginnt/); // dort ist das Datum die Nachricht
+  assert.doesNotMatch(pruefe(KOPF + REST).aus, /Der Fund/);
+});

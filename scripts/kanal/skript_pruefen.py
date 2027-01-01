@@ -47,6 +47,18 @@ gesagt = {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{5,}', flach
 ok(len(rw) >= 4, f'Kernaussage im Kopf (# Kernaussage: wer, ab wann, wie viel, unter welcher Bedingung) ({len(rw)} Inhaltswörter)', muss)
 # Bis 21A höchstens 12: Das trieb zu verschlüsselten Kurzsätzen. Fremde Shorts beginnen mit 5 bis 18 Wörtern
 ok(laengen[0] <= 20, f'erster Satz in einem Atem sprechbar, bis etwa 20 Wörter ({laengen[0]})', rat)
+# 21C: In zwei von sieben Shorts standen Datum und Umstände vor dem, was neugierig macht. „Ab Juli“ ist ausgenommen: Dort ist das Datum die Nachricht
+umstand = re.match(r'(im|am|seit|vor|in den|in der|nach)\b', saetze[0].lower()) and re.search(r'januar|februar|märz|april|mai\b|juni|juli|august|september|oktober|november|dezember|\d{4}|neunzehnhundert|zweitausend|jahrhundert|jahren?\b', ' '.join(saetze[0].lower().split()[:7]))
+ok(not umstand, 'erster Satz beginnt mit der Sache, nicht mit Datum und Umständen. Braucht man das Datum, um hinzuhören? Sonst passt es in den zweiten oder dritten Satz', rat)
+# 21C, freiwillig: Wo fällt der Fund, den man weitererzählen würde? Nur ein Blick, keine Vorgabe
+fund = (re.search(r'^#\s*Fund:\s*(.+)$', roh, flags=re.M | re.I) or [None, ''])[1].strip()
+if fund and not fund.startswith('('):
+    stf = {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{5,}', fund)}; da, wo = set(), None
+    for i, s in enumerate(saetze):
+        da |= {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{5,}', s)} & stf
+        if len(da) >= 0.7 * len(stf): wo = i; break
+    sek = sum(laengen[:wo + 1]) / 175 * 60 if wo is not None else 0
+    ok(wo is not None and (wo <= 2 or LANG), f'Der Fund („{fund[:60]}“) ist ' + (f'nach Satz {wo + 1} heraus, etwa Sekunde {sek:.0f}. Muss man so lange warten, oder trägt der Anfang auch ohne ihn?' if wo is not None else 'mit diesen Wörtern nicht wiedergefunden. Steht er im Text?'), rat)
 frage = re.match(r'[^?]+\?', faden)
 if frage:
     fs = {x.lower()[:5] for x in re.findall(r'[A-Za-zÄÖÜäöüß]{4,}', frage[0])} - {'nicht', 'warum', 'woher', 'wohin', 'wovon', 'wofür', 'womit', 'eigen', 'diese', 'eine', 'einen', 'einem', 'einer', 'wenn', 'dass', 'wird', 'habe', 'haben', 'sind', 'kann'}

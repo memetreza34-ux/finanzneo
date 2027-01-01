@@ -44,6 +44,16 @@ Nach ein bis zwei Sätzen weiß man, **worum es geht** und **warum man weiterhö
 3. Welche Frage hat der Zuschauer jetzt im Kopf, und beantwortet das Video genau die?
 4. Gehen die ersten Sekunden für eine Definition drauf? Der Name der Sache darf warten, bis man wissen will, was sie ist.
 
+**Vor dem ersten Satz den Fund aufschreiben** (Phase 21C). In allen sieben Shorts der Woche 04.01.2027 stand ein guter Gedanke, in dreien kam er zu spät:
+
+| Short | So beginnt er | Der Fund | So hätte er zuerst kommen können |
+|---|---|---|---|
+| VW | Monat, Jahr, Finanzkrise, dann „wertvollste Firma der Welt“ | Wer auf fallende Kurse gewettet hatte, trieb den Kurs hoch (ab Sekunde 8) | „Ein paar Leute haben darauf gewettet, dass die VW-Aktie fällt. Genau deshalb war Volkswagen kurz die wertvollste Firma der Welt.“ Das Jahr kommt danach |
+| Lotto | „Im Januar neunzehnhundertachtundachtzig …“ | 221 andere hatten dieselben sechs Zahlen (ab Sekunde 10) | „Sechs Richtige im Lotto, und trotzdem kein Millionär. Zweihunderteinundzwanzig andere hatten nämlich genau dieselben Zahlen.“ |
+| Rente | Vom Gehalt geht jeden Monat Geld ab: weiß jeder | Dein Beitrag ist kurz darauf auf dem Konto von jemand anderem | „Was du heute in die Rentenversicherung einzahlst, hat kurz darauf schon jemand anderes auf dem Konto.“ |
+
+Das sind Übungen am fertigen Text, keine Satzmuster. Zwei Proben helfen: **Streichprobe:** den ersten Satz weglassen. Fängt der Text dann besser an, war er Anlauf. **Umstandsprobe:** Datum, Ort und Hintergrund nach hinten schieben. Bleiben dürfen sie, wenn sie selbst die Nachricht sind („Ab Juli 2027 darfst du …“). Wer den Fund im Skriptkopf als `# Fund:` notiert, sieht beim Prüfen, nach wie vielen Sekunden er heraus ist. Das ist eine Auskunft, keine Grenze: Manche Einsicht braucht erst etwas Vorlauf, dann muss der Anfang aus eigener Kraft tragen.
+
 Beispiel Fonds: „Ein Fonds sammelt Geld von vielen Leuten“ ist richtig und erklärt etwas, das noch niemand gefragt hat. Interessant ist, dass von tausend Leuten, die nur Münzen werfen, nach fünf Würfen etwa dreißig wie Könner aussehen. Gibt ein Thema keine Überraschung her, wird keine erfunden: Bei einer Auskunft wie dem Insolvenzgeld hält der Nutzen. Nie größer klingen, als die Sache ist.
 
 - **Satz einzeln lesen.** Was könnte jemand darunter verstehen, der den Titel nicht kennt? Gibt es zwei Lesarten, ist er zu clever.
@@ -55,6 +65,8 @@ Beispiel Fonds: „Ein Fonds sammelt Geld von vielen Leuten“ ist richtig und e
 
 - **Ein Satz, ein neuer Gedanke.** Er schließt an das an, was gerade gesagt wurde, am besten mit demselben Wort.
 - **Dazwischenfragen.** Nach jedem Satz überlegen, was jemand jetzt fragen würde („Und wenn die auch nicht will?“). Genau das kommt als Nächstes.
+- **Erzählen statt aufreihen.** In den Mitten der Woche 04.01.2027 standen richtige Sätze nebeneinander: Gericht, dann ein zweiter Browser, dann Marktanteile (Google); Frist, Gebühr, Versteigerung (Pfandhaus). Nichts war falsch, aber niemand hätte gemerkt, wenn zwei Sätze vertauscht wären. Gegenmittel: den Absatz einmal auswendig erzählen. Was dabei von selbst an eine andere Stelle rutscht oder wegfällt, stand falsch.
+- **Derselbe Mensch, derselbe Betrag** trägt den Hörer durch trockene Stellen: nicht „Die Frist beträgt …“, sondern was in dieser Zeit mit der Uhr aus dem Anfang passiert.
 - **Bindewörter benutzen.** „Weil“, „deshalb“, „also“, „aber“, „und dann“ sind normale Sprache. Falsch sind sie nur, wenn der Zusammenhang nicht stimmt.
 - **Erst der Vorgang, dann der Name.** „Sie muss es beim Nachlassgericht ausschlagen, also ablehnen.“ Ein Fachwort, das nicht wieder gebraucht wird, weglassen.
 - **Ein Beispiel bleibt.** Lieber eine Person und ein Betrag bis zum Ende als drei Vergleiche. Ein Vergleich hilft nur, wenn man danach die Sache versteht und nicht den Vergleich.
@@ -181,32 +193,58 @@ Beispiele für einen klaren Anfang, keine Formeln.
 
 Die Kanalstimme bleibt dieselbe (`youtube/_kanal/stimme/`), **normale Lage um 118 Hz, keine Tonhöhen-Verschiebung**. Geändert sind die **Führung** und der **Klang**. Langvideos laufen unverändert mit `youtube:stimme`.
 
+**Seit 01.01.2027 „erzählend“** (Phase 21C), Standard für jedes neue Skript. Stimme, Modell und Klang sind dieselben, anders ist nur, wie aus den Takes ein Film wird. Gemessen an den sieben Shorts der Woche 04.01.2027:
+
+| Was nach Montage klang | Ursache | Jetzt |
+|---|---|---|
+| 76 lange Pausen waren alle genau 0,45 s, jede Abschnittsgrenze rund 0,70 s | feste Werte, Randstille doppelt gezählt | lange Pausen bleiben länger als kurze. Die Grenze richtet sich nach den eigenen Satzpausen der Stimme, mit Anschlusswort („Aber“, „Deshalb“) kürzer |
+| 19 Pausen mitten im Satz, keine gemeldet | Whisper-Wortgrenzen stoßen aneinander, die Prüfung sah keine Lücke | Pausen werden im Ton gesucht. Vor „und“ oder „mit“ darf man Luft holen, sonst kostet es Punkte und wird gekürzt |
+| Sprünge in Tonhöhe und Klang zwischen Abschnitten | jeder Take einzeln ausgesucht | Takes werden als Folge gewählt: Wie gut passt das Ende zum nächsten Anfang? |
+| schwebende Satzenden | fallende Enden gaben Abzug | ein Aussagesatz darf fallen |
+| schneller Film noch einmal beschleunigt (Lotto) | Tempo in Wörtern je Minute, lange Zahlwörter zählen als ein Wort | Tempo in Silben je Sekunde. Zwischen 5,7 und 7,0 wird nichts verändert, sonst höchstens 6 % |
+| Rauschen in den Pausen (VW) | Raumpegel aus Wortenden gemessen | nur aus echten Pausen |
+
+**Schon gesprochene Projekte behalten ihre Führung**, ein zweiter Lauf ergibt denselben Ton. Ob „erzählend“ besser klingt, entscheidet Arman beim ersten neuen Skript: Die Zahlen sagen nur, dass die Fehler weniger sind.
+
+<details><summary>Frühere Führungen (29.11.2026 bis 01.01.2027)</summary>
+
 **Seit 29.11.2026 „flüssig“** (Armans Hörprobe A/B: „B als Standard“). Vorher schnitt das Werkzeug jede eigene Pause der Stimme auf genau 0,2 s, mit harten 6-ms-Schnitten und digitaler Stille dazwischen. Das klang gehackt und gleich getaktet. Jetzt werden lange Pausen nur gestaucht (0,3 s → 0,27 s, 0,5 s → 0,38 s, höchstens 0,42 s), Übergänge sind weich (25 ms) und Pausen sind mit leisem Raumklang gefüllt. Die alte Führung gibt es nur noch mit `--hart`.
 
 **Seit 07.12.2026 „natürlich“, 175 Wörter/Min** (Armans Hörprobe beim Steuer-Short: „Nummer 1“). Die gestauchten Pausen klangen gehetzt: Gemessen lagen die Pausen im Mittel bei 0,18 s, bei der Original-Google-Stimme bei 0,73 s, und die längste Pause bei 0,43 s statt 1,0 s. Jetzt bleiben die eigenen Pausen der Stimme erhalten (bis 0,45 s, Abschnitte 0,65 s, `||` 0,55 s), und das Zieltempo liegt bei 175 statt 185 Wörtern/Min. Arman fand 165 zu langsam. Die Führung vom 29.11. gibt es noch mit `--fluessig`. Getestete Alternativen waren VoxCPM2 und Chatterbox (Umgebung `/Volumes/FinanzNeo-Arbeit/tts2/`). Arman blieb beim bisherigen Nachbau.
 
 **Nachbesserung am selben Tag** (Arman: „die Stimme hängt irgendwie“). Gemessen: Die KI-Stimme stockt manchmal mitten im Satz („Online … schickst“, 0,27 s). Jetzt gilt: Pausen mitten im Satz (ohne Satzzeichen davor) werden auf 0,05 s gekürzt, Satzpausen höchstens 0,36 s, `|` wird ignoriert. Bei der Take-Auswahl kostet jeder Stocker Punkte, Abschnitte mit Stocker bekommen Nachlege-Takes. Empfehlung: `--takes 5`.
 
+</details>
+
 ## Regie im Skript
 | Zeichen | Wirkung |
 |---|---|
-| Leerzeile | neuer Sinnabschnitt: eigener Atem, 0,38 s Pause |
-| Zeilenumbruch | neuer Bildtakt, keine Pause |
+| Leerzeile | neuer Gedanke: eigener Atem. Beginnt er mit „Aber“, „Dann“, „Deshalb“ oder ist er sehr kurz, spricht die Stimme ihn mit dem vorigen in einem Zug |
+| Zeilenumbruch | möglicher Bildtakt, hat **keinen** Einfluss auf die Stimme |
 | `\|` | **wird seit 29.11.2026 ignoriert**: Pausen mitten im Satz klangen nach Stocken. Nicht mehr schreiben |
-| `\|\|` | Pause vor der Pointe (0,6 s), höchstens viermal pro Short |
+| `\|\|` | Pause vor der Pointe (0,55 s), höchstens viermal pro Short. Am Ende eines Abschnitts trennt sie immer |
 
-Ein Abschnitt hat 2–4 Sätze. **Nie einen einzelnen Satz zum Abschnitt machen.** Fragen und Antworten gehören in denselben Abschnitt, sonst fehlt die Spannung dazwischen.
+**Abschnitte folgen dem Gedanken, nicht dem Bild.** Ein neues Bild braucht keine Leerzeile: Im Code kann es mitten im Satz kommen, `t(zeile, 'wort')`. Jede Leerzeile ist ein neuer Ansatz der Stimme, zu viele klingen gehackt. Ein Abschnitt hat 2–5 Sätze. **Nie einen einzelnen Satz zum Abschnitt machen.** Fragen und Antworten gehören in denselben Abschnitt, sonst fehlt die Spannung dazwischen.
 
 ## Werkzeug
 ```bash
-HF_HOME=~/finanzneo-tts/hf HF_HUB_OFFLINE=1 ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme.py <reel>/_stimme --takes 3
+HF_HOME=~/finanzneo-tts/hf HF_HUB_OFFLINE=1 ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme.py <reel>/_stimme --takes 5
 ```
-Spricht jeden Abschnitt am Stück in drei Takes, prüft den Text mit Whisper, wählt nach Messwerten (Text, Melodie, Tempo, gleiche Stimmlage um 118 Hz), legt bei schwachen Abschnitten selbst zwei Takes nach, setzt die Regie-Pausen, lässt die eigenen Pausen der Stimme stehen (seit 07.12.2026; mit `--fluessig` werden sie gestaucht), füllt Pausen mit Raumklang, bringt das Ganze mit einem einzigen Faktor (höchstens 1,16) auf 175 Wörter/Min (seit 07.12.2026, vorher 185), legt die Klangkette darüber und schreibt `voiceover.wav` und `timing.json`. Es ersetzt die alten Einzelschritte (stimme, atempo, Whisper, zeiten, pausen). Einen Take von Hand wählen: `--take 3:1`. Alte, harte Führung: `--hart`.
+Spricht jeden Abschnitt am Stück in fünf Takes, prüft den Text mit Whisper, legt bei schwachen Abschnitten selbst zwei nach, wählt die beste Folge, setzt die Regie-Pausen, füllt Lücken mit Raumklang, legt die Klangkette darüber und schreibt `voiceover.wav` und `timing.json`. Es ersetzt die alten Einzelschritte (stimme, atempo, Whisper, zeiten, pausen). Einen Take von Hand wählen: `--take 3:1`. Zusammenfügen kurzer Gedanken abschalten: `--einzeln`. Festes Tempo nur, wenn ausdrücklich gewünscht: `--wpm`. Frühere Führungen: `--natuerlich`, `--fluessig`, `--hart`.
+
+**⚠ anhören:** In der Ausgabe stehen Wörter, die Whisper anders verstanden hat („deine“ → „eine“). Oft ist es nur die Schreibweise, manchmal ein Versprecher. Jede Stelle einmal hören, bei Bedarf `--take <Abschnitt>:<Take>`.
 
 ## Messen
 ```bash
 ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme_messen.py <voiceover.wav> <timing.json>
 ```
+
+Sprachfluss im Ganzen, mit Stelle und Sekunde (Pausen mitten im Satz, Sprünge zwischen Abschnitten, mit `--film` auch, wo Geräusche die Stimme zudecken):
+```bash
+~/finanzneo-tts/.venv/bin/python scripts/kanal/sprachfluss.py <reel-ordner> --film
+```
+
+**Kein Wert ersetzt das Anhören.** Auch ✗ in dieser Tabelle ist bei der erzählenden Führung nur ein Hinweis: Dass Aussagesätze am Ende fallen, ist normales Deutsch.
 
 | Wert | Ziel |
 |---|---|
@@ -226,4 +264,4 @@ Bei beiden ersten Shorts hatten 79 % und 95 % der Sätze denselben Melodiebogen,
 ## Klang
 - **Stimme (seit 29.11.2026 weicher):** Rumpeln weg (70 Hz), 220 Hz −1,5 dB, 3 kHz +1,8 dB, Höhen +0,8 dB, De-Esser, Kompressor 2:1 mit langsamem Ansprechen (18 ms / 220 ms), −16 LUFS / −1,5 dBTP. Die alte, härtere Kette (3,2 kHz +3,2 dB, Kompressor 2,4:1) nur mit `--hart`.
 - **Musik weicht aus:** `musikPegel()` aus `src/shorts/ton.ts`: 0,045 unter Sprache, 0,13 in Pausen und am Ende. Bisher lief sie überall gleich laut mit 0,07.
-- **Geräusche:** nur auf Bild-Ereignisse. Tick 0,16–0,22 · Pop/Whoosh 0,22–0,30 · Ding 0,30–0,40 · Stempel 0,45–0,50. Vor einer Pointe 0,3 s lang gar kein Geräusch.
+- **Geräusche:** nur auf Bild-Ereignisse. Tick 0,16–0,22 · Pop/Whoosh 0,22–0,30 · Ding 0,30–0,40 · Stempel 0,45–0,50. Vor einer Pointe 0,3 s lang gar kein Geräusch. **Weniger ist meistens besser:** In der Woche 04.01.2027 waren es 30 bis 43 Geräusche je Film, im VW-Short war die Stimme in 9 % der Zeit zugedeckt, schon ab der ersten Sekunde. `unterSprache()` aus `src/v2/ton.ts` senkt alles ab, was auf ein Wort fällt, und lässt von zu dichten nur das wichtigere stehen.

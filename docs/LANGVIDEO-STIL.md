@@ -30,7 +30,7 @@ Vorlage zum Nachsehen (nie umbauen): `youtube/2026-11-26_girokonto-schlicht/Vide
 ## Stimme
 Kanalstimme bleibt (Arman 26.11.: „unseren jetzigen immer noch am besten“). Nie eine andere Stimme oder Engine.
 ```
-HF_HOME=~/finanzneo-tts/hf HF_HUB_OFFLINE=1 TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme.py youtube/<projekt>/_stimme --takes 2 --nachlegen 1 --wpm 160 --natuerlich
+HF_HOME=~/finanzneo-tts/hf HF_HUB_OFFLINE=1 TMPDIR=/Volumes/FinanzNeo-Arbeit/tmp ~/finanzneo-tts/.venv/bin/python scripts/kanal/stimme.py youtube/<projekt>/_stimme --takes 2 --nachlegen 1 --wpm 160
 ```
 Abschnitte mit `text` von 0,80 bis unter 0,92 muss am Ende ein Mensch nachhören, darunter neu sprechen (`docs/QUALITAETSKONTROLLE.md`).
 Ergebnis: `_stimme/voiceover.wav` und `youtube/<projekt>/timing.json` (Wortzeiten). Die WAV nach `public/youtube/<slug>/voiceover.wav` kopieren. Läuft nur auf dem Mac mit Apple-Grafikchip (rund 1 Std. für 1.000 Wörter); in einer Sandbox ohne Grafikchip anhalten und Arman sagen. Alternativen (Chatterbox, Qwen mit Stil-Anweisung) wurden getestet und verworfen.

@@ -13,7 +13,7 @@ import numpy as np, soundfile as sf
 HIER = Path(__file__).resolve().parent; REPO = HIER.parent.parent; KANAL = REPO / 'youtube/_kanal/stimme'
 def modul(pfad, name):
     s = importlib.util.spec_from_file_location(name, pfad); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-YT = modul(REPO / 'scripts/youtube-stimme.py', 'yt_stimme'); MESS = modul(HIER / 'stimme_messen.py', 'stimme_messen'); TOR = modul(HIER / 'sprechfreigabe.py', 'sprechfreigabe')
+YT = modul(REPO / 'scripts/youtube-stimme.py', 'yt_stimme'); MESS = modul(HIER / 'stimme_messen.py', 'stimme_messen'); TOR = modul(HIER / 'sprechfreigabe.py', 'sprechfreigabe'); SCHNITT = modul(HIER / 'sprachschnitt.py', 'sprachschnitt')
 SR = 24000
 PAUSE = {'|': 0.34, '||': 0.8, '|||': 1.4}; ABSCHNITT_PAUSE = 0.5
 ATEM = 0.2             # so lang bleiben Pausen, die die Stimme selbst macht; länger nur per Regie
@@ -100,9 +100,63 @@ def bewerte(wav, js, soll):
     p -= 1.4 * stocker   # Pause mitten im Satz = Hänger (Arman 29.11.2026)
     return dict(punkte=round(float(p), 2), stocker=stocker, text=round(r, 3), wpm=round(rate), hz=round(hz), fall=round(float(fall), 2), umfang=round(float(umf), 1), sek=round(L, 1))
 
+def wortzeiten(js, ws, x, tempo=1.0):
+    """Whisper-Zeiten auf Skriptwörter legen, Lücken verteilen. → [[von, bis]] je Skriptwort"""
+    ww = woerter_aus(js); A = [norm(w) for w, _, _ in ws]; W = [zu_wort(w['word']) for w in ww]; z = [None] * len(ws)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, W, autojunk=False).get_opcodes():
+        if op == 'equal':
+            for q in range(i2 - i1): z[i1 + q] = [ww[j1 + q]['start'] / tempo, ww[j1 + q]['end'] / tempo]
+        elif op == 'replace':
+            s0, e0 = ww[j1]['start'] / tempo, ww[j2 - 1]['end'] / tempo; g = np.cumsum([0] + [len(x_) + 1 for x_ in A[i1:i2]]) / max(1, sum(len(x_) + 1 for x_ in A[i1:i2]))
+            for q in range(i2 - i1): z[i1 + q] = [s0 + (e0 - s0) * g[q], s0 + (e0 - s0) * g[q + 1]]
+    for q in range(len(z)):
+        if z[q] is None: v = z[q - 1][1] if q and z[q - 1] else 0.0; z[q] = [v, v + .12]
+    st16 = MESS.stille(MESS.resample_poly(x, 2, 3), mind=.07)
+    for q in range(len(z)):   # Wort nach einer Pause beginnt dort, wo die Stimme wieder einsetzt
+        for s0, s1 in st16:
+            if s0 - .12 < z[q][0] < s1 + .02 and z[q][1] > s1: z[q][0] = s1 - .02
+        if q and z[q - 1][1] > z[q][0]: z[q - 1][1] = z[q][0]
+    return z, st16
+
+def erzaehle(plan, hand, wpm, cache):
+    """Führung „erzaehlend“: Takes als Folge wählen, eigene Pausen behalten, Grenzen nach der Stimme. → (Teile, Worte, Länge, Protokoll)"""
+    T = []
+    for ws, text, kr, fs in plan:
+        A = []
+        for f in fs:
+            x, sr = sf.read(f)
+            if sr != SR: sys.exit(f'✗ Take mit {sr} Hz statt {SR}')
+            b = bewerte(f, f.with_suffix('.json'), text.split()); z, still = wortzeiten(f.with_suffix('.json'), ws, x); w = [dict(w=t, s=v0, e=v1) for (t, _, _), (v0, v1) in zip(ws, z)]
+            anders = SCHNITT.abweichungen(text.split(), [zu_wort(q['word']) for q in woerter_aus(f.with_suffix('.json'))])
+            A.append(dict(x=x, w=w, still=still, b=b, m=SCHNITT.merkmale(MESS.resample_poly(x, 2, 3), w, b['text'], len(anders)), anders=anders))
+        T.append(A)
+    weg, E = SCHNITT.kette([[t['m'] for t in A] for A in T], 12 * np.log2(LAGE_HZ / 100), hand)
+    rate = sum(SCHNITT.FLUSS.silben(w['w']) for A, k in zip(T, weg) for w in A[k]['w']) / sum(sum(SCHNITT.FLUSS.silben(w['w']) for w in A[k]['w']) / A[k]['m']['tempo'] for A, k in zip(T, weg))
+    tempo = SCHNITT.tempofaktor(rate) if wpm is None else float(np.clip(wpm / (sum(len(p[0]) for p in plan) / (sum(len(A[k]['x']) for A, k in zip(T, weg)) / SR + .6 * (len(plan) - 1)) * 60), .94, 1.06))
+    print(f'Tempo-Faktor {tempo:.3f} · {rate:.1f} Silben/s ohne Pausen'); teile, worte, pos, prot, vor = [], [], 0.0, [], None
+    for i, ((ws, text, kr, fs), A, k) in enumerate(zip(plan, T, weg)):
+        t = A[k]; pegel = SCHNITT.raumpegel(t['x'], t['still']); regie = {q: pw for q, (_, _, pw) in enumerate(ws[:-1]) if pw}
+        y, z, satz, kurz = SCHNITT.atmen(t['x'], SR, t['w'], regie)
+        for q, pw in sorted(regie.items(), reverse=True):   # Regie-Pausen an der leisesten Stelle verlängern, von hinten, damit vorn nichts wandert
+            lo, hi = max(0, z[q][1] - .1), min(len(y) / SR, z[q + 1][0] + .06); da = max([b - a for a, b in MESS.stille(MESS.resample_poly(y, 2, 3), mind=.05) if b > lo and a < hi] or [0])
+            if pw - da < .05: continue
+            n = int(.01 * SR); c = int(min(np.arange(lo, hi, .004), key=lambda v: (y[max(0, int(v * SR) - n):int(v * SR) + n] ** 2).mean()) * SR); d = int((pw - da) * SR); f = int(.02 * SR); a, b = y[:c].copy(), y[c:].copy(); a[-f:] *= np.linspace(1, 0, f); b[:f] *= np.linspace(0, 1, f)
+            y = np.concatenate([a, SCHNITT.rauschen(d, pegel, pegel), b]); z = [v if r <= q else [v[0] + d / SR, v[1] + d / SR] for r, v in enumerate(z)]
+        if tempo != 1:
+            p, q = cache / '_a.wav', cache / '_b.wav'; sf.write(p, y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(p), '-af', f'atempo={tempo:.4f}', str(q)], check=True); y, _ = sf.read(q); p.unlink(); q.unlink(); z = [[a / tempo, b / tempo] for a, b in z]
+        an, ende = SCHNITT.raender(y, SR); luecke = 0.0
+        if vor:
+            ziel = SCHNITT.grenzpause(vor['satz'] + satz, ws[0][0], vor['regie']); luecke = max(0.0, ziel - vor['ende'] - an); f = int(.02 * SR); teile[-1][-f:] *= np.linspace(1, 0, f); y = y.copy(); y[:f] *= np.linspace(0, 1, f)
+            teile.append(SCHNITT.rauschen(int(luecke * SR), vor['pegel'], pegel)); pos += len(teile[-1]) / SR
+        b = t['b']; m = t['m']; anders = '; '.join(f'„{a}“ → „{c}“' for a, c in t['anders'])
+        print(f"Abschnitt {i}: Take {k} · Kosten {E[i][k]:.1f} (beste {min(E[i]):.1f}) · {m['tempo']:.1f} Silben/s · Text {b['text']}" + (f' · ⚠ anhören: {anders}' if anders else ''), flush=True)
+        prot.append(dict(abschnitt=i, take=k, fuehrung='erzaehlend', **b, kosten=round(float(E[i][k]), 2), silben=round(m['tempo'], 2), stocken=m['stocken'], anders=t['anders'], pausen=kurz, pause_davor=round(luecke, 2), von=round(pos, 2), bis=round(pos + len(y) / SR, 2), alle=[dict(q['b'], kosten=round(float(e), 2)) for q, e in zip(A, E[i])]))
+        worte += [dict(w=w, s=round(pos + v0, 3), e=round(pos + v1, 3), zeile=zl) for (w, zl, _), (v0, v1) in zip(ws, z)]; teile.append(y); pos += len(y) / SR; vor = dict(satz=satz, ende=ende, pegel=pegel, regie=ws[-1][2])
+    return teile, worte, pos, prot
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ordner'); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--nachlegen', type=int, default=2, help='weitere Takes, wo keiner überzeugt'); ap.add_argument('--temperatur', type=float, default=0.9)
-    ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, default=ZIEL_WPM, help='Zieltempo mit Pausen: Short 175, Langvideo 165'); ap.add_argument('--natuerlich', action='store_true', help='eigene Pausen der Stimme bleiben, keine harte Stille, | wird ignoriert (Standard seit 07.12.2026)'); ap.add_argument('--fluessig', action='store_true', help='Führung 29.11.–06.12.2026: eigene Pausen gestaucht (klang Arman gehetzt)'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
+    ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, help='Zieltempo mit Pausen, nur wenn ausdrücklich gewünscht: Langvideo 160. Ohne Angabe bleibt das Tempo der Stimme'); ap.add_argument('--erzaehlend', action='store_true', help='Standard für neue Skripte seit 01.01.2027: Takes als Folge gewählt, eigene Pausen bleiben verschieden lang, Abschnitte nach Gedanken'); ap.add_argument('--einzeln', action='store_true', help='jede Leerzeile ist ein eigener Take, auch wenn der nächste Gedanke anknüpft'); ap.add_argument('--natuerlich', action='store_true', help='Führung 07.12.2026–01.01.2027: eigene Pausen höchstens 0,45 s, Abschnitte fest 0,65 s. Gilt von selbst, wo schon so gesprochen wurde'); ap.add_argument('--fluessig', action='store_true', help='Führung 29.11.–06.12.2026: eigene Pausen gestaucht (klang Arman gehetzt)'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
     ap.add_argument('--hart', action='store_true', help='alte Führung bis 29.11.2026: alle eigenen Pausen auf 0,2 s, harte Schnitte, Stille, härterer Klang')
     ap.add_argument('--technischer-test', action='store_true', help='prüft nichts, legt alles unter out/technischer-test/ ab, nie in der Produktion')
     global ATEM, ABSCHNITT_PAUSE
@@ -110,11 +164,17 @@ def main():
     ordner = Path(a.ordner).resolve()
     if ordner.name != '_stimme': sys.exit(f'✗ Erwartet wird der Ordner _stimme eines Projekts, nicht {ordner.name}')
     test = TOR.freigabe(ordner.parent, a.technischer_test); aus = test or ordner; zeit = (test or ordner.parent) / 'timing.json'
+    # Schon gesprochene Projekte behalten ihre Führung: Ein zweiter Lauf soll dieselbe Stimme ergeben, nicht eine andere
+    alt = ordner / 'takes.json'; bestand = alt.exists() and not any('fuehrung' in q for q in json.loads(alt.read_text()))
+    if bestand and not (a.erzaehlend or a.natuerlich or a.hart or a.fluessig): print('⚠ Dieses Projekt wurde mit der alten Führung gesprochen und behält sie. Neue Führung nur mit --erzaehlend', flush=True)
+    erz = a.erzaehlend or not (a.hart or a.fluessig or a.natuerlich or bestand)
     a.natuerlich = not (a.hart or a.fluessig)   # Standard seit 07.12.2026: Arman fand die gestauchten Pausen gehetzt, wählte „Nummer 1“ (natürlich, 175 W/min)
     if a.fluessig: PAUSE.update({'|': 0.0, '||': 0.6, '|||': 1.1}); ABSCHNITT_PAUSE = 0.38   # | klang wie Stocken (29.11.2026)
     if a.natuerlich: PAUSE.update({'|': 0.0, '||': 0.55, '|||': 1.0}); ATEM, ABSCHNITT_PAUSE = 0.45, 0.65
     skript = ordner / '1-script/script.txt'; cache = aus / '_takes'; cache.mkdir(exist_ok=True)
+    if not erz and a.wpm is None: a.wpm = ZIEL_WPM
     ab = lies_skript(skript); st = json.loads((KANAL / 'stimme.json').read_text()); ers = json.loads((KANAL / 'aussprache.json').read_text())['ersetzungen']
+    if erz and not a.einzeln: n0 = len(ab); ab = SCHNITT.sprechbloecke(ab); print(f'{n0} Gedanken, {len(ab)} Sprechabschnitte', flush=True)
     plan = []
     for ws in ab:
         text = YT.sprechtext(' '.join(w for w, _, _ in ws), ers); plan.append((ws, text, zlib.crc32(f"{st['id']}|v2|{a.temperatur}|{text}".encode()), []))
@@ -138,32 +198,19 @@ def main():
     schwach = []   # Abschnitte, bei denen kein Take überzeugt, bekommen zwei weitere
     for i in range(len(plan)):
         b = max(note(i), key=lambda q: q['punkte'])
-        if b['text'] < .95 or b.get('stocker', 0) > 0 or abs(12 * np.log2(b['hz'] / LAGE_HZ)) > 1.8 or (b['fall'] > .75 and len(plan[i][1].split()) > 8): schwach.append(i)
+        if b['text'] < .95 or b.get('stocker', 0) > 0 or abs(12 * np.log2(b['hz'] / LAGE_HZ)) > 1.8 or (not erz and b['fall'] > .75 and len(plan[i][1].split()) > 8): schwach.append(i)
     if schwach and a.nachlegen: print('Nachlegen für Abschnitt', schwach, flush=True); erzeuge(schwach, a.takes + a.nachlegen)
     hand = dict(map(int, t.split(':')) for t in a.take)
     teile, worte, pos, protokoll, fertig = [], [], 0.0, [], []
-    for i, (ws, text, kr, fs) in enumerate(plan):
+    if erz: teile, worte, pos, protokoll = erzaehle(plan, hand, a.wpm, cache)
+    for i, (ws, text, kr, fs) in enumerate([] if erz else plan):
         B = note(i)
         k = hand.get(i, max(range(len(B)), key=lambda q: B[q]['punkte'])); b = B[k]
         print(f"Abschnitt {i}: Take {k} {b}" + ('  ⚠ Text prüfen' if b['text'] < .92 else ''), flush=True)
         x, sr0 = sf.read(fs[k]); tempo = 1.0
         if sr0 != SR: sys.exit(f'✗ Take mit {sr0} Hz statt {SR}')
         L = len(x) / SR
-        # Wortzeiten: Whisper-Zeiten auf Skriptwörter legen, Lücken verteilen
-        ww = woerter_aus(fs[k].with_suffix('.json')); A = [norm(w) for w, _, _ in ws]; W = [zu_wort(w['word']) for w in ww]; z = [None] * len(ws)
-        for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, W, autojunk=False).get_opcodes():
-            if op == 'equal':
-                for q in range(i2 - i1): z[i1 + q] = [ww[j1 + q]['start'] / tempo, ww[j1 + q]['end'] / tempo]
-            elif op == 'replace':
-                s0, e0 = ww[j1]['start'] / tempo, ww[j2 - 1]['end'] / tempo; g = np.cumsum([0] + [len(x_) + 1 for x_ in A[i1:i2]]) / max(1, sum(len(x_) + 1 for x_ in A[i1:i2]))
-                for q in range(i2 - i1): z[i1 + q] = [s0 + (e0 - s0) * g[q], s0 + (e0 - s0) * g[q + 1]]
-        for q in range(len(z)):
-            if z[q] is None: v = z[q - 1][1] if q and z[q - 1] else 0.0; z[q] = [v, v + .12]
-        st16 = MESS.stille(MESS.resample_poly(x, 2, 3), mind=.07)
-        for q in range(len(z)):   # Wort nach einer Pause beginnt dort, wo die Stimme wieder einsetzt
-            for s0, s1 in st16:
-                if s0 - .12 < z[q][0] < s1 + .02 and z[q][1] > s1: z[q][0] = s1 - .02
-            if q and z[q - 1][1] > z[q][0]: z[q - 1][1] = z[q][0]
+        z, st16 = wortzeiten(fs[k].with_suffix('.json'), ws, x, tempo)
         # Eigene Pausen der Stimme auf ATEM kürzen (aus der Mitte der Stille)
         def ziel_pause(s0, s1):
             for q in range(len(z) - 1):   # liegt die Stille zwischen zwei Wörtern eines Satzes?
@@ -180,9 +227,10 @@ def main():
         neu = lambda q: q - sum(max(0, min(s1, q) - s0) + (f / SR if q >= s1 else 0) for s0, s1 in weg if q > s0)
         fertig.append((ws, y, [[neu(v0), neu(v1)] for v0, v1 in z])); protokoll.append(dict(abschnitt=i, take=k, **b, alle=B))
     # Pass 2: ein Tempo für alles, dann Regie-Pausen an der leisesten Stelle einsetzen
-    anzahl = sum(len(ws) for ws, _, _ in fertig); sprech = sum(len(y) for _, y, _ in fertig) / SR
-    regie = sum(max(0, pw - (0.25 if a.fluessig else ATEM)) for ws, _, _ in fertig for _, _, pw in ws[:-1]) + sum(max(ABSCHNITT_PAUSE, ws[-1][2]) for ws, _, _ in fertig[:-1])
-    tempo = float(np.clip(sprech / max(1, anzahl / a.wpm * 60 - regie), 0.94 if a.wpm < 175 else TEMPO[0], TEMPO[1])); print(f'Tempo-Faktor {tempo:.3f} · Sprache {sprech:.1f} s · Regie-Pausen {regie:.1f} s')
+    if not erz:
+        anzahl = sum(len(ws) for ws, _, _ in fertig); sprech = sum(len(y) for _, y, _ in fertig) / SR
+        regie = sum(max(0, pw - (0.25 if a.fluessig else ATEM)) for ws, _, _ in fertig for _, _, pw in ws[:-1]) + sum(max(ABSCHNITT_PAUSE, ws[-1][2]) for ws, _, _ in fertig[:-1])
+        tempo = float(np.clip(sprech / max(1, anzahl / a.wpm * 60 - regie), 0.94 if a.wpm < 175 else TEMPO[0], TEMPO[1])); print(f'Tempo-Faktor {tempo:.3f} · Sprache {sprech:.1f} s · Regie-Pausen {regie:.1f} s')
     for i, (ws, y, z) in enumerate(fertig):
         tmp, tmp2 = cache / '_a.wav', cache / '_b.wav'; sf.write(tmp, y, SR)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-af', f'atempo={tempo:.4f}', str(tmp2)], check=True)
@@ -209,7 +257,8 @@ def main():
     if r.returncode: sys.exit(r.stderr[-400:])
     n = max(w['zeile'] for w in worte) + 1
     zeilen = [dict(s=min(w['s'] for w in worte if w['zeile'] == q), e=max(w['e'] for w in worte if w['zeile'] == q)) for q in range(n)]
-    json.dump(dict(worte=worte, zeilen=zeilen, ende=max(w['e'] for w in worte)), open(zeit, 'w'), ensure_ascii=False, indent=1)
+    grenzen = [] if not erz else [int(q) - 1 for q in np.cumsum([len(p[0]) for p in plan])[:-1]]   # letzte Wörter der Sprechabschnitte, für sprachfluss.py
+    json.dump(dict(worte=worte, zeilen=zeilen, ende=max(w['e'] for w in worte), **(dict(sprechgrenzen=grenzen) if erz else {})), open(zeit, 'w'), ensure_ascii=False, indent=1)
     json.dump(protokoll, open(aus / 'takes.json', 'w'), ensure_ascii=False, indent=1)
     print(f'✓ {ziel} · {pos:.1f} s · {len(worte) / pos * 60:.0f} Wörter/Min mit Pausen · timing.json geschrieben'); print()
     subprocess.run([sys.executable, str(HIER / 'stimme_messen.py'), str(ziel), str(zeit)])

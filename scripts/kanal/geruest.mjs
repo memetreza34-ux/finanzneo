@@ -17,7 +17,8 @@ const frei = ({slug, abschnitte, shorts}) => {
   return `import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import Z from './timing.json';
-import {Quelle, Timing, Tonspur, Untertitel, useSekunde, zeiten} from '${shorts}/kern';
+import {Quelle, Timing, Tonspur, useSekunde, zeiten} from '${shorts}/kern';
+import {Sprechtext} from '${shorts}/untertitel';
 
 // SHORT „${slug}“, freies Gerüst. Fakten: ./quellen.md · Werkzeuge: docs/V2-WERKZEUGE.md · Ablauf: docs/SHORTS-ANLEITUNG.md
 // Nichts am Aussehen ist vorgegeben. Fest sind nur: Quellen (beleg="A1"), Lesbarkeit, Untertitel, Ton.
@@ -33,7 +34,7 @@ export const Short: React.FC = () => {
     <AbsoluteFill>
       <svg viewBox="0 0 1080 1920" width="100%" height="100%">{/* PLATZHALTER Szenen. Beispiel für einen Zeitpunkt: s >= t(${abschnitte.at(-1)[0].nr}) */}{s >= t(${abschnitte[0][0].nr}) && <g />}</svg>
       <Quelle s={s} ab={0.4} bis={3} text="PLATZHALTER" beleg="PLATZHALTER" />
-      <Untertitel s={s} worte={Z.worte} />
+      <Sprechtext s={s} worte={Z.worte} />
       <Tonspur ordner="reels/${slug}" worte={Z.worte} />
     </AbsoluteFill>
   );

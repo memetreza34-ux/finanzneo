@@ -12,7 +12,7 @@ const ZEICHEN = 0.5; // vorsichtig geschätzte Buchstabenbreite im Verhältnis z
 /** dauer = Länge des Videos in Sekunden, soweit bekannt */
 export const pruefeSzene = ({code: roh, quellen = '', alt = false, zeichnungen = true, dauer}) => {
   const fehler = [], hinweise = [], F = (t) => fehler.push(t), H = (t) => hinweise.push(t), code = roh.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:"'`])\/\/.*$/gm, '$1'), d = lesen(quellen);
-  const teile = bauteile(code, ['Quelle', 'Untertitel']), q = teile.filter((x) => x.name === 'Quelle'), u = teile.filter((x) => x.name === 'Untertitel'), kurz = (t) => t.text.replace(/\s+/g, ' ').slice(0, 90);
+  const teile = bauteile(code, ['Quelle', 'Untertitel', 'Sprechtext']).map((x) => (x.name === 'Sprechtext' ? {...x, name: 'Untertitel', gruppe: true} : x)), q = teile.filter((x) => x.name === 'Quelle'), u = teile.filter((x) => x.name === 'Untertitel'), kurz = (t) => t.text.replace(/\s+/g, ' ').slice(0, 90);
   const zahl = (t, n, sonst) => (t.werte[n] === undefined ? (t.rest ? null : sonst) : typeof t.werte[n] === 'number' ? t.werte[n] : null); // null = erst beim Rendern bekannt
   if (/PLATZHALTER/.test(roh)) F('PLATZHALTER im Code');
   if (/[\u{1F300}-\u{1FAFF}]/u.test(code)) (alt ? F : H)('Emojis im Bild. Arman mag sie nicht, und jedes Gerät zeichnet sie anders');
@@ -40,12 +40,12 @@ export const pruefeSzene = ({code: roh, quellen = '', alt = false, zeichnungen =
   }
   // Lesbarkeit: gilt für feste Werte im Code. Berechnete Werte lassen sich nur ansehen.
   for (const t of teile) {
-    const n = t.name, istQ = n === 'Quelle', min = istQ ? SICHER.quelleMin : SICHER.untertitelMin, g = zahl(t, 'g', istQ ? 25 : 74), y = zahl(t, 'y', istQ ? 1522 : 1408), li = zahl(t, 'links', 0), re = zahl(t, 'rechts', 0), {farbe, text, s} = t.werte;
+    const n = t.name, istQ = n === 'Quelle', min = istQ ? SICHER.quelleMin : SICHER.untertitelMin, g = zahl(t, 'g', istQ ? 25 : t.gruppe ? 62 : 74), y = zahl(t, 'y', istQ ? 1522 : 1408), li = zahl(t, 'links', 0), re = zahl(t, 'rechts', 0), {farbe, text, s} = t.werte;
     if ([y, g, li, re].includes(null)) H(`${n}: Lage oder Größe wird berechnet, am Film ansehen`);
     if (g !== null && g < min) F(`${n} zu klein: ${g} px, mindestens ${min}`);
     if (typeof s === 'number') F(`${n}: Zeit steht fest (s={${s}}), sie muss mitlaufen: ${kurz(t)}`);
     if (typeof farbe === 'string' && /^transparent$|,\s*0*(?:\.0+)?\s*\)$/.test(farbe.trim()) && (farbe.trim() === 'transparent' || /^(?:rgba|hsla)/.test(farbe.trim()))) F(`${n} ist durchsichtig (${farbe})`);
-    let zeilen = 1;
+    let zeilen = t.gruppe && zahl(t, 'zeilen', 1) !== 1 ? 2 : 1;
     if (istQ && ![g, li, re].includes(null)) {
       const breite = 1080 - li - re, wort = typeof text === 'string' ? Math.max(0, ...text.split(/\s+/).map((w) => w.length)) * g * ZEICHEN : 1;
       if (li < 0 || re < 0 || breite < wort || breite <= 0) F(`Quelle liegt außerhalb des Bildes oder passt nicht hinein (links ${li}, rechts ${re}, Breite ${breite})`); else if (typeof text === 'string') zeilen = Math.max(1, Math.ceil((text.length * g * ZEICHEN) / breite));

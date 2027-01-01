@@ -52,7 +52,7 @@ test('Freies Gerüst gibt nichts am Aussehen vor und ist gültiges TSX', () => {
   const code = baue('frei'), jsx = code.slice(code.indexOf('export const Short'));
   assert.equal(pruefeWelt('frei', undefined), null);
   assert.doesNotMatch(code, /<(?:Welt|Grund|Linie|Titel|Zeichen|Szene|Beleg|Zahl|LinienChart|Klang|Mensch|Figur)\b|FARBE|BODEN|FIGUREN|figuren'|welt'/);
-  for (const n of ['Quelle', 'Untertitel', 'Tonspur']) assert.match(jsx, new RegExp(`<${n}\\b`));
+  for (const n of ['Quelle', 'Sprechtext', 'Tonspur']) assert.match(jsx, new RegExp(`<${n}\\b`));
   assert.match(jsx, /beleg="PLATZHALTER"/);
   const r = ts.transpileModule(code, {reportDiagnostics: true, fileName: 'Short.tsx', compilerOptions: {jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022}});
   assert.deepEqual((r.diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n')), []);

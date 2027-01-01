@@ -47,6 +47,9 @@ s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
 | `src/v2/leib.tsx` | `Leib` (Körper aus Maßen, Kleidung, Haltung), `leib()` (Gelenke; `hand.l.fehlt` sagt, wie weit die Hand am Ziel vorbeigeht), `ausgleich` (lehnt gegen Zug und Last), `schreite` (gehen), `armlaenge` |
 | `src/v2/spiel.ts` | `reaktion`, `schwung`, `uebergabe`, `faellt`, `stapel`, `auf` |
 
+- **Erwachsene Figuren (Phase 21C):** `fein: true` an der Person schaltet ruhige Augen, geformte Nase, Wangen- und Kinnschatten, Haarsträhnen, Stofffalten in den Beugen und Schatten der Arme auf dem Rumpf ein. Dazu Maße aus `ERWACHSEN` oder `STATUR` (`schlank`, `kraeftig`, `zierlich`, `alt`, `kind`), Haltungen aus `HALTUNGEN` (Gewicht auf einem Bein, nie spiegelgleich), Mimik aus `LEISE`. Neue Kleidung: `jacke`, `krawatte`, `sohle`. Neue Frisuren: `scheitel`, `wellen`, `rasiert`. Ohne `fein` bleibt jede Zeichnung wie vorher. Vergleich: `docs/bilder/phase-21c/figuren.jpg`. Alles Startpunkte zum Abwandeln: Zwei Figuren mit denselben Maßen sehen wieder austauschbar aus.
+- `blickAuf(kopf, ziel, kopfhöhe)` dreht Augen und Kopf zu einem Punkt im Bild. `gedaempft(miene, 0.5)` nimmt einer kräftigen Miene die Übertreibung. `lebt(H, m, t, 'name')` lässt eine stehende Figur atmen und unregelmäßig blinzeln. Reaktionen weiter mit `reaktion` und `schwung`.
+- Kinderbuch-Wirkung kommt selten von einem Teil allein: große runde Augen, Kopf größer als ein Viertel, glatte Kleidung, Lächeln ohne Anlass und Blumenwiese verstärken sich.
 - `zL`/`zR` sind Bildpunkte: Dort liegt die Handfläche. `haeltL`/`haeltR` zeichnet den Gegenstand zwischen Finger und Daumen.
 - Liegt etwas zwischen Körper und Arm (Theke, Paket): `ohneArme` und danach dieselbe Figur mit `nur="L"` oder `nur="R"`.
 - `ausgleich` braucht kleine Werte: 0.1 ist deutlicher Zug, 0.4 schwere Last. `haelt: false` heißt, die Figur müsste umfallen oder einen Schritt machen.
@@ -84,7 +87,7 @@ s.laufend.flatMap((l) => l.wo.map((q) => <Schein p={strecke(weg).bei(q).p} />));
 
 | Datei | Werkzeuge |
 |---|---|
-| `src/v2/ton.ts` | `einsatz` (lauteste Stelle auf dem Bildmoment), `reihe` (gleiche Dinge klingen nie ganz gleich), `musikVerlauf` (Musik nur in Teilen des Videos), `stille`, `luecke` (nächste Sprechpause), `tonblick` (Dichte und Wiederholung auf einen Blick) |
+| `src/v2/ton.ts` | `einsatz` (lauteste Stelle auf dem Bildmoment), `reihe` (gleiche Dinge klingen nie ganz gleich), `musikVerlauf` (Musik nur in Teilen des Videos), `stille`, `luecke` (nächste Sprechpause), `tonblick` (Dichte und Wiederholung auf einen Blick), `unterSprache` (Geräusche auf Wörtern leiser, zu dichte weg) |
 
 - `rate` ändert Tempo und Tonhöhe zusammen. Remotions `playbackRate` hält die Tonhöhe, dort zusätzlich `toneFrequency` setzen und das Ergebnis anhören.
 - `stempel` und `minus` sind auf kleinen Lautsprechern kaum zu hören.
