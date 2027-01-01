@@ -13,5 +13,5 @@ export const Ton: React.FC = () => {
     ['motor', T.sonntag - 0.1, 0.35, 0.85], ['plane', T.porsche, 0.4], ['plane', T.vierund - 0.4, 0.55, 0.9], ['plane', T.vierund + 0.3, 0.45, 1.1], ['tafel', T.zwanzig - 0.2, 0.55], ['tafel', T.sechs - 0.2, 0.6, 1.2], ['menge', T.dreizehn - 0.5, 0.35], ['menge', T.montag, 0.5], ['menge', T.kaum - 0.4, 0.4, 1.15],
     ['tafel', T.freitag, 0.45], ['hub', T.dienstag - 0.2, 0.55, 1.2], ['tafel', T.tausend + 0.2, 0.6], ['plane', T.aufloesen - 0.4, 0.5], ['motor', T.markt - 0.4, 0.45], ['motor', T.markt + 0.1, 0.35, 1.2], ['fall', T.stuerzt - 0.25, 0.8], ['tafel', T.stuerzt + 0.9, 0.45], ['motor', T.autos, 0.25, 0.8], ['menge', T.nur, 0.4], ['menge', T.muss, 0.45, 0.92], ['hub', T.fast - 0.2, 0.25, 0.8],
   ];
-  return <Tonspur slug="vw-aktie-2008" worte={Z.worte} ende={ende} klaenge={K} felder={[{von: 0, bis: 999, ein: 0.15}]} />;
+  return <Tonspur mit slug="vw-aktie-2008" worte={Z.worte} ende={ende} klaenge={K} felder={[{von: 0, bis: 999, ein: 0.15}]} />;
 };

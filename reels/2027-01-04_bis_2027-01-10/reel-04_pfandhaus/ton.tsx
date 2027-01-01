@@ -13,5 +13,5 @@ export const Ton: React.FC = () => {
     ...Array.from({length: 11}, (_, i): Klang => ['blatt', T.ganzes - 0.7 + ((T.h114 - T.ganzes + 0.6) * (i + 1)) / 11, 0.45, 0.94 + (i % 4) * 0.05]), ['hammer', T.h114, 0.3, 1.8], ['schein', T.drittel - 0.2, 0.4], ['ticken', T.mindestens, 0.4], ['blatt', T.frueh, 0.5, 0.8], ['hammer', T.hammer - 0.03, 0.8], ['hammer', T.hammer + 0.45, 0.35, 1.15],
     ['karte', T.bringt + 0.2, 0.5, 0.8], ['tuer', T.verlangen - 0.6, 0.45], ['schein', T.mehr + 0.3, 0.5], ['schein', T.rest - 0.2, 0.5, 1.1], ['wind', T.jahre - 0.6, 0.4], ['blatt', T.jahre + 0.3, 0.4], ['lupe', T.land - 0.7, 0.4, 0.8], ['ticken', T.als + 0.2, 0.25], ['karte', T.bring, 0.35, 0.7], ['ladenglocke', T.haengst, 0.4, 0.94],
   ];
-  return <Tonspur slug="pfandhaus" worte={Z.worte} ende={ende} klaenge={K} felder={[{von: 0, bis: 999, ein: 0.15}]} />;
+  return <Tonspur mit slug="pfandhaus" worte={Z.worte} ende={ende} klaenge={K} felder={[{von: 0, bis: 999, ein: 0.15}]} />;
 };

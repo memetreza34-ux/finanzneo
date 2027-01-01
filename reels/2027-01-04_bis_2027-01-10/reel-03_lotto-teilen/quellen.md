@@ -37,7 +37,7 @@ Am 23. Januar 1988 hatten 222 Tipper die Zahlen 24, 25, 26, 30, 31, 32 angekreuz
 - Zitat: „222 Tipper hatten die Zahlen 24 - 25 - 26 und 30 - 31 - 32 angekreuzt“
 - Gilt: Deutschland, 23.01.1988
 - Skript: zweihunderteinundzwanzig andere
-- Im Bild: 9,1–17,9 s
+- Im Bild: 8,9–18,6 s
 
 ### A2 · Historisch · geprüft
 Jeder bekam 84.803,90 Mark.
@@ -47,13 +47,13 @@ Jeder bekam 84.803,90 Mark.
 - Gilt: 23.01.1988
 - Gegenquelle: Q4, Tabelle der Rekorde, nennt dieselben 222 Gewinner und denselben Betrag
 - Grenze: gerundet, deshalb „knapp fünfundachtzigtausend“
-- Im Bild: 0,4–6,0 s
+- Im Bild: 0,4–5,8 s
 
 ### A3 · Rechnung · geprüft
 Andere Gewinner neben dem einen aus dem Einstieg.
 - Wert: 221
 - Rechnung: A1.1 - 1
-- Im Bild: 9,1–17,9 s
+- Im Bild: 8,9–18,6 s
 
 ### A4 · Tatsache · geprüft
 Das Geld einer Gewinnklasse wird gleichmäßig auf alle Gewinne verteilt.
@@ -62,7 +62,7 @@ Das Geld einer Gewinnklasse wird gleichmäßig auf alle Gewinne verteilt.
 - Gilt: Deutschland, Stand März 2026
 - Grenze: außer der kleinsten Klasse mit festem Betrag (6 Euro)
 - Skript: Kernaussage; den teilen sich alle, die richtig lagen
-- Im Bild: 27,8–41,4 s
+- Im Bild: 27,8–41,2 s
 
 ### A5 · Tatsache · geprüft
 Chance auf sechs Richtige mit Superzahl.
@@ -71,7 +71,7 @@ Chance auf sechs Richtige mit Superzahl.
 - Zitat: „Klasse 1 1:139.838.160“
 - Gilt: Deutschland, 2026
 - Grenze: gerundet auf 140 Millionen; ohne Superzahl 1 zu 15.537.573
-- Im Bild: 50,3–56,1 s
+- Im Bild: 49,8–55,8 s
 
 ### A6 · Tatsache · geprüft
 Jede Zahl hat bei jeder Ziehung dieselbe Chance.
@@ -79,12 +79,12 @@ Jede Zahl hat bei jeder Ziehung dieselbe Chance.
 - Zitat: „Jede Zahl hat bei jeder Ziehung die gleiche Chance“
 - Gilt: Deutschland
 - Skript: genau dieselbe Chance wie jede andere Reihe
-- Im Bild: 56,7–64,0 s
+- Im Bild: 56,4–63,3 s
 
 ### A7 · Hypothese · geprüft
 Das Muster auf dem Schein erklärt, warum so viele dieselben Zahlen hatten.
 - Skript: vermutlich hatten viele dieselbe Idee
-- Im Bild: 23,2–27,2 s
+- Im Bild: 23,6–27,2 s
 
 ## Hinweise
 
@@ -186,7 +186,14 @@ Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bild
 - Mehrwert: Geräusch „turm“ zur Bewegung im Bild
 - Stand: 31.12.2026
 
-### M14 · reels/lotto-teilen/waage.wav
+### M14 · reels/lotto-teilen/voiceover.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „voiceover“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M15 · reels/lotto-teilen/waage.wav
 - Urheber: FinanzNeo
 - Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
 - Personen: keine

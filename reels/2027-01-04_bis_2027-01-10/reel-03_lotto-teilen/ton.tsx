@@ -13,5 +13,5 @@ export const Ton: React.FC = () => {
     ['topf', T.gewinner, 0.4], ['rad', T.fest - 1.6, 0.3, 1.3], ['muenzen', T.klasse + 0.2, 0.5], ['topf', T.topf - 0.1, 0.45, 1.1], ['rad', T.teilen - 0.2, 0.5], ['waage', T.ziehung + 0.1, 0.5], ['kugel', T.eins - 0.5, 0.35, 1.2], ['trommel', T.dieselbe - 0.6, 0.3], ['waage', T.dieselbe, 0.42, 1.1], ['topf', T.super - 0.1, 0.35, 1.5], ['meer', T.chance - 0.2, 0.5], ['meer', T.rund + 0.3, 0.4, 1.2],
     ['niete', T.klug + 0.7, 0.35], ['niete', T.oefter - 0.3, 0.35, 0.9], ['kerze', T.du + 0.5, 0.35], ['muenzen', T.weniger - 0.4, 0.3], ['kerze', T.falls, 0.5],
   ];
-  return <Tonspur slug="lotto-teilen" worte={Z.worte} ende={ende} klaenge={K} felder={[{von: 0, bis: 999, ein: 0.15}]} />;
+  return <Tonspur mit slug="lotto-teilen" worte={Z.worte} ende={ende} klaenge={K} felder={[{von: 0, bis: 999, ein: 0.15}]} />;
 };

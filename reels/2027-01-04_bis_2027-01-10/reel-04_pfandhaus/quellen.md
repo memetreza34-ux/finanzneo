@@ -31,7 +31,7 @@ Der Pfandleiher darf sich wegen Darlehen, Zinsen, Vergütung und Kosten nur aus 
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Skript: Kernaussage; nicht an dein Konto und nicht an deinen Lohn; nur aus dem Verkauf der Uhr holen; darf ihn nicht von dir verlangen
 - Grenze: Die Forderung besteht bis zur Verwertung, „keine Schulden“ wäre deshalb ungenau. Gilt für ein ehrlich verpfändetes eigenes Stück, nicht bei Betrug oder fremdem Eigentum
-- Im Bild: 5,3–10,8 s
+- Im Bild: 4,6–9,7 s
 
 ### A2 · Tatsache · geprüft
 Die wirtschaftlichen Verhältnisse werden nicht geprüft.
@@ -41,7 +41,7 @@ Die wirtschaftlichen Verhältnisse werden nicht geprüft.
 - Grenze: Angabe des Verbands. Ein Ausweis wird verlangt, nur nach dem Gehalt fragt niemand
 - Gegenquelle: Q2, Abschnitt zum Ablauf
 - Skript: ohne dass jemand nach deinem Gehalt fragt
-- Im Bild: 5,3–10,8 s
+- Im Bild: 4,6–9,7 s
 
 ### A3 · Gesetz · geprüft
 Höchster Zins je Monat.
@@ -49,7 +49,7 @@ Höchster Zins je Monat.
 - Quelle: Q1, § 10 Abs. 1 Nr. 1
 - Zitat: „monatlichen Zins von eins vom Hundert“
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
-- Im Bild: 34,3–42,1 s
+- Im Bild: 30,6–37,5 s
 
 ### A4 · Gesetz · geprüft
 Höchste Vergütung je Monat bei einem Darlehen bis 300 Euro.
@@ -57,14 +57,14 @@ Höchste Vergütung je Monat bei einem Darlehen bis 300 Euro.
 - Quelle: Q1, Anlage Nr. 1
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Grenze: gilt für Darlehen bis 300 Euro, darüber frei vereinbar; bei Fahrzeugen kommt eine tägliche Vergütung dazu
-- Im Bild: 34,3–42,1 s
+- Im Bild: 30,6–37,5 s
 
 ### A5 · Rechnung · geprüft
 Zinsen für 300 Euro in einem Monat.
 - Wert: 3 €
 - Annahme: k = 300 €
 - Rechnung: k * A3 / 100
-- Im Bild: 34,3–42,1 s
+- Im Bild: 30,6–37,5 s
 
 ### A6 · Rechnung · geprüft
 Höchstkosten für 300 Euro in einem Monat.
@@ -72,7 +72,7 @@ Höchstkosten für 300 Euro in einem Monat.
 - Annahme: k = 300 €
 - Rechnung: k * A3 / 100 + A4
 - Skript: bis zu sechs Euro fünfzig Gebühr
-- Im Bild: 34,3–42,1 s
+- Im Bild: 30,6–37,5 s
 
 ### A7 · Rechnung · geprüft
 Höchstkosten für 300 Euro in zwölf Monaten.
@@ -80,7 +80,7 @@ Höchstkosten für 300 Euro in zwölf Monaten.
 - Annahme: k = 300 €; n = 12 Monate
 - Rechnung: (k * A3 / 100 + A4) * n
 - Grenze: 38 Prozent des Darlehens, also mehr als ein Drittel; setzt eine Verlängerung voraus
-- Im Bild: 42,7–52,8 s
+- Im Bild: 38,1–46,6 s
 
 ### A8 · Gesetz · geprüft
 Mindestens drei Monate bis zur Fälligkeit.
@@ -88,7 +88,7 @@ Mindestens drei Monate bis zur Fälligkeit.
 - Quelle: Q1, § 5 Abs. 1
 - Zitat: „keine kürzere Frist als drei Monate“
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
-- Im Bild: 53,4–60,5 s
+- Im Bild: 47,2–52,9 s
 
 ### A9 · Gesetz · geprüft
 Verwertung frühestens einen Monat nach Fälligkeit.
@@ -97,7 +97,7 @@ Verwertung frühestens einen Monat nach Fälligkeit.
 - Zitat: „frühestens einen Monat nach Eintritt der Fälligkeit“
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Grenze: früher nur mit Zustimmung nach der Fälligkeit
-- Im Bild: 53,4–60,5 s
+- Im Bild: 47,2–52,9 s
 
 ### A10 · Gesetz · geprüft
 Nicht abgeholter Überschuss geht drei Jahre nach Ende des Verwertungsjahres an die Behörde und verfällt dem Land.
@@ -106,7 +106,7 @@ Nicht abgeholter Überschuss geht drei Jahre nach Ende des Verwertungsjahres an 
 - Gilt: Deutschland, in Kraft, Stand 31.12.2026
 - Grenze: alte Mindererlöse desselben Kunden darf der Pfandleiher vorher abziehen (§ 11 Abs. 2)
 - Skript: bekommt ihn am Ende das Bundesland
-- Im Bild: 61,1–75,4 s
+- Im Bild: 53,5–66,9 s
 
 ## Hinweise
 
@@ -193,14 +193,21 @@ Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bild
 - Mehrwert: Geräusch „tuer“ zur Bewegung im Bild
 - Stand: 31.12.2026
 
-### M12 · reels/pfandhaus/werk.wav
+### M12 · reels/pfandhaus/voiceover.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „voiceover“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M13 · reels/pfandhaus/werk.wav
 - Urheber: FinanzNeo
 - Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
 - Personen: keine
 - Mehrwert: Geräusch „werk“ zur Bewegung im Bild
 - Stand: 31.12.2026
 
-### M13 · reels/pfandhaus/wind.wav
+### M14 · reels/pfandhaus/wind.wav
 - Urheber: FinanzNeo
 - Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
 - Personen: keine

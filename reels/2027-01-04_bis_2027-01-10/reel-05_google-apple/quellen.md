@@ -49,13 +49,13 @@ Google zahlte Apple 2022 laut Urteil geschätzt 20 Milliarden Dollar Umsatzantei
 - Gilt: 2022
 - Grenze: Das Gericht schreibt „estimated“, also geschätzt, deshalb „rund“; gilt weltweit und für alle Apple-Geräte, nicht nur das iPhone
 - Skript: Kernaussage; zwanzig Milliarden Dollar
-- Im Bild: 0,5–4,2 s
+- Im Bild: 0,5–3,8 s
 
 ### A2 · Rechnung · geprüft
 20 Milliarden Dollar auf den Tag gerechnet.
 - Wert: 54,8 Mio. Dollar
 - Rechnung: A1 / 365
-- Im Bild: 22,8–30,8 s
+- Im Bild: 21,1–30,1 s
 
 ### A3 · Tatsache · geprüft
 Die Suchmaschine lässt sich auf dem iPhone selbst wechseln.
@@ -63,7 +63,7 @@ Die Suchmaschine lässt sich auf dem iPhone selbst wechseln.
 - Zitat: „Du kannst eine andere Suchmaschine als Standardsuchmaschine auswählen“
 - Gilt: iPhone, 2026
 - Skript: selbst ändern kannst; Umstellen könnte das jeder
-- Im Bild: 4,6–16,3 s
+- Im Bild: 4,2–15,5 s
 
 ### A4 · Historisch · geprüft
 Google hat auf Windows insgesamt 80 Prozent der Suchen, auf Edge nur 20; dort hat Bing 80 Prozent.
@@ -73,22 +73,22 @@ Google hat auf Windows insgesamt 80 Prozent der Suchen, auf Edge nur 20; dort ha
 - Gilt: USA, Urteil vom August 2024
 - Grenze: starker Hinweis, kein Beweis; deshalb „offenbar oft“
 - Gegenquelle: Q6: Der Vergleich beweise nicht, dass die Voreinstellung der Grund ist
-- Im Bild: 39,1–55,5 s
+- Im Bild: 38,0–55,0 s
 
 ### A5 · Historisch · geprüft
 Ein US-Bundesgericht entschied, dass Google sein Monopol rechtswidrig geschützt hat; exklusive Verträge sind verboten, Zahlungen erlaubt.
 - Quelle: Q4, Absätze zum Urteil
 - Gilt: USA, Urteile 2024 und 2025, Berufung offen am 31.12.2026
 - Gegenquelle: Q3, S. 1 und Abschnitt II: Das Ministerium will die Zahlungen im Berufungsverfahren verbieten lassen
-- Skript: Zahlen darf Google weiterhin; Andere Suchmaschinen ausschließen dürfen; Das Gericht hat entschieden
-- Im Bild: 56,1–68,6 s
+- Skript: Zahlen darf Google weiterhin; In den USA dürfen solche Verträge andere Suchmaschinen inzwischen nicht mehr ausschließen; Das Gericht hat entschieden
+- Im Bild: 55,6–68,5 s
 
 ### A6 · Vereinfachung · geprüft
 Google verdient an Werbung bei den Suchergebnissen und gibt Apple davon einen Anteil.
 - Quelle: Q1, S. 107 der Datei
 - Grenze: der genaue Anteil fehlt im Text
 - Skript: weil Google an der Werbung neben den Suchergebnissen verdient
-- Im Bild: 31,4–38,5 s
+- Im Bild: 30,7–37,4 s
 
 ## Hinweise
 
@@ -169,14 +169,21 @@ Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bild
 - Mehrwert: Geräusch „tuer“ zur Bewegung im Bild
 - Stand: 31.12.2026
 
-### M11 · reels/google-apple/wind.wav
+### M11 · reels/google-apple/voiceover.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „voiceover“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M12 · reels/google-apple/wind.wav
 - Urheber: FinanzNeo
 - Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
 - Personen: keine
 - Mehrwert: Geräusch „wind“ zur Bewegung im Bild
 - Stand: 31.12.2026
 
-### M12 · reels/google-apple/zahl.wav
+### M13 · reels/google-apple/zahl.wav
 - Urheber: FinanzNeo
 - Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
 - Personen: keine

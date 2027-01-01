@@ -22,6 +22,12 @@ Format und Regeln: `docs/FAKTEN.md`.
 - Stand: abgerufen 31.12.2026
 - Gelesen: 31.12.2026
 
+### Q4 · Deutsche Bundesbank: Beschädigtes Bargeld nach der Flutkatastrophe
+- Link: https://www.bundesbank.de/de/aufgaben/themen/bundesbank-prueft-grosse-mengen-beschaedigtes-bargeld-nach-flutkatastrophe-874876
+- Art: Zentralbank
+- Stand: abgerufen 31.12.2026
+- Gelesen: 31.12.2026
+
 ## Kernaussagen
 
 ### A1 · Tatsache · geprüft
@@ -30,7 +36,7 @@ Ersetzt wird bei mehr als der Hälfte des Scheins; sonst muss nachgewiesen werde
 - Zitat: „mehr als die Hälfte der Banknoten vorgelegt wird“
 - Gilt: Deutschland, 2026
 - Skript: Kernaussage; noch mehr als die Hälfte da ist; musst du nachweisen
-- Im Bild: 3,7–17,5 s
+- Im Bild: 3,0–15,6 s
 
 ### A2 · Tatsache · geprüft
 Der Ersatz ist in der Regel kostenlos.
@@ -39,7 +45,7 @@ Der Ersatz ist in der Regel kostenlos.
 - Gilt: Deutschland, 2026
 - Grenze: Gebühr bei Schäden durch Diebstahlschutz
 - Skript: in der Regel kostet dich das nichts
-- Im Bild: 3,7–17,5 s
+- Im Bild: 3,0–15,6 s
 
 ### A3 · Tatsache · geprüft
 Vorsätzlich beschädigte Scheine werden grundsätzlich nicht ersetzt.
@@ -47,7 +53,7 @@ Vorsätzlich beschädigte Scheine werden grundsätzlich nicht ersetzt.
 - Zitat: „werden grundsätzlich nicht ersetzt“
 - Gilt: Deutschland, 2026
 - Skript: mit Absicht anzündet
-- Im Bild: 65,0–70,3 s
+- Im Bild: 60,8–65,9 s
 
 ### A4 · Tatsache · geprüft
 Alles einpacken, auch Asche, aber keine Münzen dazu.
@@ -55,15 +61,24 @@ Alles einpacken, auch Asche, aber keine Münzen dazu.
 - Zitat: „auch kleinste Teile oder Reste (z. B. Asche)“
 - Gilt: Deutschland, 2026
 - Skript: wirf die Asche nicht weg; Nur Münzen legst du nicht dazu
-- Im Bild: 36,1–45,4 s
+- Im Bild: 32,6–43,0 s
 
 ### A5 · Tatsache · geprüft
 Nicht reinigen und nicht bügeln.
 - Quelle: Q3, Abschnitt Tipps
 - Zitat: „Versuchen Sie nicht, das Geld zu reinigen oder zu bügeln“
 - Gilt: Deutschland, 2026
-- Skript: nicht, die Scheine zu reinigen oder zu bügeln
-- Im Bild: 36,1–45,4 s
+- Skript: Versuch nicht, sie zu reinigen oder zu bügeln
+- Im Bild: 32,6–43,0 s
+
+### A9 · Tatsache · geprüft
+Einzelne feuchte Geldscheine soll man an der Luft trocknen, nicht im Wäschetrockner.
+- Quelle: Q4, Rat an Privatpersonen
+- Zitat: „an der Luft getrocknet werden“
+- Gilt: Deutschland, Rat nach der Flut 2021
+- Grenze: Rat zu feuchten Scheinen nach der Flut, hier auf Löschwasser übertragen
+- Skript: Lass nasse Scheine erst an der Luft trocknen
+- Im Bild: 32,6–43,0 s
 
 ### A6 · Tatsache · geprüft
 Die Bearbeitung kann bis zu drei Monate dauern, in schwierigen Fällen länger.
@@ -71,7 +86,7 @@ Die Bearbeitung kann bis zu drei Monate dauern, in schwierigen Fällen länger.
 - Quelle: Q1, Abschnitt „Wie geht es weiter?“
 - Zitat: „bis zu drei Monate“
 - Gilt: Deutschland, 2026
-- Im Bild: 59,7–64,4 s
+- Im Bild: 56,1–60,2 s
 
 ### A7 · Tatsache · geprüft
 Abgabe in einer Filiale oder per Post nach Mainz, ohne Haftung für den Postweg.
@@ -80,14 +95,14 @@ Abgabe in einer Filiale oder per Post nach Mainz, ohne Haftung für den Postweg.
 - Gilt: Deutschland, 2026
 - Grenze: auch über Bank oder Sparkasse möglich, steht in der Caption
 - Skript: haftet sie allerdings nicht
-- Im Bild: 46,0–59,1 s
+- Im Bild: 43,6–55,5 s
 
 ### A8 · Vereinfachung · geprüft
 Reichte die Hälfte, ließe sich ein Schein verdoppeln.
 - Quelle: Q1, Abschnitt zu Euro-Banknoten
 - Grenze: eigene Erklärung, von der Bundesbank nicht so begründet
 - Skript: Würde schon die Hälfte reichen
-- Im Bild: 18,1–24,1 s
+- Im Bild: 16,2–21,1 s
 
 ## Hinweise
 
@@ -231,14 +246,21 @@ Bilder: eigener Code (`welt.tsx`, `szenen.tsx`), keine Fotos, Clips oder KI-Bild
 - Mehrwert: Geräusch „stift“ zur Bewegung im Bild
 - Stand: 31.12.2026
 
-### M20 · reels/geld-verbrannt/wumm.wav
+### M20 · reels/geld-verbrannt/voiceover.wav
+- Urheber: FinanzNeo
+- Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
+- Personen: keine
+- Mehrwert: Geräusch „voiceover“ zur Bewegung im Bild
+- Stand: 31.12.2026
+
+### M21 · reels/geld-verbrannt/wumm.wav
 - Urheber: FinanzNeo
 - Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
 - Personen: keine
 - Mehrwert: Geräusch „wumm“ zur Bewegung im Bild
 - Stand: 31.12.2026
 
-### M21 · reels/geld-verbrannt/zisch.wav
+### M22 · reels/geld-verbrannt/zisch.wav
 - Urheber: FinanzNeo
 - Lizenz: eigene Aufnahme (selbst gerechnet, klang.py)
 - Personen: keine
