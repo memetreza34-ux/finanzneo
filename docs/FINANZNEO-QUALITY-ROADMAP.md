@@ -534,9 +534,9 @@ Status: **KONZEPTIONELL FREIGEGEBEN (Arman, 30.12.2026).** Fakten und Rechte sin
 
 Vor einer echten Produktion des jeweiligen Themas zu klären. Bis dahin sind die Zahlen Arbeitsstand.
 
-- [ ] **T31 SAP:** Kurse und Handelsvolumen mit der Deutschen Börse abgleichen.
-- [ ] **T31 SAP:** Quartalsmitteilung im Original lesen (Cloud-Wachstum 25 oder 26 %).
-- [ ] **T31 SAP:** aktuelle Quelle zu Krediten auf Aktien (bisher test.de von 2013) und Angaben zu Mitarbeiteraktien.
+- [x] **T31 SAP:** Kurse und Handelsvolumen mit der Deutschen Börse abgeglichen (01.01.2027, stimmen überein).
+- [x] **T31 SAP:** Quartalsmitteilung im Original gelesen: 25 % ohne Wechselkurse. 26 % war die Erwartung, nur aus Medien.
+- [x] **T31 SAP:** aktuelle Kreditquelle gelesen (comdirect, Januar 2027). Mitarbeiteraktien weggelassen, keine aktuelle Quelle.
 - [ ] **T32 FlowTex:** Strafurteil des LG Mannheim beschaffen. Schaden (3 bis 4,9 Mrd. DM) und Strafe (11 bis 12 Jahre) sind in den Quellen uneinheitlich.
 - [ ] **T32 FlowTex:** Buch von Heck direkt prüfen. Persönlichkeitsrechte klären, Szenen als „nachgestellt“ kennzeichnen.
 - [ ] **T33 Fitnessstudio:** deutsche Besuchszahlen und Kosten eines Studios belegen.

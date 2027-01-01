@@ -50,6 +50,7 @@
 | 34 | 2026-12-31 | Short | Warum Google zwanzig Milliarden an Apple zahlt (T10) | Unternehmen / Voreinstellung | Neu | in Arbeit, Skript von Arman freigegeben 31.12.2026, Fassung ohne Stimme gebaut, wartet auf Bewertung, Stimmrechte offen | reels/2027-01-04_bis_2027-01-10/reel-05_google-apple |
 | 35 | 2026-12-31 | Short | Geldscheine verbrannt? Wirf die Asche nicht weg | Bargeld / Alltag | Neu | in Arbeit, Skript von Arman freigegeben 31.12.2026, Fassung ohne Stimme gebaut, wartet auf Bewertung, Stimmrechte offen | reels/2027-01-04_bis_2027-01-10/reel-06_geld-verbrannt |
 | 36 | 2026-12-31 | Short | Wo ist dein Rentenbeitrag gerade? (Umlage) | Rente / Staat | Neu | in Arbeit, Skript von Arman freigegeben 31.12.2026, Fassung ohne Stimme gebaut, wartet auf Bewertung, Stimmrechte offen | reels/2027-01-04_bis_2027-01-10/reel-07_rentenbeitrag |
+| 37 | 2027-01-01 | YouTube | SAP verliert 37 Milliarden an einem Tag. Wer hat das Geld? (T31) | Börse / Unternehmen | Neu | in Arbeit, Skript und Konzept warten auf Armans Freigabe, Stimmrechte offen | youtube/2027-01-01_sap-37-milliarden |
 
 ### Einordnung nach Themenwelten
 
@@ -200,7 +201,7 @@ Alles hier sind **Fragen vor der Recherche**, keine geprüften Aussagen. Status:
 | T28 | Der Trade für einen Euro | Wer bezahlt, wenn dein Aktienkauf fast nichts kostet? | Eine Geldquelle wurde verboten, der Preis blieb trotzdem | Hinter dem App-Knopf steht ein Tresen; das Rohr dahinter wird zugeschweißt, ein zweites geht auf | Short | hoch | EU-Verordnung, Aufsicht, Preisverzeichnisse | Idee |
 | T29 | Der letzte in der Schlange | Was ist eine Aktie wert, wenn die Firma pleite ist? | Eigentümer kommen als Letzte dran, gehandelt wird trotzdem weiter | Eine Schlange vor einer Kasse, jeder nimmt etwas mit, am Ende stehst du | Short | mittel | Insolvenzordnung, Börse, Fallakte | Idee |
 | T30 | Tausend Münzwerfer | Ist der beste Fonds gut oder hatte er Glück? | Bei genug Teilnehmern gewinnt immer jemand oft hintereinander | Ein Stadion wirft Münzen, nach jeder Runde setzen sich die Verlierer | Short | mittel | eigene Rechnung, Fondsstudien | Idee |
-| T31 | Wo sind die Milliarden hin? | Wer hat das Geld, wenn eine Firma an einem Tag 37 Milliarden an Börsenwert verliert? | Der Preis aus wenigen Geschäften wird auf alle Aktien übertragen | Ein Feld aus 1.168 Punkten, 16 werden gehandelt, alle wechseln die Farbe | Langvideo | mittel | Kursdaten, Pflichtbericht, Börse | vorrecherchiert |
+| T31 | Wo sind die Milliarden hin? | Wer hat das Geld, wenn eine Firma an einem Tag 37 Milliarden an Börsenwert verliert? | Der Preis aus wenigen Geschäften wird auf alle Aktien übertragen | Ein Feld aus 1.168 Punkten, 16 werden gehandelt, alle wechseln die Farbe | Langvideo | mittel | Kursdaten, Pflichtbericht, Börse | in Produktion (Nr. 37) |
 
 ## Vorrecherche: fünf Favoriten
 
@@ -253,7 +254,7 @@ Quellen gelesen und Karten korrigiert am 22.12.2026. Es sind Themenkarten, keine
 **Kernaussage:** Der Börsenwert ist der letzte Preis mal alle Aktien. Er kann um 37 Milliarden fallen, ohne dass jemand 37 Milliarden bekommt.
 **Belege:** `recherche/T31.md`
 **Gegencheck:** „Nur Papier“ wäre falsch. Wer verkaufen muss, verliert echtes Geld, und der Preis steht für Erwartungen an Gewinne.
-**Offen:** Kursdaten gegen die Deutsche Börse prüfen, aktuelle Quelle zum Kredit auf Aktien.
+**Offen:** Kurse und Kreditquelle am 01.01.2027 geprüft, aktueller Stand in `youtube/2027-01-01_sap-37-milliarden/quellen.md`.
 
 ### T32 Dieselbe Maschine (FlowTex)
 
