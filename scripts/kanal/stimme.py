@@ -162,6 +162,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ordner'); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--nachlegen', type=int, default=2, help='weitere Takes, wo keiner überzeugt'); ap.add_argument('--temperatur', type=float, default=0.9)
     ap.add_argument('--ohne-klang', action='store_true'); ap.add_argument('--wpm', type=int, help='Zieltempo mit Pausen, nur wenn ausdrücklich gewünscht: Langvideo 160. Ohne Angabe bleibt das Tempo der Stimme'); ap.add_argument('--erzaehlend', action='store_true', help='Standard für neue Skripte seit 01.01.2027: Takes als Folge gewählt, eigene Pausen bleiben verschieden lang, Abschnitte nach Gedanken'); ap.add_argument('--einzeln', action='store_true', help='jede Leerzeile ist ein eigener Take, auch wenn der nächste Gedanke anknüpft'); ap.add_argument('--natuerlich', action='store_true', help='Führung 07.12.2026–01.01.2027: eigene Pausen höchstens 0,45 s, Abschnitte fest 0,65 s. Gilt von selbst, wo schon so gesprochen wurde'); ap.add_argument('--fluessig', action='store_true', help='Führung 29.11.–06.12.2026: eigene Pausen gestaucht (klang Arman gehetzt)'); ap.add_argument('--take', action='append', default=[], help='Abschnitt:Take von Hand wählen, z. B. 3:1')
     ap.add_argument('--hart', action='store_true', help='alte Führung bis 29.11.2026: alle eigenen Pausen auf 0,2 s, harte Schnitte, Stille, härterer Klang')
+    ap.add_argument('--bis', type=int, help='nur die ersten N Gedanken sprechen (Anfangssequenz zur Abnahme). Die Takes bleiben für den ganzen Film')
     ap.add_argument('--technischer-test', action='store_true', help='prüft nichts, legt alles unter out/technischer-test/ ab, nie in der Produktion')
     global ATEM, ABSCHNITT_PAUSE
     a = ap.parse_args()
@@ -178,6 +179,7 @@ def main():
     skript = ordner / '1-script/script.txt'; cache = aus / '_takes'; cache.mkdir(exist_ok=True)
     if not erz and a.wpm is None: a.wpm = ZIEL_WPM
     ab = lies_skript(skript); st = json.loads((KANAL / 'stimme.json').read_text()); ers = json.loads((KANAL / 'aussprache.json').read_text())['ersetzungen']
+    if a.bis: print(f'Nur die ersten {a.bis} von {len(ab)} Gedanken', flush=True); ab = ab[:a.bis]
     if erz and not a.einzeln: n0 = len(ab); ab = SCHNITT.sprechbloecke(ab); print(f'{n0} Gedanken, {len(ab)} Sprechabschnitte', flush=True)
     plan = []
     for ws in ab:

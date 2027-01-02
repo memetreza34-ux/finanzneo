@@ -1,0 +1,428 @@
+[
+ {
+  "abschnitt": 0,
+  "take": 6,
+  "fuehrung": "erzaehlend",
+  "punkte": 7.04,
+  "stocker": 0,
+  "text": 0.947,
+  "wpm": 226,
+  "hz": 126,
+  "fall": 0.67,
+  "umfang": 14.2,
+  "sek": 12.6,
+  "kosten": 0.12,
+  "silben": 6.2,
+  "stocken": [],
+  "anders": [],
+  "pausen": [
+   {
+    "nach": "klaut,",
+    "art": "komma",
+    "vorher": 0.42,
+    "nachher": 0.35
+   },
+   {
+    "nach": "mehr.",
+    "art": "satz",
+    "vorher": 0.73,
+    "nachher": 0.59
+   },
+   {
+    "nach": "niemand.",
+    "art": "satz",
+    "vorher": 0.6,
+    "nachher": 0.54
+   }
+  ],
+  "atem": [
+   {
+    "zeit": 1.66,
+    "vorher": -29,
+    "leiser": 4.4
+   },
+   {
+    "zeit": 9.66,
+    "vorher": -31,
+    "leiser": 2.8
+   }
+  ],
+  "tempo_eigen": 1.0,
+  "pause_davor": 0.0,
+  "von": 0.0,
+  "bis": 12.87,
+  "alle": [
+   {
+    "punkte": 4.88,
+    "stocker": 0,
+    "text": 0.909,
+    "wpm": 252,
+    "hz": 105,
+    "fall": 0.33,
+    "umfang": 10.6,
+    "sek": 12.0,
+    "kosten": 4.54
+   },
+   {
+    "punkte": 7.01,
+    "stocker": 0,
+    "text": 0.947,
+    "wpm": 241,
+    "hz": 111,
+    "fall": 0.5,
+    "umfang": 12.7,
+    "sek": 12.0,
+    "kosten": 1.0
+   },
+   {
+    "punkte": 5.96,
+    "stocker": 0,
+    "text": 0.947,
+    "wpm": 228,
+    "hz": 104,
+    "fall": 0.71,
+    "umfang": 13.4,
+    "sek": 12.9,
+    "kosten": 1.85
+   },
+   {
+    "punkte": 7.02,
+    "stocker": 0,
+    "text": 0.947,
+    "wpm": 251,
+    "hz": 124,
+    "fall": 0.6,
+    "umfang": 12.5,
+    "sek": 11.0,
+    "kosten": 1.68
+   },
+   {
+    "punkte": 7.35,
+    "stocker": 0,
+    "text": 0.947,
+    "wpm": 233,
+    "hz": 124,
+    "fall": 0.67,
+    "umfang": 13.8,
+    "sek": 12.0,
+    "kosten": 0.0
+   },
+   {
+    "punkte": 5.22,
+    "stocker": 0,
+    "text": 0.921,
+    "wpm": 248,
+    "hz": 107,
+    "fall": 0.8,
+    "umfang": 12.3,
+    "sek": 11.2,
+    "kosten": 1.89
+   },
+   {
+    "punkte": 7.04,
+    "stocker": 0,
+    "text": 0.947,
+    "wpm": 226,
+    "hz": 126,
+    "fall": 0.67,
+    "umfang": 14.2,
+    "sek": 12.6,
+    "kosten": 0.12
+   }
+  ]
+ },
+ {
+  "abschnitt": 1,
+  "take": 1,
+  "fuehrung": "erzaehlend",
+  "punkte": 8.72,
+  "stocker": 0,
+  "text": 1.0,
+  "wpm": 258,
+  "hz": 115,
+  "fall": 0.54,
+  "umfang": 14.2,
+  "sek": 25.8,
+  "kosten": 0.8,
+  "silben": 6.62,
+  "stocken": [
+   0.25
+  ],
+  "anders": [],
+  "pausen": [
+   {
+    "nach": "nichts.",
+    "art": "satz",
+    "vorher": 0.57,
+    "nachher": 0.53
+   },
+   {
+    "nach": "und",
+    "art": "stocken",
+    "vorher": 0.25,
+    "nachher": 0.15
+   }
+  ],
+  "atem": [
+   {
+    "zeit": 6.04,
+    "vorher": -25,
+    "leiser": 7.4
+   },
+   {
+    "zeit": 9.9,
+    "vorher": -24,
+    "leiser": 8.4
+   },
+   {
+    "zeit": 16.3,
+    "vorher": -30,
+    "leiser": 3.6
+   },
+   {
+    "zeit": 18.69,
+    "vorher": -33,
+    "leiser": 1.4
+   },
+   {
+    "zeit": 20.15,
+    "vorher": -21,
+    "leiser": 9.0
+   },
+   {
+    "zeit": 21.68,
+    "vorher": -21,
+    "leiser": 9.0
+   },
+   {
+    "zeit": 22.73,
+    "vorher": -30,
+    "leiser": 3.5
+   }
+  ],
+  "tempo_eigen": 0.977,
+  "pause_davor": 0.56,
+  "von": 13.43,
+  "bis": 39.6,
+  "alle": [
+   {
+    "punkte": 7.62,
+    "stocker": 0,
+    "text": 0.977,
+    "wpm": 245,
+    "hz": 119,
+    "fall": 0.7,
+    "umfang": 13.1,
+    "sek": 26.7,
+    "kosten": 3.24
+   },
+   {
+    "punkte": 8.72,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 258,
+    "hz": 115,
+    "fall": 0.54,
+    "umfang": 14.2,
+    "sek": 25.8,
+    "kosten": 0.8
+   },
+   {
+    "punkte": 9.12,
+    "stocker": 0,
+    "text": 1.0,
+    "wpm": 253,
+    "hz": 120,
+    "fall": 0.5,
+    "umfang": 14.5,
+    "sek": 27.3,
+    "kosten": 3.48
+   },
+   {
+    "punkte": 7.33,
+    "stocker": 0,
+    "text": 0.989,
+    "wpm": 245,
+    "hz": 103,
+    "fall": 0.58,
+    "umfang": 12.8,
+    "sek": 25.9,
+    "kosten": 3.72
+   },
+   {
+    "punkte": 7.03,
+    "stocker": 0,
+    "text": 0.989,
+    "wpm": 239,
+    "hz": 137,
+    "fall": 0.6,
+    "umfang": 14.7,
+    "sek": 26.6,
+    "kosten": 2.3
+   }
+  ]
+ },
+ {
+  "abschnitt": 2,
+  "take": 0,
+  "fuehrung": "erzaehlend",
+  "punkte": 5.98,
+  "stocker": 0,
+  "text": 0.936,
+  "wpm": 228,
+  "hz": 117,
+  "fall": 1.0,
+  "umfang": 12.7,
+  "sek": 28.8,
+  "kosten": 0.09,
+  "silben": 6.33,
+  "stocken": [],
+  "anders": [],
+  "pausen": [
+   {
+    "nach": "verlieren.",
+    "art": "satz",
+    "vorher": 0.59,
+    "nachher": 0.54
+   },
+   {
+    "nach": "sind.",
+    "art": "satz",
+    "vorher": 0.66,
+    "nachher": 0.56
+   },
+   {
+    "nach": "wert.",
+    "art": "satz",
+    "vorher": 0.57,
+    "nachher": 0.53
+   },
+   {
+    "nach": "bekommen.",
+    "art": "satz",
+    "vorher": 0.88,
+    "nachher": 0.65
+   }
+  ],
+  "atem": [
+   {
+    "zeit": 3.38,
+    "vorher": -30,
+    "leiser": 3.5
+   },
+   {
+    "zeit": 7.78,
+    "vorher": -28,
+    "leiser": 5.3
+   },
+   {
+    "zeit": 10.64,
+    "vorher": -20,
+    "leiser": 9.0
+   },
+   {
+    "zeit": 13.89,
+    "vorher": -31,
+    "leiser": 3.0
+   },
+   {
+    "zeit": 15.69,
+    "vorher": -33,
+    "leiser": 1.7
+   },
+   {
+    "zeit": 21.65,
+    "vorher": -31,
+    "leiser": 3.0
+   },
+   {
+    "zeit": 25.35,
+    "vorher": -22,
+    "leiser": 9.0
+   }
+  ],
+  "tempo_eigen": 1.0,
+  "pause_davor": 0.44,
+  "von": 40.03,
+  "bis": 68.37,
+  "alle": [
+   {
+    "punkte": 5.98,
+    "stocker": 0,
+    "text": 0.936,
+    "wpm": 228,
+    "hz": 117,
+    "fall": 1.0,
+    "umfang": 12.7,
+    "sek": 28.8,
+    "kosten": 0.09
+   },
+   {
+    "punkte": 5.38,
+    "stocker": 0,
+    "text": 0.921,
+    "wpm": 226,
+    "hz": 131,
+    "fall": 0.9,
+    "umfang": 14.4,
+    "sek": 29.2,
+    "kosten": 3.35
+   },
+   {
+    "punkte": 6.49,
+    "stocker": 0,
+    "text": 0.926,
+    "wpm": 222,
+    "hz": 119,
+    "fall": 0.67,
+    "umfang": 14.9,
+    "sek": 29.7,
+    "kosten": 1.58
+   },
+   {
+    "punkte": 6.53,
+    "stocker": 0,
+    "text": 0.926,
+    "wpm": 221,
+    "hz": 113,
+    "fall": 0.9,
+    "umfang": 13.9,
+    "sek": 29.8,
+    "kosten": 1.74
+   },
+   {
+    "punkte": 6.86,
+    "stocker": 0,
+    "text": 0.936,
+    "wpm": 232,
+    "hz": 116,
+    "fall": 0.73,
+    "umfang": 14.3,
+    "sek": 28.7,
+    "kosten": 1.56
+   },
+   {
+    "punkte": 5.47,
+    "stocker": 0,
+    "text": 0.926,
+    "wpm": 222,
+    "hz": 107,
+    "fall": 0.75,
+    "umfang": 11.9,
+    "sek": 31.7,
+    "kosten": 1.95
+   },
+   {
+    "punkte": 5.76,
+    "stocker": 0,
+    "text": 0.936,
+    "wpm": 223,
+    "hz": 107,
+    "fall": 0.83,
+    "umfang": 12.6,
+    "sek": 30.5,
+    "kosten": 2.66
+   }
+  ]
+ }
+]

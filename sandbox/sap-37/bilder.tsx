@@ -49,7 +49,7 @@ const Wagen: React.FC = () => { const k = {...ERWACHSEN, h: 1420, kopf: 0.245}, 
   <Form d="M880 1060C780 940 850 840 965 800L930 715H1095L1060 800C1175 840 1245 940 1145 1060Q1010 1110 880 1060Z" f="#E9C27E" s="#B98A47" w={12} /><path d="M940 800H1085" stroke="#8C3B2B" strokeWidth={24} strokeLinecap="round" /><Text x={1012} y={1010} g={180} f="#6B4517">€</Text>
   <Arm a={[1230, 800]} e={[1215, 690]} h={[1035, 745]} b={104} f="#2F6F9F" s="#204F73" bund="#F4EDE0" griff="greift" gr={1.9} haut="#D9A27A" hautS="#B47E58" />
   <Form d={rund(1560, 850, 120, 34, 16)} f="#F3D9C9" s="#C9A08C" w={8} />
-  <Text x={60} y={222} g={222} a="start" f="#1A1204">Er hat dein Geld</Text></B>; };
+  <Text x={60} y={222} g={198} a="start" f="#1A1204">Er bekam dein Geld</Text></B>; };
 
 /** Titelbild C: Der Geldberg, den es nie gab */
 const Umriss: React.FC = () => { const R = [5, 4, 3, 2], bw = 232, bh = 158, k = {...ERWACHSEN, h: 650, kopf: 0.235}, wo: [number, number] = [330, 1010], H = HALTUNGEN.locker; return <B g="#123A5C"><Verlauf id="uc" stufen={[[0, '#0F2F52'], [1, '#3F8DB5']]} /><rect width={1920} height={1080} fill="url(#uc)" /><path d="M0 905H1920V1080H0Z" fill="#16324A" /><path d="M0 905H1920" stroke={K} strokeWidth={9} />

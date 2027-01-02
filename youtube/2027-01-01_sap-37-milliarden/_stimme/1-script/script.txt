@@ -1,9 +1,9 @@
 # SAP verliert 37 Milliarden an einem Tag. Wer hat das Geld?
 # Thema: SAP / Aktie
-# Faden: Wer hat die 37 Milliarden Euro, die SAP an einem Tag an der Börse verloren hat? Niemand, denn der Börsenwert ist eine Malaufgabe. Dein eigenes Geld hat der, der dir die Aktie verkauft hat.
+# Faden: Wer hat die 37 Milliarden Euro, die SAP an einem Tag an der Börse verloren hat? Niemand, denn der Börsenwert ist eine Malaufgabe. Dein eigenes Geld hat beim Kauf der Verkäufer bekommen.
 # Kernaussage: Der Börsenwert von SAP fiel an einem Tag um rund 37 Milliarden Euro, weil der letzte Preis für alle Aktien gilt. Diese Summe hat niemand bekommen. Wer eine Aktie kauft, gibt sein Geld dem Verkäufer.
-# Fund: Dein Geld hast du schon beim Kaufen weggegeben, und seitdem hat es der, von dem du die Aktie hast.
-# Kette: Niemand hat das Geld → SAP nicht, die Verkäufer nicht → weil es eine Malaufgabe ist (zehn Wohnungen) → bei SAP gilt der Preis aus einem Stockwerk für den ganzen Turm → der größere Teil passiert über Nacht → es geht um Gewinne, die es noch nicht gibt → also lag das Geld nie irgendwo → aber Tim verliert echtes Geld → das hat der, der vor ihm auszog → dann steigt der Kurs, und wieder zahlt niemand ein → Renate
+# Fund: Dein Geld hast du schon beim Kaufen weggegeben. Damals hat es der Verkäufer bekommen.
+# Kette: Niemand hat das Geld → SAP nicht, die Verkäufer nicht → weil es eine Malaufgabe ist (zehn Wohnungen) → bei SAP gilt der Preis aus einem Stockwerk für den ganzen Turm → der größere Teil passiert über Nacht → es geht um Gewinne, die es noch nicht gibt → also lag das Geld nie irgendwo → aber Tim verliert echtes Geld → das bekam damals der, der vor ihm auszog, als Kaufpreis, nicht als Gewinn → dann steigt der Kurs, und wieder zahlt niemand ein → Renate
 # Im Bild statt im Ton: 29. Januar 2026 · 2,6 Mrd. € Umsatz · 1,17 Mrd. Aktien · 16 Wohnungen je Stockwerk · 34 und 38 Mrd. in den Medien · 229 Mrd. Börsenwert
 
 Wenn dir jemand hundert Euro klaut, hat er danach hundert Euro mehr.
@@ -14,7 +14,7 @@ Bei SAP selbst fehlt nichts. Auf dem Konto der Firma liegt kein Cent weniger, nu
 Dann haben es vielleicht die, die ihre Aktien verkauft haben. Stell dir dafür ein Haus vor, in dem jede Wohnung jemand anderem gehört. Zieht einer aus, bekommt er Geld, und zwar von dem, der einzieht. Der eine hat danach das Geld, der andere die Wohnung. Dabei geht nichts verloren, und es kommt auch nichts dazu.
 
 Trotzdem kann so ein Haus an einem Tag ein Vermögen an Wert verlieren.
-Nehmen wir ein kleines Haus mit zehn Wohnungen. Eine davon wird für hunderttausend Euro verkauft. Also sagen alle, dass das ganze Haus eine Million wert ist. Am nächsten Tag geht wieder eine weg, diesmal aber nur für neunzigtausend. Jetzt rechnen alle neu, und das Haus ist auf einmal hunderttausend Euro weniger wert.
+Nehmen wir ein kleines Haus mit zehn Wohnungen, die alle gleich groß und vergleichbar sind. Eine davon wird für hunderttausend Euro verkauft. Also sagen alle, dass das ganze Haus eine Million wert ist. Am nächsten Tag geht wieder eine weg, diesmal aber nur für neunzigtausend. Jetzt rechnen alle neu, und das Haus ist auf einmal hunderttausend Euro weniger wert.
 Dabei hat nur ein einziger Mensch zehntausend Euro weniger bekommen. Die anderen neun saßen zu Hause und haben Nudeln gekocht.
 
 Genau so entsteht der Börsenwert von SAP. Man nimmt den letzten Preis und rechnet ihn mal alle Aktien.
@@ -28,7 +28,7 @@ Mehr als die Hälfte vom Verlust steckte sogar schon im allerersten Preis an die
 Es ist Ende Januar zweitausendsechsundzwanzig, ein Mittwoch. Am Abend steht der Preis bei hundertsechsundneunzig Euro. Dann ist Schluss, und früh am nächsten Morgen veröffentlicht SAP seine neuen Zahlen. Um neun Uhr geht es weiter, und der erste Preis ist || hundertneunundsiebzig.
 Über Nacht ist SAP damit an der Börse zwanzig Milliarden Euro weniger wert geworden.
 
-Was stand denn in diesen Zahlen? SAP vermietet Software an andere Firmen, und die unterschreiben dafür Verträge. Was daraus im nächsten Jahr hereinkommen soll, war um fünfundzwanzig Prozent gewachsen, wenn man die Wechselkurse herausrechnet. Fachleute hatten mit sechsundzwanzig gerechnet.
+Was stand denn in diesen Zahlen? SAP vermietet Software an andere Firmen, und die unterschreiben dafür Verträge. Was daraus im nächsten Jahr hereinkommen soll, war um fünfundzwanzig Prozent gewachsen, wenn man die Wechselkurse herausrechnet. Fachleute hatten mit rund sechsundzwanzig Prozent gerechnet.
 In den Berichten von damals stehen noch mehr Gründe. SAP selbst rechnete bei diesen Verträgen mit etwas weniger Wachstum. Und viele fragten sich, ob künstliche Intelligenz solche Programme irgendwann ersetzt. Wie viel davon am Ende welchen Anteil hatte, kann niemand genau sagen.
 
 Man sieht aber, worum es bei so einem Preis geht. Am Mittwochabend kostete eine Aktie so viel, wie SAP pro Aktie in gut einunddreißig Jahren verdienen würde, wenn der Gewinn immer gleich bliebe. Am Donnerstagabend waren es noch gut sechsundzwanzig Jahre.
@@ -46,7 +46,8 @@ Er bekommt noch hundertachtundzwanzig Euro pro Aktie, so wenig wie an keinem and
 
 Für Tim ist das Geld wirklich weg. Aber wer hat es dann? Selin, die ihm die Aktien abgekauft hat? Nein, von der hat er ja gerade erst Geld bekommen.
 Dafür müssen wir noch mal zurück zu dem Mittwochabend, an dem er eingezogen ist. Da steht vor dem Haus ein Umzugswagen. || Und da drin sitzt der Mann, der Tim die Aktien verkauft hat, mit neunzehntausendsechshundert Euro.
-So ist das bei jeder Aktie, die du an der Börse kaufst. Dein Geld verschwindet nicht an dem Tag, an dem der Kurs fällt. Du hast es schon beim Kaufen weggegeben, und seitdem hat es der, von dem du die Aktie hast.
+Tims Verlust ist deshalb aber nicht sein Gewinn. Ob er selbst etwas verdient hat, hängt davon ab, was er früher für die Aktien bezahlt hat.
+So ist das bei jeder Aktie, die du an der Börse kaufst. Dein Geld verschwindet nicht an dem Tag, an dem der Kurs fällt. Du hast es schon beim Kaufen weggegeben. Damals hat es der Verkäufer bekommen.
 
 Nach dem Juli dreht sich das Ganze. Der Kurs steigt, und Anfang November ist SAP an der Börse rund hundert Milliarden Euro mehr wert als an dem Tag, an dem Tim verkauft hat.
 Auch diese hundert Milliarden hat niemand eingezahlt. Nur fragt da komischerweise keiner, wo die herkommen.

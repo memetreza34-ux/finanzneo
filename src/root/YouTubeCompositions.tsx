@@ -8,6 +8,7 @@ import {MusterSchlicht, MUSTER_SCHLICHT_FRAMES} from '../../youtube/2026-11-26_m
 import {GirokontoSchlicht, GIRO_SCHLICHT_FRAMES} from '../../youtube/2026-11-26_girokonto-schlicht/Video';
 import {GirokontoSchlichtCover} from '../../youtube/2026-11-26_girokonto-schlicht/Cover';
 import {MusterLang, MUSTER_LANG_FRAMES} from '../../youtube/2026-11-25_muster-langvideo/MusterLang';
+import {SAP_FRAMES, SapFilm} from '../../youtube/2027-01-01_sap-37-milliarden/Video';
 
 // YouTube-Longform-Projekte aus `npm run youtube:zusammenbau`. 1920 × 1080, 30 fps.
 // Props bleiben JSON-fähig (nur die Projekt-ID); Zeitplan und Animationen kommen aus der Registry.
@@ -26,6 +27,7 @@ export const YouTubeCompositions: React.FC = () => (
     <Still id="GirokontoSchlicht-Cover" component={GirokontoSchlichtCover} width={1920} height={1080} />
     <Composition id="MusterLangHell" component={MusterLang} durationInFrames={MUSTER_LANG_FRAMES} fps={30} width={1920} height={1080} defaultProps={{thema: 'hell' as const}} />
     <Composition id="MusterLangDunkel" component={MusterLang} durationInFrames={MUSTER_LANG_FRAMES} fps={30} width={1920} height={1080} defaultProps={{thema: 'dunkel' as const}} />
+    <Composition id="Sap37Milliarden" component={SapFilm} durationInFrames={SAP_FRAMES} fps={30} width={1920} height={1080} />
     {YOUTUBE_PROJEKTE.map((projekt) => (
       <Composition
         key={projekt.id}

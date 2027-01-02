@@ -1,6 +1,10 @@
 # Wo sind die 37 Milliarden hin? Konzept, zweite Fassung
 
-Stand 01.01.2027. Noch keine Stimme, kein Film. Sprechertext: `_stimme/1-script/script.txt` (rund 1.170 Wörter, etwa 7 Minuten, vorige Fassung: `entwurf-1.txt`). Belege: `quellen.md`. Skizzen: `bilder/titelbilder-und-haus.jpg`.
+Stand 02.01.2027. Sprechertext freigegeben (ChatGPT gegengelesen, Freigabe durch Arman). Die Anfangssequenz (Abschnitte 1 bis 3, 73 Sekunden) ist fertig und wartet auf Abnahme. Der Rest ist noch nicht produziert. Sprechertext: `_stimme/1-script/script.txt`, frühere Fassungen: `entwurf-1.txt`, `entwurf-2.txt`. Belege: `quellen.md`. Skizzen: `bilder/titelbilder-und-haus.jpg`.
+
+**Dateien der Sequenz:** `Video.tsx` (Schnitt), `szenen.tsx`, `welt.tsx` (Leute, Turm, Dinge), `ton.tsx`, `klang.py` (Geräusche und Musik, gerechnet), `luft.py` (mehr Ruhe an Wendepunkten, Tempo bleibt). Ablauf: `stimme.py … --bis 3` → `timing.json` nach `_stimme/timing-roh.json` kopieren → `luft.py public/youtube/sap-37-milliarden/voiceover.wav` → `klang.py public/youtube/sap-37-milliarden` → Composition `Sap37Milliarden` rendern.
+
+**Abweichungen vom Plan unten:** Der Diebstahl spielt in der Straßenbahn. Vor „niemand“ steht ein leerer Lichtkegel. Eine Kreidetafel rechnet die Million vor. Das Küchenschild ist am Ende schon umgeklappt und schaukelt nur noch.
 
 ## Die Geschichte in einem Satz
 
@@ -72,7 +76,7 @@ Zeiten sind aus der Wortzahl gerechnet. Die echte Aufnahme entscheidet.
 | | Bild | Text | Urteil |
 |---|---|---|---|
 | A | Renate isst Nudeln, das Haus ist rot | „37 Mrd. weg. Wer hat sie?“ | lustiger Gegensatz, doppelt aber die Frage aus Titel 1. Besser mit Titel 3 |
-| **B** | Mann im Umzugswagen mit Geldsack | „Er hat dein Geld“ | **Empfehlung:** Titel 1 fragt, das Bild behauptet, das Video löst es ein |
+| **B** | Mann im Umzugswagen mit Geldsack | „Er bekam dein Geld“ | **Empfehlung:** Titel 1 fragt, das Bild behauptet, das Video löst es ein |
 | C | Geldberg nur als Umriss | „37 Mrd. € waren nie da?“ | klar, verrät aber die halbe Antwort |
 
 Der frühere Entwurf A (gelbes Stockwerk, „Hier wurde verkauft“) ist gestrichen. Er hätte den Mengenvergleich als Tatsache gezeigt.
